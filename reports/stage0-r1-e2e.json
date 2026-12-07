@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-12-07T19:45:33.421Z",
+  "environment": "headless Chromium, SwiftShader software GPU — NOT iPhone",
+  "base": "http://127.0.0.1:4173/beyond-the-azure/",
+  "browserVersion": "153.0.8010.12",
+  "snapshotInitial": {
+    "perf": {
+      "frames": 80,
+      "avgFps": 19.993502111813427,
+      "onePercentLowFps": 0.4890214680424693,
+      "avgFrameMs": 50.01625000000058,
+      "maxFrameMs": 2044.8999999999069,
+      "invalidSamples": 0,
+      "currentFps": 27.447392497712716,
+      "lastFrameMs": 87.19999999995343,
+      "elapsedSec": 4.019900000000023,
+      "counters": {
+        "drawCalls": 3,
+        "activeMeshes": 2,
+        "activeIndices": 60006,
+        "textures": 2,
+        "materials": 2
+      },
+      "memoryMB": 9.5367431640625
+    },
+    "totalFrames": 81,
+    "status": {
+      "caps": {
+        "babylonVersion": "9.38.1",
+        "webGLVersion": 2,
+        "glVendor": "Google Inc. (Google)",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "astc": true,
+        "etc2": true,
+        "s3tc": true,
+        "bptc": true,
+        "webAssembly": true,
+        "ktx2Target": "ASTC",
+        "floatRender": true,
+        "halfFloatRender": true,
+        "maxTextureSize": 8192,
+        "maxMSAASamples": 4
+      },
+      "renderWidth": 1688,
+      "renderHeight": 780,
+      "hardwareScaling": 0.5,
+      "rendering": true,
+      "lifecycle": {
+        "backgroundPauses": 0,
+        "resumes": 0,
+        "resizes": 0,
+        "contextLost": 0,
+        "contextRestored": 0
+      }
+    },
+    "errors": []
+  },
+  "hudExpandedText": "蒼穹之境 Beyond the Azure收合 ▲版本          Stage 0-R1 · 038a2db\nBabylon     9.38.1\nWebGL2      正常\nFPS 目前      31.8 ⚠\nFPS 平均      20.4  1%L 0.5 ⚠\nFrame       89.30 ms (avg 48.93, max 2044.9)\nDraw Calls  3\n三角形         20,002\nContext Lost 0\nJS Error    0測試 Context Lost",
+  "snapshotAfterContextRestore": {
+    "perf": {
+      "frames": 198,
+      "avgFps": 14.702824724507627,
+      "onePercentLowFps": 0.29456816307294115,
+      "avgFrameMs": 68.01414141414165,
+      "maxFrameMs": 3394.79999999993,
+      "invalidSamples": 0,
+      "currentFps": 13.980148189570658,
+      "lastFrameMs": 17.600000000093132,
+      "elapsedSec": 16.08670000000007,
+      "counters": {
+        "drawCalls": 3,
+        "activeMeshes": 2,
+        "activeIndices": 60006,
+        "textures": 2,
+        "materials": 2
+      },
+      "memoryMB": 9.5367431640625
+    },
+    "totalFrames": 201,
+    "status": {
+      "caps": {
+        "babylonVersion": "9.38.1",
+        "webGLVersion": 2,
+        "glVendor": "Google Inc. (Google)",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "astc": true,
+        "etc2": true,
+        "s3tc": true,
+        "bptc": true,
+        "webAssembly": true,
+        "ktx2Target": "ASTC",
+        "floatRender": true,
+        "halfFloatRender": true,
+        "maxTextureSize": 8192,
+        "maxMSAASamples": 4
+      },
+      "renderWidth": 1688,
+      "renderHeight": 780,
+      "hardwareScaling": 0.5,
+      "rendering": true,
+      "lifecycle": {
+        "backgroundPauses": 1,
+        "resumes": 1,
+        "resizes": 5,
+        "contextLost": 1,
+        "contextRestored": 1
+      }
+    },
+    "errors": [
+      {
+        "kind": "contextlost",
+        "message": "WebGL context lost",
+        "timeMs": 1796672745539
+      },
+      {
+        "kind": "contextlost",
+        "message": "Babylon onContextLost",
+        "timeMs": 1796672745539
+      },
+      {
+        "kind": "contextrestored",
+        "message": "WebGL context restored",
+        "timeMs": 1796672747043
+      },
+      {
+        "kind": "contextrestored",
+        "message": "Babylon onContextRestored",
+        "timeMs": 1796672747057
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "requests": [
+    "200 http://127.0.0.1:4173/beyond-the-azure/",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/index-vUeU3YQW.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/manifest.json",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/engineBoot-DgpipZXe.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/packingFunctions-CkW087Ji.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMap.fragment-B_PwVK1o.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/clipPlaneFragment-BPKa0Ip_.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMap.vertex-DIlLvDau.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/clipPlaneVertex-CT9tJME3.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/morphTargetsVertex-6KQk_bXA.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/meshUboDeclaration-B6UQJ97z.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/helperFunctions-BkpPU-JB.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/depthBoxBlur.fragment-B2fy7onM.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMapFragmentSoftTransparentShadow-C4PEbLyZ.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/rgbdDecode.fragment-D1JCyM6k.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/postprocess.vertex-U6ndxqqb.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/vertexColorMixing-CBIfVpGs.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/pbr.vertex-BMw9p0KC.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/logDepthDeclaration-d1QsXGQ2.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/fogFragment-CPYOn7hO.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/pbr.fragment-BCJVtqmv.js"
+  ],
+  "checks": [
+    {
+      "name": "engine boot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "WebGL2 engine (webGLVersion === 2)",
+      "pass": true,
+      "detail": "Babylon 9.38.1, ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "frames rendering",
+      "pass": true,
+      "detail": "81 frames"
+    },
+    {
+      "name": "draw calls counted",
+      "pass": true,
+      "detail": "drawCalls=3"
+    },
+    {
+      "name": "perf values finite",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static asset via BASE_URL (assets/manifest.json)",
+      "pass": true,
+      "detail": "assets=23"
+    },
+    {
+      "name": "JS served under /beyond-the-azure/",
+      "pass": true,
+      "detail": "19 JS files"
+    },
+    {
+      "name": "HUD expanded shows all required fields",
+      "pass": false,
+      "detail": "missing: 渲染解析度,DPR,GPU,ASTC,ETC2,KTX2,Float RT,HalfFloat RT"
+    },
+    {
+      "name": "background pauses rendering",
+      "pass": true,
+      "detail": "0 frames while hidden"
+    },
+    {
+      "name": "resume restarts rendering",
+      "pass": true,
+      "detail": "+23 frames after resume"
+    },
+    {
+      "name": "rotation handled (resize events)",
+      "pass": true,
+      "detail": "resizes=5, render 1688x780"
+    },
+    {
+      "name": "WEBGL_lose_context available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "context restored",
+      "pass": true,
+      "detail": "lost=1 restored=1"
+    },
+    {
+      "name": "rendering continues after restore",
+      "pass": true,
+      "detail": "+22 frames"
+    },
+    {
+      "name": "no recorded errors / NaN / rejections",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no page errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no HTTP errors / 404",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "summary": "17/18 PASS",
+  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+}
