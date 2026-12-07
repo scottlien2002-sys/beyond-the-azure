@@ -49,3 +49,16 @@ test("PerfMonitor ticks produce frame times from timestamps", () => {
   assert.ok(Math.abs(s.avgFps - 50) < 1e-6);
   assert.ok(Math.abs(s.elapsedSec - 1.2) < 1e-9);
 });
+
+test("currentFps uses recent frames; pause() drops the background gap", () => {
+  const m = new PerfMonitor(100);
+  for (let i = 0; i <= 30; i++) m.tick(i * 10); // 100 FPS
+  m.pause();
+  m.tick(60_000); // resumed after a long background pause
+  for (let i = 1; i <= 30; i++) m.tick(60_000 + i * 20); // 50 FPS
+  const s = m.snapshot(60_600);
+  assert.ok(Math.abs(s.currentFps - 50) < 1e-6, `currentFps ${s.currentFps}`);
+  assert.equal(s.lastFrameMs, 20);
+  assert.ok(s.maxFrameMs <= 20, "background gap must not be recorded as a frame");
+  assert.equal(m.totalFrames, 62);
+});

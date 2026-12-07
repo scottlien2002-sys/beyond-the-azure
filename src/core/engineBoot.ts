@@ -1,7 +1,8 @@
 /**
- * Stage 0 minimal engine boot test. NOT formal game content:
- * one PBR probe sphere + flat test plane + one sun light, only to verify
- * Babylon.js WebGL2 startup, PBR, tone mapping, shadows and deployment on iPhone.
+ * Stage 0-R1 minimal engine boot test. NOT formal game content and NOT representative
+ * of future game performance: one PBR probe sphere + test plane + one shadowed sun.
+ * Verifies Babylon.js WebGL2 startup, capabilities, lifecycle (background / rotation /
+ * context loss) and deployment on iPhone Safari.
  */
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
@@ -20,22 +21,88 @@ import { MAX_HARDWARE_SCALING_DPR } from "./config.ts";
 import type { PerfMonitor } from "../performance/perfMonitor.ts";
 import type { ErrorMonitor } from "../debug/errorMonitor.ts";
 
-export interface BootResult {
-  engine: Engine;
-  scene: Scene;
+export interface EngineCapsSummary {
+  babylonVersion: string;
   webGLVersion: number;
+  glVendor: string;
+  glRenderer: string;
+  glVersion: string;
+  astc: boolean;
+  etc2: boolean;
+  s3tc: boolean;
+  bptc: boolean;
+  webAssembly: boolean;
+  /** Best GPU format a KTX2/Basis texture would transcode to on this device. */
+  ktx2Target: "ASTC" | "BPTC" | "S3TC" | "ETC2" | "RGBA32 (uncompressed)";
+  floatRender: boolean;
+  halfFloatRender: boolean;
+  maxTextureSize: number;
+  maxMSAASamples: number;
 }
 
-export function bootEngine(canvas: HTMLCanvasElement, perf: PerfMonitor, errors: ErrorMonitor): BootResult {
-  const engine = new Engine(canvas, true, {
-    stencil: true,
-    preserveDrawingBuffer: false,
-    powerPreference: "high-performance",
-    disableWebGL2Support: false,
-    doNotHandleContextLost: false,
-  }, false);
+export interface LifecycleCounters {
+  backgroundPauses: number;
+  resumes: number;
+  resizes: number;
+  contextLost: number;
+  contextRestored: number;
+}
+
+export interface EngineStatus {
+  caps: EngineCapsSummary;
+  renderWidth: number;
+  renderHeight: number;
+  hardwareScaling: number;
+  rendering: boolean;
+  lifecycle: LifecycleCounters;
+}
+
+export interface BootHandle {
+  engine: Engine;
+  scene: Scene;
+  status(): EngineStatus;
+  /** Test hook: force a WebGL context loss and restore it after `restoreAfterMs`. */
+  simulateContextLoss(restoreAfterMs?: number): boolean;
+  /** Test hook: same code path as document visibilitychange. */
+  setBackground(hidden: boolean): void;
+}
+
+function summarizeCaps(engine: Engine): EngineCapsSummary {
+  const caps = engine.getCaps();
+  const gl = engine.getGlInfo();
+  const astc = !!caps.astc;
+  const bptc = !!caps.bptc;
+  const s3tc = !!caps.s3tc;
+  const etc2 = !!caps.etc2;
+  return {
+    babylonVersion: Engine.Version,
+    webGLVersion: engine.webGLVersion,
+    glVendor: gl.vendor,
+    glRenderer: gl.renderer,
+    glVersion: gl.version,
+    astc,
+    etc2,
+    s3tc,
+    bptc,
+    webAssembly: typeof WebAssembly === "object",
+    ktx2Target: astc ? "ASTC" : bptc ? "BPTC" : s3tc ? "S3TC" : etc2 ? "ETC2" : "RGBA32 (uncompressed)",
+    floatRender: !!caps.textureFloatRender,
+    halfFloatRender: !!caps.textureHalfFloatRender,
+    maxTextureSize: caps.maxTextureSize,
+    maxMSAASamples: caps.maxMSAASamples,
+  };
+}
+
+export function bootEngine(canvas: HTMLCanvasElement, perf: PerfMonitor, errors: ErrorMonitor): BootHandle {
+  const engine = new Engine(
+    canvas,
+    true,
+    { stencil: true, preserveDrawingBuffer: false, powerPreference: "high-performance", disableWebGL2Support: false, doNotHandleContextLost: false },
+    false,
+  );
   if (engine.webGLVersion < 2) errors.record("error", `Expected WebGL2, got WebGL${engine.webGLVersion}`);
 
+  const lifecycle: LifecycleCounters = { backgroundPauses: 0, resumes: 0, resizes: 0, contextLost: 0, contextRestored: 0 };
   const applyScaling = () => engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, MAX_HARDWARE_SCALING_DPR));
   applyScaling();
 
@@ -83,10 +150,18 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfMonitor, errors:
   const inst = new SceneInstrumentation(scene);
   inst.captureFrameTime = true;
 
-  engine.onContextLostObservable.add(() => errors.record("contextlost", "Babylon onContextLost"));
-  engine.onContextRestoredObservable.add(() => errors.record("contextrestored", "Babylon onContextRestored"));
+  engine.onContextLostObservable.add(() => {
+    lifecycle.contextLost++;
+    errors.record("contextlost", "Babylon onContextLost");
+    perf.pause();
+  });
+  engine.onContextRestoredObservable.add(() => {
+    lifecycle.contextRestored++;
+    errors.record("contextrestored", "Babylon onContextRestored");
+  });
 
-  engine.runRenderLoop(() => {
+  let rendering = false;
+  const frame = () => {
     probe.rotation.y += engine.getDeltaTime() * 0.0004;
     scene.render();
     perf.tick(performance.now());
@@ -98,14 +173,63 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfMonitor, errors:
       materials: scene.materials.length,
     };
     errors.assertFinite("camera", camera.alpha, camera.beta, camera.radius);
-  });
+  };
+  const start = () => {
+    if (rendering) return;
+    rendering = true;
+    engine.runRenderLoop(frame);
+  };
+  const stop = () => {
+    if (!rendering) return;
+    rendering = false;
+    engine.stopRenderLoop(frame);
+  };
+  start();
+
+  const setBackground = (hidden: boolean) => {
+    if (hidden) {
+      lifecycle.backgroundPauses++;
+      stop();
+      perf.pause();
+    } else {
+      lifecycle.resumes++;
+      perf.pause(); // drop the gap
+      onResize();
+      start();
+    }
+  };
+  document.addEventListener("visibilitychange", () => setBackground(document.visibilityState === "hidden"));
 
   const onResize = () => {
+    lifecycle.resizes++;
     applyScaling();
     engine.resize();
   };
   window.addEventListener("resize", onResize);
-  window.addEventListener("orientationchange", onResize);
+  window.addEventListener("orientationchange", () => setTimeout(onResize, 250));
 
-  return { engine, scene, webGLVersion: engine.webGLVersion };
+  const simulateContextLoss = (restoreAfterMs = 1500): boolean => {
+    // getContext returns the context Babylon already created on this canvas.
+    const gl = canvas.getContext("webgl2");
+    const ext = gl?.getExtension("WEBGL_lose_context");
+    if (!ext) return false;
+    ext.loseContext();
+    setTimeout(() => ext.restoreContext(), restoreAfterMs);
+    return true;
+  };
+
+  return {
+    engine,
+    scene,
+    setBackground,
+    simulateContextLoss,
+    status: () => ({
+      caps: summarizeCaps(engine),
+      renderWidth: engine.getRenderWidth(),
+      renderHeight: engine.getRenderHeight(),
+      hardwareScaling: engine.getHardwareScalingLevel(),
+      rendering,
+      lifecycle: { ...lifecycle },
+    }),
+  };
 }
