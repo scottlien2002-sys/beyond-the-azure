@@ -127,6 +127,13 @@ jobs:
         if: always() && github.ref_name != 'main'
         shell: bash
         run: |
+          # A delayed/stale run must not overwrite newer history: only commit when this run
+          # tested the current branch head.
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          if [ "$(git rev-parse "origin/${GITHUB_REF_NAME}")" != "${GITHUB_SHA}" ]; then
+            echo "::notice::Branch ${GITHUB_REF_NAME} moved past ${GITHUB_SHA::7}; evidence not committed (see run artifacts/logs)."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json reports/ci reports/stage0-r1-e2e.json reports/stage0-r1-e2e-screenshot.png 2>/dev/null || true
