@@ -13,7 +13,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # never cancel a running deploy; queued runs execute in order
+  cancel-in-progress: false
 
 jobs:
   build:
