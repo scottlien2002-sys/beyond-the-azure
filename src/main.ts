@@ -123,6 +123,7 @@ if (!report.pass) {
     }
     overlay.render(collapsed, expanded);
   };
+  overlay.onToggle = render;
   render();
   setInterval(render, 500);
 

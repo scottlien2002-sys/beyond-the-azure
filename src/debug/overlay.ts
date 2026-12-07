@@ -20,6 +20,8 @@ export class DebugOverlay {
   private readonly toggle: HTMLButtonElement;
   private readonly buttons: HTMLDivElement;
   expanded = false;
+  /** Called after expand/collapse so the owner can re-render immediately. */
+  onToggle: (() => void) | null = null;
 
   constructor(doc: Document, title: string, actions: HudButton[] = []) {
     this.el = doc.createElement("div");
@@ -81,6 +83,7 @@ export class DebugOverlay {
     this.expanded = v;
     this.toggle.textContent = v ? "收合 ▲" : "展開 ▼";
     this.buttons.style.display = v ? "flex" : "none";
+    this.onToggle?.();
   }
 
   render(collapsed: HudSection, expanded: HudSection[]): void {
