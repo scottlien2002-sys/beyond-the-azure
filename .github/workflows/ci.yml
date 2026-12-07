@@ -124,7 +124,7 @@ jobs:
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
-        if: always() && github.event_name == 'push'
+        if: always() && github.ref_name != 'main'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
