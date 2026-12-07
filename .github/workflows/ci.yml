@@ -1,0 +1,144 @@
+name: CI — install, verify, boot test
+
+# Runs on every branch except main (main is covered by deploy.yml).
+# On the first run (no package-lock.json) it resolves dependencies, pins exact versions,
+# creates package-lock.json, proves `npm ci` reproduces it, and commits the lockfile plus
+# all test evidence back to the same branch (controlled retrieval of CI-generated files).
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepare report folder
+        run: mkdir -p reports/ci
+
+      - name: Bootstrap lockfile (only when missing)
+        id: bootstrap
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -f package-lock.json ]; then
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            echo "package-lock.json already present" | tee reports/ci/bootstrap.log
+          else
+            { npm install --no-audit --no-fund && node scripts/pin-versions.mjs && npm install --no-audit --no-fund; } 2>&1 | tee reports/ci/bootstrap.log
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Clean reproducible install (npm ci)
+        id: npmci
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          rm -rf node_modules
+          npm ci --no-audit --no-fund 2>&1 | tee reports/ci/npm-ci.log
+          git diff --exit-code -- package-lock.json > /dev/null || (echo "npm ci modified package-lock.json" | tee -a reports/ci/npm-ci.log; exit 1)
+
+      - name: Record versions
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "node $(node -v)"; echo "npm $(npm -v)"
+            npm ls @babylonjs/core @babylonjs/loaders vite typescript tsx playwright --depth=0 || true
+            echo "runner: $RUNNER_OS $ImageOS $ImageVersion"
+          } 2>&1 | tee reports/ci/versions.txt
+
+      - name: Full TypeScript typecheck
+        id: typecheck
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npm run typecheck 2>&1 | tee reports/ci/typecheck.log
+
+      - name: Unit tests
+        id: unit
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npm test 2>&1 | tee reports/ci/unit-tests.log
+
+      - name: Asset manifest validation
+        id: assets
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npm run validate:assets 2>&1 | tee reports/ci/validate-assets.log
+
+      - name: Production build (GitHub Pages base path)
+        id: build
+        continue-on-error: true
+        shell: bash
+        env:
+          GITHUB_PAGES: "true"
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee reports/ci/build.log
+          (cd dist && find . -type f | sort | xargs ls -l) > reports/ci/dist-files.txt
+
+      - name: Install Chromium for boot test
+        id: browser
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
+
+      - name: Production artifact boot test (headless, sub-path)
+        id: e2e
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-boot.ts reports/stage0-r1-e2e.json 2>&1 | tee reports/ci/e2e.log
+
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "# CI summary"
+            echo "- commit: ${GITHUB_SHA}"
+            echo "- run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- date: $(date -u +%FT%TZ)"
+            echo "- lockfile created this run: ${{ steps.bootstrap.outputs.created }}"
+            echo ""
+            echo "| step | outcome |"
+            echo "|---|---|"
+            echo "| npm ci | ${{ steps.npmci.outcome }} |"
+            echo "| typecheck | ${{ steps.typecheck.outcome }} |"
+            echo "| unit tests | ${{ steps.unit.outcome }} |"
+            echo "| asset validation | ${{ steps.assets.outcome }} |"
+            echo "| build | ${{ steps.build.outcome }} |"
+            echo "| chromium install | ${{ steps.browser.outcome }} |"
+            echo "| e2e boot test | ${{ steps.e2e.outcome }} |"
+          } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit lockfile and evidence back to branch
+        if: always() && github.ref_name != 'main'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json reports/ci reports/stage0-r1-e2e.json reports/stage0-r1-e2e-screenshot.png 2>/dev/null || true
+          [ -f package-lock.json ] && git add package-lock.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "ci: lockfile + verification evidence for ${GITHUB_SHA::7} [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Fail if any verification step failed
+        if: always()
+        shell: bash
+        run: |
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}"; do
+            [ "$o" = "success" ] || exit 1
+          done
