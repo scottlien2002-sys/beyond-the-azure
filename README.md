@@ -2,7 +2,7 @@
 
 第三人稱半開放世界奇幻 RPG｜Babylon.js 9.x + TypeScript + Vite｜iPhone Safari 橫向優先｜GitHub Pages 部署
 
-> 目前階段：**Stage 0 — 專案初始化及美術技術規範**。部署頁只是引擎啟動測試，不是正式遊戲畫面。
+> 目前階段：**Stage 0-R1 — 依賴恢復、Repository 與部署**。部署頁只是引擎啟動測試，不是正式遊戲畫面。
 
 ## 文件
 
@@ -36,6 +36,7 @@ npm run typecheck:core # 引擎無關模組型別檢查
 npm test               # 單元測試
 npm run validate:assets
 npm run check:webgl2   # headless Chromium WebGL2 檢查（非 iPhone 結果）
+npm run test:e2e       # 正式產物啟動測試（需先 GITHUB_PAGES=true npm run build）
 npm run build
 ```
 

@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [0.0.0-stage0-r1] — 2026-12-08 （branch fix/stage0-r1-bootstrap）
+
+### Added
+- 備份標籤 `stage0-backup`（指向 Stage 0 最終提交 225abac）。
+- `ci.yml`：非 main 分支 CI。首次執行解析依賴、鎖定精確版本（`scripts/pin-versions.mjs`，並檢查 Babylon 套件版本一致且為 9.x）、產生 package-lock.json、以 `npm ci` 驗證可重現，並把 lockfile 與所有測試證據提交回分支。
+- `scripts/e2e-boot.ts`：以 GitHub Pages 子路徑 `/beyond-the-azure/` 啟動正式產物，檢查 404、Console/Page Error、WebGL2 初始化、靜態資產路徑、背景暫停/恢復、旋轉、Context Lost 恢復、HUD 欄位。
+- iPhone 驗收 HUD：版本、Commit、Babylon 版本、WebGL2、目前/平均 FPS、Frame Time、Draw Calls、三角形、渲染解析度、DPR、GPU、ASTC/ETC2/KTX2、Float/HalfFloat RT、Context Lost、JS Error；展開/收合；Context Lost 測試按鈕。
+- 背景切換時停止渲染並排除背景時間；`PerfMonitor.pause()`、目前 FPS；新增單元測試（共 20 項）。
+- `tsconfig.node.json`：Vite 設定、腳本、測試的型別檢查；`npm run typecheck` 同時檢查兩者。
+- ART_DIRECTION 新增參考圖路徑與概念圖分析項目表（圖片未收到，依圖項目 PENDING）。
+
+### Changed
+- `deploy.yml`：只在 main 執行，必須有 lockfile（`npm ci`），部署前需通過型別、測試、資產驗證、建置與產物啟動測試。
+
 ## [0.0.0-stage0] — 2026-12-07
 
 ### Added

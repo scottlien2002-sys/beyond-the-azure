@@ -1,5 +1,6 @@
-name: Build, Test & Deploy to GitHub Pages
+name: Deploy to GitHub Pages
 
+# main only. Requires the committed package-lock.json (npm ci); every gate must pass before deploy.
 on:
   push:
     branches: [main]
@@ -22,18 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Stage 0 was authored without registry access, so the first CI run generates the lockfile.
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
-      - name: Upload generated lockfile (to commit back)
-        uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: package-lock.json
-      - name: Report resolved versions
-        run: npm ls @babylonjs/core @babylonjs/loaders vite typescript --depth=0 | tee reports/ci-versions.txt
-      - name: Type check (full, incl. Babylon.js)
+          cache: npm
+      - name: Install (lockfile required)
+        run: npm ci --no-audit --no-fund
+      - run: npm ls @babylonjs/core @babylonjs/loaders vite typescript --depth=0
+      - name: Typecheck
         run: npm run typecheck
       - name: Unit tests
         run: npm test
@@ -42,7 +36,17 @@ jobs:
       - name: Build
         env:
           GITHUB_PAGES: "true"
-        run: npx vite build
+        run: npm run build
+      - name: Boot test of production artifact
+        run: |
+          npx playwright install --with-deps chromium
+          npx tsx scripts/e2e-boot.ts reports/deploy-e2e.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deploy-e2e
+          path: reports/deploy-e2e.json
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

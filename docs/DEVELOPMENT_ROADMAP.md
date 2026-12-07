@@ -4,7 +4,8 @@
 
 | Stage | 名稱 | 主要交付 | 退出條件 | 狀態 |
 |---|---|---|---|---|
-| 0 | 專案初始化及美術技術規範 | 專案骨架、正式文件、資產/授權機制、WebGL2 檢查、啟動測試頁、部署流程、監測介面 | 使用者 iPhone 開啟部署頁並確認 | 見 reports/STAGE0_REPORT.md |
+| 0 | 專案初始化及美術技術規範 | 專案骨架、正式文件、資產/授權機制、WebGL2 檢查、啟動測試頁、部署流程、監測介面 | 使用者 iPhone 開啟部署頁並確認 | PARTIAL（reports/STAGE0_REPORT.md） |
+| 0-R1 | 依賴恢復、Repository 與部署 | CI 產生並提交 lockfile、完整驗證、產物啟動測試、iPhone HUD 測試頁、Pages 部署 | CI 全綠 + 部署網址 + iPhone 驗收 | 見 reports/STAGE0_R1_REPORT.md |
 | 1 | 高品質渲染框架 | 品質分級、IBL(.env)、太陽光+陰影方案實測比較、後處理管線、tone mapping 比較、KTX2 管線、材質 Plugin 框架、地表材質測試台 | iPhone 實測數據 + 目視驗收 | PENDING |
 | 2 | 自然地形及森林植被 | 高度圖地形、地表混合、道路、分區 Thin Instance 植被、LOD/剔除、風動、岩石群 | 效能預算內 + 美術驗收 | PENDING |
 | 3 | 溪流、瀑布、石橋、木屋及遠景 | 水體 Shader、瀑布、水花、石橋/水車屋/巨樹整合、山脈、城堡、天空雲層 | 同上 | PENDING |

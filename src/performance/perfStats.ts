@@ -39,6 +39,18 @@ export class FrameTimeWindow {
     return out;
   }
 
+  /** Mean FPS of the most recent n frames (the "current FPS"). 0 when empty. */
+  recentFps(n = 30): number {
+    const v = this.values().slice(-n);
+    if (v.length === 0) return 0;
+    return (1000 * v.length) / v.reduce((a, b) => a + b, 0);
+  }
+
+  lastFrameMs(): number {
+    if (this.count === 0) return 0;
+    return this.buf[(this.head - 1 + this.capacity) % this.capacity] as number;
+  }
+
   stats(): FrameStats {
     return computeFrameStats(this.values(), this.invalidSamples);
   }
