@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0b1a2a" />
+    <title>蒼穹之境 Beyond the Azure — Stage 0 Engine Boot Test</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b1a2a; overflow: hidden; touch-action: none; }
+      #renderCanvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; outline: none; }
+      #rotateHint { display: none; position: fixed; inset: 0; color: #e8eef5; font: 16px -apple-system, sans-serif;
+        align-items: center; justify-content: center; text-align: center; background: #0b1a2a; z-index: 20; }
+      @media (orientation: portrait) { #rotateHint { display: flex; } }
+    </style>
+  </head>
+  <body>
+    <canvas id="renderCanvas"></canvas>
+    <div id="rotateHint">請將手機橫向使用<br />Please rotate to landscape</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

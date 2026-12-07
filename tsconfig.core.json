@@ -1,0 +1,16 @@
+{
+  "//": "Engine-independent modules. Type-checkable without node_modules (used when Babylon.js / Vite are not installed).",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "src/core/config.ts",
+    "src/rendering/webgl2Check.ts",
+    "src/performance/perfStats.ts",
+    "src/performance/perfMonitor.ts",
+    "src/debug/errorMonitor.ts",
+    "src/debug/overlay.ts",
+    "src/assets/assetManifest.ts"
+  ]
+}

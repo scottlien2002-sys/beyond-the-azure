@@ -1,0 +1,31 @@
+{
+  "name": "beyond-the-azure",
+  "private": true,
+  "version": "0.0.0-stage0",
+  "description": "蒼穹之境 Beyond the Azure — third-person semi-open-world fantasy RPG (Babylon.js 9.x, TypeScript, Vite)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:core": "tsc -p tsconfig.core.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "validate:assets": "tsx scripts/validate-assets.ts",
+    "check:webgl2": "tsx scripts/webgl2-headless-check.ts"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.0.0",
+    "@babylonjs/loaders": "^9.0.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "tsx": "4.23.12",
+    "vite": "^7.0.0",
+    "playwright": "1.63.0",
+    "@types/node": "^22.0.0"
+  }
+}

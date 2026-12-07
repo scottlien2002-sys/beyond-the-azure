@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-07T15:58:04.415Z",
+  "environment": "headless Chromium (SwiftShader software GPU) — NOT iPhone",
+  "browserVersion": "158.0.8127.88",
+  "consoleErrors": [],
+  "report": {
+    "webgl2": true,
+    "renderer": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+    "vendor": "Google Inc. (Mesa)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "limits": {
+      "MAX_TEXTURE_SIZE": 16384,
+      "MAX_COMBINED_TEXTURE_IMAGE_UNITS": 64,
+      "MAX_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+      "MAX_VERTEX_ATTRIBS": 16,
+      "MAX_SAMPLES": 8,
+      "MAX_DRAW_BUFFERS": 8,
+      "MAX_UNIFORM_BUFFER_BINDINGS": 72,
+      "MAX_VARYING_VECTORS": 30
+    },
+    "features": [
+      {
+        "id": "WebGL2",
+        "level": "required",
+        "supported": true
+      },
+      {
+        "id": "MAX_TEXTURE_SIZE",
+        "level": "required",
+        "supported": true,
+        "detail": "16384 (min 4096)"
+      },
+      {
+        "id": "MAX_COMBINED_TEXTURE_IMAGE_UNITS",
+        "level": "required",
+        "supported": true,
+        "detail": "64 (min 32)"
+      },
+      {
+        "id": "MAX_TEXTURE_IMAGE_UNITS",
+        "level": "required",
+        "supported": true,
+        "detail": "32 (min 16)"
+      },
+      {
+        "id": "MAX_VERTEX_TEXTURE_IMAGE_UNITS",
+        "level": "required",
+        "supported": true,
+        "detail": "32 (min 16)"
+      },
+      {
+        "id": "MAX_VERTEX_ATTRIBS",
+        "level": "required",
+        "supported": true,
+        "detail": "16 (min 16)"
+      },
+      {
+        "id": "MAX_SAMPLES",
+        "level": "required",
+        "supported": true,
+        "detail": "8 (min 4)"
+      },
+      {
+        "id": "MAX_DRAW_BUFFERS",
+        "level": "required",
+        "supported": true,
+        "detail": "8 (min 4)"
+      },
+      {
+        "id": "MAX_UNIFORM_BUFFER_BINDINGS",
+        "level": "required",
+        "supported": true,
+        "detail": "72 (min 24)"
+      },
+      {
+        "id": "MAX_VARYING_VECTORS",
+        "level": "required",
+        "supported": true,
+        "detail": "30 (min 15)"
+      },
+      {
+        "id": "EXT_color_buffer_half_float",
+        "level": "recommended",
+        "supported": true,
+        "detail": "HDR render targets for post-processing"
+      },
+      {
+        "id": "EXT_color_buffer_float",
+        "level": "optional",
+        "supported": true,
+        "detail": "Full float render targets (often absent on iOS)"
+      },
+      {
+        "id": "OES_texture_float_linear",
+        "level": "optional",
+        "supported": true,
+        "detail": "Linear filtering of float textures"
+      },
+      {
+        "id": "EXT_texture_filter_anisotropic",
+        "level": "recommended",
+        "supported": true,
+        "detail": "Terrain / ground texture sharpness at grazing angles"
+      },
+      {
+        "id": "WEBGL_compressed_texture_astc",
+        "level": "recommended",
+        "supported": false,
+        "detail": "KTX2/Basis transcode target on iPhone"
+      },
+      {
+        "id": "WEBGL_compressed_texture_etc",
+        "level": "optional",
+        "supported": false,
+        "detail": "KTX2/Basis fallback target"
+      },
+      {
+        "id": "WEBGL_compressed_texture_s3tc",
+        "level": "optional",
+        "supported": true,
+        "detail": "Desktop KTX2/Basis target"
+      },
+      {
+        "id": "WEBGL_compressed_texture_pvrtc",
+        "level": "optional",
+        "supported": false,
+        "detail": "Legacy iOS compressed textures"
+      },
+      {
+        "id": "WEBGL_debug_renderer_info",
+        "level": "optional",
+        "supported": true,
+        "detail": "GPU identification in QA reports"
+      },
+      {
+        "id": "WEBGL_lose_context",
+        "level": "optional",
+        "supported": true,
+        "detail": "Context-loss recovery testing"
+      },
+      {
+        "id": "EXT_disjoint_timer_query_webgl2",
+        "level": "optional",
+        "supported": true,
+        "detail": "GPU frame time measurement"
+      }
+    ],
+    "pass": true,
+    "missingRequired": [],
+    "missingRecommended": [
+      "WEBGL_compressed_texture_astc"
+    ],
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "devicePixelRatio": 3,
+    "screen": {
+      "width": 844,
+      "height": 390
+    }
+  }
+}
