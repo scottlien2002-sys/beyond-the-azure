@@ -1,7 +1,16 @@
-FATAL page.waitForFunction: Timeout 60000ms exceeded.
-    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-shadow.ts:227:14) {
-  log: [],
-  name: 'TimeoutError'
+PASS  S01 [browser-sim] Directional Light 初始化（單一主太陽、基準色與強度、預設陰影）  — lights [{"name":"sun","cls":"DirectionalLight","enabled":true}]；方向 0.346,-0.816,0.463（方位 216.7° 仰角 54.7°，跟隨 HDRI）；強度 2.2；色彩 1,0.94,0.86；陰影 PCF 1024
+PASS  S02 [browser-sim] 太陽方位角調整正確（方向向量＋渲染受光面）  — 方位 90°（太陽在 +X）：球右半 96.3 / 左半 73.7；方位 270°：右 59.9 / 左 94.6；向量誤差 < 1e-6 = true
+FAIL  S03 [browser-sim] 太陽仰角調整正確（方向、受光強度、柱頂投影位置）  — 空地亮度 仰角15° 86.2,85.3 → 60° 110.3,110.3；仰角45° 柱影末端前 0.6 m 88.9（應在影中）／末端後 0.8 m 106.2（應受光）
+PASS  S04 [browser-sim] HDRI 太陽方向同步（跟隨 HDRI、旋轉後仍跟隨、手動模式 HDRI 方位對齊）  — 跟隨 true；HDRI 旋轉 +45° 後仍跟隨 true（方位 160.0°→171.7°）；手動 200° 對齊後 HDRI 主光方位 200.00°（旋轉 196.7°）
+PASS  S05 [browser-sim] 陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）  — 陰影區暗像素 開 25.1% / 關 9.7%；RT 12.00 → 0.00 MB；恢復 PCF
+FATAL page.evaluate: TypeError: window.__BTA__.status is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:16)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-shadow.ts:41:66)
+    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-shadow.ts:416:22) {
+  log: []
 }
 
-0/25 shadow checks passed → reports/stage1-2-shadow-e2e.json
+4/25 shadow checks passed → reports/stage1-2-shadow-e2e.json

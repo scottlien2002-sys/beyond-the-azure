@@ -1,13 +1,384 @@
 {
-  "generatedAt": "2026-12-08T11:24:35.412Z",
+  "generatedAt": "2026-12-08T11:44:52.804Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader）。非 iPhone、非美術驗收；frame time 為 CPU 軟體渲染，只供相對比較。",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
   "browserVersion": "153.0.8010.12",
-  "fatal": "TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.",
-  "checks": [],
-  "screens": [],
-  "passed": 0,
+  "caps": {
+    "webgl2": true,
+    "depthTextureComparison": true,
+    "maxTextureSize": 8192,
+    "textureFloatRender": true,
+    "textureHalfFloatRender": true
+  },
+  "baselineMemory": {
+    "total": 56798072,
+    "material": 12583152,
+    "rt": 12582912,
+    "breakdown": [
+      {
+        "name": "rock_face_03_albedo_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "rock_face_03_normal_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "rock_face_03_orm_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "wood_planks_albedo_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "wood_planks_normal_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "wood_planks_orm_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "rock_wall_05_albedo_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "rock_wall_05_normal_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "rock_wall_05_orm_1k.ktx2",
+        "category": "material",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "ASTC 4×4 RGBA",
+        "levels": 11,
+        "bytes": 1398128
+      },
+      {
+        "name": "sun_shadowMap",
+        "category": "renderTarget",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "RGBA16F",
+        "levels": 1,
+        "bytes": 8388608
+      },
+      {
+        "name": "env:ibl",
+        "category": "environment",
+        "w": 256,
+        "h": 256,
+        "cube": true,
+        "format": "RGBA16F",
+        "levels": 9,
+        "bytes": 4194288
+      },
+      {
+        "name": "env:bg",
+        "category": "environment",
+        "w": 512,
+        "h": 512,
+        "cube": true,
+        "format": "RGBA16F",
+        "levels": 10,
+        "bytes": 16777200
+      },
+      {
+        "name": "data:EnvironmentBRDFTexture0",
+        "category": "other",
+        "w": 256,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA16F",
+        "levels": 1,
+        "bytes": 524288
+      },
+      {
+        "name": "label:matrix",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "label:natural",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "label:normal",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "label:color",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "shadowlab:leafmask",
+        "category": "other",
+        "w": 512,
+        "h": 512,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 10,
+        "bytes": 1398100
+      },
+      {
+        "name": "shadowlab:holes",
+        "category": "other",
+        "w": 256,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 9,
+        "bytes": 349524
+      },
+      {
+        "name": "label:sEdge",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "label:sContact",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "label:sFoliage",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "label:sRange",
+        "category": "label",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "levels": 1,
+        "bytes": 1048576
+      },
+      {
+        "name": "engine:DepthStencil",
+        "category": "renderTarget",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "DEPTH32F",
+        "levels": 1,
+        "bytes": 4194304
+      }
+    ]
+  },
+  "initialSun": {
+    "state": {
+      "presetId": "hdri",
+      "mode": "hdri",
+      "azimuthDeg": 0,
+      "elevationDeg": 0,
+      "kelvin": 6100,
+      "intensity": 2.2,
+      "alignHdri": true,
+      "enabled": true,
+      "fixedColor": [
+        1,
+        0.94,
+        0.86
+      ]
+    },
+    "direction": [
+      0.34599561165745735,
+      -0.8158256952467728,
+      0.46337400843044874
+    ],
+    "azimuthDeg": 216.7482398554956,
+    "elevationDeg": 54.669086758408596,
+    "colorLinear": [
+      1,
+      0.94,
+      0.86
+    ],
+    "intensity": 2.2,
+    "hdriDominantAzimuthDeg": 216.7482398554956,
+    "hdriRotationDeg": 180,
+    "saved": false
+  },
+  "initialShadow": {
+    "config": {
+      "technique": "pcf",
+      "csmFilter": "pcf",
+      "mapSize": 1024,
+      "cascades": 3,
+      "distance": 60,
+      "bias": 0.00005,
+      "normalBias": 0,
+      "quality": "medium",
+      "lightSizeUV": 0.1,
+      "lambda": 0.7,
+      "stabilize": true,
+      "blend": 0.1
+    },
+    "label": "PCF",
+    "modeKey": "pcf-1024",
+    "support": {
+      "ok": true,
+      "reason": ""
+    },
+    "generator": "ShadowGenerator",
+    "mapSize": 1024,
+    "mapCount": 1,
+    "cascades": null,
+    "splitsComputed": null,
+    "splitsBabylon": null,
+    "distance": 60,
+    "activeCasters": 9,
+    "groupCasters": 9,
+    "shadowDrawCalls": 9,
+    "lightDepthRange": 4.490132600635462,
+    "biasWorldEstimate": 0.0002245066300317731,
+    "lastSwitchMs": null,
+    "lastSwitchCompileMs": null,
+    "rebuilds": 0,
+    "disposedGenerators": 0,
+    "ready": true
+  },
+  "fatal": "Error: page.evaluate: TypeError: window.__BTA__.status is not a function\n    at eval (eval at evaluate (:311:30), <anonymous>:1:16)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+  "checks": [
+    {
+      "id": "S01",
+      "name": "Directional Light 初始化（單一主太陽、基準色與強度、預設陰影）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "lights [{\"name\":\"sun\",\"cls\":\"DirectionalLight\",\"enabled\":true}]；方向 0.346,-0.816,0.463（方位 216.7° 仰角 54.7°，跟隨 HDRI）；強度 2.2；色彩 1,0.94,0.86；陰影 PCF 1024"
+    },
+    {
+      "id": "S02",
+      "name": "太陽方位角調整正確（方向向量＋渲染受光面）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "方位 90°（太陽在 +X）：球右半 96.3 / 左半 73.7；方位 270°：右 59.9 / 左 94.6；向量誤差 < 1e-6 = true"
+    },
+    {
+      "id": "S03",
+      "name": "太陽仰角調整正確（方向、受光強度、柱頂投影位置）",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "空地亮度 仰角15° 86.2,85.3 → 60° 110.3,110.3；仰角45° 柱影末端前 0.6 m 88.9（應在影中）／末端後 0.8 m 106.2（應受光）"
+    },
+    {
+      "id": "S04",
+      "name": "HDRI 太陽方向同步（跟隨 HDRI、旋轉後仍跟隨、手動模式 HDRI 方位對齊）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "跟隨 true；HDRI 旋轉 +45° 後仍跟隨 true（方位 160.0°→171.7°）；手動 200° 對齊後 HDRI 主光方位 200.00°（旋轉 196.7°）"
+    },
+    {
+      "id": "S05",
+      "name": "陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "陰影區暗像素 開 25.1% / 關 9.7%；RT 12.00 → 0.00 MB；恢復 PCF"
+    }
+  ],
+  "screens": [
+    {
+      "file": "01_none.png",
+      "caption": "無陰影基準（午後 B，S1 邊緣區）"
+    },
+    {
+      "file": "02_hard.png",
+      "caption": "Hard Shadow（無濾波）1024"
+    }
+  ],
+  "passed": 4,
   "total": 25,
   "serverLogTail": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
 }

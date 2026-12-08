@@ -1,6 +1,6 @@
 # Babylon.js 9.38.1 — Shadow / Light API（自已安裝的型別定義讀取，非記憶）
 
-來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-08T11:20:22.805Z（CI）。
+來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-08T11:28:12.318Z（CI）。
 
 ## ShadowGenerator（Lights/Shadows/shadowGenerator.d.ts）
 
@@ -8,41 +8,41 @@
 
 相關成員（48）：`DEFAULT_ALPHA_CUTOFF` `FILTER_BLURCLOSEEXPONENTIALSHADOWMAP` `FILTER_BLUREXPONENTIALSHADOWMAP` `FILTER_CLOSEEXPONENTIALSHADOWMAP` `FILTER_EXPONENTIALSHADOWMAP` `FILTER_NONE` `FILTER_PCF` `FILTER_PCSS` `FILTER_POISSONSAMPLING` `QUALITY_HIGH` `QUALITY_LOW` `QUALITY_MEDIUM` `_CascadedShadowGeneratorParser` `addShadowCaster` `bias` `bindShadowLight` `blurBoxOffset` `blurKernel` `blurScale` `contactHardeningLightSizeUVRatio` `darkness` `depthScale` `enableSoftTransparentShadow` `filter` `filteringQuality` `frustumEdgeFalloff` `getDarkness` `getShadowMap` `getShadowMapForRendering` `normalBias` `onAfterShadowMapRenderMeshObservable` `onAfterShadowMapRenderObservable` `onBeforeShadowMapRenderMeshObservable` `onBeforeShadowMapRenderObservable` `recreateShadowMap` `removeShadowCaster` `setDarkness` `setTransparencyShadow` `transparencyShadow` `useBlurCloseExponentialShadowMap` `useBlurExponentialShadowMap` `useCloseExponentialShadowMap` `useContactHardeningShadow` `useExponentialShadowMap` `useKernelBlur` `useOpacityTextureForTransparentShadow` `usePercentageCloserFiltering` `usePoissonSampling`
 
-## CascadedShadowGenerator（Lights/Shadows/cascadedShadowGenerator.d.ts）
+## CascadedShadowGenerator（Lights/Shadows/cascadedShadowGenerator.d.ts；含 Lights/Shadows/cascadedShadowGenerator.pure.d.ts、Lights/Shadows/shadowGenerator.d.ts）
 
-使用中 API：`numCascades` ✗ 不存在、`lambda` ✗ 不存在、`shadowMaxZ` ✗ 不存在、`stabilizeCascades` ✗ 不存在、`cascadeBlendPercentage` ✗ 不存在、`depthClamp` ✗ 不存在、`autoCalcDepthBounds` ✗ 不存在、`splitFrustum` ✗ 不存在、`IsSupported` ✗ 不存在
+使用中 API：`numCascades` ✓、`lambda` ✓、`shadowMaxZ` ✓、`stabilizeCascades` ✓、`cascadeBlendPercentage` ✓、`depthClamp` ✓、`autoCalcDepthBounds` ✓、`splitFrustum` ✓、`IsSupported` ✓
 
-相關成員（0）：
+相關成員（69）：`DEFAULT_ALPHA_CUTOFF` `DEFAULT_CASCADES_COUNT` `FILTER_BLURCLOSEEXPONENTIALSHADOWMAP` `FILTER_BLUREXPONENTIALSHADOWMAP` `FILTER_CLOSEEXPONENTIALSHADOWMAP` `FILTER_EXPONENTIALSHADOWMAP` `FILTER_NONE` `FILTER_PCF` `FILTER_PCSS` `FILTER_POISSONSAMPLING` `MAX_CASCADES_COUNT` `MIN_CASCADES_COUNT` `QUALITY_HIGH` `QUALITY_LOW` `QUALITY_MEDIUM` `_CascadedShadowGeneratorParser` `addShadowCaster` `autoCalcDepthBounds` `autoCalcDepthBoundsRefreshRate` `bias` `bindShadowLight` `blurBoxOffset` `blurKernel` `blurScale` `cascadeBlendPercentage` `contactHardeningLightSizeUVRatio` `darkness` `depthClamp` `depthScale` `enableSoftTransparentShadow` `filter` `filteringQuality` `freezeShadowCastersBoundingInfo` `frustumEdgeFalloff` `getCascadeMaxExtents` `getCascadeMinExtents` `getCascadeProjectionMatrix` `getCascadeTransformMatrix` `getCascadeViewMatrix` `getDarkness` `getShadowMap` `getShadowMapForRendering` `lambda` `normalBias` `numCascades` `onAfterShadowMapRenderMeshObservable` `onAfterShadowMapRenderObservable` `onBeforeShadowMapRenderMeshObservable` `onBeforeShadowMapRenderObservable` `penumbraDarkness` `recreateShadowMap` `removeShadowCaster` `setDarkness` `setDepthRenderer` `setTransparencyShadow` `shadowCastersBoundingInfo` `shadowMaxZ` `splitFrustum` `stabilizeCascades` `transparencyShadow` `useBlurCloseExponentialShadowMap` `useBlurExponentialShadowMap` `useCloseExponentialShadowMap` `useContactHardeningShadow` `useExponentialShadowMap` `useKernelBlur` `useOpacityTextureForTransparentShadow` `usePercentageCloserFiltering` `usePoissonSampling`
 
-## DirectionalLight（Lights/directionalLight.d.ts）
+## DirectionalLight（Lights/directionalLight.d.ts；含 Lights/directionalLight.pure.d.ts、Lights/shadowLight.d.ts、Lights/light.d.ts、node.d.ts）
 
-使用中 API：`autoUpdateExtends` ✗ 不存在、`autoCalcShadowZBounds` ✗ 不存在、`shadowFrustumSize` ✗ 不存在
+使用中 API：`autoUpdateExtends` ✓、`autoCalcShadowZBounds` ✓、`shadowFrustumSize` ✓
 
-相關成員（0）：
+相關成員（21）：`LIGHTMAP_SHADOWSONLY` `_currentViewDepth` `_shadowGenerators` `autoCalcShadowZBounds` `autoUpdateExtends` `getDepthMaxZ` `getDepthMinZ` `getDepthScale` `getShadowDirection` `getShadowGenerator` `getShadowGenerators` `orthoBottom` `orthoLeft` `orthoRight` `orthoTop` `setShadowProjectionMatrix` `shadowEnabled` `shadowFrustumSize` `shadowMaxZ` `shadowMinZ` `shadowOrthoScale`
 
-## ShadowLight（Lights/shadowLight.d.ts）
+## ShadowLight（Lights/shadowLight.d.ts；含 Lights/light.d.ts、node.d.ts）
 
 使用中 API：`direction` ✓、`shadowMinZ` ✓、`shadowMaxZ` ✓
 
-相關成員（7）：`getDepthMaxZ` `getDepthMinZ` `getDepthScale` `getShadowDirection` `setShadowProjectionMatrix` `shadowMaxZ` `shadowMinZ`
+相關成員（13）：`LIGHTMAP_SHADOWSONLY` `_currentViewDepth` `_shadowGenerators` `getDepthMaxZ` `getDepthMinZ` `getDepthScale` `getShadowDirection` `getShadowGenerator` `getShadowGenerators` `setShadowProjectionMatrix` `shadowEnabled` `shadowMaxZ` `shadowMinZ`
 
-## RenderTargetTexture（Materials/Textures/renderTargetTexture.d.ts）
+## RenderTargetTexture（Materials/Textures/renderTargetTexture.d.ts；含 Materials/Textures/renderTargetTexture.types.d.ts、Materials/Textures/renderTargetTexture.pure.d.ts、Materials/Textures/texture.pure.d.ts、Materials/Textures/baseTexture.pure.d.ts、Materials/Textures/thinTexture.d.ts）
 
-使用中 API：`renderList` ✗ 不存在、`onBeforeRenderObservable` ✗ 不存在、`onAfterRenderObservable` ✗ 不存在、`refreshRate` ✗ 不存在
+使用中 API：`renderList` ✓、`onBeforeRenderObservable` ✓、`onAfterRenderObservable` ✓、`refreshRate` ✓
 
-相關成員（0）：
+相關成員（10）：`DEFAULT_ANISOTROPIC_FILTERING_LEVEL` `_prefiltered` `anisotropicFilteringLevel` `coordinatesMode` `createDepthStencilTexture` `depthStencilTexture` `getAlphaFromRGB` `hasAlpha` `lodLevelInAlpha` `setRenderingAutoClearDepthStencil`
 
-## InternalTexture（Materials/Textures/internalTexture.d.ts）
+## InternalTexture（Materials/Textures/internalTexture.d.ts；含 Materials/Textures/textureSampler.d.ts）
 
 使用中 API：`is2DArray` ✓、`depth` ✓、`format` ✓、`type` ✓、`source` ✓、`isReady` ✓
 
-相關成員（7）：`CubePrefiltered` `Depth` `DepthStencil` `_cachedCoordinatesMode` `_premulAlpha` `baseDepth` `depth`
+相關成員（6）：`_cachedAnisotropicFilteringLevel` `_cachedCoordinatesMode` `_premulAlpha` `anisotropicFilteringLevel` `baseDepth` `depth`
 
-## PBRMaterial（Materials/PBR/pbrMaterial.d.ts）
+## PBRMaterial（Materials/PBR/pbrMaterial.d.ts；含 Materials/PBR/pbrMaterial.pure.d.ts、Materials/PBR/pbrBaseMaterial.pure.d.ts）
 
-使用中 API：`PBRMATERIAL_ALPHATEST` ✗ 不存在、`alphaCutOff` ✗ 不存在、`useAlphaFromAlbedoTexture` ✗ 不存在、`transparencyMode` ✗ 不存在
+使用中 API：`PBRMATERIAL_ALPHATEST` ✓、`alphaCutOff` ✗ 不存在、`useAlphaFromAlbedoTexture` ✗ 不存在、`transparencyMode` ✗ 不存在
 
-相關成員（0）：
+相關成員（20）：`PBRMATERIAL_ALPHABLEND` `PBRMATERIAL_ALPHATEST` `PBRMATERIAL_ALPHATESTANDBLEND` `_alphaCutOff` `_getAlphaTestFactor` `_parallaxScaleBias` `_useAlphaFresnel` `_useAlphaFromAlbedoTexture` `_useLightmapAsShadowmap` `_useLinearAlphaFresnel` `_useMicroSurfaceFromReflectivityMapAlpha` `_useRadianceOverAlpha` `_useRoughnessFromMetallicTextureAlpha` `_useSpecularOverAlpha` `getAlphaTestTexture` `linkRefractionWithTransparency` `needAlphaBlending` `needAlphaTesting` `realTimeFiltering` `realTimeFilteringQuality`
 
 ## Constants（Engines/constants.d.ts）
 
@@ -52,4 +52,4 @@
 
 ## 結果
 
-**缺少：** CascadedShadowGenerator.numCascades, CascadedShadowGenerator.lambda, CascadedShadowGenerator.shadowMaxZ, CascadedShadowGenerator.stabilizeCascades, CascadedShadowGenerator.cascadeBlendPercentage, CascadedShadowGenerator.depthClamp, CascadedShadowGenerator.autoCalcDepthBounds, CascadedShadowGenerator.splitFrustum, CascadedShadowGenerator.IsSupported, DirectionalLight.autoUpdateExtends, DirectionalLight.autoCalcShadowZBounds, DirectionalLight.shadowFrustumSize, RenderTargetTexture.renderList, RenderTargetTexture.onBeforeRenderObservable, RenderTargetTexture.onAfterRenderObservable, RenderTargetTexture.refreshRate, PBRMaterial.PBRMATERIAL_ALPHATEST, PBRMaterial.alphaCutOff, PBRMaterial.useAlphaFromAlbedoTexture, PBRMaterial.transparencyMode
+**缺少：** PBRMaterial.alphaCutOff, PBRMaterial.useAlphaFromAlbedoTexture, PBRMaterial.transparencyMode
