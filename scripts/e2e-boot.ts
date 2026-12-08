@@ -127,6 +127,8 @@ try {
   result.browserVersion = browser.version();
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: "http://127.0.0.1:4173" });
+  // tsx/esbuild (keepNames) wraps named functions in callbacks with __name(); define it in the page.
+  await context.addInitScript({ content: "window.__name = (f) => f;" });
   const page = await context.newPage();
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
