@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       suites:
-        description: "Browser suites to run: all, or a comma list of boot,lab,ktx2,shadow,color,ground,quality,stress (iteration runs; merges need all)"
+        description: "Browser suites to run: all, or a comma list of boot,lab,ktx2,shadow,color,ground,quality,stress (iteration runs; merges need all); add probe for the Poly Haven candidate probe"
         required: false
         default: all
 
@@ -117,6 +117,16 @@ jobs:
           fi
           mkdir -p reports/stage1-1-r1
           node -e "const m=require('./public/assets/lab/lab-assets.json');const out={encoder:m.ktx2Encoder??null,decoder:m.ktx2Decoder??null,maps:m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files.map(f=>({asset:a.labId,role:f.role,jpg:{path:f.committedPath,bytes:f.bytes,w:f.width,h:f.height},ktx2:f.ktx2??null})))};require('fs').writeFileSync('reports/stage1-1-r1/ktx2-files.json',JSON.stringify(out,null,2))"
+
+      - name: Stage 1.4 Poly Haven candidate probe (thumbnail colour statistics) — on request
+        id: phprobe
+        if: ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'probe') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
+          python3 scripts/probe-polyhaven.py 2>&1 | tee reports/ci/polyhaven-probe.log
 
       - name: Stage 1.4 ground materials (Poly Haven CC0 fetch + KTX2) — only when missing
         id: groundassets
