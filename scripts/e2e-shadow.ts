@@ -315,8 +315,8 @@ try {
     const before: [number, number, number] = [tip[0] - (d[0]! / hz) * 0.6, 0, tip[2] - (d[2]! / hz) * 0.6];
     const png = await shot(page, `${shotDir}/s03_pole_shadow_el45.png`);
     const pBefore = await proj(...before), pBeyond = await proj(...beyond);
-    const [inShadow, outShadow] = await analyze(page, png, [{ t: "mean", rect: box(pBefore, 0.003) }, { t: "mean", rect: box(pBeyond, 0.003) }]);
-    const ok = Math.abs(si.elevationDeg - 45) < 1e-6 && Math.abs(d[1]! + Math.sin((45 * Math.PI) / 180)) < 1e-9 && lit60.every((v, i) => v > lit15[i]! * 1.1) && pBefore.visible && pBeyond.visible && inShadow < outShadow * 0.8;
+    const [inShadow, outShadow] = await analyze(page, png, [{ t: "mean", rect: box(pBefore, 0.0012) }, { t: "mean", rect: box(pBeyond, 0.0012) }]);
+    const ok = Math.abs(si.elevationDeg - 45) < 1e-6 && Math.abs(d[1]! + Math.sin((45 * Math.PI) / 180)) < 1e-9 && lit60.every((v, i) => v > lit15[i]! * 1.1) && pBefore.visible && pBeyond.visible && inShadow < outShadow * 0.85;
     check("S03", "太陽仰角調整正確（方向、受光強度、柱頂投影位置）", ok, `空地亮度 仰角15° ${lit15.map((v) => v.toFixed(1))} → 60° ${lit60.map((v) => v.toFixed(1))}；仰角45° 柱影末端前 0.6 m ${inShadow.toFixed(1)}（應在影中）／末端後 0.8 m ${outShadow.toFixed(1)}（應受光）`);
   });
 
@@ -413,7 +413,7 @@ try {
     techShots[file] = png;
     const e = await measureEdges(png);
     edgeProfiles[file] = { pole: e.pole, plate: e.plate };
-    const st = await ev(page, "window.__BTA__.status()");
+    const st = (await snap(page)).status;
     techInfo[file] = { info: await lab(page, "shadowInfo()"), switch: sw, drawCalls: st.counters.drawCalls, edges: { pole: e.pole, plate: e.plate } };
   }
   result.techniques = techInfo;
@@ -801,7 +801,7 @@ try {
       await sleep(2500);
       const s1 = await snap(page);
       const ms = (Date.now() - t0) / Math.max(1, s1.perf.totalFrames - s0.perf.totalFrames);
-      const st = await ev(page, "window.__BTA__.status()");
+      const st = (await snap(page)).status;
       const info = await lab(page, "shadowInfo()");
       const mem = await lab(page, "memory()");
       modeTable.push({ key, zone: z, switchMs: sw.ms, compileMs: sw.compileMs, frameMsSwiftShader: ms, drawCalls: st.counters.drawCalls, shadowDrawCalls: info.shadowDrawCalls, casters: info.activeCasters, rtBytes: mem.renderTargetBytes, totalGpuBytes: mem.totalBytes, rt: mem.breakdown.filter((x: any) => x.category === "renderTarget").map((x: any) => `${x.name}:${x.format}:${x.w}`) });

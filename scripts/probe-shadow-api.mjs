@@ -4,7 +4,7 @@
  * Exit 1 if any used API is missing. (The full TypeScript check is the second, stricter gate.)
  * Usage: node scripts/probe-shadow-api.mjs [out.md]
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const out = process.argv[2] ?? "reports/stage1-2/babylon-shadow-api.md";
@@ -76,9 +76,26 @@ for (const [cls, rel] of Object.entries(files)) {
   const src = readFileSync(p, "utf8");
   const { names, chain } = collect(p, cls);
   const need = used[cls] ?? [];
+  // Members inherited through mixin bases (e.g. PBR material mixins) are not reachable by the
+  // extends-chain walk: look for their declaration in the class's folder and the Material base.
+  const where = {};
+  for (const n of need.filter((x) => !names.has(x))) {
+    const dirs = [dirname(p), `${root}/Materials`];
+    for (const d of dirs.filter((x) => existsSync(x))) {
+      if (where[n]) break;
+      for (const f of readdirSync(d).filter((x) => x.endsWith(".d.ts"))) {
+        const t = readFileSync(join(d, f), "utf8");
+        if (new RegExp(`^\\s+(?:static\\s+)?(?:readonly\\s+)?(?:get\\s+|set\\s+)?${n}\\s*[(:<?=]`, "m").test(t)) {
+          where[n] = join(d, f).replace(root + "/", "");
+          names.add(n);
+          break;
+        }
+      }
+    }
+  }
   const miss = need.filter((n) => !names.has(n));
   missing.push(...miss.map((n) => `${cls}.${n}`));
-  lines.push(`## ${cls}（${rel}${chain.length > 1 ? `；含 ${chain.slice(1).map((c) => c.replace(root + "/", "")).join("、")}` : ""}）`, "", `使用中 API：${need.map((n) => (names.has(n) ? `\`${n}\` ✓` : `\`${n}\` ✗ 不存在`)).join("、")}`, "");
+  lines.push(`## ${cls}（${rel}${chain.length > 1 ? `；含 ${chain.slice(1).map((c) => c.replace(root + "/", "")).join("、")}` : ""}）`, "", `使用中 API：${need.map((n) => (names.has(n) ? `\`${n}\` ✓${where[n] ? `（宣告於 ${where[n]}）` : ""}` : `\`${n}\` ✗ 不存在`)).join("、")}`, "");
   if (cls === "Constants") {
     const vals = need.map((n) => {
       const m = new RegExp(`static readonly ${n} = (\\d+)`).exec(src) ?? new RegExp(`static readonly ${n}:\\s*(\\d+)`).exec(src);
