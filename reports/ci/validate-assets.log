@@ -2,4 +2,4 @@
 > beyond-the-azure@0.0.0-stage0-r1 validate:assets
 > tsx scripts/validate-assets.ts
 
-assets: 23, problems: 0
+assets: 31, problems: 0
