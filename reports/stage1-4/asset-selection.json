@@ -1,14 +1,14 @@
 {
-  "fetchedAt": "2026-12-08T16:27:53.892Z",
+  "fetchedAt": "2026-12-08T17:14:35.316Z",
   "catalogueSize": 875,
   "slots": [
     {
       "slot": "GRD-GRASS",
       "use": "自然草地",
       "preferred": [
-        "grass_path_2",
-        "aerial_grass_rock",
-        "leafy_grass"
+        "leafy_grass",
+        "forrest_ground_01",
+        "grass_ground"
       ],
       "searched": [
         "brown_mud_leaves_01",
@@ -18,19 +18,19 @@
       ],
       "tried": [
         {
-          "id": "grass_path_2",
+          "id": "leafy_grass",
           "ok": true
         }
       ],
-      "chosen": "grass_path_2"
+      "chosen": "leafy_grass"
     },
     {
       "slot": "GRD-DIRT",
       "use": "森林泥土",
       "preferred": [
-        "dirt_floor",
         "forest_ground_04",
-        "brown_mud_leaves_01"
+        "brown_mud_leaves_01",
+        "forest_ground_06"
       ],
       "searched": [
         "concrete_floor_worn_001",
@@ -42,11 +42,11 @@
       ],
       "tried": [
         {
-          "id": "dirt_floor",
+          "id": "forest_ground_04",
           "ok": true
         }
       ],
-      "chosen": "dirt_floor"
+      "chosen": "forest_ground_04"
     },
     {
       "slot": "GRD-ROCK",
@@ -75,9 +75,9 @@
       "slot": "GRD-MOSS",
       "use": "青苔石材",
       "preferred": [
-        "rock_pitted_mossy",
         "mossy_rock",
-        "coast_sand_rocks_02"
+        "concrete_moss",
+        "lichen_rock"
       ],
       "searched": [
         "coast_sand_rocks_02",
@@ -89,19 +89,19 @@
       ],
       "tried": [
         {
-          "id": "rock_pitted_mossy",
+          "id": "mossy_rock",
           "ok": true
         }
       ],
-      "chosen": "rock_pitted_mossy"
+      "chosen": "mossy_rock"
     },
     {
       "slot": "GRD-PATH",
       "use": "古老石板道路",
       "preferred": [
-        "cobblestone_floor_001",
-        "cobblestone_floor_08",
-        "medieval_blocks_02"
+        "grey_stone_path",
+        "grassy_cobblestone",
+        "mossy_cobblestone"
       ],
       "searched": [
         "cobblestone_floor_04",
@@ -113,11 +113,11 @@
       ],
       "tried": [
         {
-          "id": "cobblestone_floor_001",
+          "id": "grey_stone_path",
           "ok": true
         }
       ],
-      "chosen": "cobblestone_floor_001"
+      "chosen": "grey_stone_path"
     }
   ]
 }

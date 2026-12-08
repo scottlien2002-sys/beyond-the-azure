@@ -1,0 +1,68 @@
+{
+  "info": {
+    "scale": "3x3M",
+    "type": 1,
+    "date_published": 1603908102,
+    "name": "Mossy Rock",
+    "old_id": 290,
+    "categories": [
+      "rock",
+      "natural",
+      "outdoor",
+      "terrain"
+    ],
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "dimensions": [
+      3000,
+      3000
+    ],
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "files_hash": "75980c1e8b690dab1cad640407c18eac16307869",
+    "tags": [
+      "rough",
+      "moss",
+      "rock face",
+      "cracked",
+      "lichen",
+      "striations",
+      "striated",
+      "mosscovered",
+      "mossy",
+      "uneven",
+      "rock"
+    ],
+    "description": "Free 8K texture of weathered, striated rock with uneven, cracked surfaces, mottled lichen and green moss patches, and detailed rough stone grain.",
+    "category_id": "e8121dc9-96d3-59b8-b8ee-83104e60ba82",
+    "category": "Stone/Rock & Cliffs/Mossy & Lichened Rock",
+    "attributes": {
+      "surface_use": "ground",
+      "condition": [
+        "weathered",
+        "mossy",
+        "cracked"
+      ],
+      "origin": "natural",
+      "setting": "outdoor"
+    },
+    "img_version": "df74987e",
+    "download_count": 118907,
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/mossy_rock.png?width=256&height=256&format=webp&v=df74987e"
+  },
+  "fileKeys": [
+    "Diffuse",
+    "nor_dx",
+    "nor_gl",
+    "blend",
+    "gltf",
+    "arm",
+    "Rough",
+    "AO",
+    "Displacement",
+    "mtlx"
+  ]
+}

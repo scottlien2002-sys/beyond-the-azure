@@ -1,10 +1,10 @@
 # CI summary
-- commit: 733e8716bf0188b240c01d3b90dc7faa7b0699b9
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48115118157
-- date: 2026-12-08T17:12:55Z
+- commit: b8b4aa4c15c1425ad994a6f0b483d0ee80ef36eb
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48115779997
+- date: 2026-12-08T17:42:48Z
 - lockfile created this run: false
 
-- suites: probe
+- suites: ground
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -23,4 +23,4 @@
 | Babylon shadow API probe | success |
 | e2e shadow test | skipped |
 | Stage 1.3 colour / tone mapping browser tests + renders | skipped |
-| Stage 1.4 ground materials browser tests + renders | skipped |
+| Stage 1.4 ground materials browser tests + renders | success |

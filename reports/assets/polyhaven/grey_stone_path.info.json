@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Grey Stone Path",
+    "categories": [
+      "man made",
+      "outdoor"
+    ],
+    "type": 1,
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "info": null,
+    "dimensions": [
+      1799.999713897705,
+      1799.999713897705
+    ],
+    "date_published": 1692230400,
+    "staging": null,
+    "tags": [
+      "rocks",
+      "exterior",
+      "stonework",
+      "outdoors",
+      "path",
+      "pathway",
+      "footpath",
+      "concrete",
+      "walkway",
+      "grey",
+      "gray"
+    ],
+    "max_resolution": [
+      16384,
+      16384
+    ],
+    "files_hash": "f79d3ec5a4c550b4cf7f0ce825564f4dca011317",
+    "description": "Free 16K texture of a grey stone path: irregular cobbles in aged mortar, worn edges, subtle moss in joints, rough matte stone surface with fine cracks.",
+    "category_id": "99762fb0-f134-5cd9-93f7-5b876875f7c9",
+    "attributes": {
+      "surface_use": "paving",
+      "condition": [
+        "weathered",
+        "mossy",
+        "worn"
+      ],
+      "origin": "man_made",
+      "setting": "outdoor"
+    },
+    "category": "Stone/Cobblestone & Paving/Rough & Irregular Setts",
+    "img_version": "8b65c0cb",
+    "download_count": 25360,
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/grey_stone_path.png?width=256&height=256&format=webp&v=8b65c0cb"
+  },
+  "fileKeys": [
+    "Diffuse",
+    "nor_dx",
+    "nor_gl",
+    "blend",
+    "gltf",
+    "arm",
+    "AO",
+    "Displacement",
+    "Rough",
+    "mtlx"
+  ]
+}
