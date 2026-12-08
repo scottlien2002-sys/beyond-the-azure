@@ -1,8 +1,18 @@
 /**
- * Stage 0-R1 minimal engine boot test. NOT formal game content and NOT representative
- * of future game performance: one PBR probe sphere + test plane + one shadowed sun.
- * Verifies Babylon.js WebGL2 startup, capabilities, lifecycle (background / rotation /
- * context loss) and deployment on iPhone Safari.
+ * Stage 0-R2 minimal engine boot test. NOT formal game content and NOT representative of
+ * future game performance: one PBR probe sphere + test plane + one shadowed sun.
+ *
+ * Lifecycle rules (verified by scripts/e2e-boot.ts):
+ *  - exactly one Engine and one Scene per page (module-level singleton; a second boot call
+ *    returns the existing handle and is counted as a duplicate attempt)
+ *  - exactly one render loop; start/stop are idempotent
+ *  - every DOM listener is registered through Telemetry.listen with one AbortSignal and is
+ *    removed by dispose()
+ *  - background (visibilitychange / pagehide) stops the loop; foreground (visibilitychange /
+ *    pageshow) restarts it; redundant events are ignored and counted
+ *  - rotation / resize only resize the existing engine
+ *  - context loss/restore is left to Babylon's built-in recovery (not disabled); counting is
+ *    done from DOM events in Telemetry, Babylon observables are diagnostics only
  */
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
@@ -18,8 +28,8 @@ import { SceneInstrumentation } from "@babylonjs/core/Instrumentation/sceneInstr
 import { Color3, Color4 } from "@babylonjs/core/Maths/math.color";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { MAX_HARDWARE_SCALING_DPR } from "./config.ts";
-import type { PerfMonitor } from "../performance/perfMonitor.ts";
-import type { ErrorMonitor } from "../debug/errorMonitor.ts";
+import type { PerfSampler } from "../performance/perfSampler.ts";
+import type { Telemetry } from "../debug/telemetry.ts";
 
 export interface EngineCapsSummary {
   babylonVersion: string;
@@ -40,12 +50,12 @@ export interface EngineCapsSummary {
   maxMSAASamples: number;
 }
 
-export interface LifecycleCounters {
-  backgroundPauses: number;
-  resumes: number;
-  resizes: number;
-  contextLost: number;
-  contextRestored: number;
+export interface RenderCounters {
+  drawCalls: number;
+  activeMeshes: number;
+  activeIndices: number;
+  textures: number;
+  materials: number;
 }
 
 export interface EngineStatus {
@@ -54,18 +64,34 @@ export interface EngineStatus {
   renderHeight: number;
   hardwareScaling: number;
   rendering: boolean;
-  lifecycle: LifecycleCounters;
+  hidden: boolean;
+  activeRenderLoops: number;
+  counters: RenderCounters;
+}
+
+export interface RenderHealth {
+  sceneReady: boolean;
+  materialsReady: boolean;
+  shadowMapReady: boolean;
+  shadowCasters: number;
+  cameraAlpha: number;
+  cameraRadius: number;
+  contextLost: boolean;
 }
 
 export interface BootHandle {
   engine: Engine;
   scene: Scene;
   status(): EngineStatus;
-  /** Test hook: force a WebGL context loss and restore it after `restoreAfterMs`. */
-  simulateContextLoss(restoreAfterMs?: number): boolean;
-  /** Test hook: same code path as document visibilitychange. */
-  setBackground(hidden: boolean): void;
+  health(): RenderHealth;
+  /** Arms a test request (classified as "test") and forces a context loss; restores after `restoreAfterMs`. */
+  simulateContextLoss(source: string, restoreAfterMs?: number): boolean;
+  /** Same code path as the DOM lifecycle events (used by tests). */
+  setBackground(hidden: boolean, reason: string): void;
+  dispose(): void;
 }
+
+let active: BootHandle | null = null;
 
 function summarizeCaps(engine: Engine): EngineCapsSummary {
   const caps = engine.getCaps();
@@ -93,20 +119,31 @@ function summarizeCaps(engine: Engine): EngineCapsSummary {
   };
 }
 
-export function bootEngine(canvas: HTMLCanvasElement, perf: PerfMonitor, errors: ErrorMonitor): BootHandle {
+const isPortrait = () => window.innerHeight > window.innerWidth;
+
+export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Telemetry): BootHandle {
+  if (active) {
+    tel.lifecycle.duplicateBootAttempts++;
+    tel.log.record("info", "duplicate bootEngine call ignored (singleton)");
+    return active;
+  }
+
+  const ac = new AbortController();
   const engine = new Engine(
     canvas,
     true,
     { stencil: true, preserveDrawingBuffer: false, powerPreference: "high-performance", disableWebGL2Support: false, doNotHandleContextLost: false },
     false,
   );
-  if (engine.webGLVersion < 2) errors.record("error", `Expected WebGL2, got WebGL${engine.webGLVersion}`);
+  tel.lifecycle.engineInits++;
+  if (engine.webGLVersion < 2) tel.log.record("error", `Expected WebGL2, got WebGL${engine.webGLVersion}`);
 
-  const lifecycle: LifecycleCounters = { backgroundPauses: 0, resumes: 0, resizes: 0, contextLost: 0, contextRestored: 0 };
   const applyScaling = () => engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, MAX_HARDWARE_SCALING_DPR));
   applyScaling();
 
   const scene = new Scene(engine);
+  tel.lifecycle.sceneInits++;
+  scene.onDisposeObservable.add(() => tel.lifecycle.sceneDisposals++);
   scene.clearColor = new Color4(0.55, 0.7, 0.85, 1);
   const ip = scene.imageProcessingConfiguration;
   ip.toneMappingEnabled = true;
@@ -150,86 +187,141 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfMonitor, errors:
   const inst = new SceneInstrumentation(scene);
   inst.captureFrameTime = true;
 
-  engine.onContextLostObservable.add(() => {
-    lifecycle.contextLost++;
-    errors.record("contextlost", "Babylon onContextLost");
-    perf.pause();
-  });
-  engine.onContextRestoredObservable.add(() => {
-    lifecycle.contextRestored++;
-    errors.record("contextrestored", "Babylon onContextRestored");
-  });
+  // Babylon observables: diagnostics only (DOM events are the counting source).
+  engine.onContextLostObservable.add(() => tel.ctx.engineLost());
+  engine.onContextRestoredObservable.add(() => tel.ctx.engineRestored());
 
+  const counters: RenderCounters = { drawCalls: 0, activeMeshes: 0, activeIndices: 0, textures: 0, materials: 0 };
   let rendering = false;
+  let hidden = false;
+
   const frame = () => {
     probe.rotation.y += engine.getDeltaTime() * 0.0004;
     scene.render();
     perf.tick(performance.now());
-    perf.counters = {
-      drawCalls: inst.drawCallsCounter.current,
-      activeMeshes: scene.getActiveMeshes().length,
-      activeIndices: scene.getActiveIndices(),
-      textures: scene.textures.length,
-      materials: scene.materials.length,
-    };
-    errors.assertFinite("camera", camera.alpha, camera.beta, camera.radius);
+    tel.ctx.frameRendered();
+    counters.drawCalls = inst.drawCallsCounter.current;
+    counters.activeMeshes = scene.getActiveMeshes().length;
+    counters.activeIndices = scene.getActiveIndices();
+    counters.textures = scene.textures.length;
+    counters.materials = scene.materials.length;
+    tel.checkFinite("camera", camera.alpha, camera.beta, camera.radius);
   };
   const start = () => {
     if (rendering) return;
     rendering = true;
     engine.runRenderLoop(frame);
+    tel.lifecycle.renderLoopStarts++;
   };
   const stop = () => {
     if (!rendering) return;
     rendering = false;
     engine.stopRenderLoop(frame);
+    tel.lifecycle.renderLoopStops++;
   };
-  start();
 
-  const setBackground = (hidden: boolean) => {
-    if (hidden) {
-      lifecycle.backgroundPauses++;
-      stop();
-      perf.pause();
-    } else {
-      lifecycle.resumes++;
-      perf.pause(); // drop the gap
-      onResize();
-      start();
-    }
-  };
-  document.addEventListener("visibilitychange", () => setBackground(document.visibilityState === "hidden"));
-
+  let lastPortrait = isPortrait();
   const onResize = () => {
-    lifecycle.resizes++;
+    const p = isPortrait();
+    tel.noteResize(p !== lastPortrait);
+    lastPortrait = p;
     applyScaling();
     engine.resize();
   };
-  window.addEventListener("resize", onResize);
-  window.addEventListener("orientationchange", () => setTimeout(onResize, 250));
 
-  const simulateContextLoss = (restoreAfterMs = 1500): boolean => {
-    // getContext returns the context Babylon already created on this canvas.
-    const gl = canvas.getContext("webgl2");
-    const ext = gl?.getExtension("WEBGL_lose_context");
-    if (!ext) return false;
-    ext.loseContext();
-    setTimeout(() => ext.restoreContext(), restoreAfterMs);
-    return true;
+  const setBackground = (h: boolean, reason: string) => {
+    tel.noteVisibilityChange();
+    if (h === hidden) {
+      tel.lifecycle.redundantVisibilityEvents++;
+      return;
+    }
+    hidden = h;
+    perf.setBackground(h);
+    if (h) {
+      tel.lifecycle.backgroundPauses++;
+      stop();
+    } else {
+      tel.lifecycle.foregroundResumes++;
+      onResize();
+      start();
+    }
+    tel.log.record("info", `${h ? "background" : "foreground"} (${reason})`);
   };
 
-  return {
+  tel.listen(document, "document", "visibilitychange", () => setBackground(document.visibilityState === "hidden", "visibilitychange"), ac.signal);
+  tel.listen(window, "window", "pagehide", () => {
+    tel.lifecycle.pageHides++;
+    setBackground(true, "pagehide");
+  }, ac.signal);
+  tel.listen(window, "window", "pageshow", (ev) => {
+    tel.lifecycle.pageShows++;
+    if ((ev as PageTransitionEvent).persisted) tel.lifecycle.pageShowsFromCache++;
+    setBackground(document.visibilityState === "hidden", "pageshow");
+  }, ac.signal);
+  tel.listen(window, "window", "resize", onResize, ac.signal);
+  const orientationTarget: EventTarget = (screen.orientation as EventTarget | undefined) ?? window;
+  tel.listen(orientationTarget, screen.orientation ? "screen.orientation" : "window", screen.orientation ? "change" : "orientationchange", () => setTimeout(onResize, 250), ac.signal);
+
+  tel.renderState = () => ({ renderWidth: engine.getRenderWidth(), renderHeight: engine.getRenderHeight(), activeRenderLoops: engine.activeRenderLoops.length });
+
+  // Pause perf sampling for the whole lost interval (Babylon stops rendering while lost).
+  tel.ctx.onLost(() => perf.contextLost());
+  tel.ctx.onRestored(() => perf.contextRestored());
+
+  scene.executeWhenReady(() => {
+    perf.markLoaded();
+    tel.log.record("info", "scene ready — warm-up started");
+  });
+
+  hidden = document.visibilityState === "hidden";
+  perf.setBackground(hidden);
+  if (!hidden) start();
+
+  const handle: BootHandle = {
     engine,
     scene,
-    setBackground,
-    simulateContextLoss,
     status: () => ({
       caps: summarizeCaps(engine),
       renderWidth: engine.getRenderWidth(),
       renderHeight: engine.getRenderHeight(),
       hardwareScaling: engine.getHardwareScalingLevel(),
       rendering,
-      lifecycle: { ...lifecycle },
+      hidden,
+      activeRenderLoops: engine.activeRenderLoops.length,
+      counters: { ...counters },
     }),
+    health: () => {
+      const map = shadows.getShadowMap();
+      return {
+        sceneReady: scene.isReady(),
+        materialsReady: !!probeMat.isReady(probe) && !!groundMat.isReady(ground),
+        shadowMapReady: !!map && map.isReady(),
+        shadowCasters: map?.renderList?.length ?? 0,
+        cameraAlpha: camera.alpha,
+        cameraRadius: camera.radius,
+        contextLost: tel.ctx.hasOpenEvent,
+      };
+    },
+    simulateContextLoss: (source: string, restoreAfterMs = 1500): boolean => {
+      // getContext returns the context Babylon already created on this canvas.
+      const gl = canvas.getContext("webgl2");
+      const ext = gl?.getExtension("WEBGL_lose_context");
+      if (!ext || tel.ctx.hasOpenEvent) return false;
+      tel.ctx.armTest(source);
+      ext.loseContext();
+      setTimeout(() => ext.restoreContext(), restoreAfterMs);
+      return true;
+    },
+    setBackground,
+    dispose: () => {
+      stop();
+      ac.abort();
+      scene.dispose();
+      engine.dispose();
+      tel.lifecycle.engineDisposals++;
+      active = null;
+    },
   };
+  active = handle;
+  return handle;
 }

@@ -1,7 +1,7 @@
 {
   "name": "beyond-the-azure",
   "private": true,
-  "version": "0.0.0-stage0-r1",
+  "version": "0.0.0-stage0-r2",
   "description": "蒼穹之境 Beyond the Azure — third-person semi-open-world fantasy RPG (Babylon.js 9.x, TypeScript, Vite)",
   "type": "module",
   "engines": {

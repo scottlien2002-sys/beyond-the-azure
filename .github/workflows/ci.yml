@@ -99,7 +99,7 @@ jobs:
         id: e2e
         continue-on-error: true
         shell: bash
-        run: set -o pipefail; npx tsx scripts/e2e-boot.ts reports/stage0-r1-e2e.json 2>&1 | tee reports/ci/e2e.log
+        run: set -o pipefail; npx tsx scripts/e2e-boot.ts reports/stage0-r2-e2e.json 2>&1 | tee reports/ci/e2e.log
 
       - name: Summary
         if: always()
@@ -136,7 +136,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json reports/ci reports/stage0-r1-e2e.json reports/stage0-r1-e2e-screenshot.png 2>/dev/null || true
+          git add package.json reports/ci reports/stage0-r2-e2e.json reports/stage0-r2-e2e-screenshot.png 2>/dev/null || true
           [ -f package-lock.json ] && git add package-lock.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "ci: lockfile + verification evidence for ${GITHUB_SHA::7} [skip ci]"
