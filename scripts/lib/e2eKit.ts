@@ -48,7 +48,7 @@ export function startServer(): { proc: ChildProcess; log: () => string } {
   return { proc, log: () => log.slice(-2000) };
 }
 
-export async function openLab(url = BASE): Promise<{ browser: Browser; page: Page; consoleErrors: string[]; pageErrors: string[] }> {
+export async function openLab(url = BASE, opts: { dpr?: number; viewport?: { width: number; height: number } } = {}): Promise<{ browser: Browser; page: Page; consoleErrors: string[]; pageErrors: string[] }> {
   for (let i = 0; i < 60; i++) {
     try {
       if ((await fetch(BASE)).ok) break;
@@ -58,8 +58,8 @@ export async function openLab(url = BASE): Promise<{ browser: Browser; page: Pag
     await sleep(500);
   }
   const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
-  await context.addInitScript({ content: "window.__name = (f) => f; try { localStorage.clear(); } catch (e) {}" });
+  const context = await browser.newContext({ viewport: opts.viewport ?? { width: 1280, height: 720 }, deviceScaleFactor: opts.dpr ?? 1 });
+  await context.addInitScript({ content: "window.__name = (f) => f; try { if (sessionStorage.getItem('bta.e2e.keepStorage') !== '1') localStorage.clear(); } catch (e) {}" });
   const page = await context.newPage();
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];

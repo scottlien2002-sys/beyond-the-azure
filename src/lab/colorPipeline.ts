@@ -11,6 +11,8 @@ export interface PostFxSettings {
   fxaa: boolean;
   /** allow bloom when the grade asks for it (quality tiers may forbid it) */
   bloomAllowed: boolean;
+  /** MSAA samples of the pipeline's HDR render target (the canvas MSAA does not apply inside it) */
+  samples: number;
 }
 
 export interface ColorInfo {
@@ -25,6 +27,7 @@ export interface ColorInfo {
   bloom: { threshold: number; weight: number; kernel: number; scale: number } | null;
   vignette: number | null;
   fxaa: boolean;
+  samples: number;
   pipelineActive: boolean;
   pipelineBuilds: number;
   pipelineDisposals: number;
@@ -45,7 +48,7 @@ function khrNeutralConstant(): number | null {
  */
 export class ColorPipeline {
   grade: ColorGrade = COLOR_GRADES[0]!;
-  post: PostFxSettings = { fxaa: false, bloomAllowed: true };
+  post: PostFxSettings = { fxaa: false, bloomAllowed: true, samples: 1 };
   pipeline: DefaultRenderingPipeline | null = null;
   pipelineBuilds = 0;
   pipelineDisposals = 0;
@@ -136,6 +139,8 @@ export class ColorPipeline {
     const p = this.pipeline;
     if (p) {
       p.imageProcessingEnabled = true;
+      // without this the pipeline RT has no MSAA and the scene loses the canvas's native AA
+      if (p.samples !== this.post.samples) p.samples = this.post.samples;
       p.fxaaEnabled = this.post.fxaa;
       p.bloomEnabled = wantBloom;
       if (wantBloom && g.bloom) {
@@ -162,6 +167,7 @@ export class ColorPipeline {
       bloom: g.bloom && this.post.bloomAllowed ? { ...g.bloom } : null,
       vignette: g.vignette ? g.vignette.weight : null,
       fxaa: this.post.fxaa,
+      samples: this.pipeline ? this.pipeline.samples : 0,
       pipelineActive: !!this.pipeline,
       pipelineBuilds: this.pipelineBuilds,
       pipelineDisposals: this.pipelineDisposals,

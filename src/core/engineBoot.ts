@@ -137,7 +137,10 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   tel.lifecycle.engineInits++;
   if (engine.webGLVersion < 2) tel.log.record("error", `Expected WebGL2, got WebGL${engine.webGLVersion}`);
 
-  const applyScaling = () => engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, MAX_HARDWARE_SCALING_DPR));
+  // render-resolution cap: MAX_HARDWARE_SCALING_DPR (accepted Stage 0/1.1 value) unless a Stage 1.5
+  // quality tier lowers it; re-applied on every resize / rotation
+  let dprCap = MAX_HARDWARE_SCALING_DPR;
+  const applyScaling = () => engine.setHardwareScalingLevel(1 / Math.max(1, Math.min(window.devicePixelRatio || 1, dprCap)));
   applyScaling();
 
   const scene = new Scene(engine);
@@ -169,6 +172,10 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   const shadows = new ShadowSystem(scene, sun, camera);
 
   const lab = new RenderingLab(scene, camera, sun, shadows, baseUrl);
+  lab.quality.setDprCap = (cap: number) => {
+    dprCap = Math.min(cap, MAX_HARDWARE_SCALING_DPR);
+    applyScaling();
+  };
 
   const inst = new SceneInstrumentation(scene);
   inst.captureFrameTime = true;

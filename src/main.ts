@@ -11,6 +11,7 @@ import { LabPanel } from "./lab/labPanel.ts";
 import { HDRI_PRESETS, BASELINE, type HdriPresetId, type ZoneId } from "./lab/labPresets.ts";
 import { DEFAULT_SHADOW, DISTANCES, BIAS_STEPS, NORMAL_BIAS_STEPS, LIGHT_SIZE_STEPS, clampShadow, shadowModeKey, type ShadowConfig } from "./lighting/shadowConfig.ts";
 import type { SunPresetId } from "./lighting/sunMath.ts";
+import { QUALITY_TIERS, parseTier } from "./lighting/qualityTiers.ts";
 import { mb } from "./rendering/gpuMemory.ts";
 
 type BtaWindow = Window & {
@@ -134,7 +135,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), ground: boot.lab.ground.info(), groundHud: Object.fromEntries(groundRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])) } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), ground: boot.lab.ground.info(), groundHud: Object.fromEntries(groundRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])), quality: boot.lab.quality.info(), areas: boot.lab.residency.info(), qualityHud: Object.fromEntries(qualityRows(boot).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -356,6 +357,7 @@ if (!report.pass) {
       { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
       ...ktx2Rows(m, b.lab.state.textureMode),
       ...shadowRows(b),
+      ...qualityRows(b),
       ...colorRows(b),
       ...groundRows(b),
     ];
@@ -445,6 +447,24 @@ if (!report.pass) {
       case "fxaa":
         lab.color.setPost({ fxaa: !lab.color.post.fxaa });
         break;
+      case "tier": {
+        const t = parseTier(arg);
+        if (!t || lab.quality.isBusy()) break;
+        shadowBusy = true;
+        try {
+          const r = await lab.quality.apply(t);
+          overlay.toast(`畫質：${QUALITY_TIERS[t].label} ${r.ms.toFixed(0)} ms`);
+        } catch (e) {
+          tel.log.record("error", `畫質切換失敗：${String(e)}`);
+          overlay.toast(`畫質切換失敗：${String(e)}`);
+        } finally {
+          shadowBusy = false;
+        }
+        break;
+      }
+      case "tierSave":
+        overlay.toast(lab.quality.save() ? `已保存畫質：${QUALITY_TIERS[lab.quality.tier].label}` : "無法保存（瀏覽器儲存不可用）");
+        break;
       case "quality":
         await shadowChange({ quality: arg as ShadowConfig["quality"] }, `品質 ${arg}`);
         break;
@@ -532,6 +552,7 @@ if (!report.pass) {
     if (b.lab.ground.variationEnabled) on.push("gVar");
     if (b.lab.color.post.fxaa) on.push("cgFxaa");
     if (!b.lab.color.manual) on.push("cgAuto");
+    on.push(`qt-${b.lab.quality.tier}`);
     const disabled: Record<string, string> = {};
     const check = (id: string, p: Partial<ShadowConfig>) => {
       const s2 = sh.support(p);
@@ -566,6 +587,21 @@ if (!report.pass) {
       { k: "gr.state", label: "地表材質區", value: b.lab.groundError ? `錯誤：${b.lab.groundError}` : b.lab.groundBuilding ? "載入中…" : g.built ? `已載入（${g.materials.length} 材質、${g.meshes} 網格、${g.masks} 遮罩，建立 ${g.lastBuildMs?.toFixed(0) ?? "—"} ms）` : `未載入（離開時釋放；建立 ${g.builds}／釋放 ${g.releases}）` },
       { k: "gr.assets", label: "地表資產", value: g.slots.length ? g.slots.map((x) => `${x.slot}:${x.polyhavenId} ${x.realSizeM.map((v) => v.toFixed(2)).join("×")}m${x.ktx2 ? "" : "（無KTX2）"}`).join("；") : "清單未載入" },
       { k: "gr.variation", label: "防重複層", value: g.variationEnabled ? "開（旋轉縮放第二層＋泥土斑塊）" : "關" },
+    ];
+  }
+
+  function qualityRows(b: BootHandle): HudRow[] {
+    const q = b.lab.quality.info();
+    const res = b.lab.residency.info();
+    return [
+      { k: "q.tier", label: "畫質等級", value: `${q.label}${q.saved ? "（已保存）" : ""}` },
+      { k: "q.res", label: "渲染解析度", value: `${q.renderWidth}×${q.renderHeight}（Hardware Scaling ${q.hardwareScaling.toFixed(3)}）` },
+      { k: "q.shadow", label: "畫質陰影", value: q.shadowLabel },
+      { k: "q.tex", label: "貼圖濾波", value: `KTX2＋JPG 後備；各向異性 ${q.anisotropy}×` },
+      { k: "q.post", label: "抗鋸齒／後處理", value: `原生 MSAA${q.bloom ? `；HDR 管線 Bloom＋RT MSAA ${q.pipelineSamples}×` : "；無後處理管線"}` },
+      { k: "q.fb", label: "畫面緩衝（估算）", value: `${(q.framebufferEstimateBytes / 1048576).toFixed(1)} MB（Estimated）` },
+      { k: "q.switch", label: "畫質切換", value: q.lastSwitchMs === null ? "—" : `${q.lastSwitchMs.toFixed(0)} ms（共 ${q.switches} 次）` },
+      { k: "q.areas", label: "區域駐留", value: res.map((r) => `${r.id}:${r.state} 載入${r.loads}/釋放${r.releases}/共用請求${r.sharedRequests}${r.lastPrewarmMs !== null ? `/預熱${r.lastPrewarmMs.toFixed(0)}ms` : ""}${r.error ? `/錯誤 ${r.error}` : ""}`).join("；") },
     ];
   }
 
@@ -703,8 +739,12 @@ if (!report.pass) {
           groundHud: () => Object.fromEntries(groundRows(b).map((r) => [r.k, r.value])),
           ipState: () => { const ip = b.scene.imageProcessingConfiguration; return { toneMappingEnabled: ip.toneMappingEnabled, toneMappingType: ip.toneMappingType, exposure: ip.exposure, contrast: ip.contrast, curves: ip.colorCurvesEnabled, vignette: ip.vignetteEnabled, postProcesses: b.scene.postProcesses.length + (b.scene.activeCamera?._postProcesses?.filter(Boolean).length ?? 0) }; },
           setGrade: (id: string, manual = true) => b.lab.color.setGrade(id, manual),
-          setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean }) => b.lab.color.setPost(p),
+          setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean; samples?: number }) => b.lab.color.setPost(p),
           colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
+          qualityInfo: () => b.lab.quality.info(),
+          setTier: (t: "low" | "medium" | "high") => b.lab.quality.apply(t),
+          residency: () => b.lab.residency.info(),
+          qualityHud: () => Object.fromEntries(qualityRows(b).map((r) => [r.k, r.value])),
           caps: () => { const c = b.engine.getCaps(); return { astc: !!c.astc, bptc: !!c.bptc, etc2: !!c.etc2, s3tc: !!c.s3tc, etc1: !!c.etc1, pvrtc: !!c.pvrtc }; },
           readPixelsAt: (x: number, y: number, w: number, h: number) => b.engine.readPixels(x, y, w, h).then((d) => Array.from(d as Uint8Array)),
           perPreset: () => perPreset.snapshot(),

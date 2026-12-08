@@ -227,6 +227,13 @@ jobs:
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-ground.ts reports/stage1-4-ground-e2e.json reports/stage1-4 2>&1 | tee reports/ci/e2eground.log
 
+      - name: Stage 1.5 quality tiers + resource management browser tests + renders
+        id: e2equality
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'quality') }}
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-quality.ts reports/stage1-5-quality-e2e.json reports/stage1-5 2>&1 | tee reports/ci/e2equality.log
+
       - name: Summary
         if: always()
         shell: bash
@@ -258,6 +265,7 @@ jobs:
             echo "| e2e shadow test | ${{ steps.e2eshadow.outcome }} |"
             echo "| Stage 1.3 colour / tone mapping browser tests + renders | ${{ steps.e2ecolor.outcome }} |"
             echo "| Stage 1.4 ground materials browser tests + renders | ${{ steps.e2eground.outcome }} |"
+            echo "| Stage 1.5 quality tiers + resources browser tests + renders | ${{ steps.e2equality.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -279,7 +287,7 @@ jobs:
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
                    reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
-                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json; do
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -290,7 +298,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done

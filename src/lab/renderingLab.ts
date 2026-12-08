@@ -15,6 +15,9 @@ import { SunLighting } from "./sunLighting.ts";
 import { ColorPipeline } from "./colorPipeline.ts";
 import { DEFAULT_GAME_GRADE } from "../lighting/colorGrading.ts";
 import { GroundLab } from "./groundLab.ts";
+import { QualityManager } from "./qualityManager.ts";
+import { AreaResidency } from "./areaResidency.ts";
+import type { Material } from "@babylonjs/core/Materials/material";
 import { GROUND_ZONES, GROUND_CAMERAS, type GroundZoneId } from "./groundLayout.ts";
 import { DEFAULT_SHADOW, type ShadowConfig } from "../lighting/shadowConfig.ts";
 import { buildShadowLab, SHADOW_ZONES, SHADOW_CAMERAS, RANGE_EYE_Z, type ShadowZoneId, type BuiltShadowLab } from "./shadowLab.ts";
@@ -126,6 +129,10 @@ export class RenderingLab {
   readonly ground: GroundLab;
   groundBuilding = false;
   groundError: string | null = null;
+  /** Stage 1.5: quality tiers and area residency (one region resident at a time) */
+  readonly quality: QualityManager;
+  readonly residency: AreaResidency;
+  private readonly areaCasters = new Set<Mesh>();
   private readonly offClear: Color4;
 
   constructor(
@@ -146,14 +153,39 @@ export class RenderingLab {
       (m, cast) => {
         this.groupOf.set(m, "ground");
         m.receiveShadows = true;
-        if (cast) this.shadows.addCaster("ground", m);
+        if (cast) {
+          this.shadows.addCaster("ground", m);
+          this.areaCasters.add(m);
+        }
         m.setEnabled(this.activeArea === "ground");
       },
       (m) => {
         this.groupOf.delete(m);
+        this.areaCasters.delete(m);
         this.shadows.removeCaster("ground", m);
       },
     );
+    this.quality = new QualityManager(scene, shadows, this.color, this.cache);
+    // shader prewarm: compile each mesh's material (incl. shadow-receiving defines) before it is shown
+    this.residency = new AreaResidency(async (m) => {
+      const mesh = m as unknown as Mesh;
+      const mat = mesh.material as Material | null;
+      if (mat) await mat.forceCompilationAsync(mesh);
+      // casters also need the shadow-depth effect of the current generator
+      const gen = this.shadows.gen;
+      if (gen && this.areaCasters.has(mesh)) {
+        for (let i = 0; i < 600; i++) {
+          if (mesh.subMeshes.every((sm) => gen.isReady(sm, false, !!mat?.needAlphaBlendingForMesh(mesh)))) break;
+          await new Promise((r) => setTimeout(r, 16));
+        }
+      }
+    });
+    this.residency.register({
+      id: "ground",
+      load: () => this.ground.build(),
+      release: () => this.ground.release(),
+      meshesForPrewarm: () => this.ground.meshes,
+    });
     this.engineInst = new EngineInstrumentation(scene.getEngine());
     this.engineInst.captureShaderCompilationTime = true;
     shadows.compileTime = () => this.engineInst.shaderCompilationTimeCounter.total;
@@ -196,6 +228,11 @@ export class RenderingLab {
     this.applyPreset("mid");
     this.setZone("overview");
     this.ready = true;
+    // a tier saved on this browser is restored after boot (default medium = the boot configuration)
+    const saved = this.quality.stored();
+    if (saved && saved !== this.quality.tier) {
+      this.quality.apply(saved).catch((e: unknown) => console.error(`restore quality tier failed: ${String(e)}`));
+    }
   }
 
   private tex(asset: LabAsset | undefined, role: string, mode: TextureMode = "original"): string | undefined {
@@ -252,7 +289,7 @@ export class RenderingLab {
     const prev = this.activeArea;
     this.activeArea = area;
     // residency: the ground area's materials / GPU textures live only while it is shown
-    if (prev === "ground" && area !== "ground") this.ground.release();
+    if (prev === "ground" && area !== "ground") this.residency.release("ground");
     for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
     if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
@@ -260,7 +297,7 @@ export class RenderingLab {
 
   /** busy while an area or texture set is being (re)built — tests wait on this */
   busy(): boolean {
-    return this.switching || this.groundBuilding;
+    return this.switching || this.groundBuilding || this.residency.loading();
   }
 
   private placeCamera(v: { target: [number, number, number]; r: number; alpha: number; beta: number }): void {
@@ -459,18 +496,20 @@ export class RenderingLab {
     }
     if (gz) {
       this.placeCamera(GROUND_CAMERAS[gz.id]);
-      if (this.ground.built) {
+      if (this.residency.state("ground") === "resident") {
         this.setArea("ground");
         return;
       }
+      // concurrent requests (double tap) share one load; the area is shader-prewarmed before it is shown
       this.groundBuilding = true;
       this.groundError = null;
-      this.ground
-        .build()
-        .then(() => {
+      this.residency
+        .request("ground")
+        .then((resident) => {
           // the user may have moved on while textures loaded
+          if (!resident) return;
           if (GROUND_ZONES.some((z) => z.id === this.state.zone)) this.setArea("ground");
-          else this.ground.release();
+          else this.residency.release("ground");
         })
         .catch((e: unknown) => {
           this.groundError = String(e);
