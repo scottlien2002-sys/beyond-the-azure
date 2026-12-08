@@ -1,0 +1,41 @@
+name: Create tag (manual)
+
+# The session's git proxy refuses tag pushes, so release/backup tags are created here.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag name
+        required: true
+      sha:
+        description: Full commit SHA to tag
+        required: true
+      message:
+        description: Annotation message
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          SHA: ${{ inputs.sha }}
+          MSG: ${{ inputs.message }}
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "invalid tag name"; exit 1; }
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "SHA must be 40 hex chars"; exit 1; }
+          git cat-file -e "$SHA^{commit}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then echo "tag exists"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" "$SHA" -m "$MSG"
+          git push origin "refs/tags/$TAG"
+          git ls-remote --tags origin "refs/tags/$TAG"

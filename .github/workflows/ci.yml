@@ -124,7 +124,7 @@ jobs:
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
-        if: always() && github.ref_name != 'main'
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
         shell: bash
         run: |
           # A delayed/stale run must not overwrite newer history: only commit when this run
