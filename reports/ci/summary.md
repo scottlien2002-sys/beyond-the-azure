@@ -1,10 +1,10 @@
 # CI summary
-- commit: b8b4aa4c15c1425ad994a6f0b483d0ee80ef36eb
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48115779997
-- date: 2026-12-08T17:42:48Z
+- commit: 1155bd29c185d30d67af1c9bc3b1791d94b83440
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48107748007
+- date: 2026-12-08T16:41:33Z
 - lockfile created this run: false
 
-- suites: ground
+- suites: color
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -18,9 +18,7 @@
 | e2e lab test | skipped |
 | KTX2 decoder vendoring | success |
 | KTX2 encoding | success |
-| Stage 1.4 ground assets | success |
 | e2e KTX2 test | skipped |
 | Babylon shadow API probe | success |
 | e2e shadow test | skipped |
-| Stage 1.3 colour / tone mapping browser tests + renders | skipped |
-| Stage 1.4 ground materials browser tests + renders | success |
+| Stage 1.3 colour / tone mapping browser tests + renders | failure |

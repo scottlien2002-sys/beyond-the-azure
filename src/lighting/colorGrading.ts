@@ -30,7 +30,9 @@ const Z = (hue = 0, density = 0, saturation = 0, exposure = 0): CurveZone => ({ 
 
 /**
  * Candidate grades. "baseline" is the accepted Stage 1.1/1.2 look (neutral reference for material
- * checks). A/B/C are the Stage 1.3 candidates compared on a fixed camera; warm highlights
+ * checks). A/B/C are the Stage 1.3 candidates compared on a fixed camera. Global hue/density is
+ * the white balance (warm, because the blue HDRI sky otherwise gives sunlit ground a cool cast:
+ * lit ground R−B was −6 under the neutral baseline in CI); warm highlights
  * (hue ≈ 35–45°, orange) and cool shadows (hue ≈ 200–220°, blue) follow ART_DIRECTION.
  */
 export const COLOR_GRADES: readonly ColorGrade[] = [
@@ -41,7 +43,7 @@ export const COLOR_GRADES: readonly ColorGrade[] = [
     toneMapping: "khrNeutral",
     exposure: 1.0,
     contrast: 1.08,
-    curves: { global: Z(0, 0, 6, 0), highlights: Z(40, 8, 0, 0), midtones: Z(0, 0, 4, 0), shadows: Z(210, 10, -4, 0) },
+    curves: { global: Z(35, 6, 6, 0), highlights: Z(40, 10, 0, 0), midtones: Z(0, 0, 4, 0), shadows: Z(210, 10, -4, 0) },
     bloom: null,
     vignette: null,
   },
@@ -51,7 +53,7 @@ export const COLOR_GRADES: readonly ColorGrade[] = [
     toneMapping: "aces",
     exposure: 1.12,
     contrast: 1.12,
-    curves: { global: Z(0, 0, 10, 0), highlights: Z(38, 18, 4, 0), midtones: Z(30, 4, 8, 0), shadows: Z(215, 16, -6, 6) },
+    curves: { global: Z(35, 10, 10, 0), highlights: Z(38, 20, 4, 0), midtones: Z(30, 6, 8, 0), shadows: Z(215, 16, -6, 6) },
     bloom: { threshold: 0.85, weight: 0.12, kernel: 48, scale: 0.5 },
     vignette: { weight: 1.2 },
   },
@@ -61,7 +63,7 @@ export const COLOR_GRADES: readonly ColorGrade[] = [
     toneMapping: "aces",
     exposure: 1.18,
     contrast: 1.04,
-    curves: { global: Z(0, 0, 16, 0), highlights: Z(45, 12, 6, 0), midtones: Z(90, 4, 12, 0), shadows: Z(200, 20, 0, 10) },
+    curves: { global: Z(38, 8, 16, 0), highlights: Z(45, 14, 6, 0), midtones: Z(90, 4, 12, 0), shadows: Z(200, 20, 0, 10) },
     bloom: { threshold: 0.75, weight: 0.22, kernel: 64, scale: 0.5 },
     vignette: { weight: 0.8 },
   },

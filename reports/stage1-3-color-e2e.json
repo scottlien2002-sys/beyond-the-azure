@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-12-08T16:36:22.969Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader）；非 iPhone、非美術驗收",
+  "artTarget": {
+    "meanL": 100.2,
+    "p5": 26.4,
+    "p50": 88.7,
+    "p95": 210.5,
+    "clipped": 0.0047,
+    "crushed": 0.0054,
+    "saturation": 0.374,
+    "warmHighlights": 13.3,
+    "warmShadows": 16.4
+  },
+  "khrNeutralSupported": true,
+  "gradeStats": {
+    "baseline": {
+      "meanL": 99.78766965175468,
+      "p5": 33.1994,
+      "p50": 106.71799999999999,
+      "p95": 113.7902,
+      "clipped": 0,
+      "crushed": 0.03818865740740741,
+      "saturation": 0.13804790184321966,
+      "warmHighlights": -6.328125,
+      "warmShadows": 2.9298900462962965,
+      "verdict": {
+        "ok": false,
+        "violations": [
+          "死黑 3.82% > 2%",
+          "亮部不偏暖"
+        ],
+        "score": 5.477121659255418
+      }
+    },
+    "natural": {
+      "meanL": 111.37843167714807,
+      "p5": 40.753,
+      "p50": 117.8624,
+      "p95": 125.722,
+      "clipped": 0,
+      "crushed": 0,
+      "saturation": 0.154604904915891,
+      "warmHighlights": -7.691550925925926,
+      "warmShadows": 3.919560185185185,
+      "verdict": {
+        "ok": false,
+        "violations": [
+          "亮部不偏暖"
+        ],
+        "score": 5.6518506316586805
+      }
+    },
+    "cinematic": {
+      "meanL": 75.89156834496848,
+      "p5": 23.2716,
+      "p50": 77.718,
+      "p95": 108.07499999999999,
+      "clipped": 0,
+      "crushed": 0.0385474537037037,
+      "saturation": 0.15931307991678428,
+      "warmHighlights": -6.670833333333333,
+      "warmShadows": -0.7298611111111111,
+      "verdict": {
+        "ok": false,
+        "violations": [
+          "死黑 3.85% > 2%",
+          "亮部不偏暖"
+        ],
+        "score": 5.716533603319057
+      }
+    },
+    "fantasy": {
+      "meanL": 89.21620015067376,
+      "p5": 28.9932,
+      "p50": 93.57759999999999,
+      "p95": 114.93459999999999,
+      "clipped": 0,
+      "crushed": 0.03461226851851852,
+      "saturation": 0.16413377472380655,
+      "warmHighlights": -7.86322337962963,
+      "warmShadows": -0.04236111111111111,
+      "verdict": {
+        "ok": false,
+        "violations": [
+          "死黑 3.46% > 2%",
+          "亮部不偏暖"
+        ],
+        "score": 5.239875362421017
+      }
+    }
+  },
+  "bestByScore": null,
+  "finalMemory": 57846648,
+  "checks": [
+    {
+      "id": "C01",
+      "name": "色彩方案切換實際套用到 Image Processing（Tone Mapping、Exposure、Contrast、Curves）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "baseline: tm 1（ACES）exp 1 con 1 curves false；natural: tm 2（KHR PBR Neutral）exp 1 con 1.08 curves true；cinematic: tm 1（ACES）exp 1.12 con 1.12 curves true；fantasy: tm 1（ACES）exp 1.18 con 1.04 curves true"
+    },
+    {
+      "id": "C02",
+      "name": "Tone Mapping 支援偵測（KHR PBR Neutral 實際可用或明確退回 ACES）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "KHR Neutral 支援 true；套用 KHR PBR Neutral（type 2）"
+    },
+    {
+      "id": "C03",
+      "name": "固定鏡頭比較 4 組色彩方案（3 個場景，實際渲染＋色調統計）",
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "概念圖：平均 100.2 p5 26.4 p95 210.5 飽和 0.374；baseline: 平均 99.8 p5 33 p95 114 過曝 0.00% 死黑 3.82% 飽和 0.138 亮/暗 R−B -6.3/2.9 分數 5.48（死黑 3.82% > 2%、亮部不偏暖）｜natural: 平均 111.4 p5 41 p95 126 過曝 0.00% 死黑 0.00% 飽和 0.155 亮/暗 R−B -7.7/3.9 分數 5.65（亮部不偏暖）｜cinematic: 平均 75.9 p5 23 p95 108 過曝 0.00% 死黑 3.85% 飽和 0.159 亮/暗 R−B -6.7/-0.7 分數 5.72（死黑 3.85% > 2%、亮部不偏暖）｜fantasy: 平均 89.2 p5 29 p95 115 過曝 0.00% 死黑 3.46% 飽和 0.164 亮/暗 R−B -7.9/-0.0 分數 5.24（死黑 3.46% > 2%、亮部不偏暖）"
+    },
+    {
+      "id": "C04",
+      "name": "暫定預設 cinematic 通過美術限制（過曝 ≤1%、死黑 ≤2%、亮部偏暖、飽和度不過高）",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "死黑 3.85% > 2%、亮部不偏暖；統計最接近概念圖且合格：無"
+    },
+    {
+      "id": "C05",
+      "name": "暖色陽光／冷色陰影（受光地面比陰影地面更偏暖）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "受光地面 R−B -5.8；陰影地面 R−B -16.7"
+    },
+    {
+      "id": "C06",
+      "name": "高光過渡（白球受光面與鉻球不大面積過曝）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "白球：過曝像素 0.0%、最高 225；鉻球：過曝 0.1%（反射天空太陽，允許小面積）"
+    },
+    {
+      "id": "C07",
+      "name": "暗部保留細節（黑球不死黑、陰影中的岩石仍有紋理）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "黑球 中位亮度 48.4、≤6 的像素 0.0%；岩石暗面細節能量 9.57／亮面 12.59"
+    },
+    {
+      "id": "C08",
+      "name": "Bloom 適量（與無 Bloom 相比整體差異小、不增加過曝）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "cinematic：mean|Δ| 0.10；過曝 0.00% → 0.00%"
+    },
+    {
+      "id": "C09",
+      "name": "後處理管線生命週期（20 次切換，無 RT 增長；無 Bloom 時不建立管線）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "管線 建立 5／釋放 5；RT 12.00 → 12.00 MB；引擎貼圖 25 → 25"
+    },
+    {
+      "id": "C10",
+      "name": "FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "全畫面 mean|Δ| 0.325（FXAA 實際改變畫面）；柱子邊緣高頻能量 無 0.659 → FXAA 0.663；FXAA 時管線 true"
+    },
+    {
+      "id": "C11",
+      "name": "Context Lost 恢復 3 次（Bloom 管線使用中，畫面一致）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "mean|Δ| 0.000/0.000/0.000；自然遺失 0"
+    },
+    {
+      "id": "C12",
+      "name": "背景切換後色彩與管線正常",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "mean|Δ| 0.000"
+    },
+    {
+      "id": "C13",
+      "name": "區域預設：Lab／Shadow 測試區用中性基準、S5 用遊戲色彩；手動選擇會保留，「依區域自動」可還原",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "Lab baseline、S5 cinematic、手動後 Lab fantasy、還原 baseline"
+    },
+    {
+      "id": "C14",
+      "name": "HUD 與診斷報告一致（色彩欄位）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "6 欄位一致"
+    },
+    {
+      "id": "C15",
+      "name": "無 JS Error、Promise Rejection、NaN、Infinity",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "page 0 console 0 js 0 rej 0 nan 0"
+    }
+  ],
+  "passed": 13,
+  "total": 15,
+  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+}
