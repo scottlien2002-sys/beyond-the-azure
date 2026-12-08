@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:00:14.943Z",
+  "generatedAt": "2026-12-08T12:24:11.196Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader）。非 iPhone、非美術驗收；frame time 為 CPU 軟體渲染，只供相對比較。",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
@@ -330,6 +330,1023 @@
     "disposedGenerators": 0,
     "ready": true
   },
+  "biasStudy": {
+    "acneBaselineHf": [
+      0.004297619047619605,
+      0,
+      2.1040161904761927
+    ],
+    "rows": [
+      {
+        "tech": "hard",
+        "bias": 0.00005,
+        "normalBias": 0,
+        "acne": [
+          39.9547109523813,
+          13.09155761904764,
+          21.86337761904762
+        ],
+        "acneMax": 39.9547109523813,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "hard",
+        "bias": 0.0002,
+        "normalBias": 0,
+        "acne": [
+          33.24671857142879,
+          12.82023000000002,
+          9.148120952380939
+        ],
+        "acneMax": 33.24671857142879,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "hard",
+        "bias": 0.0005,
+        "normalBias": 0,
+        "acne": [
+          6.678732380952382,
+          12.75239809523811,
+          0.5382114285714295
+        ],
+        "acneMax": 12.75239809523811,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "hard",
+        "bias": 0.001,
+        "normalBias": 0,
+        "acne": [
+          0,
+          11.938415238095246,
+          0
+        ],
+        "acneMax": 11.938415238095246,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "hard",
+        "bias": 0.002,
+        "normalBias": 0,
+        "acne": [
+          0,
+          4.544737619047619,
+          0
+        ],
+        "acneMax": 4.544737619047619,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "hard",
+        "bias": 0.005,
+        "normalBias": 0,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "hard",
+        "bias": 0.00005,
+        "normalBias": 0.01,
+        "acne": [
+          15.605319523809513,
+          12.48107047619049,
+          14.480540952380933
+        ],
+        "acneMax": 15.605319523809513,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "hard",
+        "bias": 0.0002,
+        "normalBias": 0.01,
+        "acne": [
+          2.815264285714287,
+          11.531423809523817,
+          5.045296666666669
+        ],
+        "acneMax": 11.531423809523817,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "hard",
+        "bias": 0.0005,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          9.42863476190475,
+          0
+        ],
+        "acneMax": 9.42863476190475,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "hard",
+        "bias": 0.001,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          5.833543809523805,
+          0
+        ],
+        "acneMax": 5.833543809523805,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "hard",
+        "bias": 0.002,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "hard",
+        "bias": 0.005,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "hard",
+        "bias": 0.00005,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0.2713276190476191,
+          2.0756466666666675
+        ],
+        "acneMax": 2.0756466666666675,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "hard",
+        "bias": 0.0002,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "hard",
+        "bias": 0.0005,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "hard",
+        "bias": 0.001,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "hard",
+        "bias": 0.002,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "hard",
+        "bias": 0.005,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.00005,
+        "normalBias": 0,
+        "acne": [
+          13.25405761904762,
+          2.969009523809528,
+          4.285729523809515
+        ],
+        "acneMax": 13.25405761904762,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.0002,
+        "normalBias": 0,
+        "acne": [
+          12.98339619047618,
+          2.9134890476190543,
+          3.84681666666666
+        ],
+        "acneMax": 12.98339619047618,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.0005,
+        "normalBias": 0,
+        "acne": [
+          12.041348571428587,
+          2.915603809523818,
+          2.7280885714285725
+        ],
+        "acneMax": 12.041348571428587,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.001,
+        "normalBias": 0,
+        "acne": [
+          9.879594761904778,
+          2.937019523809528,
+          1.0714023809523785
+        ],
+        "acneMax": 9.879594761904778,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.002,
+        "normalBias": 0,
+        "acne": [
+          6.149372380952364,
+          2.7471728571428575,
+          0.15572666666666501
+        ],
+        "acneMax": 6.149372380952364,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.005,
+        "normalBias": 0,
+        "acne": [
+          0,
+          2.200199999999997,
+          0.0022090476190479436
+        ],
+        "acneMax": 2.200199999999997,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.00005,
+        "normalBias": 0.01,
+        "acne": [
+          10.839719523809523,
+          2.8164538095238116,
+          3.9594061904761864
+        ],
+        "acneMax": 10.839719523809523,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.0002,
+        "normalBias": 0.01,
+        "acne": [
+          10.124732857142876,
+          2.780653333333334,
+          3.3234990476190482
+        ],
+        "acneMax": 10.124732857142876,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.0005,
+        "normalBias": 0.01,
+        "acne": [
+          8.664173333333343,
+          2.788703333333331,
+          1.977772380952378
+        ],
+        "acneMax": 8.664173333333343,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.001,
+        "normalBias": 0.01,
+        "acne": [
+          6.791928571428555,
+          2.692732857142848,
+          0.7606199999999985
+        ],
+        "acneMax": 6.791928571428555,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.002,
+        "normalBias": 0.01,
+        "acne": [
+          5.217861428571433,
+          2.5272319047619023,
+          0.12104380952380867
+        ],
+        "acneMax": 5.217861428571433,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.005,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          1.8064914285714313,
+          0.0005061904761904934
+        ],
+        "acneMax": 1.8064914285714313,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.00005,
+        "normalBias": 0.03,
+        "acne": [
+          5.8313438095238075,
+          2.1423314285714286,
+          2.380766190476188
+        ],
+        "acneMax": 5.8313438095238075,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.0002,
+        "normalBias": 0.03,
+        "acne": [
+          5.733784761904756,
+          2.164472380952382,
+          1.9796280952380938
+        ],
+        "acneMax": 5.733784761904756,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.0005,
+        "normalBias": 0.03,
+        "acne": [
+          5.2858652380952424,
+          2.0707380952380987,
+          1.0919828571428551
+        ],
+        "acneMax": 5.2858652380952424,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.001,
+        "normalBias": 0.03,
+        "acne": [
+          3.7484161904761866,
+          1.9446928571428632,
+          0.44180904761904616
+        ],
+        "acneMax": 3.7484161904761866,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.002,
+        "normalBias": 0.03,
+        "acne": [
+          0.4295638095238054,
+          1.725469047619048,
+          0.07615238095237986
+        ],
+        "acneMax": 1.725469047619048,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "pcf",
+        "bias": 0.005,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          1.0616933333333356,
+          0
+        ],
+        "acneMax": 1.0616933333333356,
+        "contactRatio": 0.721478283571404,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.00005,
+        "normalBias": 0,
+        "acne": [
+          1.3990561904761905,
+          1.8049176190476204,
+          0.046069047619047954
+        ],
+        "acneMax": 1.8049176190476204,
+        "contactRatio": 0.8202721191881078,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.0002,
+        "normalBias": 0,
+        "acne": [
+          1.3337990476190467,
+          1.823539047619049,
+          0.03383000000000003
+        ],
+        "acneMax": 1.823539047619049,
+        "contactRatio": 0.820050926337191,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.0005,
+        "normalBias": 0,
+        "acne": [
+          1.2437133333333323,
+          1.856953809523813,
+          0.004761904761905189
+        ],
+        "acneMax": 1.856953809523813,
+        "contactRatio": 0.8197182448413192,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.001,
+        "normalBias": 0,
+        "acne": [
+          1.1811685714285707,
+          1.7655604761904817,
+          0.004590000000000316
+        ],
+        "acneMax": 1.7655604761904817,
+        "contactRatio": 0.8187634536032251,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.002,
+        "normalBias": 0,
+        "acne": [
+          0.9096471428571423,
+          1.7724376190476268,
+          8.881784197001252e-16
+        ],
+        "acneMax": 1.7724376190476268,
+        "contactRatio": 0.8168376172153329,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.005,
+        "normalBias": 0,
+        "acne": [
+          0.029361428571427865,
+          1.686193809523805,
+          0
+        ],
+        "acneMax": 1.686193809523805,
+        "contactRatio": 0.8121576544092483,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.00005,
+        "normalBias": 0.01,
+        "acne": [
+          1.2658104761904758,
+          1.8057933333333407,
+          0.022097142857143037
+        ],
+        "acneMax": 1.8057933333333407,
+        "contactRatio": 0.8187079808258115,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.0002,
+        "normalBias": 0.01,
+        "acne": [
+          1.1900076190476183,
+          1.8177133333333402,
+          0.012239047619047927
+        ],
+        "acneMax": 1.8177133333333402,
+        "contactRatio": 0.8184587800411239,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.0005,
+        "normalBias": 0.01,
+        "acne": [
+          1.0862685714285705,
+          1.8139971428571509,
+          0.004761904761905189
+        ],
+        "acneMax": 1.8139971428571509,
+        "contactRatio": 0.8180568545538656,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.001,
+        "normalBias": 0.01,
+        "acne": [
+          1.0528099999999996,
+          1.7999242857142927,
+          0.004590000000000316
+        ],
+        "acneMax": 1.7999242857142927,
+        "contactRatio": 0.817170298711205,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.002,
+        "normalBias": 0.01,
+        "acne": [
+          0.5376833333333333,
+          1.7194371428571502,
+          4.440892098500626e-16
+        ],
+        "acneMax": 1.7194371428571502,
+        "contactRatio": 0.8160627827705398,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.005,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          1.5860371428571352,
+          0
+        ],
+        "acneMax": 1.5860371428571352,
+        "contactRatio": 0.8105937487998642,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.00005,
+        "normalBias": 0.03,
+        "acne": [
+          0.7167257142857145,
+          1.6744952380952374,
+          0.004761904761905189
+        ],
+        "acneMax": 1.6744952380952374,
+        "contactRatio": 0.8152867069768815,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.0010704251412153255
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.0002,
+        "normalBias": 0.03,
+        "acne": [
+          0.7134757142857142,
+          1.6142314285714257,
+          0.004761904761905189
+        ],
+        "acneMax": 1.6142314285714257,
+        "contactRatio": 0.8150102741014636,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.004281700564861302
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.0005,
+        "normalBias": 0.03,
+        "acne": [
+          0.6032057142857138,
+          1.5990785714285671,
+          0.004590000000000316
+        ],
+        "acneMax": 1.5990785714285671,
+        "contactRatio": 0.8148023093743917,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.010704251412153256
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.001,
+        "normalBias": 0.03,
+        "acne": [
+          0.4222257142857134,
+          1.624485238095226,
+          0.00459000000000076
+        ],
+        "acneMax": 1.624485238095226,
+        "contactRatio": 0.814553108589704,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.02140850282430651
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.002,
+        "normalBias": 0.03,
+        "acne": [
+          0.17623571428571358,
+          1.5431576190476108,
+          4.440892098500626e-16
+        ],
+        "acneMax": 1.5431576190476108,
+        "contactRatio": 0.8128784901784056,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.04281700564861302
+      },
+      {
+        "tech": "pcss",
+        "bias": 0.005,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          1.556799523809521,
+          0
+        ],
+        "acneMax": 1.556799523809521,
+        "contactRatio": 0.8060781871341136,
+        "depthRange": 21.40850282430651,
+        "biasWorld": 0.10704251412153255
+      },
+      {
+        "tech": "csm",
+        "bias": 0.00005,
+        "normalBias": 0,
+        "acne": [
+          13.079536190476185,
+          4.212184285714284,
+          3.3934609523809502
+        ],
+        "acneMax": 13.079536190476185,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.0002,
+        "normalBias": 0,
+        "acne": [
+          10.562034285714294,
+          3.966464285714292,
+          0.6336252380952376
+        ],
+        "acneMax": 10.562034285714294,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.0005,
+        "normalBias": 0,
+        "acne": [
+          5.89880285714285,
+          3.5433333333333294,
+          0.0050961904761908094
+        ],
+        "acneMax": 5.89880285714285,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.001,
+        "normalBias": 0,
+        "acne": [
+          0.06670428571428419,
+          2.3930599999999993,
+          0
+        ],
+        "acneMax": 2.3930599999999993,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.002,
+        "normalBias": 0,
+        "acne": [
+          0,
+          0.7322642857142864,
+          0
+        ],
+        "acneMax": 0.7322642857142864,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.005,
+        "normalBias": 0,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.00005,
+        "normalBias": 0.01,
+        "acne": [
+          10.158731428571436,
+          3.6729947619047554,
+          2.115367619047613
+        ],
+        "acneMax": 10.158731428571436,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.0002,
+        "normalBias": 0.01,
+        "acne": [
+          7.2087504761904615,
+          3.384234285714287,
+          0.26438142857142743
+        ],
+        "acneMax": 7.2087504761904615,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.0005,
+        "normalBias": 0.01,
+        "acne": [
+          4.70483904761905,
+          2.7318833333333297,
+          0.004590000000000316
+        ],
+        "acneMax": 4.70483904761905,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.001,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          1.5699290476190457,
+          0
+        ],
+        "acneMax": 1.5699290476190457,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.002,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          0.4785066666666682,
+          0
+        ],
+        "acneMax": 0.4785066666666682,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.005,
+        "normalBias": 0.01,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7041399760497224,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.00005,
+        "normalBias": 0.03,
+        "acne": [
+          5.800204285714279,
+          1.9912733333333315,
+          1.1358214285714263
+        ],
+        "acneMax": 5.800204285714279,
+        "contactRatio": 0.7060928117754324,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.0002,
+        "normalBias": 0.03,
+        "acne": [
+          4.192180952380951,
+          1.7431509523809465,
+          0.0231285714285705
+        ],
+        "acneMax": 4.192180952380951,
+        "contactRatio": 0.7060928117754324,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.0005,
+        "normalBias": 0.03,
+        "acne": [
+          0.029150476190475047,
+          0.8430814285714282,
+          0
+        ],
+        "acneMax": 0.8430814285714282,
+        "contactRatio": 0.7060928117754324,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.001,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0.7777809523809535,
+          0
+        ],
+        "acneMax": 0.7777809523809535,
+        "contactRatio": 0.7060928117754324,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.002,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7060928117754324,
+        "depthRange": null,
+        "biasWorld": null
+      },
+      {
+        "tech": "csm",
+        "bias": 0.005,
+        "normalBias": 0.03,
+        "acne": [
+          0,
+          0,
+          0
+        ],
+        "acneMax": 0,
+        "contactRatio": 0.7060928117754324,
+        "depthRange": null,
+        "biasWorld": null
+      }
+    ]
+  },
   "techniques": {
     "02_hard": {
       "info": {
@@ -365,16 +1382,16 @@
         "shadowDrawCalls": 31,
         "lightDepthRange": 21.40850282430651,
         "biasWorldEstimate": 0.0010704251412153255,
-        "lastSwitchMs": 264,
-        "lastSwitchCompileMs": 153.60000000020955,
-        "rebuilds": 3,
-        "disposedGenerators": 2,
+        "lastSwitchMs": 37.39999999990687,
+        "lastSwitchCompileMs": 0,
+        "rebuilds": 9,
+        "disposedGenerators": 7,
         "ready": true
       },
       "switch": {
-        "ms": 264,
+        "ms": 37.39999999990687,
         "rebuilt": true,
-        "compileMs": 153.60000000020955
+        "compileMs": 0
       },
       "drawCalls": 45,
       "edges": {
@@ -416,16 +1433,16 @@
         "shadowDrawCalls": 31,
         "lightDepthRange": 21.40850282430651,
         "biasWorldEstimate": 0.0010704251412153255,
-        "lastSwitchMs": 55.29999999993015,
-        "lastSwitchCompileMs": 6.5,
-        "rebuilds": 4,
-        "disposedGenerators": 3,
+        "lastSwitchMs": 53.700000000186265,
+        "lastSwitchCompileMs": 0,
+        "rebuilds": 10,
+        "disposedGenerators": 8,
         "ready": true
       },
       "switch": {
-        "ms": 55.29999999993015,
+        "ms": 53.700000000186265,
         "rebuilt": true,
-        "compileMs": 6.5
+        "compileMs": 0
       },
       "drawCalls": 45,
       "edges": {
@@ -467,16 +1484,16 @@
         "shadowDrawCalls": 31,
         "lightDepthRange": 21.40850282430651,
         "biasWorldEstimate": 0.0010704251412153255,
-        "lastSwitchMs": 290.9000000000233,
-        "lastSwitchCompileMs": 144.00000000011642,
-        "rebuilds": 5,
-        "disposedGenerators": 4,
+        "lastSwitchMs": 39.699999999953434,
+        "lastSwitchCompileMs": 0,
+        "rebuilds": 11,
+        "disposedGenerators": 9,
         "ready": true
       },
       "switch": {
-        "ms": 290.9000000000233,
+        "ms": 39.699999999953434,
         "rebuilt": true,
-        "compileMs": 144.00000000011642
+        "compileMs": 0
       },
       "drawCalls": 45,
       "edges": {
@@ -526,16 +1543,16 @@
         "shadowDrawCalls": 105,
         "lightDepthRange": null,
         "biasWorldEstimate": null,
-        "lastSwitchMs": 281.5999999999767,
-        "lastSwitchCompileMs": 146.70000000006985,
-        "rebuilds": 6,
-        "disposedGenerators": 5,
+        "lastSwitchMs": 40.800000000046566,
+        "lastSwitchCompileMs": 0,
+        "rebuilds": 12,
+        "disposedGenerators": 10,
         "ready": true
       },
       "switch": {
-        "ms": 281.5999999999767,
+        "ms": 40.800000000046566,
         "rebuilt": true,
-        "compileMs": 146.70000000006985
+        "compileMs": 0
       },
       "drawCalls": 119,
       "edges": {
@@ -565,66 +1582,66 @@
   "biasContact": [
     {
       "bias": 0.00005,
-      "ratio": 0.39580490030222737
+      "ratio": 0.721478283571404
     },
     {
       "bias": 0.005,
-      "ratio": 0.39580490030222737
+      "ratio": 0.721478283571404
     },
     {
       "bias": 0.05,
-      "ratio": 0.39580490030222737
+      "ratio": 0.7939760442944271
     }
   ],
   "normalBiasContact": [
     {
       "normalBias": 0,
-      "ratio": 0.39580490030222737
+      "ratio": 0.721478283571404
     },
     {
       "normalBias": 0.05,
-      "ratio": 0.39580490030222737
+      "ratio": 0.721478283571404
     },
     {
       "normalBias": 0.4,
-      "ratio": 0.39580490030222737
+      "ratio": 0.9906978359022091
     }
   ],
   "motion": {
     "corridorDark": [
-      0.04004892676767677,
-      0.01354692760942761,
-      0,
-      0.0016703493265993266,
-      0.005247790404040404,
-      0.008088699494949494,
-      0.012849852693602693,
-      0.018518518518518517,
-      0.026554608585858584,
-      0.03551136363636364,
-      0.04749316077441077,
-      0.06167140151515151,
-      0.0759548611111111,
-      0.10287773569023569,
-      0.1379419191919192,
-      0.02700178872053872
+      0.18583333333333332,
+      0.18299319727891156,
+      0.22402402402402402,
+      0.19821092278719396,
+      0.21984126984126984,
+      0.22673107890499195,
+      0.22712328767123288,
+      0.2229957805907173,
+      0.2267547481420314,
+      0.22238843181251558,
+      0.22894228113780724,
+      0.225,
+      0.22392817059483727,
+      0.22029710000852104,
+      0.21781015037593984,
+      0.18598285996320726
     ],
     "corridorJumps": [
-      0.02650199915824916,
-      0.01354692760942761,
-      0.0016703493265993266,
-      0.0035774410774410776,
-      0.00284090909090909,
-      0.004761153198653199,
-      0.005668665824915825,
-      0.008036090067340067,
-      0.008956755050505055,
-      0.011981797138047132,
-      0.014178240740740741,
-      0.014283459595959593,
-      0.02692287457912458,
-      0.03506418350168351,
-      0.11094013047138047
+      0.0028401360544217658,
+      0.041030826745112464,
+      0.02581310123683006,
+      0.021630347054075877,
+      0.006889809063722108,
+      0.0003922087662409368,
+      0.004127507080515569,
+      0.0037589675513140797,
+      0.0043663163295158125,
+      0.006553849325291655,
+      0.00394228113780723,
+      0.001071829405162733,
+      0.003631070586316232,
+      0.002486949632581198,
+      0.03182729041273258
     ],
     "orbitDiffs": [
       1.613311920057102,
@@ -640,9 +1657,9 @@
     {
       "key": "off",
       "zone": "sEdge",
-      "switchMs": 7.800000000046566,
+      "switchMs": 8.5,
       "compileMs": 0,
-      "frameMsSwiftShader": 156.6875,
+      "frameMsSwiftShader": 147.64705882352942,
       "drawCalls": 14,
       "shadowDrawCalls": 0,
       "casters": 0,
@@ -653,9 +1670,9 @@
     {
       "key": "off",
       "zone": "sRange",
-      "switchMs": 7.800000000046566,
+      "switchMs": 8.5,
       "compileMs": 0,
-      "frameMsSwiftShader": 132.05263157894737,
+      "frameMsSwiftShader": 125.55,
       "drawCalls": 18,
       "shadowDrawCalls": 0,
       "casters": 0,
@@ -666,9 +1683,9 @@
     {
       "key": "hard-1024",
       "zone": "sEdge",
-      "switchMs": 231.39999999990687,
-      "compileMs": 114.30000000004657,
-      "frameMsSwiftShader": 119.47619047619048,
+      "switchMs": 39.39999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 119.28571428571429,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -682,9 +1699,9 @@
     {
       "key": "hard-1024",
       "zone": "sRange",
-      "switchMs": 231.39999999990687,
-      "compileMs": 114.30000000004657,
-      "frameMsSwiftShader": 139.5,
+      "switchMs": 39.39999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 147.64705882352942,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -698,9 +1715,9 @@
     {
       "key": "pcf-512",
       "zone": "sEdge",
-      "switchMs": 108.80000000004657,
+      "switchMs": 142.89999999990687,
       "compileMs": 0,
-      "frameMsSwiftShader": 119.42857142857143,
+      "frameMsSwiftShader": 119.38095238095238,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -714,9 +1731,9 @@
     {
       "key": "pcf-512",
       "zone": "sRange",
-      "switchMs": 108.80000000004657,
+      "switchMs": 142.89999999990687,
       "compileMs": 0,
-      "frameMsSwiftShader": 139.5,
+      "frameMsSwiftShader": 132.1578947368421,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -730,9 +1747,9 @@
     {
       "key": "pcf-1024",
       "zone": "sEdge",
-      "switchMs": 138.30000000004657,
+      "switchMs": 52.699999999953434,
       "compileMs": 0,
-      "frameMsSwiftShader": 132.10526315789474,
+      "frameMsSwiftShader": 125.5,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -746,9 +1763,9 @@
     {
       "key": "pcf-1024",
       "zone": "sRange",
-      "switchMs": 138.30000000004657,
+      "switchMs": 52.699999999953434,
       "compileMs": 0,
-      "frameMsSwiftShader": 139.38888888888889,
+      "frameMsSwiftShader": 114.13636363636364,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -762,9 +1779,9 @@
     {
       "key": "pcf-2048",
       "zone": "sEdge",
-      "switchMs": 277.39999999990687,
+      "switchMs": 73.9000000001397,
       "compileMs": 0,
-      "frameMsSwiftShader": 114,
+      "frameMsSwiftShader": 156.8125,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -778,9 +1795,9 @@
     {
       "key": "pcf-2048",
       "zone": "sRange",
-      "switchMs": 277.39999999990687,
+      "switchMs": 73.9000000001397,
       "compileMs": 0,
-      "frameMsSwiftShader": 156.9375,
+      "frameMsSwiftShader": 114.04545454545455,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -794,9 +1811,9 @@
     {
       "key": "pcss-1024",
       "zone": "sEdge",
-      "switchMs": 45.10000000009313,
+      "switchMs": 41,
       "compileMs": 0,
-      "frameMsSwiftShader": 147.58823529411765,
+      "frameMsSwiftShader": 157,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -810,9 +1827,9 @@
     {
       "key": "pcss-1024",
       "zone": "sRange",
-      "switchMs": 45.10000000009313,
+      "switchMs": 41,
       "compileMs": 0,
-      "frameMsSwiftShader": 418.8333333333333,
+      "frameMsSwiftShader": 501.8,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -826,9 +1843,9 @@
     {
       "key": "csm2-pcf-1024",
       "zone": "sEdge",
-      "switchMs": 674.2999999998137,
-      "compileMs": 347.8000000002794,
-      "frameMsSwiftShader": 228.0909090909091,
+      "switchMs": 86.5999999998603,
+      "compileMs": 0,
+      "frameMsSwiftShader": 251,
       "drawCalls": 84,
       "shadowDrawCalls": 70,
       "casters": 35,
@@ -842,9 +1859,9 @@
     {
       "key": "csm2-pcf-1024",
       "zone": "sRange",
-      "switchMs": 674.2999999998137,
-      "compileMs": 347.8000000002794,
-      "frameMsSwiftShader": 167.4,
+      "switchMs": 86.5999999998603,
+      "compileMs": 0,
+      "frameMsSwiftShader": 114.0909090909091,
       "drawCalls": 88,
       "shadowDrawCalls": 70,
       "casters": 35,
@@ -858,9 +1875,9 @@
     {
       "key": "csm3-pcf-1024",
       "zone": "sEdge",
-      "switchMs": 86,
+      "switchMs": 41.5,
       "compileMs": 0,
-      "frameMsSwiftShader": 119.42857142857143,
+      "frameMsSwiftShader": 119.52380952380952,
       "drawCalls": 119,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -874,9 +1891,9 @@
     {
       "key": "csm3-pcf-1024",
       "zone": "sRange",
-      "switchMs": 86,
+      "switchMs": 41.5,
       "compileMs": 0,
-      "frameMsSwiftShader": 147.41176470588235,
+      "frameMsSwiftShader": 179.28571428571428,
       "drawCalls": 123,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -890,9 +1907,9 @@
     {
       "key": "csm3-pcss-1024",
       "zone": "sEdge",
-      "switchMs": 825.2999999998137,
-      "compileMs": 401.30000000004657,
-      "frameMsSwiftShader": 193.15384615384616,
+      "switchMs": 824,
+      "compileMs": 368.9000000001397,
+      "frameMsSwiftShader": 228.1818181818182,
       "drawCalls": 119,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -906,9 +1923,9 @@
     {
       "key": "csm3-pcss-1024",
       "zone": "sRange",
-      "switchMs": 825.2999999998137,
-      "compileMs": 401.30000000004657,
-      "frameMsSwiftShader": 836.3333333333334,
+      "switchMs": 824,
+      "compileMs": 368.9000000001397,
+      "frameMsSwiftShader": 627.25,
       "drawCalls": 123,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -922,8 +1939,8 @@
     {
       "key": "csm3-pcf-2048",
       "zone": "sEdge",
-      "switchMs": 1074,
-      "compileMs": 566.3999999999069,
+      "switchMs": 633.8000000000466,
+      "compileMs": 0,
       "frameMsSwiftShader": 418.3333333333333,
       "drawCalls": 119,
       "shadowDrawCalls": 105,
@@ -938,9 +1955,9 @@
     {
       "key": "csm3-pcf-2048",
       "zone": "sRange",
-      "switchMs": 1074,
-      "compileMs": 566.3999999999069,
-      "frameMsSwiftShader": 125.5,
+      "switchMs": 633.8000000000466,
+      "compileMs": 0,
+      "frameMsSwiftShader": 250.6,
       "drawCalls": 123,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -968,9 +1985,9 @@
     "sh.bias": "0.00005 / 0（約 0.1 cm，Estimated）",
     "sh.quality": "medium",
     "sh.compile": "0 ms",
-    "sh.switch": "72 ms（重建 49 次／釋放 43 個）",
+    "sh.switch": "142 ms（重建 55 次／釋放 48 個）",
     "sh.passTime": "Unavailable（WebGL 無 GPU 計時器）",
-    "sh.perMode": "pcf-1024 45.4 FPS 22.0 ms；影:off/日:afternoon 7.1 FPS 141.0 ms；影:hard-1024/日:afternoon 6.9 FPS 144.6 ms；影:pcss-1024/日:afternoon 3.7 FPS 269.0 ms；影:csm3-pcf-1024/日:afternoon 7.1 FPS 140.9 ms；影:pcf-512/日:afternoon 7.4 FPS 135.6 ms；影:pcf-2048/日:afternoon 7.3 FPS 136.8 ms；影:csm2-pcf-1024/日:afternoon 5.9 FPS 170.3 ms；影:csm3-pcss-1024/日:afternoon 4.0 FPS 251.7 ms；影:csm3-pcf-2048/日:afternoon 3.5 FPS 282.0 ms"
+    "sh.perMode": "pcf-1024 64.4 FPS 15.5 ms；影:off/日:afternoon 7.5 FPS 134.2 ms；影:hard-1024/日:afternoon 7.5 FPS 132.5 ms；影:pcss-1024/日:afternoon 3.4 FPS 292.7 ms；影:csm3-pcf-1024/日:afternoon 6.9 FPS 145.0 ms；影:csm2-pcf-1024/日:afternoon 7.1 FPS 139.9 ms；影:pcf-512/日:afternoon 7.5 FPS 133.8 ms；影:pcf-2048/日:afternoon 7.7 FPS 129.4 ms；影:csm3-pcss-1024/日:afternoon 3.7 FPS 267.6 ms；影:csm3-pcf-2048/日:afternoon 3.0 FPS 328.2 ms"
   },
   "consoleErrors": [],
   "pageErrors": [],
@@ -1266,21 +2283,21 @@
       "name": "陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "陰影區暗像素 開 25.1% / 關 9.7%；RT 12.00 → 0.00 MB；恢復 PCF"
+      "detail": "陰影區暗像素 開 30.0% / 關 10.7%；RT 12.00 → 0.00 MB；恢復 PCF"
     },
     {
       "id": "S06",
       "name": "Hard Shadow 正常",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "generator ShadowGenerator；陰影像素 32.7%；邊緣寬 柱 3.8 px／懸空板 51.7 px；切換 264 ms"
+      "detail": "generator ShadowGenerator；陰影像素 33.3%；邊緣寬 柱 3.8 px／懸空板 51.7 px；切換 37 ms"
     },
     {
       "id": "S07",
       "name": "PCF 正常（邊緣比 Hard 柔和）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "陰影像素 25.1%；邊緣寬 柱 1.5 px／板 51.7 px（Hard 3.8／51.7）"
+      "detail": "陰影像素 30.0%；邊緣寬 柱 1.5 px／板 51.7 px（Hard 3.8／51.7）"
     },
     {
       "id": "S08",
@@ -1293,8 +2310,8 @@
       "id": "S09",
       "name": "CSM 正常或正確回報不支援（Cascade 層數、2D Array RT、走廊近遠皆有陰影）",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "CSM 3 層 + PCF；RT RGBA16F 1024² 24.0 MB、DEPTH32F 1024² 12.0 MB；柱影/旁邊地面亮度 2 m 0/0，5 m 96/136，10 m 105/144，20 m 126/143，40 m 134/147"
+      "pass": true,
+      "detail": "CSM 3 層 + PCF；RT RGBA16F 1024² 24.0 MB、DEPTH32F 1024² 12.0 MB；柱影/旁邊地面亮度 2 m 39/0，5 m 96/136，10 m 105/144，20 m 106/143，40 m 110/147"
     },
     {
       "id": "S10",
@@ -1314,22 +2331,22 @@
       "id": "S12",
       "name": "Bias 調整正常（值套用；Bias 越大接觸處越亮＝Peter Panning 方向正確）",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "立方體背光側接觸點亮度／受光地面：bias 0.00005 → 0.396；0.005 → 0.396；0.05 → 0.396"
+      "pass": true,
+      "detail": "立方體背光側接觸點亮度／受光地面：bias 0.00005 → 0.721；0.005 → 0.721；0.05 → 0.794"
     },
     {
       "id": "S13",
       "name": "Normal Bias 調整正常（值套用；渲染隨之改變）",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "接觸點亮度比：normalBias 0 → 0.396；0.05 → 0.396；0.4 → 0.396"
+      "pass": true,
+      "detail": "接觸點亮度比：normalBias 0 → 0.721；0.05 → 0.721；0.4 → 0.991"
     },
     {
       "id": "S14",
       "name": "Alpha Cutout 陰影正常（50% 鏤空板投影約 50%，不是整片黑色矩形；葉片斑駁）",
       "kind": "browser-sim",
       "pass": false,
-      "detail": "鏤空板投影暗像素 14.9%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 99.8%、細節能量 0.03"
+      "detail": "鏤空板投影暗像素 44.3%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 100.0%、細節能量 0.03"
     },
     {
       "id": "S15",
@@ -1342,8 +2359,8 @@
       "id": "S16",
       "name": "鏡頭移動時陰影正常（連續序列：陰影覆蓋變化平順、全程就緒）",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "走廊 16 格暗像素比例 4.0/1.4/0.0/0.2/0.5/0.8/1.3/1.9/2.7/3.6/4.7/6.2/7.6/10.3/13.8/2.7%，最大跳動 11.1%；環繞相鄰幀 mean|Δ| 1.61/1.59/1.57/1.58/1.58/1.58/1.58"
+      "pass": true,
+      "detail": "20 m 柱影固定區域 16 格暗像素比例 18.6/18.3/22.4/19.8/22.0/22.7/22.7/22.3/22.7/22.2/22.9/22.5/22.4/22.0/21.8/18.6%，最大跳動 4.1%；環繞相鄰幀 mean|Δ| 1.61/1.59/1.57/1.58/1.58/1.58/1.58"
     },
     {
       "id": "S17",
@@ -1357,7 +2374,7 @@
       "name": "連續切換陰影模式 20 次",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "20 次；切換時間 最短 76 / 最長 546 ms "
+      "detail": "20 次；切換時間 最短 39 / 最長 582 ms "
     },
     {
       "id": "S19",
@@ -1491,7 +2508,7 @@
       "caption": "Shadow Lab 完整畫面（S1–S4，PCF 1024，午後 B）"
     }
   ],
-  "passed": 20,
+  "passed": 24,
   "total": 25,
   "serverLogTail": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
 }
