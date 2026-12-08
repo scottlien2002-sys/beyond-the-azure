@@ -61,3 +61,17 @@ Tripo 產出物的商業使用權依使用者的 Tripo 帳號方案與當時服�
 ## Stage 1.2 Shadow Lab
 
 未新增任何外部素材。葉片遮罩（`shadowlab:leafmask`）與 8×8 鏤空板（`shadowlab:holes`）於執行時以 Canvas 程序繪製，原創、無授權限制；僅供陰影測試，不是正式森林資產。
+
+## 6. Stage 1.4 正式地表材質（自動產生）
+
+來源：`public/assets/ground/ground-assets.json`（CI 透過 Poly Haven 公開 API 下載、MD5 驗證、KTX2 UASTC 編碼；選擇過程存於 `reports/stage1-4/asset-selection.json`）。Stage 1.6 自然環境展示共用同一組貼圖。全部 CC0：可商用、可修改、不需署名。
+
+<!-- GROUND_ASSETS:BEGIN -->
+| ID | 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 真實尺寸 | 原始解析度 | 遊戲使用解析度 | 檔案 | 下載日 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| GRD-GRASS | [Grass Path 2](https://polyhaven.com/a/grass_path_2) | Rob Tuytel（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 1.00×1.00 m | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 699 KB md5 48cebe95；KTX2 11 mips 1275 KB sha256 8ca9cbff<br>normal: jpg 1024×1024 812 KB md5 aa04d930；KTX2 11 mips 1258 KB sha256 9fbaf428<br>orm: jpg 1024×1024 197 KB md5 707c614e；KTX2 11 mips 1087 KB sha256 bf0de87c | 2026-12-08 |
+| GRD-DIRT | [Dirt Floor](https://polyhaven.com/a/dirt_floor) | eye-candy.xyz（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 2.07×2.07 m | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 882 KB md5 8cc8bfdf；KTX2 11 mips 1148 KB sha256 053d1619<br>normal: jpg 1024×1024 1140 KB md5 c0af2355；KTX2 11 mips 1256 KB sha256 1c98c801<br>orm: jpg 1024×1024 637 KB md5 ee5692e6；KTX2 11 mips 1002 KB sha256 088d6218 | 2026-12-08 |
+| GRD-ROCK | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi（Photography）、Rico Cilliers（Processing） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 2.70×2.70 m | 最高 16384×16384（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 905 KB md5 e4c34abb；KTX2 11 mips 1207 KB sha256 0e617cf8<br>normal: jpg 1024×1024 1120 KB md5 cbd30858；KTX2 11 mips 1295 KB sha256 5ceefd35<br>orm: jpg 1024×1024 775 KB md5 351c58da；KTX2 11 mips 1126 KB sha256 2e438f87 | 2026-12-08 |
+| GRD-MOSS | [Rock Pitted Mossy](https://polyhaven.com/a/rock_pitted_mossy) | Dimitrios Savva（Photography）、Rico Cilliers（Processing） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 1.00×1.00 m | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 1062 KB md5 03b18a84；KTX2 11 mips 1288 KB sha256 5abd514d<br>normal: jpg 1024×1024 1111 KB md5 b59f8349；KTX2 11 mips 1321 KB sha256 ff0d8752<br>orm: jpg 1024×1024 756 KB md5 84f15346；KTX2 11 mips 1132 KB sha256 c86abdac | 2026-12-08 |
+| GRD-PATH | [Cobblestone Floor 001](https://polyhaven.com/a/cobblestone_floor_001) | Rob Tuytel（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 2.40×2.40 m | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 612 KB md5 ce056f65；KTX2 11 mips 1245 KB sha256 baf52c10<br>normal: jpg 1024×1024 972 KB md5 3e3bf070；KTX2 11 mips 1308 KB sha256 7c91f967<br>orm: jpg 1024×1024 187 KB md5 5b3a53f5；KTX2 11 mips 990 KB sha256 be5ee7e7 | 2026-12-08 |
+<!-- GROUND_ASSETS:END -->
