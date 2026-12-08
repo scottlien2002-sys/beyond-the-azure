@@ -1,17 +1,17 @@
 PASS  engine boot
 PASS  WebGL2 engine (webGLVersion === 2)  — Babylon 9.38.1, ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
-PASS  frames rendering  — 70 frames
+PASS  frames rendering  — 82 frames
 PASS  draw calls counted  — drawCalls=3
 PASS  perf values finite
 PASS  static asset via BASE_URL (assets/manifest.json)  — assets=23
 PASS  JS served under /beyond-the-azure/  — 19 JS files
 PASS  HUD expanded shows all required fields
 PASS  background pauses rendering  — 0 frames while hidden
-PASS  resume restarts rendering  — +17 frames after resume
+PASS  resume restarts rendering  — +20 frames after resume
 PASS  rotation handled (resize events)  — resizes=5, render 1688x780
 PASS  WEBGL_lose_context available
 PASS  context restored  — lost=1 restored=1
-PASS  rendering continues after restore  — +10 frames
+PASS  rendering continues after restore  — +19 frames
 PASS  no recorded errors / NaN / rejections
 PASS  no console errors
 PASS  no page errors
