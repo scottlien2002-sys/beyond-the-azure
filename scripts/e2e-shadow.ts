@@ -387,7 +387,7 @@ try {
       if (!sup.ok) continue;
       for (const nb of [0, 0.01, 0.03]) {
         for (const b of [0.00005, 0.0002, 0.0005, 0.001, 0.002, 0.005]) {
-          await setShadow({ technique: tech, csmFilter: "pcf", cascades: 3, distance: 60, mapSize: 1024, bias: b, normalBias: nb });
+          await setShadow({ technique: tech, csmFilter: "pcf", cascades: 3, distance: tech === "csm" ? 60 : DEFAULT_SHADOW.distance, mapSize: 1024, bias: b, normalBias: nb });
           await zone("sEdge");
           const png = await shot(page);
           const hf = (await analyze(page, png, boxes.map((rect) => ({ t: "hf" as const, rect })))) as number[];
@@ -429,9 +429,9 @@ try {
     return { pole: edgeWidth(p1.slice(mid), px1), plate: edgeWidth(p2, px2), raw: { p1, p2 } };
   };
   const techniques: [string, Record<string, unknown>, string][] = [
-    ["02_hard", { technique: "hard" }, "Hard Shadow（無濾波）1024"],
-    ["03_pcf", { technique: "pcf", quality: "medium" }, "PCF 中品質 1024"],
-    ["04_pcss", { technique: "pcss", quality: "medium", lightSizeUV: 0.1 }, "PCSS（Contact Hardening）1024，光源 0.1"],
+    ["02_hard", { technique: "hard", distance: 30 }, "Hard Shadow（無濾波）1024，30 m"],
+    ["03_pcf", { technique: "pcf", quality: "medium", distance: 30 }, "PCF 中品質 1024，30 m"],
+    ["04_pcss", { technique: "pcss", quality: "medium", lightSizeUV: 0.02 }, "PCSS（Contact Hardening）1024，光源 0.02"],
     ["05_csm", { technique: "csm", csmFilter: "pcf", cascades: 3, distance: 60 }, "CSM 3 層 + PCF，1024，60 m"],
   ];
   const techInfo: Record<string, any> = {};
@@ -855,7 +855,7 @@ try {
       modeTable.push({ key, unsupported: sup.reason });
       continue;
     }
-    const sw = await setShadow({ distance: 60, redTarget: false, ...cfg });
+    const sw = await setShadow({ distance: cfg.technique === "csm" ? 60 : DEFAULT_SHADOW.distance, redTarget: false, ...cfg });
     for (const z of ["sEdge", "sRange"]) {
       await zone(z);
       const s0 = await snap(page);

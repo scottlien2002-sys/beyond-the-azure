@@ -43,7 +43,7 @@ export const MAP_SIZES = [512, 1024, 2048] as const;
 export const DIAGNOSTIC_MAP_SIZES = [4096] as const;
 export const CASCADE_COUNTS = [2, 3] as const;
 export const DIAGNOSTIC_CASCADE_COUNTS = [4] as const;
-export const DISTANCES = [20, 40, 60, 100, 150] as const;
+export const DISTANCES = [20, 30, 40, 60, 100, 150] as const;
 
 /**
  * Lab default: same technique / resolution as the accepted Stage 1.1 (single 1024 map, PCF medium).
@@ -58,11 +58,13 @@ export const DEFAULT_SHADOW: ShadowConfig = {
   csmFilter: "pcf",
   mapSize: 1024,
   cascades: 3,
-  distance: 60,
+  // single map: casters within 30 m of the camera focus (1024 map ≈ 6 cm texels); CSM tests use 60 m
+  distance: 30,
   bias: 0.002,
   normalBias: 0.03,
   quality: "medium",
-  lightSizeUV: 0.1,
+  // PCSS penumbra as a fraction of the shadow-map width: 0.1 gave metre-wide noisy penumbrae in CI
+  lightSizeUV: 0.02,
   lambda: 0.7,
   stabilize: true,
   blend: 0.1,
@@ -71,7 +73,7 @@ export const DEFAULT_SHADOW: ShadowConfig = {
 
 export const BIAS_STEPS = [0, 0.00005, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.02] as const;
 export const NORMAL_BIAS_STEPS = [0, 0.01, 0.02, 0.03, 0.05, 0.1] as const;
-export const LIGHT_SIZE_STEPS = [0.02, 0.05, 0.1, 0.2, 0.4] as const;
+export const LIGHT_SIZE_STEPS = [0.005, 0.01, 0.02, 0.05, 0.1] as const;
 
 export function clampShadow(c: ShadowConfig): ShadowConfig {
   const sizes = [...MAP_SIZES, ...DIAGNOSTIC_MAP_SIZES] as number[];
