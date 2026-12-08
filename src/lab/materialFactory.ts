@@ -44,6 +44,7 @@ export interface MaterialDescription {
   bumpSRGBBuffer: boolean | null;
   invertNormalMapX: boolean;
   invertNormalMapY: boolean;
+  forceIrradianceInFragment: boolean;
   metallicTexture: string | null;
   metallicGammaSpace: boolean | null;
   metallicSRGBBuffer: boolean | null;
@@ -101,6 +102,9 @@ export class MaterialFactory {
       // glTF loader convention for OpenGL (+Y) normal maps
       m.invertNormalMapX = !s.useRightHandedSystem;
       m.invertNormalMapY = s.useRightHandedSystem;
+      // glTF loader convention: compute IBL irradiance per fragment so the normal map also
+      // affects diffuse environment lighting (per-vertex irradiance would ignore it).
+      m.forceIrradianceInFragment = true;
     }
     if (spec.ormTex) {
       const t = this.cache.acquire({ url: spec.ormTex, kind: "data", ...tiling });
@@ -178,6 +182,7 @@ export function describePbr(m: PBRMaterial): MaterialDescription {
     bumpSRGBBuffer: bump ? !!(bump as unknown as { _texture?: { _useSRGBBuffer?: boolean } })._texture?._useSRGBBuffer : null,
     invertNormalMapX: m.invertNormalMapX,
     invertNormalMapY: m.invertNormalMapY,
+    forceIrradianceInFragment: m.forceIrradianceInFragment,
     metallicTexture: tn(met),
     metallicGammaSpace: met ? met.gammaSpace : null,
     metallicSRGBBuffer: met ? !!(met as unknown as { _texture?: { _useSRGBBuffer?: boolean } })._texture?._useSRGBBuffer : null,

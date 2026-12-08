@@ -249,8 +249,10 @@ try {
   // ---- T12 twenty orientation/size changes ----
   const before12 = await snap(page);
   for (let i = 0; i < 20; i++) {
+    const r0 = (await snap(page)).lifecycle.rotations;
     await page.setViewportSize(i % 2 === 0 ? { width: 390, height: 844 } : { width: 844, height: 390 });
-    await sleep(150);
+    // wait until this flip has been delivered/handled (slow SwiftShader frames can coalesce events)
+    await waitFor(page, (x) => x.lifecycle.rotations > r0, 60000, `rotation #${i + 1}`);
   }
   await waitFrames(page, 5);
   s = await snap(page);

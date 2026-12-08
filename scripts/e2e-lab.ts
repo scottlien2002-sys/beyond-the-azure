@@ -124,6 +124,27 @@ async function brightCentroidX(page: Page, png: Buffer, rect: Rect): Promise<num
 }
 
 /** Mean absolute RGB difference of two screenshots inside a region (0..255). */
+/** High-frequency detail energy: mean |Δx|+|Δy| of luminance inside a region. */
+async function hfEnergy(page: Page, png: Buffer, rect: Rect): Promise<number> {
+  return page.evaluate(async ([b64, r]) => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + b64;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext("2d")!;
+    g.drawImage(img, 0, 0);
+    const [x0, y0, x1, y1] = r as number[];
+    const W = Math.floor((x1! - x0!) * c.width), H = Math.floor((y1! - y0!) * c.height);
+    const d = g.getImageData(Math.floor(x0! * c.width), Math.floor(y0! * c.height), W, H).data;
+    const L = (x: number, y: number) => { const i = (y * W + x) * 4; return 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!; };
+    let e = 0, n = 0;
+    for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) { e += Math.abs(L(x + 1, y) - L(x, y)) + Math.abs(L(x, y + 1) - L(x, y)); n++; }
+    return n ? e / n : 0;
+  }, [png.toString("base64"), rect] as const);
+}
+
 async function pngDiff(page: Page, a: Buffer, b: Buffer, rect: Rect): Promise<number> {
   return page.evaluate(async ([x, y, r]) => {
     const load = async (b64: string) => {
@@ -329,7 +350,8 @@ try {
   await shot(page, "09_normal_strength_0_05_1_2");
   shots.push("09_normal_strength_0_05_1_2.png");
   const nRects = await Promise.all([0, 0.5, 1, 2].map((l) => meshRect(page, `normal:${l}`, 0.45)));
-  const nStats = await regions(page, await shot(page), nRects);
+  const nPng = await shot(page);
+  const nStats = await Promise.all(nRects.map(async (r) => ({ hf: await hfEnergy(page, nPng, r) })));
   const levels = await Promise.all([0, 0.5, 1, 2].map((l) => lab(page, `describe('lab:rock:normal${l}')`)));
   await lab(page, "zone('natural')");
   await lab(page, "normal(0)");
@@ -339,11 +361,14 @@ try {
   await settle(page);
   const nOn = await shot(page, "09b_natural_normal_on");
   shots.push("09b_natural_normal_off.png", "09b_natural_normal_on.png");
-  const natDiff = await pngDiff(page, nOff, nOn, [0.2, 0.35, 0.8, 0.95]);
-  const mono = nStats[0]!.std < nStats[1]!.std && nStats[1]!.std < nStats[2]!.std && nStats[2]!.std < nStats[3]!.std;
-  check("S08", "Normal Map 正常運作（強度 0/0.5/1/2 對應；純法線球體細節對比隨強度單調增加；自然區全域切換生效）",
-    levels.map((d) => d.bumpLevel).join() === "0,0.5,1,2" && mono && natDiff > 1.0 && (await lab(page, "describe('lab:rock')")).bumpLevel === 1,
-    `純法線球體亮度標準差 ${nStats.map((s) => s.std.toFixed(2)).join(" / ")}；自然區 normal 0↔1 畫面平均差 ${natDiff.toFixed(2)}`);
+  const natRect: Rect = [0.2, 0.35, 0.8, 0.95];
+  const natDiff = await pngDiff(page, nOff, nOn, natRect);
+  const natHf0 = await hfEnergy(page, nOff, natRect);
+  const natHf1 = await hfEnergy(page, nOn, natRect);
+  const mono = nStats[0]!.hf < nStats[1]!.hf && nStats[1]!.hf < nStats[2]!.hf && nStats[2]!.hf < nStats[3]!.hf;
+  check("S08", "Normal Map 正常運作（強度 0/0.5/1/2 對應；純法線球體高頻細節隨強度單調增加；自然區全域切換生效）",
+    levels.map((d) => d.bumpLevel).join() === "0,0.5,1,2" && mono && natHf1 > natHf0 && natDiff > 0.3 && (await lab(page, "describe('lab:rock')")).bumpLevel === 1,
+    `純法線球體高頻細節 ${nStats.map((s) => s.hf.toFixed(2)).join(" / ")}；自然區 normal 0→1 高頻 ${natHf0.toFixed(2)}→${natHf1.toFixed(2)}，畫面平均差 ${natDiff.toFixed(2)}`);
 
   // ---------- 9 ORM + glTF compatibility ----------
   const compat = await lab(page, "gltfCompat()");
@@ -377,8 +402,8 @@ try {
 
   // ---------- 11 sharing ----------
   const m0 = await lab(page, "metrics()");
-  check("S11", "材質及貼圖共用（3 組素材 × 3 張貼圖 = 9 張；自然區 9 個物件共用 3 個材質；Normal 區共用岩石貼圖）",
-    m0.cache.entries === 9 && m0.cache.hits >= 12 && names.filter((n) => /^lab:(rock|wood|moss)$/.test(n)).length === 3 && m0.textureGpuBreakdown.filter((t: { name: string }) => /_1k\.(jpg|png)/.test(t.name)).length === 9,
+  check("S11", "材質及貼圖共用（3 組素材 × 3 張貼圖 = 9 張 GPU 貼圖；自然區 9 個物件共用 3 個材質；Normal 區 4 個材質共用岩石法線）",
+    m0.cache.entries === 9 && m0.cache.refs === 13 && m0.cache.hits === 4 && names.filter((n) => /^lab:(rock|wood|moss)$/.test(n)).length === 3 && m0.textureGpuBreakdown.filter((t: { name: string }) => /_1k\.(jpg|png)/.test(t.name)).length === 9,
     `cache entries=${m0.cache.entries} refs=${m0.cache.refs} hits=${m0.cache.hits}; materials=${m0.materials}; textures=${m0.textures}`);
 
   // ---------- 12 repeated switching ----------

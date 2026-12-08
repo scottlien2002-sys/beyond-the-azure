@@ -29,7 +29,7 @@ export interface LabPanelStatus {
 
 const CSS = `
 #labPanel{position:fixed;z-index:10;right:calc(env(safe-area-inset-right) + 6px);bottom:calc(env(safe-area-inset-bottom) + 6px);
- max-width:min(48vw,460px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);overflow-y:auto;
+ max-width:min(44vw,440px);max-height:min(70dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px));overflow-y:auto;
  background:rgba(5,12,20,.8);color:#dfe8f1;font:11px/1.35 -apple-system,sans-serif;border-radius:8px;padding:6px 8px;user-select:none;-webkit-user-select:none}
 @media (orientation:portrait){#labPanel{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:45dvh}}
 #labPanel .hd{display:flex;gap:8px;align-items:center}
@@ -103,7 +103,9 @@ export class LabPanel {
     this.el.append(hd, this.body, this.status);
     this.el.addEventListener("pointerdown", (e) => e.stopPropagation());
     doc.body.appendChild(this.el);
-    this.setExpanded(true);
+    // On short screens (iPhone landscape ≈ 390 px tall) start collapsed so the panel never
+    // covers the test scene or the camera-drag area.
+    this.setExpanded((doc.defaultView?.innerHeight ?? 800) >= 500);
   }
 
   setExpanded(v: boolean): void {

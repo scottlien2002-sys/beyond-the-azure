@@ -416,6 +416,7 @@ export class RenderingLab {
       const cmp = (k: string, a: unknown, b: unknown) => JSON.stringify(a) !== JSON.stringify(b) && diffs.push(`${k}: factory=${JSON.stringify(a)} loader=${JSON.stringify(b)}`);
       cmp("invertNormalMapX", factory.invertNormalMapX, loader.invertNormalMapX);
       cmp("invertNormalMapY", factory.invertNormalMapY, loader.invertNormalMapY);
+      cmp("forceIrradianceInFragment", factory.forceIrradianceInFragment, loader.forceIrradianceInFragment);
       cmp("roughnessFromGreen", factory.roughnessFromGreen, loader.roughnessFromGreen);
       cmp("metallicFromBlue", factory.metallicFromBlue, loader.metallicFromBlue);
       cmp("albedoSRGB", factory.albedoSRGB, loader.albedoSRGB);
