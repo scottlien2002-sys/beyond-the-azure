@@ -1,10 +1,10 @@
 # CI summary
-- commit: 3bd06d31861603adaba9f217e4bc1b70d09f1ccc
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48109951668
-- date: 2026-12-08T16:53:39Z
+- commit: 7b4b5b2721e7e23812e74ec2914c55eb04d990c9
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48114320661
+- date: 2026-12-08T17:42:06Z
 - lockfile created this run: false
 
-- suites: quality
+- suites: stress
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -23,4 +23,5 @@
 | e2e shadow test | skipped |
 | Stage 1.3 colour / tone mapping browser tests + renders | skipped |
 | Stage 1.4 ground materials browser tests + renders | skipped |
-| Stage 1.5 quality tiers + resources browser tests + renders | failure |
+| Stage 1.5 quality tiers + resources browser tests + renders | skipped |
+| Stage 1.6 showcase + stress / long run | failure |
