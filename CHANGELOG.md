@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [0.1.1-stage1-1] — 2026-12-08 HDRI Environment Lighting & PBR Material Foundation
+### Added
+- EnvironmentLighting（.env IBL 256 + 背景 512、獨立控制、旋轉、太陽對齊）、TextureCache、MaterialFactory（ORM、sRGB/線性、glTF 慣例）、Rendering Lab 四區、Lab 控制面板、HUD Lab 指標、各設定穩定 FPS。
+- CI 資產管線：Poly Haven API 下載 + MD5/大小驗證 + HDR→.env（Babylon 於 headless Chromium）+ lab-assets.json 授權紀錄；資產：kloofendal_48d_partly_cloudy、rock_face_03、wood_planks、rock_wall_05（CC0）。
+- 測試：程式邏輯 +11（共 45）；瀏覽器模擬 e2e-lab 21 項 + 16 張即時渲染截圖；Stage 0 產物啟動測試 22 項保留。
+### Fixed（CI 中發現）
+- Normal 強度存在共用貼圖上（全部材質同時改變）→ 每材質 clone。
+- IBL 漫反射忽略法線 → forceIrradianceInFragment（glTF 慣例）。
+- 自行觸發的 Context Lost 在慢幀下被誤判為自然 → 由執行遺失的程式設定較長請求視窗（預設 3 s 不變）。
+- 短螢幕 Lab 面板遮住鏡頭拖曳區 → 預設收合。
+- 鏡頭重設未清除慣性。
+### Known
+- 貼圖 GPU 估算 80.5 MB > 64 MB 目標（見 PERFORMANCE_BUDGET §5）。
+
 ## [Stage 0 結案] — 2026-12-08
 - 使用者完成並接受 Stage 0-R2 A–F iPhone 人工驗收（a04feaf）：穩定前景 165.078 s、平均 59.98 FPS、1% Low 47.12、P99 18.1 ms、自然 Context Lost 0、錯誤 0。
 - 證據保存：`reports/iphone/STAGE0_R2_IPHONE_ACCEPTANCE.md`；B–F 最終累計數值證據待補存。

@@ -133,3 +133,20 @@
 
 - `setHardwareScalingLevel(1 / min(devicePixelRatio, 2))`：iPhone DPR=3 時以 2× 渲染，Stage 1 實測調整。
 - 後續加入動態解析度：依 GPU frame time 調整 scaling level。
+
+## 8. Stage 1.1 實作紀錄（HDRI 環境光照與 PBR 材質基礎）
+
+| 模組 | 檔案 | 重點 |
+|---|---|---|
+| 環境光照 | `src/lab/environmentLighting.ts` | `.env`（Babylon 預過濾格式）IBL 256²/面 + 獨立背景 512²/面；`scene.environmentIntensity` 控制 IBL、`texture.level` 控制背景（背景使用 BackgroundMaterial，不受 environmentIntensity 影響，兩者真正獨立）；Y 軸旋轉同步套用到兩張 cube 與太陽；無每幀重新生成 |
+| 太陽對齊 | 同上 | 以 IBL 一階球諧的亮度加權方向估算主光方向；旋轉換算 world = M⁻¹·dir（shader 以 M·worldDir 取樣），已用「僅 IBL 照明的粗糙白球左右亮度」在 90°/270° 實測驗證（e2e S02b） |
+| 貼圖快取 | `src/lab/textureCache.ts` | 依 (URL, 類型, tiling) 共用；引用計數；最後一個使用者釋放時 dispose；記錄載入時間 |
+| 材質工廠 | `src/lab/materialFactory.ts` | Base Color / Emissive：硬體 sRGB 解碼（與 glTF 載入器 useSRGBBuffers 一致）；Normal / ORM：線性；OpenGL(+Y) 法線：invertNormalMapX = !rightHanded、invertNormalMapY = rightHanded；ORM：R=AO、G=粗糙度、B=金屬，scalar 為係數；有法線貼圖時 forceIrradianceInFragment = true（glTF 慣例，讓法線影響 IBL 漫反射）；Normal 強度為每材質獨立（貼圖 clone，共用同一 GPU 貼圖）；材質依名稱共用、可釋放 |
+| 測試場 | `src/lab/renderingLab.ts`、`labPanel.ts`、`labPresets.ts` | 四區：金屬/粗糙度矩陣、自然材質、Normal 強度、色彩空間；控制面板；HUD 指標 |
+
+**固定基準值（Stage 1.3 才做完整比較）**：Tone Mapping ACES、Exposure 1.0、Contrast 1.0、太陽強度 2.2、太陽色 (1.0, 0.94, 0.86) 線性、陰影 1024 PCF Medium（僅基準，Stage 1.2 研究）、HDRI 預設旋轉 180°（使此 HDRI 的太陽位於鏡頭左前方）。
+**HDRI 預設**：A 無 HDRI（IBL 0、無背景）；B IBL 0.5 / 背景 0.6；C IBL 1.0 / 背景 1.0（預設）；D IBL 1.6 / 背景 1.4。
+
+**glTF 相容性**：e2e S09 以同一組岩石貼圖載入最小 glTF，與工廠材質比對 invertNormalMapX/Y、forceIrradianceInFragment、ORM 通道旗標、Base Color sRGB 解碼、Normal/ORM 不使用 sRGB 解碼 —— 一致。差異（已知、等價）：載入器以 ambientTexture 讀 occlusion 的 R 通道，工廠以 metallicTexture 的 R 通道（useAmbientOcclusionFromMetallicTextureRed）；Babylon 不對 Normal/ORM 做 gamma 轉換，載入器保留 gammaSpace = true 無影響，工廠明確設為 false。
+
+**本階段未做**：KTX2/ASTC 壓縮（見 PERFORMANCE_BUDGET §5 的建議）、SSAO、SSR、體積光、即時反射探針、完整後處理比較。

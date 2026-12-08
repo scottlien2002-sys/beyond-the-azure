@@ -80,3 +80,20 @@
 - `ContextLossTracker`：DOM 事件為唯一計數來源，事件 ID、遺失/恢復配對、重複回呼忽略、手動/自然分類、診斷紀錄（原因一律 Unknown）。
 - `DebugOverlay`：HUD；展開後提供「測試 Context Lost」「重新開始效能取樣」「複製完整診斷報告」。
 - 頁面全域：`window.__BTA__.snapshot()`、`window.__BTA__.report()` 供自動化測試讀取。
+
+## 5. Stage 1.1 Rendering Lab（暫定測試場預算，不代表正式地圖）
+
+| 項目 | 目標 | CI 量測（SwiftShader，非 iPhone） |
+|---|---|---|
+| Draw Calls | ≤ 60 | 59（總覽，含陰影 pass） |
+| 貼圖 GPU 記憶體估算 | ≤ 64 MB | **80.5 MB（超出 16.5 MB）** |
+| 材質 / 貼圖 | — | 44 / 17（GPU 貼圖去重後） |
+| Shader 編譯 | — | 275 ms / 31 次（SwiftShader） |
+| iPhone FPS / 1% Low | ≥ 45 / ≥ 30 | **PENDING（iPhone 實測）** |
+
+貼圖記憶體明細（估算，含 mip）：9 張 1k 自然材質貼圖 RGBA8 各 5.33 MB = 48.0；背景 cube 512² RGBA16F 16.0；陰影圖 1024² RGBA16F 8.0；IBL cube 256² RGBA16F 4.0；標籤 4 × 1.0；BRDF LUT 0.5。
+
+超出原因與選項（**未自行降低畫質，待使用者決定**）：
+1. **KTX2 / ASTC 壓縮 9 張材質貼圖**（建議）：每張約 1.33 MB → 共省約 36 MB，總計約 44 MB；需 CI 轉檔工具鏈，屬原 Stage 1 規劃但不在 1.1 範圍。
+2. 背景天空 512 → 256：省 12 MB，但天空明顯變糊（降低畫質）。
+3. ORM 改 512：省約 12 MB，粗糙度/AO 細節略減。
