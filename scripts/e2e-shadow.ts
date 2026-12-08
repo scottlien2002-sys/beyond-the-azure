@@ -373,7 +373,8 @@ try {
   // ======================= bias study (data, not a pass/fail check) =======================
   // Shadow acne = extra high-frequency energy on lit, flat-shaded surfaces compared with shadows
   // off; Peter Panning = light leaking at the cube's shadow-side base (contact ratio ↑).
-  {
+  // Long (~10 min): runs when SHADOW_STUDY=1; its committed result is reports/stage1-2-bias-study.json.
+  if (process.env.SHADOW_STUDY === "1") {
     await zone("sEdge");
     const acnePts: [number, number, number][] = [[36.5, 1.0, 0.95], [36.5, 0.55, 0.49], [34.82, 0.89, 0.75]];
     const acneBoxes = async () => Promise.all(acnePts.map(async (p) => box(await proj(...p), 0.008)));

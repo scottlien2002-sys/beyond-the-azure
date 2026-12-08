@@ -2,6 +2,7 @@ import { Vector3 } from "@babylonjs/core/Maths/math";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import { CascadedShadowGenerator } from "@babylonjs/core/Lights/Shadows/cascadedShadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
+import { Constants } from "@babylonjs/core/Engines/constants";
 import type { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import type { Scene } from "@babylonjs/core/scene";
 import type { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh";
@@ -46,6 +47,7 @@ export interface ShadowInfo {
   rebuilds: number;
   disposedGenerators: number;
   ready: boolean;
+  redFallbacks: string[];
 }
 
 type Gen = ShadowGenerator | CascadedShadowGenerator;
@@ -255,11 +257,38 @@ export class ShadowSystem {
       this.applyParams();
     }
     await this.whenReady(timeoutMs);
+    // Runtime verification of the compact (R) target: the GPU must report no GL error after the
+    // first shadow frames and Babylon must really have allocated a single-channel target.
+    // Otherwise rebuild with the RGBA target (fallback) and record why.
+    if (rebuilt && this.config.redTarget && this.gen) {
+      const why = await this.verifyRedTarget();
+      if (why) {
+        this.redFallbacks.push(why);
+        this.config = { ...this.config, redTarget: false };
+        this.disposeGen();
+        this.create();
+        this.rebuilds++;
+        await this.whenReady(timeoutMs);
+      }
+    }
     const ms = performance.now() - t0;
     const compileMs = this.compileTime() - c0;
     this.lastSwitchMs = ms;
     this.lastSwitchCompileMs = compileMs;
     return { ms, rebuilt, compileMs };
+  }
+
+  /** reasons the compact (R) target fell back to RGBA in this session */
+  readonly redFallbacks: string[] = [];
+
+  private async verifyRedTarget(): Promise<string | null> {
+    const gl = (this.scene.getEngine() as unknown as { _gl?: WebGLRenderingContext })._gl;
+    for (let i = 0; i < 3; i++) await new Promise<void>((r) => this.scene.onAfterRenderObservable.addOnce(() => r()));
+    const err = gl ? gl.getError() : 0;
+    if (gl && err !== gl.NO_ERROR) return `GL error 0x${err.toString(16)}`;
+    const it = this.gen?.getShadowMap()?.getInternalTexture();
+    if (it && it.format !== Constants.TEXTUREFORMAT_RED) return `Babylon 未配置 R 通道（format ${it.format}）`;
+    return null;
   }
 
   private whenReady(timeoutMs: number): Promise<void> {
@@ -312,6 +341,7 @@ export class ShadowSystem {
       rebuilds: this.rebuilds,
       disposedGenerators: this.disposedGenerators,
       ready: this.ready(),
+      redFallbacks: [...this.redFallbacks],
     };
   }
 

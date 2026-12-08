@@ -92,6 +92,8 @@ test("SH-L08 support matrix: PCF/PCSS/CSM need WebGL2 depth comparison; oversize
   assert.equal(supportOf({ technique: "hard", csmFilter: "none", mapSize: 1024 }, gl1).ok, true);
   const small = supportOf({ technique: "pcf", csmFilter: "pcf", mapSize: 4096 }, { ...full, maxTextureSize: 2048 });
   assert.equal(small.ok, false); assert.match(small.reason, /4096/);
+  assert.equal(supportOf({ technique: "pcf", csmFilter: "pcf", mapSize: 1024, redTarget: true }, full).ok, true);
+  assert.equal(supportOf({ technique: "pcf", csmFilter: "pcf", mapSize: 1024, redTarget: true }, { ...full, textureFloatRender: false, textureHalfFloatRender: false }).ok, false, "compact target needs float colour rendering");
 });
 
 test("SH-L09 shadow defaults: Stage 1.1 technique/resolution, study-derived biases; clamp keeps values in range", () => {

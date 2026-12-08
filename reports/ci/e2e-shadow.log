@@ -3,7 +3,7 @@ PASS  S02 [browser-sim] 太陽方位角調整正確（方向向量＋渲染受�
 PASS  S03 [browser-sim] 太陽仰角調整正確（方向、受光強度、柱頂投影位置）  — 空地亮度 仰角15° 86.2,85.3 → 60° 110.3,110.3；仰角45° 柱影末端前 0.6 m 83.9（應在影中）／末端後 0.8 m 106.2（應受光）
 PASS  S04 [browser-sim] HDRI 太陽方向同步（跟隨 HDRI、旋轉後仍跟隨、手動模式 HDRI 方位對齊）  — 跟隨 true；HDRI 旋轉 +45° 後仍跟隨 true（方位 160.0°→171.7°）；手動 200° 對齊後 HDRI 主光方位 200.00°（旋轉 196.7°）
 PASS  S05 [browser-sim] 陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）  — 陰影區暗像素 開 24.5% / 關 10.7%；RT 12.00 → 0.00 MB；恢復 PCF
-PASS  S06 [browser-sim] Hard Shadow 正常  — generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 49.1 px；切換 43 ms
+PASS  S06 [browser-sim] Hard Shadow 正常  — generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 49.1 px；切換 401 ms
 PASS  S07 [browser-sim] PCF 正常（邊緣比 Hard 柔和）  — 陰影像素 24.5%；邊緣寬 柱 18.9 px／板 50.0 px（Hard 18.9／49.1）
 PASS  S08 [browser-sim] PCSS 正常或正確回報不支援（遠離遮擋物的半影較寬）  — PCSS 柱底（接觸處）邊緣 19.7 px／1.5 m 懸空板 53.5 px（PCF 18.9／50.0）→ 接觸硬化 true
 PASS  S09 [browser-sim] CSM 正常或正確回報不支援（Cascade 層數、2D Array RT、走廊近遠皆有陰影）  — CSM 3 層 + PCF；RT RGBA16F 1024² 24.0 MB、DEPTH32F 1024² 12.0 MB；柱影/旁邊地面亮度 2 m 39/0，5 m 96/136，10 m 105/144，20 m 106/143，40 m 111/147
@@ -15,7 +15,7 @@ PASS  S14 [browser-sim] Alpha Cutout 陰影正常（50% 鏤空板投影約 50%�
 PASS  S15 [browser-sim] 陰影投射與接收設定正確（只投射所選區域；標籤與走道不投射；全部接收）  — 投射 31（區域內 35）；啟用中網格 42，Stage 1.1 測試區已停用 true；地面接收 true
 PASS  S16 [browser-sim] 鏡頭移動時陰影正常（連續序列：陰影覆蓋變化平順、全程就緒）  — 20 m 柱影固定區域 16 格暗像素比例 17.2/18.2/22.0/18.7/21.0/21.3/21.6/21.3/21.6/21.2/20.8/21.1/21.0/20.3/20.1/17.4%，最大跳動 3.8%；環繞相鄰幀 mean|Δ| 0.88/0.85/0.83/0.85/0.84/0.85/0.85
 PASS  S17 [browser-sim] 回到預設鏡頭正常  — 鏡頭 {"alpha":-1.5707963267948966,"beta":1.15,"radius":7.5,"target":[50,0.5,1.4]}
-PASS  S18 [browser-sim] 連續切換陰影模式 20 次  — 20 次；切換時間 最短 50 / 最長 745 ms 
+PASS  S18 [browser-sim] 連續切換陰影模式 20 次  — 20 次；切換時間 最短 44 / 最長 1275 ms 
 PASS  S19 [browser-sim] 舊 Shadow Generator 正確釋放（每次重建都先釋放上一個）  — 重建 21、釋放 17（其中 4 次由「關閉」重建，無舊 Generator 可釋放）；引擎貼圖 24 → 24
 PASS  S20 [browser-sim] Render Target 無持續增加  — RT 12.00 → 12.00 MB；RT 數 2 → 2；場景貼圖 30 → 30
 PASS  S21 [browser-sim] 背景切換後陰影正常  — mean|Δ| 0.000；PCF ready true
