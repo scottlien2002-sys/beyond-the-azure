@@ -262,7 +262,10 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   const orientationTarget: EventTarget = (screen.orientation as EventTarget | undefined) ?? window;
   tel.listen(orientationTarget, screen.orientation ? "screen.orientation" : "window", screen.orientation ? "change" : "orientationchange", () => setTimeout(onResize, 250), ac.signal);
 
-  tel.renderState = () => ({ renderWidth: engine.getRenderWidth(), renderHeight: engine.getRenderHeight(), activeRenderLoops: engine.activeRenderLoops.length });
+  // canvas.width/height = backing-store size set by Babylon; unlike the WebGL drawing buffer it
+  // does not drop to 0 while the context is lost, so loss diagnostics record the real resolution.
+  const renderSize = () => ({ w: canvas.width || engine.getRenderWidth(), h: canvas.height || engine.getRenderHeight() });
+  tel.renderState = () => ({ renderWidth: renderSize().w, renderHeight: renderSize().h, activeRenderLoops: engine.activeRenderLoops.length });
 
   // Pause perf sampling for the whole lost interval (Babylon stops rendering while lost).
   tel.ctx.onLost(() => perf.contextLost());
@@ -282,8 +285,8 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
     scene,
     status: () => ({
       caps: summarizeCaps(engine),
-      renderWidth: engine.getRenderWidth(),
-      renderHeight: engine.getRenderHeight(),
+      renderWidth: renderSize().w,
+      renderHeight: renderSize().h,
       hardwareScaling: engine.getHardwareScalingLevel(),
       rendering,
       hidden,

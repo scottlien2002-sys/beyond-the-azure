@@ -225,7 +225,7 @@ try {
   const before11 = await snap(page);
   for (let i = 0; i < 20; i++) {
     await setVisibility(page, "hidden");
-    await sleep(120);
+    await sleep(1200); // longer than any normal frame: a recorded gap would show up as a ≥1.2 s frame
     await setVisibility(page, "visible");
     await waitFrames(page, 2);
   }
@@ -243,8 +243,8 @@ try {
   const bgPauses = s.lifecycle.backgroundPauses - before11.lifecycle.backgroundPauses;
   const bgResumes = s.lifecycle.foregroundResumes - before11.lifecycle.foregroundResumes;
   check("T11", "連續 20 次背景/前景切換（另含 3 次 pagehide/pageshow）",
-    bgPauses === 23 && bgResumes === 23 && s.lifecycle.engineInits === 1 && s.lifecycle.sceneInits === 1 && s.status.activeRenderLoops === 1 && s.lifecycle.renderLoopStarts === s.lifecycle.renderLoopStops + 1 && s.totals.naturalLost === 0 && s.perf.session.maxFrameMs < 1000,
-    `pauses=${bgPauses}, resumes=${bgResumes}, loops start/stop=${s.lifecycle.renderLoopStarts}/${s.lifecycle.renderLoopStops}, active=${s.status.activeRenderLoops}, session max=${s.perf.session.maxFrameMs}ms`);
+    bgPauses === 23 && bgResumes === 23 && s.lifecycle.engineInits === 1 && s.lifecycle.sceneInits === 1 && s.status.activeRenderLoops === 1 && s.lifecycle.renderLoopStarts === s.lifecycle.renderLoopStops + 1 && s.totals.naturalLost === 0 && s.perf.session.maxFrameMs <= Math.max(before11.perf.session.maxFrameMs, 1100),
+    `pauses=${bgPauses}, resumes=${bgResumes}, loops start/stop=${s.lifecycle.renderLoopStarts}/${s.lifecycle.renderLoopStops}, active=${s.status.activeRenderLoops}, session max ${before11.perf.session.maxFrameMs}→${s.perf.session.maxFrameMs} ms (background gaps of 1.2 s not recorded as frames)`);
 
   // ---- T12 twenty orientation/size changes ----
   const before12 = await snap(page);
@@ -270,7 +270,7 @@ try {
   s = await waitFor(page, (x) => x.totals.naturalRecovered === 1, 20000, "unarmed loss recovery");
   const nat = s.events[s.events.length - 1];
   check("T03", "手動與自然事件正確分類（未經測試觸發的遺失 → 自然，原因 Unknown）",
-    nat.kind === "natural" && nat.trigger === null && nat.cause === "Unknown" && s.totals.naturalLost === 1 && s.totals.testLost === 11,
+    nat.kind === "natural" && nat.trigger === null && nat.cause === "Unknown" && s.totals.naturalLost === 1 && s.totals.testLost === 11 && nat.diag.renderWidth > 0 && nat.diag.renderHeight > 0,
     `kind=${nat.kind}, cause=${nat.cause}, natural=${s.totals.naturalLost}, test=${s.totals.testLost}, diag=${JSON.stringify(nat.diag)}`);
 
   // ---- T18 perf reset keeps totals ----
