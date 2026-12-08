@@ -1,0 +1,7 @@
+FATAL page.waitForFunction: Timeout 60000ms exceeded.
+    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-shadow.ts:227:14) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+0/25 shadow checks passed → reports/stage1-2-shadow-e2e.json

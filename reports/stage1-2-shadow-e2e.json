@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-08T11:24:35.412Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader）。非 iPhone、非美術驗收；frame time 為 CPU 軟體渲染，只供相對比較。",
+  "base": "http://127.0.0.1:4173/beyond-the-azure/",
+  "viewport": "1280x720 @1x",
+  "browserVersion": "153.0.8010.12",
+  "fatal": "TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.",
+  "checks": [],
+  "screens": [],
+  "passed": 0,
+  "total": 25,
+  "serverLogTail": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
+}

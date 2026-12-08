@@ -2,3 +2,5 @@
 > beyond-the-azure@0.1.1-stage1-1 typecheck
 > tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit
 
+src/lab/shadowSystem.ts(95,17): error TS2339: Property 'webGLVersion' does not exist on type 'AbstractEngine'.
+src/lab/shadowSystem.ts(96,33): error TS2339: Property 'webGLVersion' does not exist on type 'AbstractEngine'.

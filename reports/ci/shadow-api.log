@@ -1,0 +1,3 @@
+
+**缺少：** CascadedShadowGenerator.numCascades, CascadedShadowGenerator.lambda, CascadedShadowGenerator.shadowMaxZ, CascadedShadowGenerator.stabilizeCascades, CascadedShadowGenerator.cascadeBlendPercentage, CascadedShadowGenerator.depthClamp, CascadedShadowGenerator.autoCalcDepthBounds, CascadedShadowGenerator.splitFrustum, CascadedShadowGenerator.IsSupported, DirectionalLight.autoUpdateExtends, DirectionalLight.autoCalcShadowZBounds, DirectionalLight.shadowFrustumSize, RenderTargetTexture.renderList, RenderTargetTexture.onBeforeRenderObservable, RenderTargetTexture.onAfterRenderObservable, RenderTargetTexture.refreshRate, PBRMaterial.PBRMATERIAL_ALPHATEST, PBRMaterial.alphaCutOff, PBRMaterial.useAlphaFromAlbedoTexture, PBRMaterial.transparencyMode
+
