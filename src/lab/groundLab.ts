@@ -107,7 +107,9 @@ export class GroundLab {
     m.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHABLEND;
     // coplanar layers: pull the overlay slightly towards the camera instead of lifting it
     m.zOffset = -2;
-    if (vertexAlpha) m.useVertexColors = true;
+    // vertex alpha: PBRMaterial has no useVertexColors switch — the mesh's colour buffer is used when
+    // mesh.hasVertexAlpha is set (done on the moss clones); the flag only documents intent here
+    void vertexAlpha;
     return m;
   }
 
