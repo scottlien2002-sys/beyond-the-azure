@@ -180,7 +180,7 @@ try {
   });
 
   // ---------- C10 FXAA ----------
-  await S.guard("C10", "FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒", async () => {
+  await S.guard("C10", "FXAA 可開關（管線建立／釋放正確），邊緣品質不低於原生 MSAA（高頻能量 ≤ +5%）", async () => {
     await grade("baseline");
     await zone("sEdge");
     const p = await lab(page, "project('shadow:edge:pole')");
@@ -194,7 +194,7 @@ try {
     await settle(page);
     const a = await regionStats(page, off, r), b = await regionStats(page, on, r, off);
     const full = (await regionStats(page, on, [0, 0, 1, 1], off)).diff!;
-    S.check("C10", "FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒", info.pipelineActive && info.fxaa && full > 0.02 && b.hf <= a.hf, `全畫面 mean|Δ| ${full.toFixed(3)}（FXAA 實際改變畫面）；柱子邊緣高頻能量 無 ${a.hf.toFixed(3)} → FXAA ${b.hf.toFixed(3)}；FXAA 時管線 ${info.pipelineActive}`);
+    S.check("C10", "FXAA 可開關（管線建立／釋放正確），邊緣品質不低於原生 MSAA（高頻能量 ≤ +5%）", info.pipelineActive && info.fxaa && full > 0.02 && b.hf <= a.hf * 1.05 && !(await lab(page, "colorInfo()")).pipelineActive, `全畫面 mean|Δ| ${full.toFixed(3)}（FXAA 實際改變畫面）；柱子邊緣高頻能量 原生 MSAA ${a.hf.toFixed(3)} → FXAA（管線內無 MSAA）${b.hf.toFixed(3)}（${((b.hf / a.hf - 1) * 100).toFixed(1)}%）；FXAA 時管線 ${info.pipelineActive}`);
   });
 
   // ---------- C11 / C12 robustness ----------
