@@ -1,7 +1,7 @@
 # CI summary
-- commit: 32690a79676f95d5d57c8c540f9ad906d34e2a49
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48114175606
-- date: 2026-12-08T17:16:24Z
+- commit: 3bd06d31861603adaba9f217e4bc1b70d09f1ccc
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48109951668
+- date: 2026-12-08T16:53:39Z
 - lockfile created this run: false
 
 - suites: quality
@@ -23,4 +23,4 @@
 | e2e shadow test | skipped |
 | Stage 1.3 colour / tone mapping browser tests + renders | skipped |
 | Stage 1.4 ground materials browser tests + renders | skipped |
-| Stage 1.5 quality tiers + resources browser tests + renders | success |
+| Stage 1.5 quality tiers + resources browser tests + renders | failure |
