@@ -1,6 +1,6 @@
 # Babylon.js 9.38.1 — Shadow / Light API（自已安裝的型別定義讀取，非記憶）
 
-來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-08T13:22:45.562Z（CI）。
+來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-08T13:58:15.740Z（CI）。
 
 ## ShadowGenerator（Lights/Shadows/shadowGenerator.d.ts）
 
@@ -40,9 +40,9 @@
 
 ## PBRMaterial（Materials/PBR/pbrMaterial.d.ts；含 Materials/PBR/pbrMaterial.pure.d.ts、Materials/PBR/pbrBaseMaterial.pure.d.ts）
 
-使用中 API：`PBRMATERIAL_ALPHATEST` ✓、`alphaCutOff` ✓（宣告於 Materials/standardMaterial.pure.d.ts）、`useAlphaFromAlbedoTexture` ✗ 不存在、`transparencyMode` ✓（宣告於 Materials/PBR/openpbrMaterial.pure.d.ts）
+使用中 API：`PBRMATERIAL_ALPHATEST` ✓、`alphaCutOff` ✓（宣告於 Materials/PBR/openpbrMaterial.pure.d.ts）、`useAlphaFromAlbedoTexture` ✓（宣告於 Materials/PBR/pbrMaterial.pure.d.ts）、`transparencyMode` ✓（宣告於 Materials/PBR/openpbrMaterial.pure.d.ts）
 
-相關成員（22）：`PBRMATERIAL_ALPHABLEND` `PBRMATERIAL_ALPHATEST` `PBRMATERIAL_ALPHATESTANDBLEND` `_alphaCutOff` `_getAlphaTestFactor` `_parallaxScaleBias` `_useAlphaFresnel` `_useAlphaFromAlbedoTexture` `_useLightmapAsShadowmap` `_useLinearAlphaFresnel` `_useMicroSurfaceFromReflectivityMapAlpha` `_useRadianceOverAlpha` `_useRoughnessFromMetallicTextureAlpha` `_useSpecularOverAlpha` `alphaCutOff` `getAlphaTestTexture` `linkRefractionWithTransparency` `needAlphaBlending` `needAlphaTesting` `realTimeFiltering` `realTimeFilteringQuality` `transparencyMode`
+相關成員（23）：`PBRMATERIAL_ALPHABLEND` `PBRMATERIAL_ALPHATEST` `PBRMATERIAL_ALPHATESTANDBLEND` `_alphaCutOff` `_getAlphaTestFactor` `_parallaxScaleBias` `_useAlphaFresnel` `_useAlphaFromAlbedoTexture` `_useLightmapAsShadowmap` `_useLinearAlphaFresnel` `_useMicroSurfaceFromReflectivityMapAlpha` `_useRadianceOverAlpha` `_useRoughnessFromMetallicTextureAlpha` `_useSpecularOverAlpha` `alphaCutOff` `getAlphaTestTexture` `linkRefractionWithTransparency` `needAlphaBlending` `needAlphaTesting` `realTimeFiltering` `realTimeFilteringQuality` `transparencyMode` `useAlphaFromAlbedoTexture`
 
 ## Constants（Engines/constants.d.ts）
 
@@ -52,4 +52,4 @@
 
 ## 結果
 
-**缺少：** PBRMaterial.useAlphaFromAlbedoTexture
+所有使用中的 API 均存在於已安裝版本。
