@@ -144,6 +144,8 @@ export interface DiagnosticReportInput {
   device: Record<string, unknown>;
   caps: Record<string, unknown> | null;
   perf: unknown;
+  /** Stage 1.1 Rendering Lab state / metrics (optional). */
+  lab?: unknown;
   telemetry: Telemetry;
 }
 
@@ -165,6 +167,7 @@ export function buildDiagnosticReport(i: DiagnosticReportInput): string {
     lifecycle: l,
     listeners: i.telemetry.listeners,
     perf: i.perf,
+    lab: i.lab ?? null,
     contextLossEvents: i.telemetry.lossEvents(),
     recentLog: i.telemetry.recentEntries(30),
   };

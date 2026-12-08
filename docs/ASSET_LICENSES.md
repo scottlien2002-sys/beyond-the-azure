@@ -30,7 +30,20 @@ Tripo 產出物的商業使用權依使用者的 Tripo 帳號方案與當時服�
 - ambientCG（ambientcg.com）— PBR 材質，標示 CC0。
 選定具體檔案時，以該檔案頁面當下標示之授權為準並登記。
 
-## 5. 登記表
+## 5. Stage 1.1 Rendering Lab 外部資產（測試場用，自動產生）
+
+來源：`public/assets/lab/lab-assets.json`（CI 透過 Poly Haven 公開 API 下載並驗證 MD5；原始 API 資訊存於 `reports/assets/polyhaven/`）。這些是**測試場資產**，不等於 31 項正式資產已交付；`candidateFor` 欄記錄可能轉為哪一項正式資產。Poly Haven 資產為 CC0，不需署名；API 使用依其 API Terms，於此致謝：Powered by Poly Haven。
+
+<!-- LAB_ASSETS:BEGIN -->
+| Lab ID | 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 原始解析度 | 遊戲使用解析度 | 轉檔方式 | 檔案 | GPU 記憶體估算 | 下載日 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LAB-HDR-001 | [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) | Greg Zaal（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 最高 16384×8192（Poly Haven 原始）；下載 2k .hdr（2048×1024 equirect，Radiance RGBE） | IBL：cube 256/面（預過濾 mip 鏈 + 球諧）；背景：cube 512/面 | Babylon.js 9.38.1 HDRCubeTexture → EnvironmentTextureTools.CreateEnvTextureAsync (PNG RGBD)；Chromium 153.0.8010.12 (SwiftShader) | ibl: .env 256² 1130 KB<br>bg: .env 512² 4214 KB | ibl 2.0–4.0 MB；bg 8.0–16.0 MB | 2026-12-08 |
+| LAB-TEX-ROCK | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi（Photography）、Rico Cilliers（Processing） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 最高 16384×16384（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | 未轉檔（直接使用 Poly Haven 1k JPG/PNG；KTX2/ASTC 留待後續階段） | albedo: jpg 1024×1024 905 KB md5 e4c34abb<br>normal: jpg 1024×1024 1120 KB md5 cbd30858<br>orm: jpg 1024×1024 775 KB md5 351c58da | 16.0 MB（RGBA8+mips） | 2026-12-08 |
+| LAB-TEX-WOOD | [Wood Planks](https://polyhaven.com/a/wood_planks) | Amal Kumar（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | 未轉檔（直接使用 Poly Haven 1k JPG/PNG；KTX2/ASTC 留待後續階段） | albedo: jpg 1024×1024 595 KB md5 922505c3<br>normal: jpg 1024×1024 637 KB md5 98d23131<br>orm: jpg 1024×1024 375 KB md5 71881487 | 16.0 MB（RGBA8+mips） | 2026-12-08 |
+| LAB-TEX-MOSS | [Rock Wall 05](https://polyhaven.com/a/rock_wall_05) | Dario Barresi（Processing ）、Charlotte Baglioni（Photography） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | 未轉檔（直接使用 Poly Haven 1k JPG/PNG；KTX2/ASTC 留待後續階段） | albedo: jpg 1024×1024 840 KB md5 0688cec9<br>normal: jpg 1024×1024 1201 KB md5 c3bc2057<br>orm: jpg 1024×1024 761 KB md5 cc64fc88 | 16.0 MB（RGBA8+mips） | 2026-12-08 |
+<!-- LAB_ASSETS:END -->
+
+## 6. 登記表
 
 | Asset ID | 檔案 | 來源網址 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 驗證日期 | 狀態 |
 |---|---|---|---|---|---|---|---|---|---|

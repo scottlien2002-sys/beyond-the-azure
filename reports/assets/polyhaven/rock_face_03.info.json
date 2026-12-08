@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Rock Face 03",
+    "categories": [
+      "natural",
+      "terrain",
+      "rock",
+      "outdoor",
+      "collection: verdant_trail"
+    ],
+    "type": 1,
+    "tags": [
+      "rough",
+      "rock",
+      "cliff",
+      "uneven",
+      "weathered",
+      "wall",
+      "cracked",
+      "stone",
+      "rock face",
+      "rugged",
+      "chipped",
+      "eroded",
+      "cracks",
+      "rocks"
+    ],
+    "info": null,
+    "dimensions": [
+      2699.9995708465576,
+      2699.9995708465576
+    ],
+    "date_published": 1707177600,
+    "staging": null,
+    "max_resolution": [
+      16384,
+      16384
+    ],
+    "sponsors": [
+      "78546118"
+    ],
+    "files_hash": "d48f9ea2b7ecd038fa76a01c54309b8aa1e80d1e",
+    "authors": {
+      "Dario Barresi": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "description": "Free 16K texture - weathered, rugged rock face with rough, cracked, uneven stone, chipped edges and eroded details in variegated brown tones.",
+    "category_id": "bf84369c-cc7c-5347-ad17-173353e859b8",
+    "category": "Stone/Rock & Cliffs/Rough Rock Faces",
+    "collections": [
+      "verdant_trail"
+    ],
+    "attributes": {
+      "surface_use": "wall",
+      "condition": [
+        "weathered",
+        "cracked"
+      ],
+      "origin": "natural",
+      "setting": "outdoor"
+    },
+    "img_version": "83c5ed9e",
+    "download_count": 191124,
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/rock_face_03.png?width=256&height=256&format=webp&v=83c5ed9e"
+  },
+  "fileKeys": [
+    "Diffuse",
+    "nor_dx",
+    "nor_gl",
+    "blend",
+    "gltf",
+    "arm",
+    "AO",
+    "Displacement",
+    "Rough",
+    "mtlx"
+  ]
+}

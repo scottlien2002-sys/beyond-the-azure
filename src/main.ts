@@ -6,6 +6,10 @@ import { DebugOverlay, type HudRow, type HudSection } from "./debug/overlay.ts";
 import { PROJECT, PERFORMANCE_BUDGET as B } from "./core/config.ts";
 import { BUILD } from "./core/buildInfo.ts";
 import type { BootHandle } from "./core/engineBoot.ts";
+import { SegmentedStats } from "./lab/presetPerf.ts";
+import { LabPanel } from "./lab/labPanel.ts";
+import { HDRI_PRESETS, type HdriPresetId, type ZoneId } from "./lab/labPresets.ts";
+import { mb } from "./rendering/gpuMemory.ts";
 
 type BtaWindow = Window & {
   __BTA__?: {
@@ -16,6 +20,7 @@ type BtaWindow = Window & {
     assetsLoaded?: number;
     snapshot?: () => unknown;
     report?: () => string;
+    lab?: Record<string, unknown>;
     test?: {
       loseContext: (restoreAfterMs?: number) => boolean;
       background: (hidden: boolean) => void;
@@ -81,7 +86,14 @@ if (!report.pass) {
   document.body.replaceChildren(box);
 } else {
   const perf = new PerfSampler({ warmupMs: 10_000, recoveryWarmupMs: 10_000 });
+  const perPreset = new SegmentedStats();
+  perf.onStableSample = (dt) => perPreset.add(dt);
   let boot: BootHandle | null = null;
+  const presetKey = () => {
+    const st = boot?.lab.state;
+    if (!st) return "";
+    return `${st.preset}${st.iblEnabled ? "" : "/IBL關"}${st.backgroundEnabled ? "" : "/背景關"}`;
+  };
   let assetCount: number | null = null;
 
   // Static asset path check (GitHub Pages sub-path): load the manifest through BASE_URL.
@@ -115,7 +127,8 @@ if (!report.pass) {
         assetsManifest: assetCount,
       },
       caps: st ? { ...st.caps } : null,
-      perf: perf.snapshot(),
+      perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics() } : null,
       telemetry: tel,
     });
   };
@@ -156,12 +169,24 @@ if (!report.pass) {
     } },
     { id: "btnResetPerf", label: "重新開始效能取樣", onClick: () => {
       perf.resetSampling();
+      perPreset.reset();
       overlay.toast("已重新開始效能取樣（錯誤與 Context Lost 累計不變）");
     } },
     { id: "btnCopyReport", label: "複製完整診斷報告", onClick: () => void copyReport() },
   ]);
 
+  const panel = new LabPanel(document, {
+    preset: (id: HdriPresetId) => boot?.lab.applyPreset(id),
+    ibl: (on) => boot?.lab.setIbl(on),
+    background: (on) => boot?.lab.setBackground(on),
+    rotate: (d) => boot?.lab.rotate(d),
+    normal: (l) => boot?.lab.setNormalLevel(l),
+    zone: (z: ZoneId) => boot?.lab.setZone(z),
+    resetCamera: () => boot?.lab.resetCamera(),
+  });
+
   const render = () => {
+    perPreset.key = presetKey();
     const ps = perf.snapshot();
     const st = boot?.status();
     const t = tel.totals();
@@ -224,6 +249,7 @@ if (!report.pass) {
           { k: "life.dupBoot", label: "重複初始化嘗試", value: String(l.duplicateBootAttempts), warn: l.duplicateBootAttempts > 0 },
         ],
       },
+      ...(boot ? [labSection(boot)] : []),
       {
         title: "錯誤（工作階段累計）",
         rows: [
@@ -277,6 +303,39 @@ if (!report.pass) {
       { title: "", rows: [{ k: "note", label: "注意", value: "測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能" }] },
     );
     overlay.render(collapsed, expanded);
+    if (boot) {
+      const ls = boot.lab.state;
+      const p = HDRI_PRESETS.find((x) => x.id === ls.preset)!;
+      panel.render({ preset: p.label, ibl: ls.iblEnabled, background: ls.backgroundEnabled, rotationDeg: ls.rotationDeg, normalLevel: ls.normalLevel, zone: boot.lab.zoneLabel(), iblIntensity: p.useHdri ? p.iblIntensity : 0, backgroundLevel: p.useHdri ? p.backgroundLevel : 0, ready: boot.lab.ready, error: boot.lab.error });
+    }
+  };
+
+  const labSection = (b: BootHandle): HudSection => {
+    const m = b.lab.metrics();
+    const env = b.lab.envInfo();
+    const loads = m.assetLoads.filter((l) => l.ms !== null).map((l) => l.ms as number);
+    const envLoad = env ? Math.max(env.iblLoadMs ?? 0, env.bgLoadMs ?? 0) : 0;
+    const per = perPreset.snapshot();
+    const rows: HudRow[] = [
+      { k: "lab.hdri", label: "HDRI", value: m.hdri ? `${m.hdri.name} (${m.hdri.polyhavenId}) CC0` : "—" },
+      { k: "lab.hdriRes", label: "HDRI 解析度", value: env ? `原始 2k equirect → IBL ${env.iblSize}² / 背景 ${env.bgSize}² cube` : "—" },
+      { k: "lab.hdriFile", label: "HDRI 檔案", value: m.hdri ? `IBL ${(m.hdri.iblFileBytes / 1024).toFixed(0)} KB / 背景 ${(m.hdri.bgFileBytes / 1024).toFixed(0)} KB` : "—" },
+      { k: "lab.envGpu", label: "環境貼圖 GPU", value: env ? `${mb(env.iblGpuBytes + env.bgGpuBytes).toFixed(1)} MB（${env.iblTexelFormat}/${env.bgTexelFormat}，估算）` : "—" },
+      { k: "lab.materials", label: "材質數", value: String(m.materials) },
+      { k: "lab.textures", label: "貼圖數", value: String(m.textures) },
+      { k: "lab.texGpu", label: "貼圖 GPU 估算", value: `${mb(m.textureGpuBytes).toFixed(1)} MB`, warn: mb(m.textureGpuBytes) > 64 },
+      { k: "lab.shader", label: "Shader 編譯", value: `${m.shaderCompileMs.toFixed(0)} ms / ${m.shaderCompileCount} 次` },
+      { k: "lab.load", label: "資產載入", value: `貼圖 ${loads.length} 張 最慢 ${loads.length ? Math.max(...loads).toFixed(0) : "—"} ms；環境 ${envLoad.toFixed(0)} ms` },
+      { k: "lab.switch", label: "材質切換", value: m.lastSwitch ? `最近 ${m.lastSwitch.ms.toFixed(0)} ms（${m.lastSwitch.label}）／最長 ${m.maxSwitch!.ms.toFixed(0)} ms` : "—" },
+      { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
+    ];
+    for (const p of HDRI_PRESETS) {
+      for (const [key, h] of Object.entries(per)) {
+        if (!key.startsWith(p.id)) continue;
+        rows.push({ k: `lab.perf.${key}`, label: `穩定 ${key}`, value: `${h.avgFps.toFixed(1)} FPS / 1%L ${h.onePercentLowFps.toFixed(1)} / ${h.sampleSec.toFixed(0)} s`, warn: h.frames > 60 && (h.avgFps < B.targetFpsMin || h.onePercentLowFps < B.onePercentLowFpsMin) });
+      }
+    }
+    return { title: "Rendering Lab（Stage 1.1）", rows };
   };
   overlay.onToggle = render;
   render();
@@ -285,12 +344,43 @@ if (!report.pass) {
   // Babylon.js is loaded only after the compatibility check passes.
   import("./core/engineBoot.ts")
     .then(({ bootEngine }) => {
-      boot = bootEngine(canvas, perf, tel);
+      boot = bootEngine(canvas, perf, tel, import.meta.env.BASE_URL);
       const b = boot;
       if (w.__BTA__) {
         w.__BTA__.ready = true;
         w.__BTA__.report = buildReport;
         w.__BTA__.snapshot = () => ({ perf: perf.snapshot(), status: b.status(), totals: tel.totals(), lifecycle: { ...tel.lifecycle }, listeners: { ...tel.listeners }, events: tel.lossEvents(), log: tel.recentEntries(50) });
+        w.__BTA__.lab = {
+          state: () => ({ ...b.lab.state }),
+          ready: () => b.lab.ready,
+          error: () => b.lab.error,
+          preset: (id: HdriPresetId) => b.lab.applyPreset(id),
+          ibl: (on: boolean) => b.lab.setIbl(on),
+          background: (on: boolean) => b.lab.setBackground(on),
+          rotate: (d: number) => b.lab.rotate(d),
+          normal: (l: number) => b.lab.setNormalLevel(l),
+          zone: (z: ZoneId) => b.lab.setZone(z),
+          resetCamera: () => b.lab.resetCamera(),
+          describe: (n: string) => b.lab.describe(n),
+          materialNames: () => b.lab.factory.names(),
+          envInfo: () => b.lab.envInfo(),
+          metrics: () => b.lab.metrics(),
+          perPreset: () => perPreset.snapshot(),
+          camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
+          sceneCounts: () => ({ materials: b.scene.materials.length, textures: b.scene.textures.length, meshes: b.scene.meshes.length, engineTextures: b.engine.getLoadedTexturesCache().length }),
+          envState: () => ({ envTexture: b.scene.environmentTexture?.name ?? null, envIntensity: b.scene.environmentIntensity, iblRotationY: b.lab.env?.ibl.rotationY ?? null, bgRotationY: b.lab.env?.background.rotationY ?? null, bgLevel: b.lab.env?.background.level ?? null, sunDir: b.scene.lights.find((l) => l.name === "sun") ? (() => { const d = (b.scene.lights.find((l) => l.name === "sun") as unknown as { direction: { x: number; y: number; z: number } }).direction; return [d.x, d.y, d.z]; })() : null }),
+          gltfCompat: () => b.lab.gltfCompat(),
+          sun: (on: boolean) => b.lab.setSunEnabled(on),
+          lookAt: (x: number, y: number, z: number, radius: number, alpha: number, beta: number) => {
+            const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number };
+            c.setTarget(new (b.lab.constructor as unknown as { V: new (x: number, y: number, z: number) => unknown }).V(x, y, z));
+            c.alpha = alpha;
+            c.beta = beta;
+            c.radius = radius;
+          },
+          /** screen-space centre (0..1) and approx radius of a mesh's bounding sphere */
+          project: (meshName: string) => b.lab.project(meshName),
+        };
         w.__BTA__.test = {
           loseContext: (ms?: number) => b.simulateContextLoss("automation", ms),
           background: (h) => b.setBackground(h, "test-hook"),

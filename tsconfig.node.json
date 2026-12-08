@@ -4,7 +4,10 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2022", "DOM"],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "isolatedModules": true,
@@ -13,7 +16,14 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["vite.config.ts", "scripts/**/*.ts", "tests/**/*.ts"]
+  "include": [
+    "vite.config.ts",
+    "vite.tools.config.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ]
 }

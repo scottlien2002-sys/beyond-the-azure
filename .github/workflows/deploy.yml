@@ -42,11 +42,14 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npx tsx scripts/e2e-boot.ts reports/deploy-e2e.json
+          npx tsx scripts/e2e-lab.ts reports/deploy-lab-e2e.json reports/deploy-lab-screens
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: deploy-e2e
-          path: reports/deploy-e2e.json
+          path: |
+            reports/deploy-e2e.json
+            reports/deploy-lab-e2e.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

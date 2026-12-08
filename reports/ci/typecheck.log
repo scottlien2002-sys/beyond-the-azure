@@ -1,4 +1,4 @@
 
-> beyond-the-azure@0.0.0-stage0-r2 typecheck
+> beyond-the-azure@0.1.1-stage1-1 typecheck
 > tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit
 
