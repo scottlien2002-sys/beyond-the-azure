@@ -6,121 +6,121 @@ TAP version 13
 # Subtest: project manifest is valid
 ok 1 - project manifest is valid
   ---
-  duration_ms: 2.43619
+  duration_ms: 2.390035
   type: 'test'
   ...
 # Subtest: every asset has all required manifest fields
 ok 2 - every asset has all required manifest fields
   ---
-  duration_ms: 0.564863
+  duration_ms: 0.435541
   type: 'test'
   ...
 # Subtest: no art asset is marked PASS in Stage 0
 ok 3 - no art asset is marked PASS in Stage 0
   ---
-  duration_ms: 0.206113
+  duration_ms: 0.176121
   type: 'test'
   ...
 # Subtest: licensed asset cannot be integrated before license is verified
 ok 4 - licensed asset cannot be integrated before license is verified
   ---
-  duration_ms: 0.259413
+  duration_ms: 0.172575
   type: 'test'
   ...
 # Subtest: verified license needs source, author, license and known commercial terms
 ok 5 - verified license needs source, author, license and known commercial terms
   ---
-  duration_ms: 0.331908
+  duration_ms: 0.210517
   type: 'test'
   ...
 # Subtest: commercial-use-forbidden assets are rejected
 ok 6 - commercial-use-forbidden assets are rejected
   ---
-  duration_ms: 0.259012
+  duration_ms: 1.561663
   type: 'test'
   ...
 # Subtest: duplicate ids and bad id format are caught
 ok 7 - duplicate ids and bad id format are caught
   ---
-  duration_ms: 0.272467
+  duration_ms: 0.364366
   type: 'test'
   ...
 # Subtest: ErrorMonitor records NaN and context loss
 ok 8 - ErrorMonitor records NaN and context loss
   ---
-  duration_ms: 0.417117
+  duration_ms: 1.777336
   type: 'test'
   ...
 # Subtest: steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
 ok 9 - steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
   ---
-  duration_ms: 2.535532
+  duration_ms: 6.63301
   type: 'test'
   ...
 # Subtest: 1% low reflects the slowest 1% of frames
 ok 10 - 1% low reflects the slowest 1% of frames
   ---
-  duration_ms: 0.364609
+  duration_ms: 1.213817
   type: 'test'
   ...
 # Subtest: NaN / Infinity / negative samples are rejected and counted
 ok 11 - NaN / Infinity / negative samples are rejected and counted
   ---
-  duration_ms: 0.33266
+  duration_ms: 0.451661
   type: 'test'
   ...
 # Subtest: empty window returns zeros, never NaN
 ok 12 - empty window returns zeros, never NaN
   ---
-  duration_ms: 0.149609
+  duration_ms: 0.267975
   type: 'test'
   ...
 # Subtest: ring buffer keeps only the latest N frames
 ok 13 - ring buffer keeps only the latest N frames
   ---
-  duration_ms: 0.775114
+  duration_ms: 2.668368
   type: 'test'
   ...
 # Subtest: PerfMonitor ticks produce frame times from timestamps
 ok 14 - PerfMonitor ticks produce frame times from timestamps
   ---
-  duration_ms: 1.46055
+  duration_ms: 1.75637
   type: 'test'
   ...
 # Subtest: currentFps uses recent frames; pause() drops the background gap
 ok 15 - currentFps uses recent frames; pause() drops the background gap
   ---
-  duration_ms: 0.459717
+  duration_ms: 0.436893
   type: 'test'
   ...
 # Subtest: null context (no WebGL2) fails with WebGL2 missing
 ok 16 - null context (no WebGL2) fails with WebGL2 missing
   ---
-  duration_ms: 1.500806
+  duration_ms: 2.155032
   type: 'test'
   ...
 # Subtest: iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
 ok 17 - iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
   ---
-  duration_ms: 0.447353
+  duration_ms: 0.464104
   type: 'test'
   ...
 # Subtest: limit below minimum is a required failure
 ok 18 - limit below minimum is a required failure
   ---
-  duration_ms: 0.518146
+  duration_ms: 0.374516
   type: 'test'
   ...
 # Subtest: non-numeric limit values are treated as 0, never NaN
 ok 19 - non-numeric limit values are treated as 0, never NaN
   ---
-  duration_ms: 0.320477
+  duration_ms: 0.301348
   type: 'test'
   ...
 # Subtest: missing optional extensions do not fail the check
 ok 20 - missing optional extensions do not fail the check
   ---
-  duration_ms: 0.277237
+  duration_ms: 0.184538
   type: 'test'
   ...
 1..20
@@ -131,4 +131,4 @@ ok 20 - missing optional extensions do not fail the check
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 313.881756
+# duration_ms 321.126921

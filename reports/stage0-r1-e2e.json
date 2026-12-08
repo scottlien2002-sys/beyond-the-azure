@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-07T19:47:25.957Z",
+  "generatedAt": "2026-12-08T00:13:33.828Z",
   "environment": "headless Chromium, SwiftShader software GPU — NOT iPhone",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "browserVersion": "153.0.8010.12",
   "snapshotInitial": {
     "perf": {
-      "frames": 82,
-      "avgFps": 20.458571392929326,
-      "onePercentLowFps": 0.47156465151372284,
-      "avgFrameMs": 48.87926829268291,
-      "maxFrameMs": 2120.5999999999985,
+      "frames": 71,
+      "avgFps": 17.974683544303797,
+      "onePercentLowFps": 0.3762085700312245,
+      "avgFrameMs": 55.63380281690141,
+      "maxFrameMs": 2658.100000000006,
       "invalidSamples": 0,
-      "currentFps": 32.37293622531574,
-      "lastFrameMs": 90.89999999999418,
-      "elapsedSec": 4.014000000000007,
+      "currentFps": 58.10575246949415,
+      "lastFrameMs": 4.100000000005821,
+      "elapsedSec": 4.023399999999994,
       "counters": {
         "drawCalls": 3,
         "activeMeshes": 2,
@@ -23,7 +23,7 @@
       },
       "memoryMB": 9.5367431640625
     },
-    "totalFrames": 83,
+    "totalFrames": 72,
     "status": {
       "caps": {
         "babylonVersion": "9.38.1",
@@ -56,18 +56,18 @@
     },
     "errors": []
   },
-  "hudExpandedText": "蒼穹之境 Beyond the Azure收合 ▲版本          Stage 0-R1 · 69c3b31\nBabylon     9.38.1\nWebGL2      正常\nFPS 目前      32.4 ⚠\nFPS 平均      20.5  1%L 0.5 ⚠\nFrame       90.90 ms (avg 48.88, max 2120.6)\nDraw Calls  3\n三角形         20,002\nContext Lost 0\nJS Error    0\n── 裝置\n渲染解析度       1688×780 (scale 0.500)\nCSS 視窗      844×390\nDPR         3\nGPU         ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\nGPU 廠商      Google Inc. (Google)\nGL          WebGL 2.0 (OpenGL ES 3.0 Chromium)\n── 貼圖 / 渲染目標\nASTC        支援\nETC2        支援\nS3TC/BPTC   支援 / 支援\nKTX2        WASM 支援 → ASTC\nFloat RT    支援\nHalfFloat RT 支援\nMaxTexture  8192\nMSAA max    4\n── 生命週期 / 錯誤\n背景暫停        0 / 恢復 0\nResize      0\nCtx 恢復      0 / 遺失 0\nNaN         0\n資產路徑        manifest OK (23)\n執行時間        4 s · 83 frames\nBuild       2026-12-07T19:46:52.513Z\n注意          測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能測試 Context Lost",
+  "hudExpandedText": "蒼穹之境 Beyond the Azure收合 ▲版本          Stage 0-R1 · 051e0e0\nBabylon     9.38.1\nWebGL2      正常\nFPS 目前      58.1\nFPS 平均      18.0  1%L 0.4 ⚠\nFrame       4.10 ms (avg 55.63, max 2658.1)\nDraw Calls  3\n三角形         20,002\nContext Lost 0\nJS Error    0\n── 裝置\n渲染解析度       1688×780 (scale 0.500)\nCSS 視窗      844×390\nDPR         3\nGPU         ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\nGPU 廠商      Google Inc. (Google)\nGL          WebGL 2.0 (OpenGL ES 3.0 Chromium)\n── 貼圖 / 渲染目標\nASTC        支援\nETC2        支援\nS3TC/BPTC   支援 / 支援\nKTX2        WASM 支援 → ASTC\nFloat RT    支援\nHalfFloat RT 支援\nMaxTexture  8192\nMSAA max    4\n── 生命週期 / 錯誤\n背景暫停        0 / 恢復 0\nResize      0\nCtx 恢復      0 / 遺失 0\nNaN         0\n資產路徑        manifest OK (23)\n執行時間        4 s · 72 frames\nBuild       2026-12-08T00:12:46.752Z\n注意          測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能測試 Context Lost",
   "snapshotAfterContextRestore": {
     "perf": {
-      "frames": 193,
-      "avgFps": 14.78417403960321,
-      "onePercentLowFps": 0.3287094865557823,
-      "avgFrameMs": 67.63989637305696,
-      "maxFrameMs": 3042.199999999997,
+      "frames": 165,
+      "avgFps": 10.908658168932147,
+      "onePercentLowFps": 0.19022617892674412,
+      "avgFrameMs": 91.67030303030297,
+      "maxFrameMs": 5256.899999999994,
       "invalidSamples": 0,
-      "currentFps": 12.609810432516467,
-      "lastFrameMs": 73.19999999999709,
-      "elapsedSec": 15.663099999999998,
+      "currentFps": 10.631888577807716,
+      "lastFrameMs": 101.80000000000291,
+      "elapsedSec": 17.8475,
       "counters": {
         "drawCalls": 3,
         "activeMeshes": 2,
@@ -77,7 +77,7 @@
       },
       "memoryMB": 9.5367431640625
     },
-    "totalFrames": 196,
+    "totalFrames": 168,
     "status": {
       "caps": {
         "babylonVersion": "9.38.1",
@@ -112,22 +112,22 @@
       {
         "kind": "contextlost",
         "message": "WebGL context lost",
-        "timeMs": 1796672857564
+        "timeMs": 1796688827759
       },
       {
         "kind": "contextlost",
         "message": "Babylon onContextLost",
-        "timeMs": 1796672857564
+        "timeMs": 1796688827759
       },
       {
         "kind": "contextrestored",
         "message": "WebGL context restored",
-        "timeMs": 1796672859070
+        "timeMs": 1796688829264
       },
       {
         "kind": "contextrestored",
         "message": "Babylon onContextRestored",
-        "timeMs": 1796672859085
+        "timeMs": 1796688829285
       }
     ]
   },
@@ -136,26 +136,26 @@
   "badResponses": [],
   "requests": [
     "200 http://127.0.0.1:4173/beyond-the-azure/",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/index-D3eCkJb4.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/index-BErwyMGf.js",
     "200 http://127.0.0.1:4173/beyond-the-azure/assets/manifest.json",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/engineBoot-DKye6kPQ.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/packingFunctions-6O7hW5e4.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMap.fragment-CRhUbfsA.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/clipPlaneFragment-bK_xi_hG.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMap.vertex-Du9dpj8z.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/clipPlaneVertex-CcqRU4cq.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/morphTargetsVertex-Z4znn4xm.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/depthBoxBlur.fragment-CY8m6fsr.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/meshUboDeclaration-BUEZcFHU.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/helperFunctions-B4Q5MMrV.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/rgbdDecode.fragment-BwE9cpdh.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMapFragmentSoftTransparentShadow-CVR7AbAI.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/postprocess.vertex-CoKHPGIJ.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/pbr.vertex-Dsy-TK0S.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/logDepthDeclaration-I_NcQ4sd.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/vertexColorMixing-C4Cqac4e.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/fogFragment-MZdUQTxo.js",
-    "200 http://127.0.0.1:4173/beyond-the-azure/assets/pbr.fragment-DfXsUWFp.js"
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/engineBoot-C5csaDZo.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMap.fragment-Ib9-e7pY.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/packingFunctions-BPJAQBuM.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/clipPlaneFragment-BF-OuBJ5.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMap.vertex-DbmbS216.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/clipPlaneVertex-Bg7_D1lz.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/morphTargetsVertex-BNgSEVmT.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/meshUboDeclaration-zjgAOwF6.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/helperFunctions-D0Dv_muU.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/depthBoxBlur.fragment-Z7UCwcSz.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/shadowMapFragmentSoftTransparentShadow-DZ82vaFE.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/rgbdDecode.fragment-D--2wjXj.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/postprocess.vertex-CXF339Ef.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/pbr.vertex-C3f2MDeF.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/vertexColorMixing-NzMKb5Q9.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/fogFragment-Bq7Ftaej.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/logDepthDeclaration-BGMe4jda.js",
+    "200 http://127.0.0.1:4173/beyond-the-azure/assets/pbr.fragment-asUq4sV1.js"
   ],
   "checks": [
     {
@@ -171,7 +171,7 @@
     {
       "name": "frames rendering",
       "pass": true,
-      "detail": "83 frames"
+      "detail": "72 frames"
     },
     {
       "name": "draw calls counted",
@@ -206,7 +206,7 @@
     {
       "name": "resume restarts rendering",
       "pass": true,
-      "detail": "+20 frames after resume"
+      "detail": "+19 frames after resume"
     },
     {
       "name": "rotation handled (resize events)",
@@ -226,7 +226,7 @@
     {
       "name": "rendering continues after restore",
       "pass": true,
-      "detail": "+19 frames"
+      "detail": "+13 frames"
     },
     {
       "name": "no recorded errors / NaN / rejections",
