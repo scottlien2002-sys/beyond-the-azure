@@ -104,7 +104,21 @@
           "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_albedo_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2",
+            "bytes": 1236259,
+            "sha256": "0e617cf8bbbe66b04b7639422c37ce2a6f67146956c598cea2d0e282670b6e8a",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         },
         {
           "role": "normal",
@@ -118,7 +132,21 @@
           "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_normal_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2",
+            "bytes": 1326496,
+            "sha256": "5ceefd352d29e17b9ded22e49b1223bb0ad086c6b18dfb72b81ab33704de9680",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         },
         {
           "role": "orm",
@@ -132,7 +160,21 @@
           "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_orm_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2",
+            "bytes": 1152766,
+            "sha256": "2e438f87b519f786ea3db0457d8eb9a47fb6edc625a5afd7e2fdc7b0a25859ea",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         }
       ],
       "derived": []
@@ -174,7 +216,21 @@
           "committedPath": "assets/textures/lab/wood_planks/wood_planks_albedo_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2",
+            "bytes": 1053802,
+            "sha256": "95b014cd0639813644702537dab0aa6e8a8aed344ae211ad48b3570bef2485c0",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         },
         {
           "role": "normal",
@@ -188,7 +244,21 @@
           "committedPath": "assets/textures/lab/wood_planks/wood_planks_normal_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2",
+            "bytes": 1057287,
+            "sha256": "feaeb5dfc6749db966fca1f2b88f82d86bcfc4ba1c2ef9f6176ab7225109873c",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         },
         {
           "role": "orm",
@@ -202,7 +272,21 @@
           "committedPath": "assets/textures/lab/wood_planks/wood_planks_orm_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2",
+            "bytes": 488915,
+            "sha256": "867031f2fe81e0ba0b22dd67f8da93d2617fb831eb0c11d96d6984bc6d36429f",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         }
       ],
       "derived": []
@@ -248,7 +332,21 @@
           "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_albedo_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2",
+            "bytes": 1218870,
+            "sha256": "f6c29d2f093e101eae45afcf95f0b39d767df1b3901a1d18c825c2b8fafb4665",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         },
         {
           "role": "normal",
@@ -262,7 +360,21 @@
           "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_normal_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2",
+            "bytes": 1340241,
+            "sha256": "92439f441f6069d4dd0cb0fa0cf4c9a7ca8602de36ad8e12e2b39361402e6db7",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         },
         {
           "role": "orm",
@@ -276,7 +388,21 @@
           "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_orm_1k.jpg",
           "width": 1024,
           "height": 1024,
-          "gpuBytesEstimate": 5592405
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2",
+            "bytes": 1112037,
+            "sha256": "10fef9ebd7988837db4974a6ffbab079e99c4016fa0726d0e564cad89401f300",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
         }
       ],
       "derived": []
@@ -372,5 +498,12 @@
       }
     ],
     "vendoredAt": "2026-12-08T06:53:54.882Z"
+  },
+  "ktx2Encoder": {
+    "tool": "toktx (Khronos KTX-Software)",
+    "version": "toktx v4.3.0~28",
+    "releaseAsset": "KTX-Software-4.3.2-Linux-x86_64.deb",
+    "sha256": "fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07",
+    "encodedAt": "2026-12-08T07:56:28.579Z"
   }
 }
