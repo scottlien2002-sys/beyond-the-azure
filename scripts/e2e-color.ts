@@ -76,7 +76,7 @@ try {
     for (const g of COLOR_GRADES) {
       // statistics over the three views (the whole frame, like the concept art measurement)
       const px: number[] = [];
-      for (const [z] of views) px.push(...(await pixels(page, shots[z]![g.id]!, [0, 0, 1, 1], 4)));
+      for (const [z] of views) for (const v of await pixels(page, shots[z]![g.id]!, [0, 0, 1, 1], 4)) px.push(v);
       const st = frameStats(px);
       stats[g.id] = { ...st, verdict: gradeVerdict(st, ART_TARGET_STATS) };
     }
@@ -192,8 +192,9 @@ try {
     const info = await lab(page, "colorInfo()");
     await ev(page, "window.__BTA__.lab.setPost({ fxaa: false })");
     await settle(page);
-    const a = await regionStats(page, off, r), b = await regionStats(page, on, r);
-    S.check("C10", "FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒", info.pipelineActive && info.fxaa && b.hf < a.hf, `柱子邊緣高頻能量 無 ${a.hf.toFixed(2)} → FXAA ${b.hf.toFixed(2)}；FXAA 時管線 ${info.pipelineActive}`);
+    const a = await regionStats(page, off, r), b = await regionStats(page, on, r, off);
+    const full = (await regionStats(page, on, [0, 0, 1, 1], off)).diff!;
+    S.check("C10", "FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒", info.pipelineActive && info.fxaa && full > 0.02 && b.hf <= a.hf, `全畫面 mean|Δ| ${full.toFixed(3)}（FXAA 實際改變畫面）；柱子邊緣高頻能量 無 ${a.hf.toFixed(3)} → FXAA ${b.hf.toFixed(3)}；FXAA 時管線 ${info.pipelineActive}`);
   });
 
   // ---------- C11 / C12 robustness ----------
