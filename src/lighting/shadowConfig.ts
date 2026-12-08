@@ -40,8 +40,12 @@ export const DIAGNOSTIC_CASCADE_COUNTS = [4] as const;
 export const DISTANCES = [20, 40, 60, 100, 150] as const;
 
 /**
- * Stage 1.1 baseline (accepted on iPhone): single 1024 map, PCF medium, Babylon default biases.
- * Kept as the lab default so the accepted look does not change until Stage 1.2 is accepted.
+ * Lab default: same technique / resolution as the accepted Stage 1.1 (single 1024 map, PCF medium).
+ * Biases come from the Stage 1.2 CI bias study (reports/stage1-2-shadow-e2e.json → biasStudy):
+ * Stage 1.2 fits the light depth range tightly around the casters (~21 m in the Shadow Lab instead
+ * of the camera's 0.1–2000 m), so Babylon's default bias 0.00005 now shows acne. bias 0.002 +
+ * normalBias 0.03 is the smallest pair in the study that is acne-free for Hard, PCF, PCSS and CSM
+ * while the cube contact shadow stays attached (no Peter Panning at the 6 cm contact probe).
  */
 export const DEFAULT_SHADOW: ShadowConfig = {
   technique: "pcf",
@@ -49,8 +53,8 @@ export const DEFAULT_SHADOW: ShadowConfig = {
   mapSize: 1024,
   cascades: 3,
   distance: 60,
-  bias: 0.00005,
-  normalBias: 0,
+  bias: 0.002,
+  normalBias: 0.03,
   quality: "medium",
   lightSizeUV: 0.1,
   lambda: 0.7,
@@ -58,8 +62,8 @@ export const DEFAULT_SHADOW: ShadowConfig = {
   blend: 0.1,
 };
 
-export const BIAS_STEPS = [0, 0.00002, 0.00005, 0.0002, 0.001, 0.005, 0.02] as const;
-export const NORMAL_BIAS_STEPS = [0, 0.005, 0.01, 0.02, 0.05, 0.1] as const;
+export const BIAS_STEPS = [0, 0.00005, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.02] as const;
+export const NORMAL_BIAS_STEPS = [0, 0.01, 0.02, 0.03, 0.05, 0.1] as const;
 export const LIGHT_SIZE_STEPS = [0.02, 0.05, 0.1, 0.2, 0.4] as const;
 
 export function clampShadow(c: ShadowConfig): ShadowConfig {

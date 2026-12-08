@@ -99,7 +99,7 @@ export function buildShadowLab(
     const g = leafTex.getContext() as unknown as CanvasRenderingContext2D;
     g.clearRect(0, 0, 512, 512);
     const r = rng(7);
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 95; i++) {
       const x = 30 + r() * 452, y = 30 + r() * 452, a = r() * Math.PI, l = 22 + r() * 30;
       g.save();
       g.translate(x, y);
@@ -128,7 +128,7 @@ export function buildShadowLab(
   put(MeshBuilder.CreateCylinder("shadow:foliage:trunk", { height: 4.2, diameterTop: 0.25, diameterBottom: 0.4, tessellation: 24 }, scene), mats.wood).position.set(fx, 2.1, 2);
   const r = rng(42);
   const cards: Mesh[] = [];
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 40; i++) {
     const c = MeshBuilder.CreatePlane(`shadow:foliage:card${i}`, { size: 1.3 }, scene);
     const th = r() * Math.PI * 2, rad = 0.4 + r() * 1.9, hgt = 3.1 + r() * 1.6;
     c.position.set(fx + Math.cos(th) * rad, hgt, 2 + Math.sin(th) * rad);

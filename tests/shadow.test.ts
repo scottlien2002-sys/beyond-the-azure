@@ -93,8 +93,9 @@ test("SH-L08 support matrix: PCF/PCSS/CSM need WebGL2 depth comparison; oversize
   assert.equal(small.ok, false); assert.match(small.reason, /4096/);
 });
 
-test("SH-L09 shadow defaults keep the accepted Stage 1.1 look; clamp keeps values in range", () => {
-  assert.equal(DEFAULT_SHADOW.technique, "pcf"); assert.equal(DEFAULT_SHADOW.mapSize, 1024); assert.equal(DEFAULT_SHADOW.quality, "medium"); assert.equal(DEFAULT_SHADOW.bias, 0.00005);
+test("SH-L09 shadow defaults: Stage 1.1 technique/resolution, study-derived biases; clamp keeps values in range", () => {
+  assert.equal(DEFAULT_SHADOW.technique, "pcf"); assert.equal(DEFAULT_SHADOW.mapSize, 1024); assert.equal(DEFAULT_SHADOW.quality, "medium");
+  assert.equal(DEFAULT_SHADOW.bias, 0.002); assert.equal(DEFAULT_SHADOW.normalBias, 0.03);
   const c = clampShadow({ ...DEFAULT_SHADOW, mapSize: 3000, cascades: 9, bias: -1, distance: 1 });
   assert.equal(c.mapSize, 1024); assert.equal(c.cascades, 4); assert.equal(c.bias, 0); assert.equal(c.distance, 5);
 });

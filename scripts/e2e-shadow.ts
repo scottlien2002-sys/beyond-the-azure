@@ -582,7 +582,7 @@ try {
       if (Math.abs(i.config.bias - b) > 1e-12) throw new Error(`bias not applied ${i.config.bias}`);
       vals.push(await contactLum());
     }
-    await setShadow({ bias: 0.00005 });
+    await setShadow({ bias: DEFAULT_SHADOW.bias, normalBias: DEFAULT_SHADOW.normalBias });
     const ok = vals[0]! < 0.75 && vals[2]! > vals[0]! + 0.05 && vals[1]! >= vals[0]! - 0.03;
     check("S12", "Bias 調整正常（值套用；Bias 越大接觸處越亮＝Peter Panning 方向正確）", ok, `立方體背光側接觸點亮度／受光地面：bias ${steps.map((b, k) => `${b} → ${vals[k]!.toFixed(3)}`).join("；")}`);
     result.biasContact = steps.map((b, k) => ({ bias: b, ratio: vals[k] }));
@@ -596,7 +596,7 @@ try {
       if (Math.abs(i.config.normalBias - nb) > 1e-12) throw new Error(`normalBias not applied ${i.config.normalBias}`);
       vals.push(await contactLum());
     }
-    await setShadow({ normalBias: 0 });
+    await setShadow({ bias: DEFAULT_SHADOW.bias, normalBias: DEFAULT_SHADOW.normalBias });
     const ok = vals[2]! > vals[0]! + 0.03;
     check("S13", "Normal Bias 調整正常（值套用；渲染隨之改變）", ok, `接觸點亮度比：normalBias ${steps.map((b, k) => `${b} → ${vals[k]!.toFixed(3)}`).join("；")}`);
     result.normalBiasContact = steps.map((b, k) => ({ normalBias: b, ratio: vals[k] }));
@@ -616,10 +616,10 @@ try {
     const si = await lab(page, "sunInfo()");
     const d = si.direction as number[];
     const cc = [62 + (d[0]! / -d[1]!) * 3.9, 2 + (d[2]! / -d[1]!) * 3.9];
-    const ca = await proj(cc[0]! - 1.2, 0, cc[1]! - 1.2), cb = await proj(cc[0]! + 1.2, 0, cc[1]! + 1.2);
+    const ca = await proj(cc[0]! - 2, 0, cc[1]! - 2), cb = await proj(cc[0]! + 2, 0, cc[1]! + 2);
     const crect: Rect = [Math.min(ca.x, cb.x), Math.min(ca.y, cb.y), Math.max(ca.x, cb.x), Math.max(ca.y, cb.y)];
     const [holes, canopy, canopyHf] = await analyze(page, png, [{ t: "dark", rect, thr: lit * 0.85 }, { t: "dark", rect: crect, thr: lit * 0.85 }, { t: "hf", rect: crect }]);
-    const ok = a.visible && b.visible && holes > 0.3 && holes < 0.72 && canopy > 0.3 && canopy < 0.985 && canopyHf > 1;
+    const ok = a.visible && b.visible && holes > 0.3 && holes < 0.72 && canopy > 0.2 && canopy < 0.95 && canopyHf > 1;
     check("S14", "Alpha Cutout 陰影正常（50% 鏤空板投影約 50%，不是整片黑色矩形；葉片斑駁）", ok, `鏤空板投影暗像素 ${(holes * 100).toFixed(1)}%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 ${(canopy * 100).toFixed(1)}%、細節能量 ${canopyHf.toFixed(2)}`);
   });
 
@@ -729,7 +729,7 @@ try {
   // ======================= K-S18/19/20 switching & release =======================
   await zone("sEdge");
   const take = async () => ({ counts: await lab(page, "sceneCounts()"), rt: (await lab(page, "memory()")).renderTargetBytes, rts: (await lab(page, "memory()")).breakdown.filter((x: any) => x.category === "renderTarget").length });
-  await setShadow({ technique: "pcf", mapSize: 1024, cascades: 3, csmFilter: "pcf", bias: 0.00005, normalBias: 0, distance: 60 });
+  await setShadow({ ...DEFAULT_SHADOW });
   const before = await take();
   const info0 = await lab(page, "shadowInfo()");
   const order = ["hard", "pcf", "pcss", "csm", "off"];
