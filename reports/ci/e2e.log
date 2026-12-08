@@ -1,19 +1,23 @@
-PASS  engine boot
-PASS  WebGL2 engine (webGLVersion === 2)  — Babylon 9.38.1, ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
-PASS  frames rendering  — 50 frames
-PASS  draw calls counted  — drawCalls=3
-PASS  perf values finite
-PASS  static asset via BASE_URL (assets/manifest.json)  — assets=31
-PASS  JS served under /beyond-the-azure/  — 19 JS files
-PASS  HUD expanded shows all required fields
-PASS  background pauses rendering  — 0 frames while hidden
-PASS  resume restarts rendering  — +32 frames after resume
-PASS  rotation handled (resize events)  — resizes=5, render 1688x780
-PASS  WEBGL_lose_context available
-PASS  context restored  — lost=1 restored=1
-PASS  rendering continues after restore  — +13 frames
-PASS  no recorded errors / NaN / rejections
-PASS  no console errors
-PASS  no page errors
-PASS  no HTTP errors / 404
-18/18 PASS
+PASS  E00 engine boot
+PASS  T20 正式部署子路徑：JS 與資產皆由 /beyond-the-azure/ 載入且無 404  — assets=31, js=19, bad=0
+PASS  T13 [模擬] 引擎不重複初始化（第二次 boot 回傳同一實例）  — engineInits=1, dupAttempts=1
+PASS  T14 [模擬] Scene 不重複初始化  — sceneInits=1
+PASS  T15 [模擬] Render Loop 不重複啟動  — active=1, starts=1
+PASS  E01 DOM 事件監聽無重複註冊  — {"window:error":1,"window:unhandledrejection":1,"canvas:webglcontextlost":1,"canvas:webglcontextrestored":1,"document:visibilitychange":1,"window:pagehide":1,"window:pageshow":1,"window:resize":1,"screen.orientation:change":1}
+PASS  T17 [模擬] 效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大  — stable frames=27 avg=13.3 1%L=12.5 p95=78.9 p99=80.30000000000291 max=80.30000000000291
+PASS  T01 [模擬] 單次 Context Lost 只計數一次（HUD 按鈕）  — testLost=1, naturalLost=0
+PASS  T02 [模擬] DOM 與 Babylon 事件不重複計數  — babylonLostSeen=true, restored=1, rebuildMs=16.29999999998836
+PASS  T16 [模擬] 恢復後材質、陰影、畫面與鏡頭操作正常  — ready=true/true/true casters=1 lum 155.5→155.5 diff=0.00 cameraΔ=-0.876 (before: {"sceneReady":true,"materialsReady":true,"shadowMapReady":true,"shadowCasters":1,"cameraAlpha":-1.0471975511965976,"cameraRadius":6,"contextLost":false})
+PASS  T10 [模擬] 連續 10 次手動 Context Lost 及恢復  — test lost/restored/recovered=11/11/11, unrecovered=0, maxRecovery=1516ms
+PASS  T04 [模擬] Context Restored 與遺失事件正確配對  — 11 events
+FAIL  T11 [模擬] 連續 20 次背景/前景切換（另含 3 次 pagehide/pageshow）  — pauses=23, resumes=23, loops start/stop=24/23, active=1, session max=2312.5999999999913ms
+PASS  T12 [模擬] 連續 20 次畫面方向及尺寸切換  — rotations +20, resizes +40, render 1688x780 (expect width 1688)
+PASS  T03 [模擬] 手動與自然事件正確分類（未經測試觸發的遺失 → 自然，原因 Unknown）  — kind=natural, cause=Unknown, natural=1, test=11, diag={"visibilityState":"visible","hidden":false,"orientation":"landscape","lastRotationAgoMs":3177.600000000006,"lastResizeAgoMs":2829.199999999997,"lastVisibilityChangeAgoMs":7344.300000000003,"renderWidth":0,"renderHeight":0,"dpr":3,"engineInits":1,"sceneInits":1,"activeRenderLoops":1}
+PASS  T18 [模擬] 重新開始效能取樣不影響錯誤及 Context Lost 累計  — session frames 468→0
+PASS  T09 [模擬] HUD 實際顯示數字與監測資料一致（含所有必要欄位）  — 18 values match
+PASS  T19 [模擬] 複製完整診斷報告可正確輸出  — clipboard, 18436 chars, events=12
+PASS  E02 工作階段內 JS Error / Rejection / NaN 皆為 0  — 0/0/0
+PASS  E03 無 Console Error（排除模擬遺失期間的 GL 訊息）
+PASS  E04 無 Page Error / 未處理例外
+PASS  E05 無 HTTP 錯誤 / 404
+21/22 PASS
