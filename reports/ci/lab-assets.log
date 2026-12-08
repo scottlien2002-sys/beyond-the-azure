@@ -1,0 +1,62 @@
+OK LAB-HDR-001 <- kloofendal_48d_partly_cloudy: hdr-source 6480797B
+OK LAB-TEX-ROCK <- rock_face_03: albedo 927082B, normal 5841646B, orm 793241B
+OK LAB-TEX-WOOD <- wood_planks: albedo 609525B, normal 5880709B, orm 383696B
+OK LAB-TEX-MOSS <- rock_wall_05: albedo 860317B, normal 5866194B, orm 779153B
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 304 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m../../dist-tools/[22m[32mindex.html                                          [39m[1m[2m  0.26 kB[22m[1m[22m[2m │ gzip:   0.21 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mpass.fragment-D4yn2YnW.js                    [39m[1m[2m  0.32 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mpostprocess.vertex-H79oyiNn.js               [39m[1m[2m  0.46 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mprocedural.vertex-8yG3IeZy.js                [39m[1m[2m  0.47 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblCdfx.fragment-DSdYuEa8.js                 [39m[1m[2m  0.50 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrFiltering.vertex-hdqzltB8.js              [39m[1m[2m  0.51 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mrgbdEncode.fragment-DYKzR0xl.js              [39m[1m[2m  0.52 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrIrradianceFiltering.vertex-BtAMaQIX.js    [39m[1m[2m  0.53 kB[22m[1m[22m[2m │ gzip:   0.33 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mrgbdDecode.fragment-_jxppDuh.js              [39m[1m[2m  0.53 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrTextureLoader-DdyJ0O_H.js                 [39m[1m[2m  0.53 kB[22m[1m[22m[2m │ gzip:   0.39 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36menvTextureLoader-HRY7jntW.js                 [39m[1m[2m  0.56 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblCdfx.fragment-DDizxbgN.js                 [39m[1m[2m  0.56 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mpostprocess.vertex-CcF2JIsf.js               [39m[1m[2m  0.58 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mprocedural.vertex-2sHaxDGT.js                [39m[1m[2m  0.61 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrFiltering.vertex-BxLHiPqn.js              [39m[1m[2m  0.66 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mrgbdEncode.fragment-DwS2glqO.js              [39m[1m[2m  0.66 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mrgbdDecode.fragment-C_sssG_d.js              [39m[1m[2m  0.67 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrIrradianceFiltering.vertex-CbwuZMJ5.js    [39m[1m[2m  0.68 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrFiltering.fragment-BJHro5Yy.js            [39m[1m[2m  0.77 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrIrradianceFiltering.fragment-CRjPOTK9.js  [39m[1m[2m  0.90 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrFiltering.fragment-C4f8FhWc.js            [39m[1m[2m  0.95 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblDominantDirection.fragment-k-q3mtia.js    [39m[1m[2m  0.99 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblScaledLuminance.fragment-Cm1_wCfB.js      [39m[1m[2m  1.00 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblDominantDirection.fragment-PGi3TC_D.js    [39m[1m[2m  1.12 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrIrradianceFiltering.fragment-BmJypvCz.js  [39m[1m[2m  1.13 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblScaledLuminance.fragment--ipkzDEn.js      [39m[1m[2m  1.15 kB[22m[1m[22m[2m │ gzip:   0.56 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblCdfy.fragment-DhR6R-z5.js                 [39m[1m[2m  1.26 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mddsTextureLoader-BJNoP2iB.js                 [39m[1m[2m  1.27 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblCdfy.fragment-DrtSjDfq.js                 [39m[1m[2m  1.28 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miesTextureLoader-CdP9n1er.js                 [39m[1m[2m  2.49 kB[22m[1m[22m[2m │ gzip:   1.10 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblIcdf.fragment-BDZZiRA_.js                 [39m[1m[2m  2.57 kB[22m[1m[22m[2m │ gzip:   0.99 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblCdfDebug.fragment-CzfymFEL.js             [39m[1m[2m  2.68 kB[22m[1m[22m[2m │ gzip:   0.96 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblIcdf.fragment-CefOVVBn.js                 [39m[1m[2m  2.96 kB[22m[1m[22m[2m │ gzip:   1.05 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36miblCdfDebug.fragment-CCpPCa2w.js             [39m[1m[2m  3.05 kB[22m[1m[22m[2m │ gzip:   1.00 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mtgaTextureLoader-bbG6E0Xx.js                 [39m[1m[2m  3.53 kB[22m[1m[22m[2m │ gzip:   1.38 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhelperFunctions-DSGH_XPe.js                  [39m[1m[2m  6.58 kB[22m[1m[22m[2m │ gzip:   2.19 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhelperFunctions-Bdd2Kjig.js                  [39m[1m[2m  6.93 kB[22m[1m[22m[2m │ gzip:   2.31 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mdds.pure-Blrc1RnN.js                         [39m[1m[2m  7.00 kB[22m[1m[22m[2m │ gzip:   2.46 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mbasisTextureLoader-Bf2HIFB0.js               [39m[1m[2m  7.96 kB[22m[1m[22m[2m │ gzip:   3.17 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mexrTextureLoader-DGEHfXIo.js                 [39m[1m[2m 14.19 kB[22m[1m[22m[2m │ gzip:   5.21 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mktxTextureLoader-B0eYi5Dl.js                 [39m[1m[2m 16.79 kB[22m[1m[22m[2m │ gzip:   4.88 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrFilteringFunctions-d4EMhW0V.js            [39m[1m[2m 20.68 kB[22m[1m[22m[2m │ gzip:   6.42 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mhdrFilteringFunctions-BsDhjrTK.js            [39m[1m[2m 21.52 kB[22m[1m[22m[2m │ gzip:   6.54 kB[22m
+[2m../../dist-tools/[22m[2massets/[22m[36mindex-C7QGq8yO.js                            [39m[1m[33m786.07 kB[39m[22m[2m │ gzip: 193.01 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.68s[39m
+OK public/assets/hdri/kloofendal_48d_partly_cloudy_ibl_256.env 1156777 bytes in 11666 ms
+OK public/assets/hdri/kloofendal_48d_partly_cloudy_bg_512.env 4315577 bytes in 2480 ms
+lab assets: 4, problems: 0

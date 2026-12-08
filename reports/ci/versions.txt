@@ -1,6 +1,6 @@
 node v22.23.5
 npm 10.9.9
-beyond-the-azure@0.0.0-stage0-r2 /home/runner/work/beyond-the-azure/beyond-the-azure
+beyond-the-azure@0.1.1-stage1-1 /home/runner/work/beyond-the-azure/beyond-the-azure
 ├── @babylonjs/core@9.38.1
 ├── @babylonjs/loaders@9.38.1
 ├── playwright@1.63.0

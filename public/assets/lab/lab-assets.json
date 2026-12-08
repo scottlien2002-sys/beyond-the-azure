@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T05:09:52.977Z",
+  "apiCredit": "Asset data via the Poly Haven public API (api.polyhaven.com) — Powered by Poly Haven. Assets are CC0.",
+  "assets": [
+    {
+      "labId": "LAB-HDR-001",
+      "kind": "hdri",
+      "name": "Kloofendal 48d Partly Cloudy",
+      "polyhavenId": "kloofendal_48d_partly_cloudy",
+      "sourceUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+      "apiInfoUrl": "https://api.polyhaven.com/info/kloofendal_48d_partly_cloudy",
+      "authors": [
+        {
+          "name": "Greg Zaal",
+          "role": "All"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "IBL + background sky",
+      "candidateFor": "HDR-SKY-001",
+      "fetchedAt": "2026-12-08T05:09:23.994Z",
+      "originalResolution": "最高 16384×8192（Poly Haven 原始）；下載 2k .hdr（2048×1024 equirect，Radiance RGBE）",
+      "gameResolution": "IBL：cube 256/面（預過濾 mip 鏈 + 球諧）；背景：cube 512/面",
+      "conversion": "Babylon.js 9.38.1 HDRCubeTexture → EnvironmentTextureTools.CreateEnvTextureAsync (PNG RGBD)；Chromium 153.0.8010.12 (SwiftShader)",
+      "files": [
+        {
+          "role": "hdr-source",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_2k.hdr",
+          "md5": "72b472b131798b3eb5fc67fce3ab672e",
+          "bytes": 6480797,
+          "resolution": "2k",
+          "format": "hdr",
+          "colorSpace": "linear (Radiance RGBE)",
+          "committedPath": null,
+          "cachePath": ".lab-cache/kloofendal_48d_partly_cloudy_2k.hdr"
+        }
+      ],
+      "derived": [
+        {
+          "role": "ibl",
+          "path": "assets/hdri/kloofendal_48d_partly_cloudy_ibl_256.env",
+          "bytes": 1156777,
+          "size": 256,
+          "prefiltered": true,
+          "conversion": "HDRCubeTexture prefilterOnLoad → .env PNG RGBD, 11666 ms",
+          "gpuBytesEstimateRgba8": 2097152,
+          "gpuBytesEstimateRgba16f": 4194304
+        },
+        {
+          "role": "bg",
+          "path": "assets/hdri/kloofendal_48d_partly_cloudy_bg_512.env",
+          "bytes": 4315577,
+          "size": 512,
+          "prefiltered": false,
+          "conversion": "HDRCubeTexture (no prefilter, box mips) → .env PNG RGBD, 2480 ms",
+          "gpuBytesEstimateRgba8": 8388608,
+          "gpuBytesEstimateRgba16f": 16777216
+        }
+      ]
+    },
+    {
+      "labId": "LAB-TEX-ROCK",
+      "kind": "texture",
+      "name": "Rock Face 03",
+      "polyhavenId": "rock_face_03",
+      "sourceUrl": "https://polyhaven.com/a/rock_face_03",
+      "apiInfoUrl": "https://api.polyhaven.com/info/rock_face_03",
+      "authors": [
+        {
+          "name": "Dario Barresi",
+          "role": "Photography"
+        },
+        {
+          "name": "Rico Cilliers",
+          "role": "Processing"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "natural rock",
+      "candidateFor": "TEX-TER-003",
+      "fetchedAt": "2026-12-08T05:09:23.994Z",
+      "originalResolution": "最高 16384×16384（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "未轉檔（直接使用 Poly Haven 1k JPG/PNG；KTX2/ASTC 留待後續階段）",
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+          "md5": "e4c34abb1aad5befe12754fad507147a",
+          "bytes": 927082,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_nor_gl_1k.png",
+          "md5": "17a4feb957478ce571e1146c1e278e31",
+          "bytes": 5841646,
+          "resolution": "1k",
+          "format": "png",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_normal_1k.png",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+          "md5": "351c58daba868568fb5a191194aa5302",
+          "bytes": 793241,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        }
+      ],
+      "derived": []
+    },
+    {
+      "labId": "LAB-TEX-WOOD",
+      "kind": "texture",
+      "name": "Wood Planks",
+      "polyhavenId": "wood_planks",
+      "sourceUrl": "https://polyhaven.com/a/wood_planks",
+      "apiInfoUrl": "https://api.polyhaven.com/info/wood_planks",
+      "authors": [
+        {
+          "name": "Amal Kumar",
+          "role": "All"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "weathered wood",
+      "candidateFor": "BLD-BRG-001 / ENV-FNC-001 wood (reference)",
+      "fetchedAt": "2026-12-08T05:09:23.994Z",
+      "originalResolution": "最高 8192×8192（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "未轉檔（直接使用 Poly Haven 1k JPG/PNG；KTX2/ASTC 留待後續階段）",
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+          "md5": "922505c35c2d0dc6a44da7ac77757134",
+          "bytes": 609525,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/lab/wood_planks/wood_planks_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_planks/wood_planks_nor_gl_1k.png",
+          "md5": "5e1006892b116203e732984d0c0a09a4",
+          "bytes": 5880709,
+          "resolution": "1k",
+          "format": "png",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/wood_planks/wood_planks_normal_1k.png",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_arm_1k.jpg",
+          "md5": "7188148704e0784171fa57332514ce25",
+          "bytes": 383696,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/wood_planks/wood_planks_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        }
+      ],
+      "derived": []
+    },
+    {
+      "labId": "LAB-TEX-MOSS",
+      "kind": "texture",
+      "name": "Rock Wall 05",
+      "polyhavenId": "rock_wall_05",
+      "sourceUrl": "https://polyhaven.com/a/rock_wall_05",
+      "apiInfoUrl": "https://api.polyhaven.com/info/rock_wall_05",
+      "authors": [
+        {
+          "name": "Dario Barresi",
+          "role": "Processing "
+        },
+        {
+          "name": "Charlotte Baglioni",
+          "role": "Photography"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "mossy stone",
+      "candidateFor": "TEX-MOS-001 / BLD-BRG-001 (reference)",
+      "fetchedAt": "2026-12-08T05:09:23.994Z",
+      "originalResolution": "最高 8192×8192（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "未轉檔（直接使用 Poly Haven 1k JPG/PNG；KTX2/ASTC 留待後續階段）",
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_05/rock_wall_05_diff_1k.jpg",
+          "md5": "0688cec9aaba029d6d30048894c94972",
+          "bytes": 860317,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_wall_05/rock_wall_05_nor_gl_1k.png",
+          "md5": "4b4c3a64ec8ac86ee0de2c48d02cdc48",
+          "bytes": 5866194,
+          "resolution": "1k",
+          "format": "png",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_normal_1k.png",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_05/rock_wall_05_arm_1k.jpg",
+          "md5": "cc64fc880a8e4cd85258d03e0bc24551",
+          "bytes": 779153,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405
+        }
+      ],
+      "derived": []
+    }
+  ]
+}

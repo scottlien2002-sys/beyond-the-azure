@@ -1,0 +1,219 @@
+{
+  "fetchedAt": "2026-12-08T05:09:23.994Z",
+  "userAgent": "beyond-the-azure-asset-fetch/1.0 (+https://github.com/scottlien2002-sys/beyond-the-azure)",
+  "assets": [
+    {
+      "labId": "LAB-HDR-001",
+      "kind": "hdri",
+      "polyhavenId": "kloofendal_48d_partly_cloudy",
+      "use": "IBL + background sky",
+      "candidateFor": "HDR-SKY-001",
+      "name": "Kloofendal 48d Partly Cloudy",
+      "authors": {
+        "Greg Zaal": "All"
+      },
+      "datePublished": 1553814000,
+      "sourceUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+      "apiInfoUrl": "https://api.polyhaven.com/info/kloofendal_48d_partly_cloudy",
+      "maxResolution": [
+        16384,
+        8192
+      ],
+      "dimensionsMm": null,
+      "whitebalance": 5400,
+      "evs": 21,
+      "files": [
+        {
+          "role": "hdr-source",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_2k.hdr",
+          "md5": "72b472b131798b3eb5fc67fce3ab672e",
+          "bytes": 6480797,
+          "resolution": "2k",
+          "format": "hdr",
+          "colorSpace": "linear (Radiance RGBE)",
+          "committedPath": null,
+          "cachePath": ".lab-cache/kloofendal_48d_partly_cloudy_2k.hdr"
+        }
+      ]
+    },
+    {
+      "labId": "LAB-TEX-ROCK",
+      "kind": "texture",
+      "polyhavenId": "rock_face_03",
+      "use": "natural rock",
+      "candidateFor": "TEX-TER-003",
+      "name": "Rock Face 03",
+      "authors": {
+        "Dario Barresi": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "datePublished": 1707177600,
+      "sourceUrl": "https://polyhaven.com/a/rock_face_03",
+      "apiInfoUrl": "https://api.polyhaven.com/info/rock_face_03",
+      "maxResolution": [
+        16384,
+        16384
+      ],
+      "dimensionsMm": [
+        2699.9995708465576,
+        2699.9995708465576
+      ],
+      "whitebalance": null,
+      "evs": null,
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+          "md5": "e4c34abb1aad5befe12754fad507147a",
+          "bytes": 927082,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_albedo_1k.jpg"
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_face_03/rock_face_03_nor_gl_1k.png",
+          "md5": "17a4feb957478ce571e1146c1e278e31",
+          "bytes": 5841646,
+          "resolution": "1k",
+          "format": "png",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_normal_1k.png"
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+          "md5": "351c58daba868568fb5a191194aa5302",
+          "bytes": 793241,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_face_03/rock_face_03_orm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "labId": "LAB-TEX-WOOD",
+      "kind": "texture",
+      "polyhavenId": "wood_planks",
+      "use": "weathered wood",
+      "candidateFor": "BLD-BRG-001 / ENV-FNC-001 wood (reference)",
+      "name": "Wood Planks",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "datePublished": 1700697600,
+      "sourceUrl": "https://polyhaven.com/a/wood_planks",
+      "apiInfoUrl": "https://api.polyhaven.com/info/wood_planks",
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "dimensionsMm": [
+        1499.999761581421,
+        1499.999761581421
+      ],
+      "whitebalance": null,
+      "evs": null,
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+          "md5": "922505c35c2d0dc6a44da7ac77757134",
+          "bytes": 609525,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/lab/wood_planks/wood_planks_albedo_1k.jpg"
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_planks/wood_planks_nor_gl_1k.png",
+          "md5": "5e1006892b116203e732984d0c0a09a4",
+          "bytes": 5880709,
+          "resolution": "1k",
+          "format": "png",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/wood_planks/wood_planks_normal_1k.png"
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_arm_1k.jpg",
+          "md5": "7188148704e0784171fa57332514ce25",
+          "bytes": 383696,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/wood_planks/wood_planks_orm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "labId": "LAB-TEX-MOSS",
+      "kind": "texture",
+      "polyhavenId": "rock_wall_05",
+      "use": "mossy stone",
+      "candidateFor": "TEX-MOS-001 / BLD-BRG-001 (reference)",
+      "name": "Rock Wall 05",
+      "authors": {
+        "Dario Barresi": "Processing ",
+        "Charlotte Baglioni": "Photography"
+      },
+      "datePublished": 1670457600,
+      "sourceUrl": "https://polyhaven.com/a/rock_wall_05",
+      "apiInfoUrl": "https://api.polyhaven.com/info/rock_wall_05",
+      "maxResolution": [
+        8192,
+        8192
+      ],
+      "dimensionsMm": [
+        2259.9997520446777,
+        2259.9997520446777
+      ],
+      "whitebalance": null,
+      "evs": null,
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_05/rock_wall_05_diff_1k.jpg",
+          "md5": "0688cec9aaba029d6d30048894c94972",
+          "bytes": 860317,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_albedo_1k.jpg"
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rock_wall_05/rock_wall_05_nor_gl_1k.png",
+          "md5": "4b4c3a64ec8ac86ee0de2c48d02cdc48",
+          "bytes": 5866194,
+          "resolution": "1k",
+          "format": "png",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_normal_1k.png"
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_wall_05/rock_wall_05_arm_1k.jpg",
+          "md5": "cc64fc880a8e4cd85258d03e0bc24551",
+          "bytes": 779153,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/lab/rock_wall_05/rock_wall_05_orm_1k.jpg"
+        }
+      ]
+    }
+  ]
+}
