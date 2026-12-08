@@ -20,6 +20,7 @@
     "src/rendering/textureFormats.ts",
     "src/lighting/sunMath.ts",
     "src/lighting/shadowConfig.ts",
+    "src/lighting/colorGrading.ts",
     "src/lab/shadowLabLayout.ts",
     "src/assets/ktx2Header.ts",
     "src/assets/labAssets.ts",

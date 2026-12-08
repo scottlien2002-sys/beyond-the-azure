@@ -12,6 +12,8 @@ import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import type { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import type { ShadowSystem } from "./shadowSystem.ts";
 import { SunLighting } from "./sunLighting.ts";
+import { ColorPipeline } from "./colorPipeline.ts";
+import { DEFAULT_GAME_GRADE } from "../lighting/colorGrading.ts";
 import { DEFAULT_SHADOW, type ShadowConfig } from "../lighting/shadowConfig.ts";
 import { buildShadowLab, SHADOW_ZONES, SHADOW_CAMERAS, RANGE_EYE_Z, type ShadowZoneId, type BuiltShadowLab } from "./shadowLab.ts";
 
@@ -114,6 +116,7 @@ export class RenderingLab {
   lastModeSwitch: { mode: TextureMode; ms: number; peakBytes: number } | null = null;
   switching = false;
   readonly sunLighting: SunLighting;
+  readonly color: ColorPipeline;
   shadowLab: BuiltShadowLab | null = null;
   /** meshes per enable group: "lab" (Stage 1.1 zones), "shadow" (Stage 1.2 Shadow Lab), "common" */
   private readonly groupOf = new Map<Mesh, "lab" | "shadow" | "common">();
@@ -128,6 +131,7 @@ export class RenderingLab {
     private readonly baseUrl: string,
   ) {
     this.sunLighting = new SunLighting(sun);
+    this.color = new ColorPipeline(scene, camera);
     this.cache = new TextureCache(scene);
     this.factory = new MaterialFactory(scene, this.cache);
     this.engineInst = new EngineInstrumentation(scene.getEngine());
@@ -168,6 +172,7 @@ export class RenderingLab {
     this.buildNormal();
     this.buildColor();
     this.buildShadowLab();
+    this.color.setGrade("baseline");
     this.applyPreset("mid");
     this.setZone("overview");
     this.ready = true;
@@ -199,7 +204,7 @@ export class RenderingLab {
   private buildShadowLab(): void {
     const grey = this.factory.get({ name: "shadow:grey", baseColor: hexToLinear("#8a8a8a"), metallic: 0, roughness: 0.75 });
     const byName = (n: string) => this.scene.getMaterialByName(n);
-    const built = buildShadowLab(this.scene, { grey, rock: byName("lab:rock"), wood: byName("lab:wood"), moss: byName("lab:moss") });
+    const built = buildShadowLab(this.scene, { grey, rock: byName("lab:rock"), wood: byName("lab:wood"), moss: byName("lab:moss") }, SWATCHES.map((w) => hexToLinear(w.srgb)));
     for (const m of built.meshes) this.add(m, built.casters.includes(m), "shadow");
     for (const z of SHADOW_ZONES) {
       const lines: Record<ShadowZoneId, string[]> = {
@@ -207,6 +212,7 @@ export class RenderingLab {
         sContact: ["S2 接地感：岩石／木材／石材（既有 PBR）", "堆疊、斜靠、2 cm 縫隙（測試幾何）"],
         sFoliage: ["S3 植被斑駁：程序生成葉片遮罩（Alpha Cutout）", "右側 8×8 棋盤鏤空板＝50% 覆蓋（非正式森林資產）"],
         sRange: ["S4 遠近走廊：2 / 5 / 10 / 20 / 40 / 80 / 150 m", "150 m 僅為測試尺度"],
+        sColor: ["S5 色彩比較：18% 灰卡、白／黑／鉻球、色票、既有 PBR 與葉片", "固定鏡頭比較 Tone Mapping／曝光／色彩方案"],
       };
       // behind the test objects (beyond where their shadows fall) and inside the zone camera's view
       this.label(z.id, lines[z.id], z.x + (z.id === "sRange" ? 0 : 1.5), z.id === "sRange" ? 4.2 : 2.9, 6, z.id === "sRange" ? RANGE_LABEL_Z : 7.5, "shadow", z.id === "sRange" ? Math.PI : 0);
@@ -403,6 +409,11 @@ export class RenderingLab {
     this.state.zone = id;
     const c = this.camera;
     const sz = SHADOW_ZONES.find((x) => x.id === id);
+    // neutral grade for material / shadow evaluation; the game grade for game-facing areas
+    if (!this.color.manual) {
+      const want = sz?.id === "sColor" ? DEFAULT_GAME_GRADE : "baseline";
+      if (this.color.grade.id !== want) this.color.setGrade(want);
+    }
     if (sz) {
       this.setArea("shadow");
       const v = SHADOW_CAMERAS[sz.id];

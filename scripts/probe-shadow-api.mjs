@@ -20,7 +20,12 @@ const files = {
   InternalTexture: "Materials/Textures/internalTexture.d.ts",
   PBRMaterial: "Materials/PBR/pbrMaterial.d.ts",
   Constants: "Engines/constants.d.ts",
+  ImageProcessingConfiguration: "Materials/imageProcessingConfiguration.d.ts",
+  ColorCurves: "Materials/colorCurves.d.ts",
+  DefaultRenderingPipeline: "PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.d.ts",
 };
+/** read dynamically at runtime with a fallback: reported, never a failure */
+const optional = new Set(["ImageProcessingConfiguration.TONEMAPPING_KHR_PBR_NEUTRAL"]);
 
 /**
  * Member names of a class, following Babylon 9's split files (`export * from "./x.pure"`) and
@@ -62,11 +67,15 @@ const used = {
   RenderTargetTexture: ["renderList", "onBeforeRenderObservable", "onAfterRenderObservable", "refreshRate"],
   InternalTexture: ["is2DArray", "depth", "format", "type", "source", "isReady"],
   PBRMaterial: ["PBRMATERIAL_ALPHATEST", "alphaCutOff", "useAlphaFromAlbedoTexture", "transparencyMode"],
+  ImageProcessingConfiguration: ["toneMappingEnabled", "toneMappingType", "exposure", "contrast", "colorCurves", "colorCurvesEnabled", "vignetteEnabled", "vignetteWeight", "vignetteStretch", "vignetteCameraFov", "TONEMAPPING_STANDARD", "TONEMAPPING_ACES", "TONEMAPPING_KHR_PBR_NEUTRAL"],
+  ColorCurves: ["globalHue", "globalDensity", "globalSaturation", "globalExposure", "highlightsHue", "highlightsDensity", "highlightsSaturation", "highlightsExposure", "midtonesHue", "midtonesDensity", "midtonesSaturation", "midtonesExposure", "shadowsHue", "shadowsDensity", "shadowsSaturation", "shadowsExposure"],
+  DefaultRenderingPipeline: ["bloomEnabled", "bloomThreshold", "bloomWeight", "bloomKernel", "bloomScale", "fxaaEnabled", "imageProcessingEnabled", "dispose"],
   Constants: ["TEXTUREFORMAT_DEPTH16", "TEXTUREFORMAT_DEPTH24", "TEXTUREFORMAT_DEPTH32_FLOAT", "TEXTUREFORMAT_DEPTH24_STENCIL8", "TEXTUREFORMAT_RED", "TEXTUREFORMAT_RGBA", "TEXTURETYPE_FLOAT", "TEXTURETYPE_HALF_FLOAT", "TEXTURETYPE_UNSIGNED_BYTE"],
 };
 
 const lines = [`# Babylon.js ${version} — Shadow / Light API（自已安裝的型別定義讀取，非記憶）`, "", `來源：\`${root}/<file>.d.ts\`，產生於 ${new Date().toISOString()}（CI）。`, ""];
 let missing = [];
+const optMissing = [];
 for (const [cls, rel] of Object.entries(files)) {
   const p = `${root}/${rel}`;
   if (!existsSync(p)) {
@@ -96,7 +105,8 @@ for (const [cls, rel] of Object.entries(files)) {
     }
   }
   const miss = need.filter((n) => !names.has(n));
-  missing.push(...miss.map((n) => `${cls}.${n}`));
+  missing.push(...miss.map((n) => `${cls}.${n}`).filter((x) => !optional.has(x)));
+  optMissing.push(...miss.map((n) => `${cls}.${n}`).filter((x) => optional.has(x)));
   lines.push(`## ${cls}（${rel}${chain.length > 1 ? `；含 ${chain.slice(1).map((c) => c.replace(root + "/", "")).join("、")}` : ""}）`, "", `使用中 API：${need.map((n) => (names.has(n) ? `\`${n}\` ✓${where[n] ? `（宣告於 ${where[n]}）` : ""}` : `\`${n}\` ✗ 不存在`)).join("、")}`, "");
   if (cls === "Constants") {
     const vals = need.map((n) => {
@@ -128,6 +138,7 @@ if (missing.length) {
   }
   lines.push("");
 }
+if (optMissing.length) lines.push(`選用 API（執行期偵測、有 fallback）不存在：${optMissing.join(", ")}`, "");
 lines.push("## 結果", "", missing.length ? `**缺少：** ${missing.join(", ")}` : "所有使用中的 API 均存在於已安裝版本。", "");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, lines.join("\n"));

@@ -134,7 +134,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])) } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -356,6 +356,7 @@ if (!report.pass) {
       { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
       ...ktx2Rows(m, b.lab.state.textureMode),
       ...shadowRows(b),
+      ...colorRows(b),
     ];
     for (const p of HDRI_PRESETS) {
       for (const [key, h] of Object.entries(per)) {
@@ -428,6 +429,17 @@ if (!report.pass) {
         break;
       case "red":
         await shadowChange({ redTarget: !c.redTarget }, c.redTarget ? "RGBA RT" : "R 通道 RT");
+        break;
+      case "grade":
+        lab.color.setGrade(arg, true);
+        overlay.toast(`色彩：${lab.color.grade.label}`);
+        break;
+      case "gradeAuto":
+        lab.color.manual = false;
+        lab.setZone(lab.state.zone as never);
+        break;
+      case "fxaa":
+        lab.color.setPost({ fxaa: !lab.color.post.fxaa });
         break;
       case "quality":
         await shadowChange({ quality: arg as ShadowConfig["quality"] }, `品質 ${arg}`);
@@ -512,6 +524,9 @@ if (!report.pass) {
     if (c.technique === "csm") on.push(`shCsmF-${c.csmFilter}`, `shCasc-${c.cascades}`);
     if (sun.state.alignHdri) on.push("sunAlign");
     if (c.redTarget) on.push("shRed");
+    on.push(`cg-${b.lab.color.grade.id}`);
+    if (b.lab.color.post.fxaa) on.push("cgFxaa");
+    if (!b.lab.color.manual) on.push("cgAuto");
     const disabled: Record<string, string> = {};
     const check = (id: string, p: Partial<ShadowConfig>) => {
       const s2 = sh.support(p);
@@ -538,6 +553,18 @@ if (!report.pass) {
         ["lab.sun", "太陽", `${si.state.presetId === "custom" ? "自訂" : si.state.presetId}／方位 ${si.azimuthDeg.toFixed(0)}° 仰角 ${si.elevationDeg.toFixed(0)}°／${si.state.fixedColor ? "基準色" : `${si.state.kelvin} K`}／強度 ${si.intensity.toFixed(1)}`],
       ],
     };
+  }
+
+  function colorRows(b: BootHandle): HudRow[] {
+    const c = b.lab.color.info();
+    return [
+      { k: "cg.grade", label: "色彩方案", value: `${c.label}${c.manual ? "（手動）" : "（區域預設）"}` },
+      { k: "cg.tone", label: "Tone Mapping", value: c.toneMappingApplied },
+      { k: "cg.expo", label: "Exposure／Contrast", value: `${c.exposure.toFixed(2)} / ${c.contrast.toFixed(2)}` },
+      { k: "cg.curves", label: "Color Curves／Vignette", value: `${c.curves ? "開（暖亮部／冷暗部）" : "關"} / ${c.vignette === null ? "關" : c.vignette}` },
+      { k: "cg.bloom", label: "Bloom", value: c.bloom ? `門檻 ${c.bloom.threshold}、強度 ${c.bloom.weight}、kernel ${c.bloom.kernel}、scale ${c.bloom.scale}` : "關" },
+      { k: "cg.post", label: "後處理管線", value: `${c.pipelineActive ? "使用中" : "未使用（材質內影像處理）"}；FXAA ${c.fxaa ? "開" : "關"}；建立 ${c.pipelineBuilds}／釋放 ${c.pipelineDisposals}` },
+    ];
   }
 
   function shadowRows(b: BootHandle): HudRow[] {
@@ -655,6 +682,11 @@ if (!report.pass) {
           shadowProbes: () => b.lab.shadowProbes(),
           shadowCmd: (cmd: string) => runShadowCmd(cmd),
           shadowHud: () => Object.fromEntries(shadowRows(b).map((r) => [r.k, r.value])),
+          colorInfo: () => b.lab.color.info(),
+          ipState: () => { const ip = b.scene.imageProcessingConfiguration; return { toneMappingEnabled: ip.toneMappingEnabled, toneMappingType: ip.toneMappingType, exposure: ip.exposure, contrast: ip.contrast, curves: ip.colorCurvesEnabled, vignette: ip.vignetteEnabled, postProcesses: b.scene.postProcesses.length + (b.scene.activeCamera?._postProcesses?.filter(Boolean).length ?? 0) }; },
+          setGrade: (id: string, manual = true) => b.lab.color.setGrade(id, manual),
+          setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean }) => b.lab.color.setPost(p),
+          colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
           caps: () => { const c = b.engine.getCaps(); return { astc: !!c.astc, bptc: !!c.bptc, etc2: !!c.etc2, s3tc: !!c.s3tc, etc1: !!c.etc1, pvrtc: !!c.pvrtc }; },
           readPixelsAt: (x: number, y: number, w: number, h: number) => b.engine.readPixels(x, y, w, h).then((d) => Array.from(d as Uint8Array)),
           perPreset: () => perPreset.snapshot(),

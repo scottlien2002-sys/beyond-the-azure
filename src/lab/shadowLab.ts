@@ -18,6 +18,7 @@ import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTextur
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import type { Material } from "@babylonjs/core/Materials/material";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { Color3 } from "@babylonjs/core/Maths/math.color";
 
 import { SHADOW_ZONES, RANGE_EYE_Z, RANGE_DISTANCES } from "./shadowLabLayout.ts";
 export { SHADOW_ZONES, SHADOW_CAMERAS, RANGE_EYE_Z, RANGE_DISTANCES, type ShadowZoneId } from "./shadowLabLayout.ts";
@@ -51,6 +52,7 @@ function rng(seed: number): () => number {
 export function buildShadowLab(
   scene: Scene,
   mats: { grey: Material; rock: Material | null; wood: Material | null; moss: Material | null },
+  swatches: readonly (readonly [number, number, number])[] = [],
 ): BuiltShadowLab {
   const meshes: Mesh[] = [];
   const casters: Mesh[] = [];
@@ -177,6 +179,42 @@ export function buildShadowLab(
     put(MeshBuilder.CreateBox(`shadow:range:cap${d}`, { width: 1.2, height: 0.12, depth: 0.3 }, scene), null).position.set(rx + side, 2.3, z);
     posts.push({ d, pos: new Vector3(rx + side, 1.14, z) });
   });
+
+  // ---------- S5: colour comparison (Stage 1.3, fixed camera) ----------
+  // accepted PBR materials + foliage + neutral references: 18 % grey card, white & black matte
+  // spheres (highlight roll-off / crushed blacks), a chrome sphere (reflections), colour swatches.
+  const kx = SHADOW_ZONES[4]!.x;
+  const matte = (name: string, rgb: readonly [number, number, number], metallic = 0, roughness = 0.6) => {
+    const m = new PBRMaterial(`shadow:color:${name}`, scene);
+    m.albedoColor = new Color3(rgb[0], rgb[1], rgb[2]);
+    m.metallic = metallic;
+    m.roughness = roughness;
+    materials.push(m);
+    return m;
+  };
+  put(MeshBuilder.CreateBox("shadow:color:rock", { width: 1.1, height: 0.7, depth: 0.9 }, scene), mats.rock).position.set(kx - 3.2, 0.35, 1.2);
+  put(MeshBuilder.CreateBox("shadow:color:wood", { width: 1.2, height: 0.25, depth: 0.5 }, scene), mats.wood).position.set(kx - 1.9, 0.125, 0.6);
+  put(MeshBuilder.CreateBox("shadow:color:moss", { width: 0.9, height: 0.55, depth: 0.9 }, scene), mats.moss).position.set(kx - 1.7, 0.275, 1.9);
+  put(MeshBuilder.CreateSphere("shadow:color:white", { diameter: 0.6, segments: 32 }, scene), matte("white", [0.8, 0.8, 0.8], 0, 0.5)).position.set(kx - 0.5, 0.3, 0.9);
+  put(MeshBuilder.CreateSphere("shadow:color:black", { diameter: 0.6, segments: 32 }, scene), matte("black", [0.04, 0.04, 0.04], 0, 0.6)).position.set(kx + 0.3, 0.3, 0.9);
+  put(MeshBuilder.CreateSphere("shadow:color:chrome", { diameter: 0.6, segments: 48 }, scene), matte("chrome", [0.95, 0.93, 0.88], 1, 0.08)).position.set(kx + 1.1, 0.3, 0.9);
+  const card = put(MeshBuilder.CreateBox("shadow:color:grey18", { width: 0.9, height: 1.2, depth: 0.04 }, scene), matte("grey18", [0.18, 0.18, 0.18], 0, 0.9));
+  card.position.set(kx + 2.3, 0.6, 1.6);
+  card.rotation.y = -0.35;
+  swatches.forEach((sw, i) => {
+    put(MeshBuilder.CreateBox(`shadow:color:sw${i}`, { width: 0.32, height: 0.32, depth: 0.04 }, scene), matte(`sw${i}`, sw)).position.set(kx - 0.9 + i * 0.36, 0.16, 0.25);
+  });
+  const bush: Mesh[] = [];
+  const rb = rng(9);
+  for (let i = 0; i < 14; i++) {
+    const c = MeshBuilder.CreatePlane(`shadow:color:leaf${i}`, { size: 0.9 }, scene);
+    c.position.set(kx + 0.6 + (rb() - 0.5) * 1.4, 0.45 + rb() * 0.7, 2.4 + (rb() - 0.5) * 1.0);
+    c.rotation.set((rb() - 0.5) * 2, rb() * Math.PI * 2, (rb() - 0.5) * 1.2);
+    bush.push(c);
+  }
+  const bushMesh = Mesh.MergeMeshes(bush, true, true, undefined, false, false)!;
+  bushMesh.name = "shadow:color:bush";
+  put(bushMesh, leafMat);
 
   for (const m of meshes) {
     m.receiveShadows = true;
