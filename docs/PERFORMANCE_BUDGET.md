@@ -18,10 +18,27 @@
 | NaN / Infinity | 0 |
 | 未處理程式錯誤 | 0 |
 
-數值定義（與 `src/performance/perfStats.ts` 一致）：
-- 平均 FPS = 幀數 ÷ 總時間（時間加權）。
-- 1% Low FPS = 最慢 1% 幀的平均 FPS。
+## 1.1 效能統計方式（Stage 0-R2 起，`src/performance/perfSampler.ts`、`frameHistogram.ts`）
+
+兩組獨立統計，HUD 與診斷報告同時顯示，**不得只引用較漂亮的一組**：
+
+| 統計 | 取樣範圍 |
+|---|---|
+| A. 完整工作階段 | 頁面載入後所有有效幀時間（含載入、預熱、恢復、操作卡頓） |
+| B. 穩定前景 | Scene 載入完成（所有材質/著色器就緒）後，再經 10 秒**已渲染時間**的預熱才開始；背景期間、Context 遺失期間不取樣；每次 Context 恢復後 10 秒已渲染時間記入獨立的「恢復預熱區間」；正常前景渲染的卡頓**不排除** |
+
+- 背景或 Context 遺失造成的時間空隙**永遠不記為一幀**（恢復後第一幀只重新起算）。
+- 預熱以「已渲染時間」計算，因此背景時間不會被當成預熱。
+- 每組顯示：目前 FPS（最近 30 幀）、平均 FPS、1% Low、平均 Frame Time、P95、P99、最大 Frame Time、有效取樣時間、有效取樣幀數。
+
+定義：
+- **平均 FPS** = 幀數 ÷ 幀時間總和（時間加權，不是各幀 FPS 的平均）。
+- **1% Low** = 最慢 1% 幀的平均 FPS = n ÷ Σ(最慢 n 幀的幀時間)，n = max(1, floor(幀數 × 1%))。
+- **P95 / P99** = 由小到大排序後第 ceil(幀數 × 95% / 99%) 幀的幀時間。
+- 實作：< 1000 ms 的幀放入 0.1 ms 間隔的直方圖（每幀誤差 ±0.05 ms），≥ 1000 ms 的幀保留精確值；15 分鐘測試不需排序全部樣本。
+- 「重新開始效能取樣」只清除 A、B 與恢復區間的幀統計；錯誤、Context Lost、生命週期累計數值不受影響。
 - Draw Calls 取自 `SceneInstrumentation.drawCallsCounter`；三角形 = active indices ÷ 3。
+- iPhone 驗收以 **B. 穩定前景** 判定平均 FPS ≥ 45、1% Low ≥ 30；A 必須同時回報。
 
 ## 2. 預算分配草案（翡翠森林，Stage 2–3 參考）
 
@@ -56,9 +73,10 @@
 
 **禁止**：直接刪除大量植被、或以低品質幾何替換正式模型來取得表面上的 FPS PASS。所有降級措施必須在報告中列明並經使用者同意。
 
-## 4. 監測工具（Stage 0 已建立）
+## 4. 監測工具（Stage 0-R2）
 
-- `PerfMonitor`：滾動 3600 幀視窗，平均 FPS、1% Low、平均/最大幀時間、無效樣本計數。
-- `ErrorMonitor`：未處理錯誤、Promise rejection、Context Lost/Restored、NaN/Infinity。
-- `DebugOverlay`：左上角（避開安全區域）顯示即時數據；點擊展開 GPU、DPR、貼圖/材質數。
-- 頁面全域：`window.__BTA_PERF__()` 取得快照，供自動化測試讀取。
+- `PerfSampler`：A/B 兩組統計 + 恢復預熱區間（見 §1.1）。
+- `Telemetry`：工作階段累計計數（Context Lost 自然/測試、恢復、未恢復、恢復耗時、JS Error、Promise Rejection、NaN/Infinity、Engine/Scene 初始化、Render Loop 啟動/停止、背景/前景、旋轉/Resize），與 Ring Buffer 事件紀錄分離；DOM 監聽登錄表。
+- `ContextLossTracker`：DOM 事件為唯一計數來源，事件 ID、遺失/恢復配對、重複回呼忽略、手動/自然分類、診斷紀錄（原因一律 Unknown）。
+- `DebugOverlay`：HUD；展開後提供「測試 Context Lost」「重新開始效能取樣」「複製完整診斷報告」。
+- 頁面全域：`window.__BTA__.snapshot()`、`window.__BTA__.report()` 供自動化測試讀取。

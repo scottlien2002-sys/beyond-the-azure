@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## [0.0.0-stage0-r2] — 2026-12-08 Rendering Stability & Telemetry Accuracy
+### Fixed
+- Context Lost 重複計數（DOM + Babylon）→ 只以 DOM 事件計數，Babylon 僅診斷。
+- 手動/自然遺失混合 → 武裝式測試請求（來源 + requestId，3 秒視窗），其餘一律自然；原因一律 Unknown。
+- HUD 計數依附 200 筆紀錄清單 → 工作階段累計計數與 Ring Buffer 分離（JS Error、Rejection、NaN 同步修正）。
+- Context 遺失時診斷解析度為 0（drawing buffer 歸零）→ 改用 canvas 實際尺寸。
+### Added
+- ContextLossTracker（事件 ID、配對、重複/孤立回呼統計、恢復耗時、診斷紀錄）、Telemetry（累計計數、DOM 監聽登錄表）、診斷報告產生器。
+- PerfSampler + FrameHistogram：A 完整工作階段 / B 穩定前景（10 秒預熱、背景與遺失不取樣）/ 恢復預熱區間；P95、P99、1% Low。
+- 引擎生命週期：Engine/Scene 單例、Render Loop 冪等、AbortController 監聽、pagehide/pageshow、旋轉追蹤、dispose()。
+- HUD：所有 R2 欄位（data-k 可測）、「重新開始效能取樣」「複製完整診斷報告」。
+- 測試：單元 12 項（共 34）；產物啟動測試 T01–T20（22 項檢查，模擬）。
+- 文件：PERFORMANCE_BUDGET §1.1 統計方式、QA_PROTOCOL §7 iPhone 驗收規範、reports/STAGE0_R2_REPORT.md。
+### CI
+- 證據逐檔提交（一個檔案缺失不再導致整批不提交）。
+
 ## [docs] — 2026-12-08 Stage 0-R1 美術方向對齊
 ### Changed
 - WORLD_LAYOUT：主道路改為古老石板路、森林支線泥土小徑；水車木屋移至主道路同側、石橋前方並以引水渠接溪；單拱石橋＋木護欄；溪岸局部繩索圍欄；新增遠景高崖大瀑布；保留溪中小落差與小瀑布；白灰多尖塔城堡＋淡雪山脈；遠景不計入 150 × 150 m；新增 REF-001 參考視點與 360° 原則。
