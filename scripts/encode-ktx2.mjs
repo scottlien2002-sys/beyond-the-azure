@@ -59,7 +59,11 @@ const ROLE = {
 // Note: toktx's optional-value options (--zcmp, --uastc_rdo_l) take the value as the next word;
 // the --opt=value form is rejected by this version. The last option before the file names
 // always takes a required value, so file names are never mistaken for option values.
-const COMMON = ["--t2", "--mipmap"];
+// --lower_left_maps_to_s0t0: store rows bottom-up (OpenGL/WebGL convention). Babylon uploads
+// compressed data as stored (it cannot flip block-compressed data the way it flips JPG/PNG with
+// invertY), so without this the KTX2 maps appear vertically mirrored relative to the originals
+// (detected by the K07 detail-correlation test: 0.15 before this fix).
+const COMMON = ["--t2", "--mipmap", "--lower_left_maps_to_s0t0"];
 const MIP_NOTE = "Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。";
 
 mkdirSync(".lab-cache/png", { recursive: true });
