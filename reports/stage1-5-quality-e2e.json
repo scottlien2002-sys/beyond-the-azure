@@ -1,45 +1,173 @@
 {
-  "generatedAt": "2026-12-08T16:51:13.363Z",
-  "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 3，844×390）；非 iPhone、非美術驗收；FPS 僅供各等級相對比較",
-  "fatal": "TypeError: Cannot convert undefined or null to object",
+  "generatedAt": "2026-12-08T17:07:59.371Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 2，640×296 橫向）；非 iPhone、非美術驗收；FPS 僅供各等級相對比較",
+  "perTier": {
+    "low": {
+      "scaling": 0.6666666666666666,
+      "render": "960×444",
+      "shadow": "PCF",
+      "maps": 1,
+      "aniso": [
+        1
+      ],
+      "pipeline": false,
+      "samples": 0,
+      "bloom": null,
+      "fbMB": 13.0078125,
+      "switchMs": 629.3000000000029,
+      "fps": 0.9983028850953379,
+      "drawCalls": 8,
+      "activeMeshes": 8
+    },
+    "medium": {
+      "scaling": 0.5,
+      "render": "1280×592",
+      "shadow": "PCF",
+      "maps": 1,
+      "aniso": [
+        4
+      ],
+      "pipeline": false,
+      "samples": 0,
+      "bloom": null,
+      "fbMB": 23.125,
+      "switchMs": 574.6999999999825,
+      "fps": 2.5979216626698642,
+      "drawCalls": 8,
+      "activeMeshes": 8
+    },
+    "high": {
+      "scaling": 0.5,
+      "render": "1280×592",
+      "shadow": "CSM 2 層 + PCF",
+      "maps": 2,
+      "aniso": [
+        8
+      ],
+      "pipeline": true,
+      "samples": 4,
+      "bloom": {
+        "threshold": 0.85,
+        "weight": 0.12,
+        "kernel": 48,
+        "scale": 0.5
+      },
+      "fbMB": 59.2578125,
+      "switchMs": 3464.100000000006,
+      "fps": 1.1979634621144055,
+      "drawCalls": 21,
+      "activeMeshes": 8
+    }
+  },
+  "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "checks": [
     {
       "id": "Q01",
-      "name": "預設中畫質＝既有已驗收配置（2×DPR、PCF 1024、各向異性 4、無後處理管線）",
+      "name": "預設中畫質＝既有已驗收配置（DPR 上限 2、PCF 1024、各向異性 4、無後處理管線）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "medium scaling 0.5 1688×780 PCF aniso 4 pipeline false"
+      "detail": "medium scaling 0.5 1280×592 PCF aniso 4 pipeline false"
     },
     {
       "id": "Q02",
       "name": "低畫質：解析度、陰影、貼圖濾波、後處理全部生效",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "1266×585（scaling 0.667）／PCF ×1 30 m／aniso 1／管線 關／切換 1717 ms／SwiftShader 0.6 FPS、9 draw calls"
+      "detail": "960×444（scaling 0.667）／PCF ×1 30 m／aniso 1／管線 關／切換 629 ms／SwiftShader 1.00 FPS（非 iPhone）、8 draw calls"
     },
     {
       "id": "Q03",
       "name": "中畫質（預設）：解析度、陰影、貼圖濾波、後處理全部生效",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "1688×780（scaling 0.500）／PCF ×1 30 m／aniso 4／管線 關／切換 1350 ms／SwiftShader 1.2 FPS、9 draw calls"
+      "detail": "1280×592（scaling 0.500）／PCF ×1 30 m／aniso 4／管線 關／切換 575 ms／SwiftShader 2.60 FPS（非 iPhone）、8 draw calls"
     },
     {
       "id": "Q04",
       "name": "高畫質（待 iPhone 驗證）：解析度、陰影、貼圖濾波、後處理全部生效",
-      "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "1280×592（scaling 0.500）／CSM 2 層 + PCF ×2 60 m／aniso 8／管線 開 samples 4 bloom 開／切換 3464 ms／SwiftShader 1.20 FPS（非 iPhone）、21 draw calls"
     },
     {
       "id": "Q05",
       "name": "三等級實際渲染：有可見差異但構圖與色調一致（無破圖、無全黑／全白）",
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "中 mean 79.3 hf 6.20；低 vs 中 mean|Δ| 2.20 hf 2.60；高 vs 中 mean|Δ| 0.35 hf 6.47"
+    },
+    {
+      "id": "Q06",
+      "name": "畫質切換 20 次：無錯誤、無資源增長（RT／管線／Shadow Generator 成對釋放）",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: TypeError: Cannot read properties of undefined (reading 'png')"
+      "pass": true,
+      "detail": "GPU 84.50→84.50 MB；scene tex 66→66；mat 75→75；管線 建立 7／釋放 7；切換最長 2573 ms 平均 1288 ms"
+    },
+    {
+      "id": "Q07",
+      "name": "旋轉／Resize 後仍保持該等級的解析度上限",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "低畫質 直→橫 後 960×444 scaling 0.667"
+    },
+    {
+      "id": "Q08",
+      "name": "重複載入保護：連點 3 次進入地表區只建立 1 次、網格數不翻倍",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "載入 1→2；共用請求 +2；地表網格 24（重複名稱 0）；GroundLab 建立 2"
+    },
+    {
+      "id": "Q09",
+      "name": "Shader 預熱：區域顯示後的前 60 幀沒有新的 Shader 編譯",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "預熱 12 ms；顯示後新編譯 0 次；預熱逾時 0"
+    },
+    {
+      "id": "Q10",
+      "name": "區域駐留：進出地表區 10 次後 GPU 貼圖、材質、網格回到基準",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "貼圖 12.0→12.0 MB；網格 105→105；材質 62→62；scene tex 31→31；快取 9→9；載入 13／釋放 13"
+    },
+    {
+      "id": "Q11",
+      "name": "載入中離開：載入完成後立即釋放，不殘留網格或貼圖",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "狀態 unloaded；網格 105→105；快取 9→9"
+    },
+    {
+      "id": "Q12",
+      "name": "高畫質（HDR 管線＋CSM）Context Lost 恢復 3 次：畫面一致",
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "mean|Δ| 0.000/0.000/0.000"
+    },
+    {
+      "id": "Q13",
+      "name": "HUD 與診斷報告一致（畫質欄位）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "7 欄位一致"
+    },
+    {
+      "id": "Q14",
+      "name": "保存畫質後重新整理：自動恢復；單一 Engine／Scene／Render Loop",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "恢復 low scaling 0.667；engine 1 scene 1 loop 1"
+    },
+    {
+      "id": "Q15",
+      "name": "無 JS Error、Promise Rejection、NaN、Infinity",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "page 0 console 0 js 0 rej 0 nan 0"
     }
   ],
-  "passed": 3,
+  "passed": 15,
   "total": 15,
   "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
 }
