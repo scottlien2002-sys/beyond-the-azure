@@ -302,6 +302,12 @@ export class RenderingLab {
       color: { y: 1.0, r: 6.5, beta: 1.45 },
     };
     const v = preset[id];
+    // cancel any remaining drag/zoom inertia, otherwise the camera keeps drifting after a reset
+    c.inertialAlphaOffset = 0;
+    c.inertialBetaOffset = 0;
+    c.inertialRadiusOffset = 0;
+    c.inertialPanningX = 0;
+    c.inertialPanningY = 0;
     c.setTarget(new Vector3(z.x, v.y, 0));
     c.alpha = -Math.PI / 2;
     c.beta = v.beta;
