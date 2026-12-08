@@ -1,0 +1,22 @@
+FAIL  K01 [browser-sim] KTX2 載入（9 張 PBR 貼圖皆由 .ktx2 載入，無後備、無失敗）  — mode=original; records 9: rock_face_03_albedo_1k.jpg JPG RGBA8（未壓縮）, rock_face_03_normal_1k.jpg JPG RGBA8（未壓縮）, rock_face_03_orm_1k.jpg JPG RGBA8（未壓縮）, wood_planks_albedo_1k.jpg JPG RGBA8（未壓縮）, wood_planks_normal_1k.jpg JPG RGBA8（未壓縮）, wood_planks_orm_1k.jpg JPG RGBA8（未壓縮）, rock_wall_05_albedo_1k.jpg JPG RGBA8（未壓縮）, rock_wall_05_normal_1k.jpg JPG RGBA8（未壓縮）, rock_wall_05_orm_1k.jpg JPG RGBA8（未壓縮）; .ktx2 responses ; failures 0 fallbacks 0
+FAIL  K02 [browser-sim] KTX2 Decoder、WASM 與 Worker 正常（自架版本固定，不經 CDN）  — configured=false babylon=null keys=; decoder js none; wasm none; CDN requests 0
+FAIL  K03 [browser-sim] GitHub Pages 子路徑（/beyond-the-azure/）下 KTX2 與解碼器資源路徑正確  — 0 requests; base=null; bad=0
+FAIL  K04 [capability-logic] ASTC 能力選擇（依 GPU 能力選 ASTC > BC7 > ETC2 > RGBA；顯示實際上傳格式）  — CI GPU caps {"astc":true,"bptc":true,"etc2":true,"s3tc":true,"etc1":true,"pvrtc":false} → 預期 ASTC；實際上傳 RGBA8（未壓縮）(0x5), RGBA8（未壓縮）(0x4)。此為能力選擇邏輯（SwiftShader），iPhone ASTC 實機結果待驗收
+FAIL  K05 [browser-sim] ETC2 及其他後備格式（隱藏 ASTC/BC7 → ETC2；全隱藏 → RGBA；強制 RGBA；檔案失敗 → 原始圖）  — exception: Error: page.evaluate: Error: KTX2 not configured
+    at Zx.setTextureMode (http://127.0.0.1:4173/beyond-the-azure/assets/engineBoot-Dr3l3gAu.js:69:343806)
+    at Zx.reloadWithCaps (http://127.0.0.1:4173/beyond-the-azure/assets/engineBoot-Dr3l3gAu.js:69:345156)
+    at async <anonymous>:337:30
+FATAL page.evaluate: Error: KTX2 not configured
+    at Zx.setTextureMode (http://127.0.0.1:4173/beyond-the-azure/assets/engineBoot-Dr3l3gAu.js:69:343806)
+    at Object.setTextureMode (http://127.0.0.1:4173/beyond-the-azure/assets/index-DVAXJKrP.js:35:18205)
+    at eval (eval at evaluate (:311:30), <anonymous>:1:20)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:311:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-ktx2.ts:43:66)
+    at setMode (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-ktx2.ts:220:19)
+    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-ktx2.ts:389:9) {
+  log: []
+}
+
+0/20 KTX2 checks passed → reports/stage1-1-r1-ktx2-e2e.json

@@ -2,5 +2,16 @@
 > beyond-the-azure@0.1.1-stage1-1 validate:assets
 > tsx scripts/validate-assets.ts
 
-lab assets: 4, problems: 0
-assets: 31, problems: 0
+lab assets: 4, requireKtx2: true, problems: 11
+assets: 31, problems: 11
+  ✗ lab LAB-TEX-ROCK/albedo: missing ktx2
+  ✗ lab LAB-TEX-ROCK/normal: missing ktx2
+  ✗ lab LAB-TEX-ROCK/orm: missing ktx2
+  ✗ lab LAB-TEX-WOOD/albedo: missing ktx2
+  ✗ lab LAB-TEX-WOOD/normal: missing ktx2
+  ✗ lab LAB-TEX-WOOD/orm: missing ktx2
+  ✗ lab LAB-TEX-MOSS/albedo: missing ktx2
+  ✗ lab LAB-TEX-MOSS/normal: missing ktx2
+  ✗ lab LAB-TEX-MOSS/orm: missing ktx2
+  ✗ lab ktx2Encoder record incomplete
+  ✗ lab ktx2Decoder record incomplete
