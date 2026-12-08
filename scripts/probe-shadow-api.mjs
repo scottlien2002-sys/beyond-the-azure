@@ -5,7 +5,7 @@
  * Usage: node scripts/probe-shadow-api.mjs [out.md]
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 
 const out = process.argv[2] ?? "reports/stage1-2/babylon-shadow-api.md";
 const root = "node_modules/@babylonjs/core";
@@ -21,6 +21,37 @@ const files = {
   PBRMaterial: "Materials/PBR/pbrMaterial.d.ts",
   Constants: "Engines/constants.d.ts",
 };
+
+/**
+ * Member names of a class, following Babylon 9's split files (`export * from "./x.pure"`) and
+ * the `extends` chain (base classes resolved through the file's own imports).
+ */
+function collect(file, cls, seen = new Set()) {
+  const names = new Set();
+  const chain = [];
+  const visit = (f, className) => {
+    if (seen.has(f + "#" + className) || !existsSync(f)) return;
+    seen.add(f + "#" + className);
+    chain.push(f);
+    const src = readFileSync(f, "utf8");
+    const dir = dirname(f);
+    // re-exports (pure split)
+    for (const m of src.matchAll(/export \* from "(\.[^"]+)"/g)) visit(join(dir, `${m[1].replace(/\.js$/, "")}.d.ts`), className);
+    // class body: from "class <Name>" to the next top-level "}"
+    const start = src.search(new RegExp(`(?:declare |export )+(?:abstract )?class ${className}\\b`));
+    if (start < 0) return;
+    const body = src.slice(start, src.indexOf("\n}", start));
+    for (const m of body.matchAll(/^\s+(?:static\s+)?(?:readonly\s+)?(?:get\s+|set\s+)?([A-Za-z_$][\w$]*)\s*[(:<?=]/gm)) names.add(m[1]);
+    const ext = /class \w+(?:<[^>]*>)?\s+extends\s+(\w+)/.exec(body);
+    if (ext) {
+      const base = ext[1];
+      const imp = new RegExp(`import (?:type )?\\{[^}]*\\b${base}\\b[^}]*\\} from "(\\.[^"]+)"`).exec(src);
+      if (imp) visit(join(dir, `${imp[1].replace(/\.js$/, "")}.d.ts`), base);
+    }
+  };
+  visit(file, cls);
+  return { names, chain };
+}
 
 /** APIs used by src/lab/shadowSystem.ts, sunLighting.ts and shadowLab.ts */
 const used = {
@@ -43,12 +74,11 @@ for (const [cls, rel] of Object.entries(files)) {
     continue;
   }
   const src = readFileSync(p, "utf8");
-  // member names declared in the d.ts (properties, accessors, methods, statics)
-  const names = new Set([...src.matchAll(/^\s+(?:static\s+)?(?:readonly\s+)?(?:get\s+|set\s+)?([A-Za-z_$][\w$]*)\s*[(:<?=]/gm)].map((m) => m[1]));
+  const { names, chain } = collect(p, cls);
   const need = used[cls] ?? [];
   const miss = need.filter((n) => !names.has(n));
   missing.push(...miss.map((n) => `${cls}.${n}`));
-  lines.push(`## ${cls}（${rel}）`, "", `使用中 API：${need.map((n) => (names.has(n) ? `\`${n}\` ✓` : `\`${n}\` ✗ 不存在`)).join("、")}`, "");
+  lines.push(`## ${cls}（${rel}${chain.length > 1 ? `；含 ${chain.slice(1).map((c) => c.replace(root + "/", "")).join("、")}` : ""}）`, "", `使用中 API：${need.map((n) => (names.has(n) ? `\`${n}\` ✓` : `\`${n}\` ✗ 不存在`)).join("、")}`, "");
   if (cls === "Constants") {
     const vals = need.map((n) => {
       const m = new RegExp(`static readonly ${n} = (\\d+)`).exec(src) ?? new RegExp(`static readonly ${n}:\\s*(\\d+)`).exec(src);

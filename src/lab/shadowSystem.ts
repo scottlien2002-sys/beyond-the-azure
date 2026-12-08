@@ -91,9 +91,11 @@ export class ShadowSystem {
   caps(): ShadowCaps {
     const e = this.scene.getEngine();
     const c = e.getCaps();
+    // Engine (WebGL) exposes webGLVersion; AbstractEngine's type does not declare it
+    const glv = (e as unknown as { webGLVersion?: number }).webGLVersion ?? 0;
     return {
-      webgl2: e.webGLVersion >= 2,
-      depthTextureComparison: e.webGLVersion >= 2,
+      webgl2: glv >= 2,
+      depthTextureComparison: glv >= 2,
       maxTextureSize: c.maxTextureSize,
       textureFloatRender: !!c.textureFloatRender,
       textureHalfFloatRender: !!c.textureHalfFloatRender,
