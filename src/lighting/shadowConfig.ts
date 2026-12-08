@@ -110,7 +110,12 @@ export interface Support {
 }
 
 /** Which options are usable on this GPU, with the reason when not (shown in the panel). */
-export function supportOf(c: Pick<ShadowConfig, "technique" | "csmFilter" | "mapSize">, caps: ShadowCaps): Support {
+export function supportOf(c: Pick<ShadowConfig, "technique" | "csmFilter" | "mapSize"> & { redTarget?: boolean }, caps: ShadowCaps): Support {
+  // single-channel float colour target needs float/half-float colour rendering (the same extension
+  // that makes the accepted RGBA16F target renderable); otherwise the RGBA fallback is used
+  if (c.redTarget && c.technique !== "off" && !(caps.webgl2 && (caps.textureHalfFloatRender || caps.textureFloatRender))) {
+    return { ok: false, reason: "緊湊 RT（R16F/R32F）需要 WebGL2 浮點顏色渲染；請使用 RGBA" };
+  }
   if (c.technique !== "off" && c.mapSize > caps.maxTextureSize) return { ok: false, reason: `Shadow Map ${c.mapSize} 超過 GPU 最大貼圖 ${caps.maxTextureSize}` };
   const needsCompare = c.technique === "pcf" || c.technique === "pcss" || (c.technique === "csm" && c.csmFilter !== "none");
   if (needsCompare && !(caps.webgl2 && caps.depthTextureComparison)) return { ok: false, reason: "PCF／PCSS 需要 WebGL2 深度比較貼圖" };

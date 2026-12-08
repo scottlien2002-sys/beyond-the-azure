@@ -520,6 +520,7 @@ if (!report.pass) {
     for (const t of ["hard", "pcf", "pcss", "csm"] as const) check(`shTech-${t}`, { technique: t });
     for (const f of ["none", "pcf", "pcss"] as const) check(`shCsmF-${f}`, { technique: "csm", csmFilter: f });
     for (const z of [512, 1024, 2048, 4096]) check(`shSize-${z}`, { mapSize: z });
+    check("shRed", { redTarget: true });
     if (c.technique !== "pcss" && !(c.technique === "csm" && c.csmFilter === "pcss")) {
       disabled["shLight-"] = "僅 PCSS 使用光源尺寸";
       disabled["shLight+"] = "僅 PCSS 使用光源尺寸";

@@ -8,6 +8,11 @@ on:
   push:
     branches-ignore: [main]
   workflow_dispatch:
+    inputs:
+      suites:
+        description: "Browser suites to run: all, or a comma list of boot,lab,ktx2,shadow,color,ground,quality,stress (iteration runs; merges need all)"
+        required: false
+        default: all
 
 permissions:
   contents: write
@@ -151,24 +156,28 @@ jobs:
 
       - name: Production artifact boot test (headless, sub-path)
         id: e2e
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'boot') }}
         continue-on-error: true
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-boot.ts reports/stage0-r2-e2e.json 2>&1 | tee reports/ci/e2e.log
 
       - name: Stage 1.1 Rendering Lab browser tests + screenshots
         id: e2elab
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'lab') }}
         continue-on-error: true
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-lab.ts reports/stage1-1-lab-e2e.json reports/stage1-1/screens 2>&1 | tee reports/ci/e2e-lab.log
 
       - name: Stage 1.1-R1 KTX2 browser tests + comparison renders
         id: e2ektx2
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'ktx2') }}
         continue-on-error: true
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-ktx2.ts reports/stage1-1-r1-ktx2-e2e.json reports/stage1-1-r1 2>&1 | tee reports/ci/e2e-ktx2.log
 
       - name: Stage 1.2 Shadow Lab browser tests + render evidence
         id: e2eshadow
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'shadow') }}
         continue-on-error: true
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-shadow.ts reports/stage1-2-shadow-e2e.json reports/stage1-2 2>&1 | tee reports/ci/e2e-shadow.log
@@ -184,6 +193,7 @@ jobs:
             echo "- date: $(date -u +%FT%TZ)"
             echo "- lockfile created this run: ${{ steps.bootstrap.outputs.created }}"
             echo ""
+            echo "- suites: ${{ github.event_name == 'workflow_dispatch' && inputs.suites || 'all (push)' }}"
             echo "| step | outcome |"
             echo "|---|---|"
             echo "| npm ci | ${{ steps.npmci.outcome }} |"
@@ -232,5 +242,6 @@ jobs:
         shell: bash
         run: |
           for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}"; do
-            [ "$o" = "success" ] || exit 1
+            # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
+            [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done
