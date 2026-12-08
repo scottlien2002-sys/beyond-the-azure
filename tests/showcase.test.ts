@@ -69,7 +69,8 @@ test("ST-L01 self-test plan: full mode covers the Stage 1.6 stress counts; text 
     lifecycle: { engineInits: 1, sceneInits: 1, renderLoops: 1 },
     memory: { startMB: 50, endMB: 50, peakMB: 55, textureEntriesStart: 30, textureEntriesEnd: 30 },
     verdict: { ok: true, failed: [], note: "n" },
+    performance: [{ tier: "tier:medium", avgFps: 58.3, onePercentLowFps: 41.2, ok: true }],
   };
   const t = selfTestText(r);
-  for (const s of ["58.3 FPS", "1% Low 41.2", "Context Lost", "Engine 1", "工程"]) assert.ok(t.includes(s), s);
+  for (const s of ["58.3 FPS", "1% Low 41.2", "Context Lost", "Engine 1", "工程結果：PASS", "tier:medium 達標"]) assert.ok(t.includes(s), s);
 });

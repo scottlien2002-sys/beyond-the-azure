@@ -3,7 +3,8 @@
  * Runs the in-game self-test (the same code the user runs on iPhone) in "long" mode: FPS per tier,
  * camera tour, 20× quality / shadow / material / background / resize switches, 10× Context Lost,
  * then a 10-minute camera-tour run with memory trend.
- * Evidence: 瀏覽器模擬測試 + 實際渲染證據 (SwiftShader, DPR 3, 844×390). NOT iPhone, NOT art acceptance.
+ * Evidence: 瀏覽器模擬測試 + 實際渲染證據 (SwiftShader). Renders at DPR 2 844×390; the self-test runs at
+ * 480×222 (DPR 2) because SwiftShader draws the PBR scene at ~1 FPS at 1688×780. NOT iPhone, NOT art acceptance.
  * Usage: tsx scripts/e2e-stress.ts [outJson] [outDir] [mode=long]
  */
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
@@ -18,7 +19,7 @@ const shotDir = `${outDir}/screens`;
 const TOTAL = 15;
 const S = new Suite();
 const server = startServer();
-const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), mode, evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 3，844×390）；非 iPhone、非美術驗收；FPS 為軟體光柵化，不代表 iPhone" };
+const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), mode, evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader；渲染圖 DPR 2 844×390，自測 DPR 2 480×222）；非 iPhone、非美術驗收；FPS 為軟體光柵化，不代表 iPhone" };
 let exit = 1;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const greenRatio = (px: number[]) => {
@@ -32,7 +33,7 @@ const greenRatio = (px: number[]) => {
 
 try {
   mkdirSync(shotDir, { recursive: true });
-  const { browser, page, consoleErrors, pageErrors } = await openLab(BASE, { dpr: 3, viewport: { width: 844, height: 390 } });
+  const { browser, page, consoleErrors, pageErrors } = await openLab(BASE, { dpr: 2, viewport: { width: 844, height: 390 } });
   const requests: { url: string; status: number }[] = [];
   page.on("response", (r) => requests.push({ url: r.url(), status: r.status() }));
   const zone = async (z: string) => {
@@ -144,6 +145,9 @@ try {
 
   // ---------- X06–X09 in-game self-test (same code as on iPhone) ----------
   let st: any = null;
+  // smaller viewport for the long self-test (SwiftShader throughput); same code path as on iPhone
+  await page.setViewportSize({ width: 480, height: 222 });
+  await settle(page);
   await S.guard("X06", `遊戲內一鍵自測（${mode}）完成且工程判定通過`, async () => {
     const t0 = Date.now();
     await ev(page, `(window.__BTA__.lab.selfTest('${mode}'), true)`);
@@ -163,6 +167,7 @@ try {
   S.check("X07", "切換壓力：畫質／陰影／材質／背景／Resize 各 20 次無錯誤", ["sw-quality", "sw-shadow", "sw-material", "sw-background", "sw-resize"].every((id) => stepOf(id)?.ok) && (mode === "quick" || st?.steps.filter((s: any) => s.id.startsWith("sw-")).every((s: any) => s.label.includes("×20"))), ["sw-quality", "sw-shadow", "sw-material", "sw-background", "sw-resize"].map((id) => `${stepOf(id)?.label ?? id}：${stepOf(id)?.detail ?? "—"}`).join("；"));
   S.check("X08", "Context Lost 恢復 10 次（自測內）＋自然 Context Lost 0", !!stepOf("ctx")?.ok && st?.totals.naturalLost === 0 && (mode === "quick" || stepOf("ctx")?.label.includes("×10")), `${stepOf("ctx")?.detail ?? "—"}；自然遺失 ${st?.totals.naturalLost}`);
   S.check("X09", "長時間執行與資源：GPU 記憶體與貼圖數回到起點、無增長", !!stepOf("restore")?.ok && (mode !== "long" || !!stepOf("long")?.ok), `${stepOf("restore")?.detail ?? "—"}；${stepOf("long")?.detail ?? "（非 long 模式）"}；峰值 ${st?.memory.peakMB.toFixed(1)} MB`);
+  result.selfTestPerformance = st?.performance;
   result.selfTestFps = st?.samples?.filter((s: any) => !s.label.startsWith("long:")).map((s: any) => ({ label: s.label, avgFps: +s.avgFps.toFixed(1), onePercentLowFps: +s.onePercentLowFps.toFixed(1), drawCalls: s.drawCalls, renderSize: s.renderSize, gpuMB: +s.gpuMB.toFixed(1) }));
 
   // ---------- X11 Pages sub-path ----------

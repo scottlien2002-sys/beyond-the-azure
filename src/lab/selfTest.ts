@@ -47,7 +47,11 @@ export interface SelfTestResult {
   lifecycle: { engineInits: number; sceneInits: number; renderLoops: number };
   memory: { startMB: number; endMB: number; peakMB: number; textureEntriesStart: number; textureEntriesEnd: number };
   verdict: { ok: boolean; failed: string[]; note: string };
+  /** performance against the iPhone budget (avg ≥ 45 FPS, 1% Low ≥ 30) — only meaningful on the device */
+  performance: { tier: string; avgFps: number; onePercentLowFps: number; ok: boolean }[];
 }
+
+export const FPS_BUDGET = { avgMin: 45, onePercentLowMin: 30 } as const;
 
 export interface SelfTestHost {
   version: string;
@@ -188,7 +192,8 @@ export class SelfTest {
           const s = await this.sample(`tier:${t}`, plan.sampleSec);
           samples.push(s);
           peak = Math.max(peak, s.gpuMB);
-          return { ok: s.frames > 10, detail: `${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms／${s.drawCalls} draw calls／${s.renderSize}／GPU ${s.gpuMB.toFixed(1)} MB` };
+          // engineering check: sampling worked; the FPS budget is judged separately (performance)
+          return { ok: s.frames >= 5, detail: `${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms／${s.drawCalls} draw calls／${s.renderSize}／GPU ${s.gpuMB.toFixed(1)} MB` };
         });
       }
 
@@ -196,7 +201,7 @@ export class SelfTest {
         const s = await this.sample("tour:medium", plan.tourSec, (k) => this.h.camera(this.h.tourAt(k)));
         samples.push(s);
         this.h.zone("showcase");
-        return { ok: s.frames > 10, detail: `${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms` };
+        return { ok: s.frames >= 5, detail: `${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms` };
       });
 
       const cycle = async (id: string, label: string, n: number, fn: (i: number) => Promise<unknown> | void) => {
@@ -296,6 +301,9 @@ export class SelfTest {
       lifecycle: life,
       memory: { startMB, endMB, peakMB: Math.max(peak, endMB), textureEntriesStart: texStart, textureEntriesEnd: this.h.textureEntries() },
       verdict: { ok: failed.length === 0, failed, note: "工程自測（裝置上實測 FPS 與穩定性）；美術品質仍需人工目視驗收" },
+      performance: samples
+        .filter((x) => x.label.startsWith("tier:") || x.label.startsWith("tour:"))
+        .map((x) => ({ tier: x.label, avgFps: x.avgFps, onePercentLowFps: x.onePercentLowFps, ok: x.avgFps >= FPS_BUDGET.avgMin && x.onePercentLowFps >= FPS_BUDGET.onePercentLowMin })),
     };
     this.last = result;
     try {
@@ -314,7 +322,8 @@ export function selfTestText(r: SelfTestResult): string {
   L.push(`蒼穹之境 自測報告 ${r.version}（${r.mode}，${r.durationSec.toFixed(0)} 秒）`);
   L.push(`裝置：${r.device.userAgent}`);
   L.push(`DPR ${r.device.dpr}／螢幕 ${r.device.screen}／GPU ${r.device.gpu}`);
-  L.push(`結果：${r.verdict.ok ? "PASS（工程）" : `未通過：${r.verdict.failed.join(", ")}`}`);
+  L.push(`工程結果：${r.verdict.ok ? "PASS" : `未通過：${r.verdict.failed.join(", ")}`}`);
+  L.push(`效能（預算 平均 ≥ ${FPS_BUDGET.avgMin} FPS、1% Low ≥ ${FPS_BUDGET.onePercentLowMin}）：${(r.performance ?? []).map((p) => `${p.tier} ${p.ok ? "達標" : "未達標"}`).join("／") || "—"}`);
   L.push("— FPS（裝置實測）—");
   for (const s of r.samples.filter((x) => !x.label.startsWith("long:"))) L.push(`${s.label}: ${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms／${s.drawCalls} DC／${s.renderSize}／GPU ${s.gpuMB.toFixed(1)} MB`);
   const long = r.samples.filter((x) => x.label.startsWith("long:"));
