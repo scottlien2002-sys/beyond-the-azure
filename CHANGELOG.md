@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## [docs] — 2026-12-08 正式美術概念圖入庫
+- `docs/references/BTA_ART_TARGET_001.png`（原始 PNG 1672×941，未修改）。
+- ART_DIRECTION.md：完成 13 項依圖美術分析（含實測代表色與亮度分布）；列出與 WORLD_LAYOUT 的差異（石板路、水車屋位置、遠景大瀑布）及 7 項概念圖新增元素，均待使用者確認。圖中 UI 不列入規格。
+
 ## [0.0.0-stage0-r1] — 2026-12-08 （branch fix/stage0-r1-bootstrap）
 
 ### Added
