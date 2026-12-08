@@ -12,6 +12,10 @@
     "src/debug/errorMonitor.ts",
     "src/debug/overlay.ts",
     "src/assets/assetManifest.ts",
-    "src/core/buildInfo.ts"
+    "src/core/buildInfo.ts",
+    "src/performance/frameHistogram.ts",
+    "src/performance/perfSampler.ts",
+    "src/debug/contextLossTracker.ts",
+    "src/debug/telemetry.ts"
   ]
 }

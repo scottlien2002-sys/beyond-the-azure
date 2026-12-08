@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## [0.0.0-stage0-r2] — 2026-12-08 Rendering Stability & Telemetry Accuracy
+### Fixed
+- Context Lost 重複計數（DOM + Babylon）→ 只以 DOM 事件計數，Babylon 僅診斷。
+- 手動/自然遺失混合 → 武裝式測試請求（來源 + requestId，3 秒視窗），其餘一律自然；原因一律 Unknown。
+- HUD 計數依附 200 筆紀錄清單 → 工作階段累計計數與 Ring Buffer 分離（JS Error、Rejection、NaN 同步修正）。
+- Context 遺失時診斷解析度為 0（drawing buffer 歸零）→ 改用 canvas 實際尺寸。
+### Added
+- ContextLossTracker（事件 ID、配對、重複/孤立回呼統計、恢復耗時、診斷紀錄）、Telemetry（累計計數、DOM 監聽登錄表）、診斷報告產生器。
+- PerfSampler + FrameHistogram：A 完整工作階段 / B 穩定前景（10 秒預熱、背景與遺失不取樣）/ 恢復預熱區間；P95、P99、1% Low。
+- 引擎生命週期：Engine/Scene 單例、Render Loop 冪等、AbortController 監聽、pagehide/pageshow、旋轉追蹤、dispose()。
+- HUD：所有 R2 欄位（data-k 可測）、「重新開始效能取樣」「複製完整診斷報告」。
+- 測試：單元 12 項（共 34）；產物啟動測試 T01–T20（22 項檢查，模擬）。
+- 文件：PERFORMANCE_BUDGET §1.1 統計方式、QA_PROTOCOL §7 iPhone 驗收規範、reports/STAGE0_R2_REPORT.md。
+### CI
+- 證據逐檔提交（一個檔案缺失不再導致整批不提交）。
+
+## [docs] — 2026-12-08 Stage 0-R1 美術方向對齊
+### Changed
+- WORLD_LAYOUT：主道路改為古老石板路、森林支線泥土小徑；水車木屋移至主道路同側、石橋前方並以引水渠接溪；單拱石橋＋木護欄；溪岸局部繩索圍欄；新增遠景高崖大瀑布；保留溪中小落差與小瀑布；白灰多尖塔城堡＋淡雪山脈；遠景不計入 150 × 150 m；新增 REF-001 參考視點與 360° 原則。
+- ART_DIRECTION：差異項目定案；新增 §8 正式美術品質要求；角色占比只作構圖參考。
+- RENDERING_SPEC：地表反重複 §1.3、植被反人工感、環境點綴與氛圍效果 §6.1、360° 驗收 §6.2。
+- PERFORMANCE_BUDGET：因新增需求重新分配預算（總 draw call 維持 250；3 名 NPC 同時可見時三角形預計超出約 18k，列為已知風險）。
+- DEVELOPMENT_ROADMAP、PROJECT_SPEC：同步新增需求的階段。
+### Added
+- 資產清單新增 8 項：TEX-TER-005、ENV-BNR-001、ENV-FNC-001、ENV-WFL-001、VFX-LGT-001、VFX-SMK-001、CHR-NPC-001、REN-GOD-001（共 31 項）。
+- 資產 schema：必填 `acceptance`（驗收條件）與 `neededBy`（預定階段），新增選填 `perfBudget`，新增 `render` 類別；驗證器與單元測試同步（22 項）。
+- reports/CONTEXT_LOST_AUDIT.md：Context Lost 監測審查（確認雙重計數等 3 項缺陷，提出 Stage 0-R2 修正方案；未修改監測程式）。
+
 ## [docs] — 2026-12-08 正式美術概念圖入庫
 - `docs/references/BTA_ART_TARGET_001.png`（原始 PNG 1672×941，未修改）。
 - ART_DIRECTION.md：完成 13 項依圖美術分析（含實測代表色與亮度分布）；列出與 WORLD_LAYOUT 的差異（石板路、水車屋位置、遠景大瀑布）及 7 項概念圖新增元素，均待使用者確認。圖中 UI 不列入規格。

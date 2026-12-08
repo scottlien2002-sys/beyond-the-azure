@@ -12,7 +12,7 @@ test("project manifest is valid", () => {
 
 test("every asset has all required manifest fields", () => {
   for (const a of real.assets) {
-    for (const k of ["id", "name", "purpose", "sizeMeters", "forward", "pivot", "textureResolution", "lod", "collision", "source", "licenseStatus", "delivery", "artReview"] as const) {
+    for (const k of ["id", "name", "purpose", "sizeMeters", "forward", "pivot", "textureResolution", "lod", "collision", "acceptance", "neededBy", "source", "licenseStatus", "delivery", "artReview"] as const) {
       assert.ok(a[k] !== undefined && a[k] !== "", `${a.id} missing ${k}`);
     }
   }
@@ -24,7 +24,7 @@ test("no art asset is marked PASS in Stage 0", () => {
 
 const base: AssetEntry = {
   id: "VEG-TST-001", name: "t", purpose: "t", category: "vegetation", sizeMeters: "1", forward: "+Z", pivot: "base",
-  triangleBudget: 100, textureResolution: "1024", materialCount: 1, lod: "LOD0", collision: "none",
+  triangleBudget: 100, textureResolution: "1024", materialCount: 1, lod: "LOD0", collision: "none", acceptance: "t", neededBy: "Stage 2",
   source: "licensed", licenseStatus: "pending", delivery: "planned", artReview: "PENDING",
 };
 
@@ -61,4 +61,15 @@ test("ErrorMonitor records NaN and context loss", () => {
   assert.equal(m.count("contextlost"), 1);
   for (let i = 0; i < 10; i++) m.record("error", String(i));
   assert.equal(m.entries.length, 5);
+});
+
+test("every asset has a unique priority and a non-empty acceptance", () => {
+  const pr = real.assets.map((a) => a.priority);
+  assert.equal(new Set(pr).size, pr.length, "priorities must be unique");
+  assert.ok(real.assets.every((a) => a.acceptance.trim().length >= 10));
+});
+
+test("render features must have zero triangle budget", () => {
+  const p = validateManifest({ schemaVersion: 1, assets: [{ ...base, id: "REN-TST-001", category: "render", source: "claude-shader", licenseStatus: "not-required", triangleBudget: 5 }] });
+  assert.ok(p.some((x) => x.includes("0 for non-mesh")));
 });

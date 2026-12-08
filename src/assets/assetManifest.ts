@@ -19,7 +19,8 @@ export interface AssetEntry {
   id: string;
   name: string;
   purpose: string;
-  category: "character" | "weapon" | "building" | "environment" | "vegetation" | "terrain" | "texture" | "hdri" | "vfx" | "audio" | "animation";
+  /** "render" = a rendering feature (shader / technique) rather than a mesh asset */
+  category: "character" | "weapon" | "building" | "environment" | "vegetation" | "terrain" | "texture" | "hdri" | "vfx" | "audio" | "animation" | "render";
   sizeMeters: string;
   forward: string;
   pivot: string;
@@ -28,6 +29,10 @@ export interface AssetEntry {
   materialCount: number;
   lod: string;
   collision: string;
+  /** Measurable acceptance criteria (automated + iPhone visual). */
+  acceptance: string;
+  /** Extra per-asset performance budget notes (draw calls, particles, overdraw…). */
+  perfBudget?: string;
   source: AssetSource;
   licenseStatus: LicenseStatus;
   delivery: DeliveryStatus;
@@ -59,10 +64,11 @@ export function validateManifest(m: Manifest): string[] {
     if (!ID_RE.test(a.id)) problems.push(`${tag}: id must match ${ID_RE}`);
     if (seen.has(a.id)) problems.push(`${tag}: duplicate id`);
     seen.add(a.id);
-    const meshless = a.category === "texture" || a.category === "hdri" || a.category === "audio";
+    const meshless = a.category === "texture" || a.category === "hdri" || a.category === "audio" || a.category === "render";
     if (meshless ? a.triangleBudget !== 0 : !(a.triangleBudget > 0)) problems.push(`${tag}: triangleBudget must be ${meshless ? "0 for non-mesh assets" : "> 0"}`);
     if (!(a.materialCount >= 1)) problems.push(`${tag}: materialCount must be >= 1`);
-    for (const k of ["name", "purpose", "sizeMeters", "forward", "pivot", "textureResolution", "lod", "collision"] as const) {
+    if (a.priority !== undefined && !(Number.isInteger(a.priority) && a.priority > 0)) problems.push(`${tag}: priority must be a positive integer`);
+    for (const k of ["name", "purpose", "sizeMeters", "forward", "pivot", "textureResolution", "lod", "collision", "acceptance", "neededBy"] as const) {
       if (!a[k] || !String(a[k]).trim()) problems.push(`${tag}: missing ${k}`);
     }
     if (a.source === "licensed") {

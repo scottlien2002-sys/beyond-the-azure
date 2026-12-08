@@ -1,7 +1,8 @@
 import { checkWebGL2, type WebGL2Report } from "./rendering/webgl2Check.ts";
-import { PerfMonitor } from "./performance/perfMonitor.ts";
-import { ErrorMonitor } from "./debug/errorMonitor.ts";
-import { DebugOverlay, type HudSection } from "./debug/overlay.ts";
+import { PerfSampler, type PerfSamplerSnapshot } from "./performance/perfSampler.ts";
+import type { HistogramStats } from "./performance/frameHistogram.ts";
+import { Telemetry, buildDiagnosticReport } from "./debug/telemetry.ts";
+import { DebugOverlay, type HudRow, type HudSection } from "./debug/overlay.ts";
 import { PROJECT, PERFORMANCE_BUDGET as B } from "./core/config.ts";
 import { BUILD } from "./core/buildInfo.ts";
 import type { BootHandle } from "./core/engineBoot.ts";
@@ -14,22 +15,64 @@ type BtaWindow = Window & {
     bootError?: string;
     assetsLoaded?: number;
     snapshot?: () => unknown;
-    test?: { loseContext: () => boolean; background: (hidden: boolean) => void };
+    report?: () => string;
+    test?: {
+      loseContext: (restoreAfterMs?: number) => boolean;
+      background: (hidden: boolean) => void;
+      bootAgain: () => boolean;
+      health: () => unknown;
+      resetPerf: () => void;
+    };
   };
 };
 const w = window as BtaWindow;
 
-const errors = new ErrorMonitor();
-errors.attachWindow(window);
+const pageSignal = new AbortController().signal; // page-lifetime listeners (never aborted)
+const tel = new Telemetry();
+tel.attachWindow(window, pageSignal);
+tel.pageState = () => ({
+  visibilityState: document.visibilityState,
+  hidden: document.visibilityState === "hidden",
+  orientation: window.innerHeight > window.innerWidth ? "portrait" : "landscape",
+  dpr: window.devicePixelRatio,
+});
 
 const report = checkWebGL2();
 w.__BTA__ = { build: BUILD, webgl2: report, ready: false };
 console.info(`[${PROJECT.nameEn}] ${BUILD.stage} ${BUILD.commit.slice(0, 7)} WebGL2 check`, report);
 
 const canvas = document.getElementById("renderCanvas") as HTMLCanvasElement;
-errors.attachCanvas(canvas);
+// Primary context-loss counting source: DOM events on the render canvas.
+tel.attachCanvas(canvas, pageSignal);
 
 const yes = (b: boolean) => (b ? "支援" : "不支援");
+const f1 = (v: number) => v.toFixed(1);
+const f2 = (v: number) => v.toFixed(2);
+const msOrDash = (v: number | null) => (v === null ? "—" : `${Math.round(v)} ms`);
+
+const STATE_ZH: Record<PerfSamplerSnapshot["state"], string> = {
+  loading: "載入中",
+  warmup: "預熱中",
+  sampling: "取樣中",
+  background: "背景暫停",
+  contextlost: "Context 遺失",
+  recovery: "恢復預熱",
+};
+
+function perfRows(prefix: string, s: HistogramStats, current: string): HudRow[] {
+  const enough = s.frames > 60;
+  return [
+    { k: `${prefix}.current`, label: "目前 FPS", value: current },
+    { k: `${prefix}.avgFps`, label: "平均 FPS", value: f1(s.avgFps), warn: enough && s.avgFps < B.targetFpsMin },
+    { k: `${prefix}.low1`, label: "1% Low", value: f1(s.onePercentLowFps), warn: enough && s.onePercentLowFps < B.onePercentLowFpsMin },
+    { k: `${prefix}.avgMs`, label: "平均 Frame", value: `${f2(s.avgFrameMs)} ms` },
+    { k: `${prefix}.p95`, label: "P95 Frame", value: `${f1(s.p95FrameMs)} ms` },
+    { k: `${prefix}.p99`, label: "P99 Frame", value: `${f1(s.p99FrameMs)} ms` },
+    { k: `${prefix}.max`, label: "最大 Frame", value: `${f1(s.maxFrameMs)} ms` },
+    { k: `${prefix}.sec`, label: "取樣時間", value: `${f1(s.sampleSec)} s` },
+    { k: `${prefix}.frames`, label: "取樣幀數", value: String(s.frames) },
+  ];
+}
 
 if (!report.pass) {
   const box = document.createElement("div");
@@ -37,7 +80,7 @@ if (!report.pass) {
   box.textContent = `此裝置不支援本遊戲所需的 WebGL2 功能。缺少：${report.missingRequired.join(", ")}`;
   document.body.replaceChildren(box);
 } else {
-  const perf = new PerfMonitor();
+  const perf = new PerfSampler({ warmupMs: 10_000, recoveryWarmupMs: 10_000 });
   let boot: BootHandle | null = null;
   let assetCount: number | null = null;
 
@@ -51,76 +94,188 @@ if (!report.pass) {
       assetCount = m.assets.length;
       if (w.__BTA__) w.__BTA__.assetsLoaded = assetCount;
     })
-    .catch((e: unknown) => errors.record("error", `asset path check failed: ${String(e)}`));
+    .catch((e: unknown) => tel.log.record("error", `asset path check failed: ${String(e)}`));
+
+  const buildReport = (): string => {
+    const st = boot?.status();
+    return buildDiagnosticReport({
+      build: BUILD,
+      generatedAtIso: new Date().toISOString(),
+      uptimeSec: (performance.now() - tel.startedAt) / 1000,
+      userAgent: navigator.userAgent,
+      device: {
+        dpr: devicePixelRatio,
+        cssViewport: `${innerWidth}x${innerHeight}`,
+        renderResolution: st ? `${st.renderWidth}x${st.renderHeight}` : null,
+        hardwareScaling: st?.hardwareScaling ?? null,
+        visibilityState: document.visibilityState,
+        orientation: innerHeight > innerWidth ? "portrait" : "landscape",
+        activeRenderLoops: st?.activeRenderLoops ?? null,
+        renderCounters: st?.counters ?? null,
+        assetsManifest: assetCount,
+      },
+      caps: st ? { ...st.caps } : null,
+      perf: perf.snapshot(),
+      telemetry: tel,
+    });
+  };
+
+  const copyReport = async () => {
+    const text = buildReport();
+    try {
+      await navigator.clipboard.writeText(text);
+      overlay.toast("已複製完整診斷報告，可直接貼上回傳");
+      return;
+    } catch {
+      /* fall through */
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;inset:10% 5%;width:90%;height:80%;z-index:20;font:11px monospace";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    if (ok) {
+      ta.remove();
+      overlay.toast("已複製完整診斷報告");
+    } else {
+      overlay.toast("無法自動複製：請長按文字框全選後複製，點兩下文字框關閉", 6000);
+      ta.addEventListener("dblclick", () => ta.remove());
+    }
+  };
 
   const overlay = new DebugOverlay(document, `${PROJECT.nameZh} ${PROJECT.nameEn}`, [
-    { label: "測試 Context Lost", onClick: () => boot?.simulateContextLoss() },
+    { id: "btnLoseContext", label: "測試 Context Lost", onClick: () => {
+      if (!boot?.simulateContextLoss("HUD 按鈕")) overlay.toast("目前無法測試（上一個事件尚未恢復）");
+    } },
+    { id: "btnResetPerf", label: "重新開始效能取樣", onClick: () => {
+      perf.resetSampling();
+      overlay.toast("已重新開始效能取樣（錯誤與 Context Lost 累計不變）");
+    } },
+    { id: "btnCopyReport", label: "複製完整診斷報告", onClick: () => void copyReport() },
   ]);
 
   const render = () => {
-    const s = perf.snapshot(performance.now());
+    const ps = perf.snapshot();
     const st = boot?.status();
-    const c = s.counters;
-    const jsErrors = errors.count("error") + errors.count("unhandledrejection");
+    const t = tel.totals();
+    const l = tel.lifecycle;
+    const c = st?.counters;
     const tris = c ? Math.round(c.activeIndices / 3) : 0;
+    const stableCurrent = ps.state === "sampling" ? f1(ps.currentFps) : `— (${STATE_ZH[ps.state]})`;
     const collapsed: HudSection = {
       title: "",
       rows: [
-        ["版本", `${BUILD.stage} · ${BUILD.commit.slice(0, 7)}`],
-        ["Babylon", st ? st.caps.babylonVersion : "載入中…"],
-        ["WebGL2", st ? `${st.caps.webGLVersion === 2 ? "正常" : `WebGL${st.caps.webGLVersion}`}` : report.pass ? "支援" : "不支援"],
-        ["FPS 目前", s.currentFps.toFixed(1), s.frames > 60 && s.currentFps < B.targetFpsMin],
-        ["FPS 平均", `${s.avgFps.toFixed(1)}  1%L ${s.onePercentLowFps.toFixed(1)}`, s.frames > 60 && s.onePercentLowFps < B.onePercentLowFpsMin],
-        ["Frame", `${s.lastFrameMs.toFixed(2)} ms (avg ${s.avgFrameMs.toFixed(2)}, max ${s.maxFrameMs.toFixed(1)})`],
-        ["Draw Calls", c ? String(c.drawCalls) : "—", !!c && c.drawCalls > B.drawCallsMax],
-        ["三角形", c ? tris.toLocaleString() : "—", tris > B.visibleTrianglesMax],
-        ["Context Lost", String(errors.count("contextlost")), errors.count("contextlost") > 0],
-        ["JS Error", String(jsErrors), jsErrors > 0],
+        { k: "version", label: "版本", value: `${BUILD.stage} · ${BUILD.commit.slice(0, 7)}` },
+        { k: "babylon", label: "Babylon", value: st ? st.caps.babylonVersion : "載入中…" },
+        { k: "webgl2", label: "WebGL2", value: st ? (st.caps.webGLVersion === 2 ? "正常" : `WebGL${st.caps.webGLVersion}`) : report.pass ? "支援" : "不支援" },
+        { k: "perfState", label: "取樣狀態", value: ps.state === "warmup" ? `預熱中 剩 ${f1(ps.warmupRemainingMs / 1000)} s` : STATE_ZH[ps.state] },
+        { k: "fpsNow", label: "FPS 目前", value: f1(ps.currentFps) },
+        { k: "fpsAvg", label: "FPS 平均(穩定)", value: `${f1(ps.stable.avgFps)}  1%L ${f1(ps.stable.onePercentLowFps)}`, warn: ps.stable.frames > 60 && (ps.stable.avgFps < B.targetFpsMin || ps.stable.onePercentLowFps < B.onePercentLowFpsMin) },
+        { k: "frame", label: "Frame", value: `${f2(ps.lastFrameMs)} ms (穩定 avg ${f2(ps.stable.avgFrameMs)}, max ${f1(ps.stable.maxFrameMs)})` },
+        { k: "drawCalls", label: "Draw Calls", value: c ? String(c.drawCalls) : "—", warn: !!c && c.drawCalls > B.drawCallsMax },
+        { k: "triangles", label: "三角形", value: c ? tris.toLocaleString() : "—", warn: tris > B.visibleTrianglesMax },
+        { k: "ctxLost", label: "Context Lost", value: `自然 ${t.naturalLost} / 測試 ${t.testLost}`, warn: t.naturalLost > 0 },
+        { k: "jsError", label: "JS Error", value: String(t.jsErrors), warn: t.jsErrors > 0 },
       ],
     };
-    const expanded: HudSection[] = [];
+    const expanded: HudSection[] = [
+      { title: "效能：穩定前景（B）", rows: perfRows("stable", ps.stable, stableCurrent) },
+      { title: "效能：完整工作階段（A）", rows: perfRows("session", ps.session, f1(ps.currentFps)) },
+      {
+        title: "效能：恢復預熱區間（獨立）",
+        rows: [
+          { k: "recovery.windows", label: "恢復次數", value: String(ps.recoveryWindows) },
+          { k: "recovery.frames", label: "幀數", value: String(ps.recovery.frames) },
+          { k: "recovery.avgFps", label: "平均 FPS", value: f1(ps.recovery.avgFps) },
+          { k: "recovery.max", label: "最大 Frame", value: `${f1(ps.recovery.maxFrameMs)} ms` },
+          { k: "perf.resets", label: "取樣重設", value: `${ps.resets} 次` },
+        ],
+      },
+      {
+        title: "Context Lost / 恢復",
+        rows: [
+          { k: "ctx.naturalLost", label: "自然遺失", value: String(t.naturalLost), warn: t.naturalLost > 0 },
+          { k: "ctx.testLost", label: "測試遺失", value: String(t.testLost) },
+          { k: "ctx.naturalRestored", label: "自然恢復", value: String(t.naturalRestored) },
+          { k: "ctx.testRestored", label: "測試恢復", value: String(t.testRestored) },
+          { k: "ctx.unrecovered", label: "未恢復事件", value: String(t.unrecovered), warn: t.unrecovered > 0 && !tel.ctx.hasOpenEvent },
+          { k: "ctx.lastRecovery", label: "最近恢復耗時", value: msOrDash(t.lastRecoveryMs) },
+          { k: "ctx.maxRecovery", label: "最長恢復耗時", value: msOrDash(t.maxRecoveryMs) },
+          { k: "ctx.dupes", label: "重複回呼(已忽略)", value: `遺失 ${t.duplicateLostCallbacks} / 恢復 ${t.orphanRestoreCallbacks}` },
+        ],
+      },
+      {
+        title: "引擎生命週期",
+        rows: [
+          { k: "life.engineInits", label: "Engine 初始化", value: String(l.engineInits), warn: l.engineInits !== 1 },
+          { k: "life.sceneInits", label: "Scene 初始化", value: String(l.sceneInits), warn: l.sceneInits !== 1 },
+          { k: "life.renderLoops", label: "Render Loop 數量", value: st ? String(st.activeRenderLoops) : "—", warn: !!st && st.activeRenderLoops > 1 },
+          { k: "life.loopStarts", label: "Loop 啟動/停止", value: `${l.renderLoopStarts} / ${l.renderLoopStops}` },
+          { k: "life.background", label: "背景暫停/恢復", value: `${l.backgroundPauses} / ${l.foregroundResumes}` },
+          { k: "life.page", label: "PageHide/Show", value: `${l.pageHides} / ${l.pageShows}` },
+          { k: "life.rotations", label: "旋轉 / Resize", value: `${l.rotations} / ${l.resizes}` },
+          { k: "life.dupBoot", label: "重複初始化嘗試", value: String(l.duplicateBootAttempts), warn: l.duplicateBootAttempts > 0 },
+        ],
+      },
+      {
+        title: "錯誤（工作階段累計）",
+        rows: [
+          { k: "err.js", label: "JS Error", value: String(t.jsErrors), warn: t.jsErrors > 0 },
+          { k: "err.rejection", label: "Promise Rejection", value: String(t.rejections), warn: t.rejections > 0 },
+          { k: "err.nan", label: "NaN / Infinity", value: String(t.nonFinite), warn: t.nonFinite > 0 },
+        ],
+      },
+    ];
     if (st) {
       expanded.push(
         {
           title: "裝置",
           rows: [
-            ["渲染解析度", `${st.renderWidth}×${st.renderHeight} (scale ${st.hardwareScaling.toFixed(3)})`],
-            ["CSS 視窗", `${innerWidth}×${innerHeight}`],
-            ["DPR", String(devicePixelRatio)],
-            ["GPU", st.caps.glRenderer || "瀏覽器未提供"],
-            ["GPU 廠商", st.caps.glVendor || "瀏覽器未提供"],
-            ["GL", st.caps.glVersion],
+            { k: "dev.render", label: "渲染解析度", value: `${st.renderWidth}×${st.renderHeight} (scale ${st.hardwareScaling.toFixed(3)})` },
+            { k: "dev.css", label: "CSS 視窗", value: `${innerWidth}×${innerHeight}` },
+            { k: "dev.dpr", label: "DPR", value: String(devicePixelRatio) },
+            { k: "dev.gpu", label: "GPU", value: st.caps.glRenderer || "瀏覽器未提供" },
+            { k: "dev.vendor", label: "GPU 廠商", value: st.caps.glVendor || "瀏覽器未提供" },
+            { k: "dev.gl", label: "GL", value: st.caps.glVersion },
           ],
         },
         {
           title: "貼圖 / 渲染目標",
           rows: [
-            ["ASTC", yes(st.caps.astc)],
-            ["ETC2", yes(st.caps.etc2)],
-            ["S3TC/BPTC", `${yes(st.caps.s3tc)} / ${yes(st.caps.bptc)}`],
-            ["KTX2", `WASM ${yes(st.caps.webAssembly)} → ${st.caps.ktx2Target}`],
-            ["Float RT", yes(st.caps.floatRender)],
-            ["HalfFloat RT", yes(st.caps.halfFloatRender)],
-            ["MaxTexture", String(st.caps.maxTextureSize)],
-            ["MSAA max", String(st.caps.maxMSAASamples)],
+            { k: "cap.astc", label: "ASTC", value: yes(st.caps.astc) },
+            { k: "cap.etc2", label: "ETC2", value: yes(st.caps.etc2) },
+            { k: "cap.s3tc", label: "S3TC/BPTC", value: `${yes(st.caps.s3tc)} / ${yes(st.caps.bptc)}` },
+            { k: "cap.ktx2", label: "KTX2", value: `WASM ${yes(st.caps.webAssembly)} → ${st.caps.ktx2Target}` },
+            { k: "cap.float", label: "Float RT", value: yes(st.caps.floatRender) },
+            { k: "cap.half", label: "HalfFloat RT", value: yes(st.caps.halfFloatRender) },
+            { k: "cap.maxTex", label: "MaxTexture", value: String(st.caps.maxTextureSize) },
+            { k: "cap.msaa", label: "MSAA max", value: String(st.caps.maxMSAASamples) },
           ],
         },
-        {
-          title: "生命週期 / 錯誤",
-          rows: [
-            ["背景暫停", `${st.lifecycle.backgroundPauses} / 恢復 ${st.lifecycle.resumes}`],
-            ["Resize", String(st.lifecycle.resizes)],
-            ["Ctx 恢復", `${st.lifecycle.contextRestored} / 遺失 ${st.lifecycle.contextLost}`],
-            ["NaN", String(errors.count("nan")), errors.count("nan") > 0],
-            ["資產路徑", assetCount === null ? "檢查中…" : `manifest OK (${assetCount})`],
-            ["執行時間", `${s.elapsedSec.toFixed(0)} s · ${perf.totalFrames} frames`],
-            ["Build", BUILD.builtAt],
-            ...errors.entries.slice(-3).map((e): [string, string, boolean] => ["!", `${e.kind}: ${e.message.slice(0, 48)}`, true]),
-          ],
-        },
-        { title: "", rows: [["注意", "測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能"]] },
       );
     }
+    expanded.push(
+      {
+        title: "其他",
+        rows: [
+          { k: "assets", label: "資產路徑", value: assetCount === null ? "檢查中…" : `manifest OK (${assetCount})` },
+          { k: "uptime", label: "執行時間", value: `${f1((performance.now() - tel.startedAt) / 1000)} s · ${ps.totalFrames} frames` },
+          { k: "build", label: "Build", value: BUILD.builtAt },
+        ],
+      },
+      {
+        title: "最近事件",
+        rows: tel.recentEntries(5).reverse().map((e, i) => ({ k: `recent.${i}`, label: new Date(e.timeMs).toLocaleTimeString(), value: `${e.kind}: ${e.message.slice(0, 60)}`, warn: e.kind === "error" || e.kind === "unhandledrejection" || e.kind === "nan" })),
+      },
+      { title: "", rows: [{ k: "note", label: "注意", value: "測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能" }] },
+    );
     overlay.render(collapsed, expanded);
   };
   overlay.onToggle = render;
@@ -130,16 +285,24 @@ if (!report.pass) {
   // Babylon.js is loaded only after the compatibility check passes.
   import("./core/engineBoot.ts")
     .then(({ bootEngine }) => {
-      boot = bootEngine(canvas, perf, errors);
+      boot = bootEngine(canvas, perf, tel);
       const b = boot;
       if (w.__BTA__) {
         w.__BTA__.ready = true;
-        w.__BTA__.snapshot = () => ({ perf: perf.snapshot(performance.now()), totalFrames: perf.totalFrames, status: b.status(), errors: errors.entries });
-        w.__BTA__.test = { loseContext: () => b.simulateContextLoss(), background: (h) => b.setBackground(h) };
+        w.__BTA__.report = buildReport;
+        w.__BTA__.snapshot = () => ({ perf: perf.snapshot(), status: b.status(), totals: tel.totals(), lifecycle: { ...tel.lifecycle }, listeners: { ...tel.listeners }, events: tel.lossEvents(), log: tel.recentEntries(50) });
+        w.__BTA__.test = {
+          loseContext: (ms?: number) => b.simulateContextLoss("automation", ms),
+          background: (h) => b.setBackground(h, "test-hook"),
+          bootAgain: () => bootEngine(canvas, perf, tel) === b,
+          health: () => b.health(),
+          resetPerf: () => perf.resetSampling(),
+        };
       }
+      render();
     })
     .catch((e: unknown) => {
       if (w.__BTA__) w.__BTA__.bootError = String(e);
-      errors.record("error", `engine boot failed: ${String(e)}`);
+      tel.log.record("error", `engine boot failed: ${String(e)}`);
     });
 }
