@@ -1,0 +1,9145 @@
+{
+ "fetchedAt": "2026-12-08T17:09:01Z",
+ "catalogueSize": 875,
+ "candidates": [
+  {
+   "id": "coast_sand_rocks_02",
+   "name": "Coast Sand Rocks 02",
+   "downloads": 551221,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "aerial",
+    "rock",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "grass",
+    "rock face",
+    "rock",
+    "moss",
+    "rough",
+    "uneven",
+    "weathered",
+    "stones",
+    "cliff",
+    "ground",
+    "seaside",
+    "coastal"
+   ],
+   "dimensions": [
+    15000,
+    15000
+   ],
+   "mean": [
+    50.2,
+    45.6,
+    32.6
+   ],
+   "lum": 45.6,
+   "sat": 0.382,
+   "greenFrac": 0.045
+  },
+  {
+   "id": "brown_mud_leaves_01",
+   "name": "Brown Mud Leaves 01",
+   "downloads": 539085,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "grass",
+    "mud",
+    "moss",
+    "stones",
+    "orange",
+    "forest"
+   ],
+   "dimensions": [
+    1299.9998331069946,
+    1299.9998331069946
+   ],
+   "mean": [
+    60.9,
+    48.4,
+    29.0
+   ],
+   "lum": 49.6,
+   "sat": 0.545,
+   "greenFrac": 0.042
+  },
+  {
+   "id": "concrete_floor_worn_001",
+   "name": "Concrete Floor Worn 001",
+   "downloads": 456080,
+   "categories": [
+    "floor",
+    "man made",
+    "indoor",
+    "dirty",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "worn",
+    "old",
+    "plain",
+    "grey",
+    "weathered",
+    "bare",
+    "discolored"
+   ],
+   "dimensions": [
+    3000,
+    3000.000238418579
+   ],
+   "mean": [
+    91.8,
+    92.1,
+    90.2
+   ],
+   "lum": 91.9,
+   "sat": 0.023,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "aerial_rocks_02",
+   "name": "Aerial Rocks 02",
+   "downloads": 405091,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "rock",
+    "aerial"
+   ],
+   "tags": [
+    "rocks",
+    "rough",
+    "moss",
+    "cliff",
+    "rock face",
+    "cave"
+   ],
+   "dimensions": [
+    50000,
+    50000
+   ],
+   "mean": [
+    77.7,
+    63.6,
+    42.3
+   ],
+   "lum": 65.0,
+   "sat": 0.497,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "aerial_grass_rock",
+   "name": "Aerial Grass Rock",
+   "downloads": 368015,
+   "categories": [
+    "terrain",
+    "rock",
+    "outdoor",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "moss",
+    "grass",
+    "cliff",
+    "cave",
+    "rock face"
+   ],
+   "dimensions": [
+    15000,
+    15000
+   ],
+   "mean": [
+    86.4,
+    71.2,
+    35.8
+   ],
+   "lum": 71.9,
+   "sat": 0.617,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forrest_ground_01",
+   "name": "Forest Ground 01",
+   "downloads": 334630,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "grass",
+    "twigs",
+    "forest",
+    "leaves",
+    "sticks",
+    "foliage",
+    "dead grass",
+    "plant litter",
+    "underbrush",
+    "underbrush",
+    "organic",
+    "dry grass",
+    "dry leaves"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    96.4,
+    87.5,
+    55.7
+   ],
+   "lum": 87.1,
+   "sat": 0.441,
+   "greenFrac": 0.016
+  },
+  {
+   "id": "painted_plaster_wall",
+   "name": "Painted Plaster Wall",
+   "downloads": 318274,
+   "categories": [
+    "wall",
+    "plaster-concrete",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "worn",
+    "wall",
+    "discolored",
+    "plaster",
+    "plastered",
+    "damaged",
+    "old",
+    "stained",
+    "dirty",
+    "exterior",
+    "timeworn"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    122.2,
+    114.0,
+    109.8
+   ],
+   "lum": 115.5,
+   "sat": 0.109,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "metal_plate",
+   "name": "Metal Plate",
+   "downloads": 315513,
+   "categories": [
+    "metal",
+    "floor",
+    "man made",
+    "indoor",
+    "outdoor",
+    "dirty"
+   ],
+   "tags": [
+    "bare",
+    "painted",
+    "rusty",
+    "pattern",
+    "iron",
+    "factory",
+    "industrial",
+    "steel"
+   ],
+   "dimensions": [
+    500,
+    500
+   ],
+   "mean": [
+    48.7,
+    42.8,
+    34.2
+   ],
+   "lum": 43.4,
+   "sat": 0.365,
+   "greenFrac": 0.004
+  },
+  {
+   "id": "weathered_brown_planks",
+   "name": "Weathered Brown Planks",
+   "downloads": 302919,
+   "categories": [
+    "man made",
+    "wood",
+    "dirty",
+    "wall",
+    "outdoor",
+    "floor"
+   ],
+   "tags": [
+    "wood",
+    "planks",
+    "old",
+    "worn",
+    "brown",
+    "maroon",
+    "painted",
+    "chipped",
+    "damaged",
+    "dirty",
+    "aged",
+    "stained",
+    "discolored"
+   ],
+   "dimensions": [
+    1799.9999523162842,
+    1799.9999523162842
+   ],
+   "mean": [
+    92.6,
+    78.6,
+    66.7
+   ],
+   "lum": 80.7,
+   "sat": 0.3,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "green_metal_rust",
+   "name": "Green Metal Rust",
+   "downloads": 299955,
+   "categories": [
+    "metal",
+    "outdoor",
+    "indoor",
+    "man made",
+    "dirty"
+   ],
+   "tags": [
+    "painted",
+    "ship",
+    "tank",
+    "industrial",
+    "canister"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    56.7,
+    64.1,
+    50.7
+   ],
+   "lum": 61.6,
+   "sat": 0.275,
+   "greenFrac": 0.79
+  },
+  {
+   "id": "rocky_terrain_02",
+   "name": "Rocky Terrain 02",
+   "downloads": 298813,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "rocky",
+    "terrain",
+    "uneven terrain",
+    "grass",
+    "drone",
+    "landscape",
+    "nature",
+    "nature",
+    "boulders",
+    "wilderness",
+    "scenic",
+    "mountain",
+    "landform",
+    "natural landscape"
+   ],
+   "dimensions": [
+    90000,
+    90000
+   ],
+   "mean": [
+    53.7,
+    50.4,
+    22.2
+   ],
+   "lum": 49.1,
+   "sat": 0.611,
+   "greenFrac": 0.054
+  },
+  {
+   "id": "rust_coarse_01",
+   "name": "Rust Coarse 01",
+   "downloads": 237730,
+   "categories": [
+    "metal",
+    "outdoor",
+    "man made",
+    "dirty",
+    "wall"
+   ],
+   "tags": [
+    "coarse",
+    "rusty",
+    "rust",
+    "red",
+    "stained",
+    "grunge",
+    "old",
+    "weathered",
+    "iron",
+    "metal",
+    "steel",
+    "rough"
+   ],
+   "dimensions": [
+    2199.9998092651367,
+    2200.000286102295
+   ],
+   "mean": [
+    100.6,
+    69.1,
+    52.1
+   ],
+   "lum": 74.6,
+   "sat": 0.502,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "bark_brown_02",
+   "name": "Bark Brown 02",
+   "downloads": 235567,
+   "categories": [
+    "wood",
+    "outdoor",
+    "natural",
+    "bark"
+   ],
+   "tags": [
+    "bark",
+    "tree",
+    "forest",
+    "knots",
+    "wooden knots",
+    "tree trunk"
+   ],
+   "dimensions": [
+    999.9990463256836,
+    999.998927116394
+   ],
+   "mean": [
+    59.9,
+    52.2,
+    36.6
+   ],
+   "lum": 52.7,
+   "sat": 0.435,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "aerial_rocks_04",
+   "name": "Aerial Rocks 04",
+   "downloads": 226129,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "rock",
+    "aerial"
+   ],
+   "tags": [
+    "rough",
+    "rocks",
+    "moss",
+    "cliff",
+    "rock face",
+    "cave"
+   ],
+   "dimensions": [
+    80000,
+    80000
+   ],
+   "mean": [
+    65.5,
+    52.8,
+    33.3
+   ],
+   "lum": 54.1,
+   "sat": 0.533,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rusty_metal_02",
+   "name": "Rusty Metal 02",
+   "downloads": 215265,
+   "categories": [
+    "metal",
+    "man made",
+    "dirty",
+    "wall",
+    "indoor",
+    "outdoor"
+   ],
+   "tags": [
+    "rust",
+    "old",
+    "weathered",
+    "painted"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    119.1,
+    98.1,
+    65.2
+   ],
+   "lum": 100.2,
+   "sat": 0.481,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_floor_02",
+   "name": "Concrete Floor 02",
+   "downloads": 196448,
+   "categories": [
+    "concrete",
+    "plaster-concrete",
+    "dirty",
+    "man made",
+    "outdoor",
+    "indoor",
+    "wall",
+    "floor"
+   ],
+   "tags": [
+    "rough",
+    "moss",
+    "plain"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    94.6,
+    86.7,
+    72.9
+   ],
+   "lum": 87.4,
+   "sat": 0.262,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_face_03",
+   "name": "Rock Face 03",
+   "downloads": 191182,
+   "categories": [
+    "natural",
+    "terrain",
+    "rock",
+    "outdoor",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rough",
+    "rock",
+    "cliff",
+    "uneven",
+    "weathered",
+    "wall",
+    "cracked",
+    "stone",
+    "rock face",
+    "rugged",
+    "chipped",
+    "eroded",
+    "cracks",
+    "rocks"
+   ],
+   "dimensions": [
+    2699.9995708465576,
+    2699.9995708465576
+   ],
+   "mean": [
+    94.5,
+    74.1,
+    55.9
+   ],
+   "lum": 77.1,
+   "sat": 0.431,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forest_ground_04",
+   "name": "Forest Ground 04",
+   "downloads": 173506,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "rock",
+    "collection: pine_forest",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "ground",
+    "forest",
+    "dry",
+    "brown",
+    "gravel",
+    "rock",
+    "debris",
+    "nature",
+    "dirt"
+   ],
+   "dimensions": [
+    3150.0000953674316,
+    3150.0000953674316
+   ],
+   "mean": [
+    71.1,
+    57.4,
+    42.6
+   ],
+   "lum": 59.2,
+   "sat": 0.427,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forest_leaves_02",
+   "name": "Forest Leaves 02",
+   "downloads": 163586,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "moss",
+    "sticks",
+    "leaves",
+    "twigs",
+    "autumn",
+    "mossy",
+    "mosscovered",
+    "mossy patches",
+    "forest floor",
+    "fallen leaves",
+    "leaf litter",
+    "organic",
+    "plant debris"
+   ],
+   "dimensions": [
+    3000.9725093841553,
+    3000.9801387786865
+   ],
+   "mean": [
+    93.5,
+    73.8,
+    41.9
+   ],
+   "lum": 75.7,
+   "sat": 0.57,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocks_ground_02",
+   "name": "Rocks Ground 02",
+   "downloads": 154202,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "mud",
+    "rock",
+    "stones",
+    "uneven",
+    "rocks",
+    "scattered rocks",
+    "gravel",
+    "dirt",
+    "exposed rock",
+    "earthy",
+    "soil"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    70.3,
+    58.7,
+    43.5
+   ],
+   "lum": 60.1,
+   "sat": 0.419,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_boulder_dry",
+   "name": "Rock Boulder Dry",
+   "downloads": 145670,
+   "categories": [
+    "rock",
+    "outdoor",
+    "natural",
+    "terrain"
+   ],
+   "tags": [
+    "weathered",
+    "chipped",
+    "rocks",
+    "boulder",
+    "stone",
+    "flat",
+    "damaged",
+    "eroded",
+    "cracked",
+    "rough",
+    "uneven"
+   ],
+   "dimensions": [
+    1799.9999523162842,
+    1800.0001907348633
+   ],
+   "mean": [
+    140.8,
+    134.0,
+    125.1
+   ],
+   "lum": 134.8,
+   "sat": 0.119,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_layers_02",
+   "name": "Concrete Layers 02",
+   "downloads": 139645,
+   "categories": [
+    "man made",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "worn",
+    "chipped",
+    "rough",
+    "weathered",
+    "cracked",
+    "damaged",
+    "wall",
+    "discolored",
+    "dirty",
+    "dry",
+    "concrete",
+    "grey",
+    "plastered",
+    "plaster"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    94.8,
+    90.3,
+    84.4
+   ],
+   "lum": 90.8,
+   "sat": 0.121,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rustic_stone_wall_02",
+   "name": "Rustic Stone Wall 02",
+   "downloads": 135070,
+   "categories": [
+    "man made",
+    "outdoor",
+    "wall",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "weathered",
+    "wall",
+    "rock",
+    "old",
+    "worn",
+    "chipped",
+    "damaged",
+    "cracked",
+    "rocks",
+    "cracks",
+    "stone",
+    "rustic architecture",
+    "rugged",
+    "exterior",
+    "stonework",
+    "crumbling",
+    "timeworn",
+    "rustic"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    89.5,
+    74.3,
+    58.0
+   ],
+   "lum": 76.4,
+   "sat": 0.383,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_01",
+   "name": "Rock 01",
+   "downloads": 134390,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "grey",
+    "smooth",
+    "rock",
+    "stone",
+    "gray",
+    "weathered",
+    "rock face",
+    "solid rock"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    85.1,
+    76.8,
+    67.7
+   ],
+   "lum": 77.9,
+   "sat": 0.234,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gray_rocks",
+   "name": "Gray Rocks",
+   "downloads": 131311,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural",
+    "rock"
+   ],
+   "tags": [
+    "uneven",
+    "rocks",
+    "rocky",
+    "rock",
+    "gray",
+    "rough"
+   ],
+   "dimensions": [
+    1799.9995946884155,
+    1799.9995946884155
+   ],
+   "mean": [
+    71.7,
+    64.7,
+    55.6
+   ],
+   "lum": 65.5,
+   "sat": 0.264,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "bark_brown_01",
+   "name": "Bark Brown 01",
+   "downloads": 130810,
+   "categories": [
+    "wood",
+    "outdoor",
+    "natural",
+    "bark"
+   ],
+   "tags": [
+    "bark",
+    "tree",
+    "forest",
+    "knots",
+    "bark grooves",
+    "tree bark",
+    "tree trunk"
+   ],
+   "dimensions": [
+    999.9990463256836,
+    999.998927116394
+   ],
+   "mean": [
+    80.8,
+    62.3,
+    35.4
+   ],
+   "lum": 64.3,
+   "sat": 0.591,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brown_mud_dry",
+   "name": "Brown Mud Dry",
+   "downloads": 130553,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "mud",
+    "dirt",
+    "stones",
+    "dry",
+    "ground"
+   ],
+   "dimensions": [
+    1299.996018409729,
+    1299.996018409729
+   ],
+   "mean": [
+    75.3,
+    57.9,
+    40.8
+   ],
+   "lum": 60.4,
+   "sat": 0.49,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "grey_plaster",
+   "name": "Grey Plaster",
+   "downloads": 126999,
+   "categories": [
+    "plaster",
+    "outdoor",
+    "indoor",
+    "man made",
+    "wall",
+    "floor",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "moss",
+    "plain",
+    "bare"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    98.9,
+    92.8,
+    78.4
+   ],
+   "lum": 93.0,
+   "sat": 0.221,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "ganges_river_pebbles",
+   "name": "Ganges River Pebbles",
+   "downloads": 126510,
+   "categories": [
+    "natural",
+    "rock",
+    "outdoor",
+    "terrain"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "rock",
+    "pebbles",
+    "pebble",
+    "scattered pebbles",
+    "scattered",
+    "river",
+    "pebbly",
+    "rocky",
+    "bumpy"
+   ],
+   "dimensions": [
+    2159.9998474121094,
+    2159.9998474121094
+   ],
+   "mean": [
+    74.5,
+    65.6,
+    56.6
+   ],
+   "lum": 66.8,
+   "sat": 0.274,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "aerial_rocks_01",
+   "name": "Aerial Rocks 01",
+   "downloads": 126272,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "rock",
+    "aerial"
+   ],
+   "tags": [
+    "rocks",
+    "moss",
+    "cliff",
+    "rock face",
+    "cave"
+   ],
+   "dimensions": [
+    80000,
+    80000.20599365234
+   ],
+   "mean": [
+    84.8,
+    78.0,
+    57.9
+   ],
+   "lum": 78.0,
+   "sat": 0.349,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "bark_willow",
+   "name": "Bark Willow",
+   "downloads": 123353,
+   "categories": [
+    "outdoor",
+    "natural",
+    "bark",
+    "wood"
+   ],
+   "tags": [
+    "willow",
+    "bark",
+    "tree",
+    "forest",
+    "nature",
+    "brown",
+    "uneven",
+    "sallow",
+    "osier",
+    "old",
+    "wood",
+    "woodland"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    42.9,
+    36.0,
+    30.7
+   ],
+   "lum": 37.1,
+   "sat": 0.325,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "bark_willow_02",
+   "name": "Bark Willow 02",
+   "downloads": 122759,
+   "categories": [
+    "outdoor",
+    "natural",
+    "wood",
+    "raw wood",
+    "bark"
+   ],
+   "tags": [
+    "rough",
+    "dry",
+    "nature",
+    "tree",
+    "bark",
+    "wood",
+    "forest"
+   ],
+   "dimensions": [
+    2150.0000953674316,
+    2150.0000953674316
+   ],
+   "mean": [
+    78.1,
+    65.7,
+    55.0
+   ],
+   "lum": 67.6,
+   "sat": 0.321,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sandstone_cracks",
+   "name": "Sandstone Cracks",
+   "downloads": 120502,
+   "categories": [
+    "wall",
+    "floor",
+    "natural",
+    "man made",
+    "outdoor",
+    "road",
+    "terrain"
+   ],
+   "tags": [
+    "rough",
+    "dirt",
+    "ground",
+    "sandstone",
+    "cracked",
+    "plaster"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    149.6,
+    116.1,
+    81.8
+   ],
+   "lum": 120.8,
+   "sat": 0.467,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "mossy_rock",
+   "name": "Mossy Rock",
+   "downloads": 118909,
+   "categories": [
+    "rock",
+    "natural",
+    "outdoor",
+    "terrain"
+   ],
+   "tags": [
+    "rough",
+    "moss",
+    "rock face",
+    "cracked",
+    "lichen",
+    "striations",
+    "striated",
+    "mosscovered",
+    "mossy",
+    "uneven",
+    "rock"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    79.3,
+    75.9,
+    61.7
+   ],
+   "lum": 75.6,
+   "sat": 0.246,
+   "greenFrac": 0.016
+  },
+  {
+   "id": "rocky_trail",
+   "name": "Rocky Trail",
+   "downloads": 118156,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "rock",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "rock",
+    "gravel",
+    "chipped",
+    "rocks",
+    "nature",
+    "path",
+    "broken",
+    "cliff"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    93.9,
+    79.3,
+    63.5
+   ],
+   "lum": 81.2,
+   "sat": 0.347,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "laminate_floor",
+   "name": "Laminate Floor",
+   "downloads": 114208,
+   "categories": [
+    "floor",
+    "man made",
+    "wood"
+   ],
+   "tags": [
+    "damaged",
+    "wood",
+    "wooden",
+    "dirty",
+    "scratched",
+    "stained",
+    "flat",
+    "floor",
+    "grain"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    115.3,
+    90.3,
+    60.6
+   ],
+   "lum": 93.5,
+   "sat": 0.51,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "stone_wall",
+   "name": "Stone Wall",
+   "downloads": 113274,
+   "categories": [
+    "outdoor",
+    "rock",
+    "wall"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "weathered",
+    "cracked",
+    "stones",
+    "worn",
+    "chipped",
+    "dry",
+    "rocks",
+    "rock",
+    "dirty"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    108.3,
+    95.1,
+    77.9
+   ],
+   "lum": 96.6,
+   "sat": 0.312,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_embedded_concrete",
+   "name": "Gravel Embedded Concrete",
+   "downloads": 110947,
+   "categories": [
+    "outdoor",
+    "man made",
+    "plaster-concrete",
+    "concrete",
+    "floor"
+   ],
+   "tags": [
+    "pavement",
+    "rough",
+    "concrete",
+    "cement",
+    "gravel",
+    "coarse",
+    "stony",
+    "gravelly",
+    "cemented floor",
+    "floor",
+    "gravelly ground",
+    "gritty"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    103.4,
+    96.4,
+    87.6
+   ],
+   "lum": 97.3,
+   "sat": 0.162,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocky_trail_02",
+   "name": "Rocky Trail 02",
+   "downloads": 110746,
+   "categories": [
+    "outdoor",
+    "natural",
+    "dirty",
+    "sand",
+    "floor"
+   ],
+   "tags": [
+    "stones",
+    "earthy",
+    "rugged",
+    "rough",
+    "terrain",
+    "gravelly",
+    "pathway",
+    "gritty",
+    "dusty",
+    "rocky",
+    "outdoors",
+    "dirt",
+    "rocks",
+    "ground",
+    "sand",
+    "gravel",
+    "footprints",
+    "dusty",
+    "dry",
+    "stony",
+    "rocky"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    85.6,
+    62.8,
+    45.1
+   ],
+   "lum": 66.4,
+   "sat": 0.492,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_wall_003",
+   "name": "Concrete Wall 003",
+   "downloads": 110073,
+   "categories": [
+    "man made",
+    "wall",
+    "concrete",
+    "plaster",
+    "outdoor",
+    "dirty",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "worn",
+    "painted",
+    "discolored",
+    "dirty",
+    "yellow",
+    "white",
+    "weathered",
+    "cracked",
+    "scratched",
+    "chipped",
+    "rough"
+   ],
+   "dimensions": [
+    3000,
+    3000.000238418579
+   ],
+   "mean": [
+    170.9,
+    160.7,
+    146.1
+   ],
+   "lum": 161.8,
+   "sat": 0.152,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_concrete_03",
+   "name": "Gravel Concrete 03",
+   "downloads": 104266,
+   "categories": [
+    "floor",
+    "man made",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "old",
+    "urban",
+    "sidewalk",
+    "gravel",
+    "concrete",
+    "coarse",
+    "rough  ",
+    "pavement",
+    "exterior",
+    "gritty"
+   ],
+   "dimensions": [
+    2099.9999046325684,
+    2099.9999046325684
+   ],
+   "mean": [
+    66.1,
+    64.4,
+    58.3
+   ],
+   "lum": 64.4,
+   "sat": 0.139,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "leafy_grass",
+   "name": "Leafy Grass",
+   "downloads": 102027,
+   "categories": [
+    "outdoor",
+    "floor"
+   ],
+   "tags": [
+    "grass",
+    "green",
+    "nature",
+    "ground",
+    "foliage",
+    "leaves",
+    "plants",
+    "outdoors",
+    "twigs",
+    "sticks",
+    "trampled"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    103.4,
+    89.0,
+    57.6
+   ],
+   "lum": 89.8,
+   "sat": 0.459,
+   "greenFrac": 0.011
+  },
+  {
+   "id": "concrete_floor_01",
+   "name": "Concrete Floor 01",
+   "downloads": 101929,
+   "categories": [
+    "concrete",
+    "clean",
+    "plaster-concrete",
+    "man made",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "park",
+    "concrete",
+    "cement",
+    "rough  ",
+    "stone embedded",
+    "gravel embedded",
+    "weathered",
+    "granular"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    80.1,
+    70.5,
+    57.5
+   ],
+   "lum": 71.6,
+   "sat": 0.31,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "castle_wall_slates",
+   "name": "Castle Wall Slates",
+   "downloads": 100723,
+   "categories": [
+    "rock",
+    "outdoor",
+    "wall",
+    "clean",
+    "man made"
+   ],
+   "tags": [
+    "wall",
+    "rough",
+    "blocks",
+    "stacked",
+    "old",
+    "castle",
+    "medieval"
+   ],
+   "dimensions": [
+    2500,
+    2500
+   ],
+   "mean": [
+    102.9,
+    92.5,
+    76.1
+   ],
+   "lum": 93.5,
+   "sat": 0.296,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "japanese_stone_wall",
+   "name": "Japanese Stone Wall",
+   "downloads": 98756,
+   "categories": [
+    "outdoor",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "uneven",
+    "stones",
+    "wall",
+    "rocks",
+    "stone",
+    "rock"
+   ],
+   "dimensions": [
+    1899.9998569488525,
+    1899.9998569488525
+   ],
+   "mean": [
+    86.5,
+    81.6,
+    74.4
+   ],
+   "lum": 82.1,
+   "sat": 0.164,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dry_riverbed_rock",
+   "name": "Dry Riverbed Rock",
+   "downloads": 98217,
+   "categories": [
+    "floor",
+    "natural",
+    "terrain",
+    "rock",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "rock face",
+    "uneven",
+    "weathered",
+    "cracked",
+    "stone"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    74.8,
+    62.2,
+    54.4
+   ],
+   "lum": 64.3,
+   "sat": 0.311,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_05",
+   "name": "Rock 05",
+   "downloads": 94230,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "old",
+    "stone",
+    "geological",
+    "irregular",
+    "rock",
+    "pitted",
+    "rock face"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    101.3,
+    85.3,
+    70.4
+   ],
+   "lum": 87.6,
+   "sat": 0.342,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brown_mud_03",
+   "name": "Brown Mud 03",
+   "downloads": 94147,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "mud",
+    "dirt",
+    "stones",
+    "dry",
+    "ground",
+    "soil",
+    "wet soil",
+    "footprints",
+    "earth",
+    "muddy surface",
+    "wet patches",
+    "mud clumps",
+    "loose earth"
+   ],
+   "dimensions": [
+    1299.996018409729,
+    1299.996018409729
+   ],
+   "mean": [
+    56.5,
+    50.1,
+    42.5
+   ],
+   "lum": 50.9,
+   "sat": 0.304,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "broken_wall",
+   "name": "Broken Wall",
+   "downloads": 93238,
+   "categories": [
+    "rock",
+    "outdoor",
+    "indoor",
+    "wall",
+    "man made"
+   ],
+   "tags": [
+    "rough",
+    "wall",
+    "stacked",
+    "stones",
+    "castle",
+    "old",
+    "ancient",
+    "modern"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    96.2,
+    88.3,
+    80.0
+   ],
+   "lum": 89.4,
+   "sat": 0.207,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coast_sand_01",
+   "name": "Coast Sand 01",
+   "downloads": 93137,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "sand",
+    "natural",
+    "aerial",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "beach",
+    "costal",
+    "ocean",
+    "seaside",
+    "sand",
+    "brown",
+    "rough",
+    "gravel",
+    "damp",
+    "dirt",
+    "stones"
+   ],
+   "dimensions": [
+    15000,
+    15000
+   ],
+   "mean": [
+    93.5,
+    79.9,
+    62.0
+   ],
+   "lum": 81.5,
+   "sat": 0.352,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete",
+   "downloads": 92350,
+   "categories": [
+    "plaster-concrete",
+    "man made",
+    "dirty",
+    "outdoor",
+    "wall",
+    "concrete"
+   ],
+   "tags": [
+    "bare",
+    "old",
+    "weathered",
+    "panels"
+   ],
+   "dimensions": [
+    4000,
+    4000
+   ],
+   "mean": [
+    84.5,
+    77.9,
+    67.2
+   ],
+   "lum": 78.6,
+   "sat": 0.239,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "granular_concrete",
+   "name": "Granular Concrete",
+   "downloads": 89431,
+   "categories": [
+    "concrete",
+    "man made",
+    "floor",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "stones",
+    "rock",
+    "gravel",
+    "dirt",
+    "ground"
+   ],
+   "dimensions": [
+    2400.0000953674316,
+    2400.0000953674316
+   ],
+   "mean": [
+    81.7,
+    75.1,
+    65.2
+   ],
+   "lum": 75.8,
+   "sat": 0.218,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_floor_painted",
+   "name": "Concrete Floor Painted",
+   "downloads": 88095,
+   "categories": [
+    "concrete",
+    "outdoor",
+    "wall",
+    "floor",
+    "plaster-concrete",
+    "dirty",
+    "plaster",
+    "man made"
+   ],
+   "tags": [
+    "painted",
+    "rough",
+    "textured",
+    "urban",
+    "worn",
+    "weathered"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    54.4,
+    50.2,
+    43.9
+   ],
+   "lum": 50.7,
+   "sat": 0.214,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "rocky_terrain",
+   "name": "Rocky Terrain",
+   "downloads": 87776,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural",
+    "rock",
+    "aerial"
+   ],
+   "tags": [
+    "rock face",
+    "rocky",
+    "solid rock",
+    "nature",
+    "grass",
+    "terrain",
+    "wilderness",
+    "uneven terrain",
+    "mountain",
+    "rugged",
+    "landscape"
+   ],
+   "dimensions": [
+    90000,
+    90000
+   ],
+   "mean": [
+    68.2,
+    51.2,
+    32.3
+   ],
+   "lum": 53.5,
+   "sat": 0.557,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "gravelly_sand",
+   "name": "Gravelly Sand",
+   "downloads": 87470,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "sand",
+    "gravel",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "sand",
+    "gravel",
+    "stony",
+    "terrain",
+    "ground",
+    "dirt",
+    "coarse",
+    "debris",
+    "dusty"
+   ],
+   "dimensions": [
+    2480.0000190734863,
+    2480.0000190734863
+   ],
+   "mean": [
+    97.7,
+    71.2,
+    48.4
+   ],
+   "lum": 75.2,
+   "sat": 0.523,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_wall_007",
+   "name": "Concrete Wall 007",
+   "downloads": 87257,
+   "categories": [
+    "outdoor",
+    "man made",
+    "wall",
+    "plaster-concrete",
+    "concrete",
+    "plaster"
+   ],
+   "tags": [
+    "rough",
+    "old",
+    "weathered",
+    "wall",
+    "worn",
+    "damaged",
+    "chipped",
+    "discolored",
+    "cracked",
+    "stained",
+    "dirty",
+    "dry",
+    "plaster",
+    "scratched",
+    "concrete",
+    "plastered",
+    "cement",
+    "grey"
+   ],
+   "dimensions": [
+    2159.9998474121094,
+    2159.9998474121094
+   ],
+   "mean": [
+    105.8,
+    97.3,
+    81.0
+   ],
+   "lum": 97.9,
+   "sat": 0.249,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "white_rough_plaster",
+   "name": "White Rough Plaster",
+   "downloads": 85258,
+   "categories": [
+    "plaster-concrete",
+    "man made",
+    "wall",
+    "outdoor",
+    "indoor",
+    "dirty"
+   ],
+   "tags": [
+    "broken",
+    "chipped",
+    "damaged",
+    "rough"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    142.2,
+    139.2,
+    133.3
+   ],
+   "lum": 139.4,
+   "sat": 0.074,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_08",
+   "name": "Rock 08",
+   "downloads": 84128,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "rock face",
+    "bare",
+    "rock",
+    "boulder",
+    "coarse",
+    "geological",
+    "stone",
+    "uneven"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    109.2,
+    95.5,
+    78.8
+   ],
+   "lum": 97.2,
+   "sat": 0.311,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brown_mud_02",
+   "name": "Brown Mud 02",
+   "downloads": 83734,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "mud",
+    "dirt",
+    "stones",
+    "dry",
+    "ground",
+    "footprints",
+    "soil",
+    "compact soil",
+    "wet soil",
+    "plant debris",
+    "roots",
+    "sticks",
+    "earth"
+   ],
+   "dimensions": [
+    1299.996018409729,
+    1299.996018409729
+   ],
+   "mean": [
+    44.4,
+    37.4,
+    29.1
+   ],
+   "lum": 38.3,
+   "sat": 0.376,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "plastered_stone_wall",
+   "name": "Plastered Stone Wall",
+   "downloads": 83010,
+   "categories": [
+    "wall",
+    "man made",
+    "plaster-concrete",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "chipped",
+    "wall",
+    "damaged",
+    "cracked",
+    "discolored",
+    "worn",
+    "concrete",
+    "scratched",
+    "plaster",
+    "cement",
+    "rocks",
+    "cracked cement",
+    "scuffed",
+    "plastered",
+    "crumbling",
+    "stone",
+    "exterior"
+   ],
+   "dimensions": [
+    2500,
+    2500
+   ],
+   "mean": [
+    48.9,
+    45.9,
+    39.8
+   ],
+   "lum": 46.1,
+   "sat": 0.21,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "rock_04",
+   "name": "Rock 04",
+   "downloads": 82467,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stone",
+    "bumpy",
+    "rock",
+    "rock formation",
+    "weathered",
+    "dirty",
+    "coarse",
+    "mossy"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    94.4,
+    75.5,
+    56.6
+   ],
+   "lum": 78.1,
+   "sat": 0.426,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "grass_path_2",
+   "name": "Grass Path 2",
+   "downloads": 82321,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "grass",
+    "pathway",
+    "path",
+    "ground",
+    "stones",
+    "sidewalk",
+    "rural",
+    "farm"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    101.3,
+    89.6,
+    66.4
+   ],
+   "lum": 90.4,
+   "sat": 0.368,
+   "greenFrac": 0.003
+  },
+  {
+   "id": "gravel_concrete",
+   "name": "Gravel Concrete",
+   "downloads": 81578,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "gravel",
+    "dry",
+    "concrete",
+    "cement"
+   ],
+   "dimensions": [
+    2119.999885559082,
+    2119.999885559082
+   ],
+   "mean": [
+    108.7,
+    95.7,
+    82.7
+   ],
+   "lum": 97.5,
+   "sat": 0.253,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_06",
+   "name": "Rock 06",
+   "downloads": 81424,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "yellow",
+    "cliff",
+    "rough",
+    "rock face",
+    "solid rock",
+    "rock",
+    "striated",
+    "geological",
+    "exposed rock",
+    "uneven",
+    "weathered rock",
+    "striations"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    98.1,
+    78.7,
+    61.5
+   ],
+   "lum": 81.6,
+   "sat": 0.401,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "grey_plaster_02",
+   "name": "Grey Plaster 02",
+   "downloads": 79316,
+   "categories": [
+    "plaster",
+    "outdoor",
+    "indoor",
+    "man made",
+    "dirty",
+    "wall",
+    "floor",
+    "plaster-concrete",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "rough",
+    "worn",
+    "cracked"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    108.4,
+    97.4,
+    80.6
+   ],
+   "lum": 98.5,
+   "sat": 0.279,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_pitted_mossy",
+   "name": "Rock Pitted Mossy",
+   "downloads": 78912,
+   "categories": [
+    "outdoor",
+    "rock",
+    "terrain",
+    "natural",
+    "sandstone"
+   ],
+   "tags": [
+    "cracked",
+    "weathered",
+    "rock face",
+    "rock",
+    "boulder",
+    "red",
+    "discolored",
+    "eroded",
+    "moss",
+    "stone",
+    "uneven",
+    "rough",
+    "orange"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    157.0,
+    135.5,
+    110.9
+   ],
+   "lum": 138.3,
+   "sat": 0.306,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "painted_concrete",
+   "name": "Painted Concrete",
+   "downloads": 78228,
+   "categories": [
+    "floor",
+    "indoor",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "weathered",
+    "worn",
+    "dirty",
+    "damaged",
+    "chipped",
+    "cracked",
+    "stained",
+    "painted",
+    "ground",
+    "scratched",
+    "flat",
+    "floor",
+    "concrete",
+    "paint",
+    "green"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    61.3,
+    81.5,
+    62.1
+   ],
+   "lum": 75.8,
+   "sat": 0.299,
+   "greenFrac": 0.938
+  },
+  {
+   "id": "rocks_ground_01",
+   "name": "Rocks Ground 01",
+   "downloads": 76694,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "rock",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rough",
+    "rock",
+    "cracked",
+    "stones"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    89.4,
+    79.6,
+    67.7
+   ],
+   "lum": 80.8,
+   "sat": 0.279,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brushed_concrete",
+   "name": "Brushed Concrete ",
+   "downloads": 76652,
+   "categories": [
+    "man made",
+    "dirty",
+    "floor",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "dirty",
+    "floor",
+    "ground",
+    "discolored",
+    "stained"
+   ],
+   "dimensions": [
+    2500,
+    2500
+   ],
+   "mean": [
+    79.8,
+    72.5,
+    63.4
+   ],
+   "lum": 73.4,
+   "sat": 0.222,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "polystyrene",
+   "name": "Polystyrene",
+   "downloads": 74475,
+   "categories": [
+    "man made",
+    "dirty",
+    "indoor"
+   ],
+   "tags": [
+    "damaged",
+    "discolored",
+    "worn",
+    "white",
+    "scratched",
+    "flat"
+   ],
+   "dimensions": [
+    1500,
+    1500.0001192092896
+   ],
+   "mean": [
+    156.1,
+    154.8,
+    152.7
+   ],
+   "lum": 154.9,
+   "sat": 0.031,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "asphalt_01",
+   "name": "Asphalt 01",
+   "downloads": 73791,
+   "categories": [
+    "asphalt",
+    "floor",
+    "outdoor",
+    "road"
+   ],
+   "tags": [
+    "rough",
+    "dirty",
+    "asphalt",
+    "road",
+    "worn"
+   ],
+   "dimensions": [
+    2079.9994468688965,
+    2079.9996852874756
+   ],
+   "mean": [
+    63.0,
+    55.2,
+    48.2
+   ],
+   "lum": 56.4,
+   "sat": 0.254,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forest_leaves_04",
+   "name": "Forest Leaves 04",
+   "downloads": 73093,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural",
+    "collection: pine_forest",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "leaves",
+    "nature",
+    "ground",
+    "dirt",
+    "debris",
+    "dry",
+    "autumn",
+    "sticks",
+    "twigs",
+    "brown"
+   ],
+   "dimensions": [
+    1500,
+    1500.0001192092896
+   ],
+   "mean": [
+    103.4,
+    79.7,
+    57.2
+   ],
+   "lum": 83.2,
+   "sat": 0.468,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocks_ground_05",
+   "name": "Rocks Ground 05",
+   "downloads": 72431,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "rock",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "rock",
+    "gravel",
+    "dirt",
+    "rocky",
+    "soil",
+    "uneven",
+    "stony",
+    "dry",
+    "pebbles",
+    "stones"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    93.4,
+    84.4,
+    76.0
+   ],
+   "lum": 85.7,
+   "sat": 0.214,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "green_rough_planks",
+   "name": "Green Rough Planks",
+   "downloads": 72247,
+   "categories": [
+    "wood",
+    "outdoor",
+    "man made",
+    "dirty",
+    "wall"
+   ],
+   "tags": [
+    "planks",
+    "painted",
+    "peeling",
+    "weathered"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    61.7,
+    70.6,
+    62.3
+   ],
+   "lum": 68.1,
+   "sat": 0.17,
+   "greenFrac": 0.578
+  },
+  {
+   "id": "red_laterite_soil_stones",
+   "name": "Red Laterite Soil Stones",
+   "downloads": 72017,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "rock",
+    "road",
+    "sand"
+   ],
+   "tags": [
+    "rough",
+    "red",
+    "laterite",
+    "stones",
+    "ground",
+    "dirt",
+    "pebbles",
+    "rocks",
+    "gravel",
+    "debris",
+    "nature",
+    "pathway",
+    "path",
+    "rock",
+    "brown",
+    "chipped"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    61.5,
+    36.9,
+    28.6
+   ],
+   "lum": 41.5,
+   "sat": 0.555,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "medieval_blocks_05",
+   "name": "Medieval Blocks 05",
+   "downloads": 69568,
+   "categories": [
+    "wall",
+    "rock",
+    "man made",
+    "outdoor",
+    "dirty",
+    "floor"
+   ],
+   "tags": [
+    "blocks",
+    "road",
+    "stones",
+    "gaps"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    114.5,
+    91.0,
+    67.1
+   ],
+   "lum": 94.3,
+   "sat": 0.454,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_04",
+   "name": "Cobblestone Floor 04",
+   "downloads": 68991,
+   "categories": [
+    "floor",
+    "outdoor",
+    "dirty",
+    "man made",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "moss",
+    "damp",
+    "wet"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    97.7,
+    87.8,
+    71.0
+   ],
+   "lum": 88.7,
+   "sat": 0.341,
+   "greenFrac": 0.009
+  },
+  {
+   "id": "rocks_ground_06",
+   "name": "Rocks Ground 06",
+   "downloads": 68952,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "rock",
+    "natural"
+   ],
+   "tags": [
+    "rocks",
+    "rough",
+    "broken",
+    "rock",
+    "uneven",
+    "gravel",
+    "scattered pebbles",
+    "scattered rocks",
+    "coastal",
+    "layered rock"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    104.4,
+    92.6,
+    79.9
+   ],
+   "lum": 94.2,
+   "sat": 0.26,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dirty_concrete",
+   "name": "Dirty Concrete",
+   "downloads": 67088,
+   "categories": [
+    "concrete",
+    "outdoor",
+    "floor",
+    "man made",
+    "sand",
+    "dirty",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "mud"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    105.9,
+    99.3,
+    89.5
+   ],
+   "lum": 100.0,
+   "sat": 0.179,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "pine_bark",
+   "name": "Pine Bark",
+   "downloads": 66425,
+   "categories": [
+    "natural",
+    "bark",
+    "collection: pine_forest",
+    "wood"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "bark",
+    "tree",
+    "tree bark",
+    "pine",
+    "organic"
+   ],
+   "dimensions": [
+    1999.9996423721313,
+    1999.9996423721313
+   ],
+   "mean": [
+    66.8,
+    52.2,
+    41.1
+   ],
+   "lum": 54.5,
+   "sat": 0.41,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "tree_bark_03",
+   "name": "Tree Bark 03",
+   "downloads": 65184,
+   "categories": [
+    "wood",
+    "natural",
+    "outdoor",
+    "bark"
+   ],
+   "tags": [
+    "bark",
+    "moss",
+    "rough",
+    "old"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    93.0,
+    84.2,
+    64.4
+   ],
+   "lum": 84.7,
+   "sat": 0.336,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "snow_field_aerial",
+   "name": "Snow Field Aerial",
+   "downloads": 63583,
+   "categories": [
+    "terrain",
+    "snow",
+    "outdoor",
+    "dirty",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "snow",
+    "mud",
+    "field",
+    "uneven"
+   ],
+   "dimensions": [
+    80000,
+    80000
+   ],
+   "mean": [
+    91.2,
+    88.0,
+    93.8
+   ],
+   "lum": 89.1,
+   "sat": 0.072,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "lichen_rock",
+   "name": "Lichen Rock",
+   "downloads": 63325,
+   "categories": [
+    "collection: verdant_trail",
+    "rock",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "rock",
+    "cliff",
+    "lichen",
+    "moss",
+    "rock face",
+    "boulder",
+    "mossy",
+    "stone",
+    "nature",
+    "rugged"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    46.6,
+    41.8,
+    36.5
+   ],
+   "lum": 42.4,
+   "sat": 0.253,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "pavement_02",
+   "name": "Pavement 02",
+   "downloads": 63271,
+   "categories": [
+    "outdoor",
+    "man made",
+    "floor",
+    "plaster-concrete",
+    "plaster"
+   ],
+   "tags": [
+    "worn",
+    "floor",
+    "sidewalk",
+    "pavement",
+    "flat",
+    "dirty",
+    "city",
+    "textured",
+    "paving",
+    "ground"
+   ],
+   "dimensions": [
+    2119.999647140503,
+    2119.999885559082
+   ],
+   "mean": [
+    113.5,
+    97.2,
+    80.6
+   ],
+   "lum": 99.5,
+   "sat": 0.305,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sandstone_blocks_08",
+   "name": "Sandstone Blocks 08",
+   "downloads": 62405,
+   "categories": [
+    "wall",
+    "floor",
+    "man made",
+    "outdoor",
+    "clean",
+    "indoor"
+   ],
+   "tags": [
+    "blocks",
+    "uneven",
+    "large",
+    "sandstone"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    118.1,
+    103.9,
+    82.9
+   ],
+   "lum": 105.4,
+   "sat": 0.318,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "red_plaster_weathered",
+   "name": "Red Plaster Weathered",
+   "downloads": 62326,
+   "categories": [
+    "outdoor",
+    "man made",
+    "wall",
+    "dirty",
+    "plaster-concrete",
+    "plaster"
+   ],
+   "tags": [
+    "weathered",
+    "red",
+    "wall",
+    "old",
+    "worn",
+    "damaged",
+    "discolored",
+    "stained",
+    "cracked",
+    "brown",
+    "dirty",
+    "plaster",
+    "house"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    112.5,
+    76.8,
+    59.7
+   ],
+   "lum": 83.2,
+   "sat": 0.487,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "blue_painted_planks",
+   "name": "Blue Painted Planks",
+   "downloads": 62000,
+   "categories": [
+    "wood",
+    "wall",
+    "man made",
+    "dirty"
+   ],
+   "tags": [
+    "planks",
+    "painted",
+    "house",
+    "wooden",
+    "peeling"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    70.4,
+    79.8,
+    79.3
+   ],
+   "lum": 77.8,
+   "sat": 0.148,
+   "greenFrac": 0.032
+  },
+  {
+   "id": "medieval_wall_01",
+   "name": "Medieval Wall 01",
+   "downloads": 61607,
+   "categories": [
+    "plaster-concrete",
+    "wall",
+    "man made",
+    "outdoor",
+    "indoor",
+    "dirty"
+   ],
+   "tags": [
+    "wall",
+    "rough",
+    "uneven",
+    "plastered"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    156.2,
+    145.2,
+    131.1
+   ],
+   "lum": 146.5,
+   "sat": 0.172,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocks_ground_04",
+   "name": "Rocks Ground 04",
+   "downloads": 61554,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "rock",
+    "natural"
+   ],
+   "tags": [
+    "rocks",
+    "rough",
+    "smooth",
+    "stones",
+    "gravel",
+    "gravelly",
+    "rock",
+    "rocky",
+    "dirt",
+    "cracks",
+    "crevice"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    98.4,
+    90.3,
+    80.3
+   ],
+   "lum": 91.3,
+   "sat": 0.203,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_02",
+   "name": "Rock Wall 02",
+   "downloads": 59760,
+   "categories": [
+    "rock",
+    "natural",
+    "terrain",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "rock face",
+    "bare",
+    "rock",
+    "uneven",
+    "rough  ",
+    "discolored",
+    "coastal landscape",
+    "weathered",
+    "eroded",
+    "weather-beaten",
+    "mossy patches"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    67.8,
+    57.9,
+    43.2
+   ],
+   "lum": 58.9,
+   "sat": 0.402,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_boulder_cracked",
+   "name": "Rock Boulder Cracked",
+   "downloads": 58751,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "rock",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "rock face",
+    "rock",
+    "orange",
+    "cliff",
+    "cave",
+    "stone",
+    "uneven",
+    "eroded"
+   ],
+   "dimensions": [
+    1389.9999856948853,
+    1390.0001049041748
+   ],
+   "mean": [
+    128.6,
+    101.1,
+    74.6
+   ],
+   "lum": 105.0,
+   "sat": 0.438,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "monastery_stone_floor",
+   "name": "Monastery Stone Floor",
+   "downloads": 57475,
+   "categories": [
+    "rock",
+    "outdoor",
+    "floor",
+    "man made"
+   ],
+   "tags": [
+    "rock",
+    "rocks",
+    "stone",
+    "floor",
+    "pathway",
+    "slates",
+    "slate",
+    "path",
+    "walkway",
+    "weathered"
+   ],
+   "dimensions": [
+    1799.9999523162842,
+    1799.9999523162842
+   ],
+   "mean": [
+    69.7,
+    57.2,
+    47.6
+   ],
+   "lum": 59.2,
+   "sat": 0.344,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dry_ground_rocks",
+   "name": "Dry Ground Rocks",
+   "downloads": 57232,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "mud",
+    "rocks",
+    "cracked",
+    "ground",
+    "dry",
+    "parched",
+    "soil",
+    "dirt",
+    "stones",
+    "rough",
+    "stony"
+   ],
+   "dimensions": [
+    4000,
+    4000
+   ],
+   "mean": [
+    101.0,
+    75.4,
+    49.9
+   ],
+   "lum": 79.0,
+   "sat": 0.525,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "painted_metal_shutter",
+   "name": "Painted Metal Shutter",
+   "downloads": 56897,
+   "categories": [
+    "man made",
+    "metal"
+   ],
+   "tags": [
+    "weathered",
+    "worn",
+    "dirty",
+    "stained",
+    "scratched",
+    "discolored",
+    "painted",
+    "metal",
+    "corrugated"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    88.4,
+    88.8,
+    88.6
+   ],
+   "lum": 88.7,
+   "sat": 0.029,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brown_mud",
+   "name": "Brown Mud",
+   "downloads": 56837,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "mud",
+    "dirt",
+    "stones",
+    "dry",
+    "ground",
+    "soil",
+    "plant debris",
+    "granular",
+    "organic matter",
+    "earthy",
+    "twigs",
+    "earth"
+   ],
+   "dimensions": [
+    1299.996018409729,
+    1299.996018409729
+   ],
+   "mean": [
+    62.6,
+    54.6,
+    45.6
+   ],
+   "lum": 55.6,
+   "sat": 0.298,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_wall_004",
+   "name": "Concrete Wall 004",
+   "downloads": 56491,
+   "categories": [
+    "man made",
+    "wall",
+    "plaster-concrete",
+    "concrete",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "worn",
+    "painted",
+    "dry",
+    "flat",
+    "wall",
+    "stained",
+    "dirty",
+    "weathered"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    88.7,
+    84.0,
+    72.1
+   ],
+   "lum": 84.1,
+   "sat": 0.203,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sandy_gravel_02",
+   "name": "Sandy Gravel 02",
+   "downloads": 55438,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural",
+    "sand",
+    "gravel",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "terrain",
+    "sand",
+    "gravel",
+    "stony",
+    "gravelly",
+    "dusty",
+    "desert",
+    "ground",
+    "pebbles",
+    "debris"
+   ],
+   "dimensions": [
+    2529.9999713897705,
+    2529.9999713897705
+   ],
+   "mean": [
+    108.4,
+    79.5,
+    56.8
+   ],
+   "lum": 84.0,
+   "sat": 0.497,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_pavement",
+   "name": "Concrete Pavement",
+   "downloads": 55420,
+   "categories": [
+    "floor",
+    "man made",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "urban",
+    "concrete",
+    "floor",
+    "rough  ",
+    "exterior",
+    "pavers",
+    "outdoor flooring",
+    "cement",
+    "flat",
+    "coarse",
+    "pavement",
+    "sidewalk"
+   ],
+   "dimensions": [
+    1800.0000715255737,
+    1800.0000715255737
+   ],
+   "mean": [
+    87.4,
+    77.1,
+    65.8
+   ],
+   "lum": 78.5,
+   "sat": 0.261,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "white_plaster_rough_02",
+   "name": "White Plaster Rough 02",
+   "downloads": 55195,
+   "categories": [
+    "plaster-concrete",
+    "wall",
+    "man made",
+    "outdoor",
+    "dirty"
+   ],
+   "tags": [
+    "rough",
+    "broken",
+    "cracked",
+    "moss",
+    "uneven",
+    "cement",
+    "damaged",
+    "old",
+    "sewer",
+    "tunnel"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    88.2,
+    83.5,
+    58.6
+   ],
+   "lum": 82.7,
+   "sat": 0.349,
+   "greenFrac": 0.01
+  },
+  {
+   "id": "grassy_cobblestone",
+   "name": "Grassy Cobblestone",
+   "downloads": 55137,
+   "categories": [
+    "natural",
+    "sand",
+    "outdoor",
+    "floor",
+    "cobblestone"
+   ],
+   "tags": [
+    "ground",
+    "dirt",
+    "rock",
+    "grass",
+    "dirty",
+    "path",
+    "trampled",
+    "pathway"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    85.7,
+    71.0,
+    55.1
+   ],
+   "lum": 73.0,
+   "sat": 0.383,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "worn_rock_natural_01",
+   "name": "Worn Rock Natural 01",
+   "downloads": 55058,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "rock",
+    "sandstone"
+   ],
+   "tags": [
+    "weathered",
+    "yellow",
+    "rock face",
+    "rock",
+    "flat",
+    "brown",
+    "boulder",
+    "cliff",
+    "chipped",
+    "nature",
+    "costal"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    121.5,
+    101.2,
+    72.7
+   ],
+   "lum": 103.5,
+   "sat": 0.417,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rusty_metal",
+   "name": "Rusty Metal",
+   "downloads": 54708,
+   "categories": [
+    "metal",
+    "man made",
+    "wall",
+    "dirty",
+    "outdoor"
+   ],
+   "tags": [
+    "rust",
+    "old",
+    "rusty",
+    "shutter",
+    "metal shutter",
+    "corrosion",
+    "weathered",
+    "dented",
+    "metal"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    121.2,
+    75.6,
+    46.7
+   ],
+   "lum": 83.2,
+   "sat": 0.643,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dirt_floor",
+   "name": "Dirt Floor",
+   "downloads": 54518,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "dirt",
+    "ground",
+    "brown",
+    "nature",
+    "uneven",
+    "mud",
+    "debris",
+    "forest",
+    "pathway",
+    "woodland"
+   ],
+   "dimensions": [
+    2069.9996948242188,
+    2069.9996948242188
+   ],
+   "mean": [
+    127.4,
+    95.2,
+    64.6
+   ],
+   "lum": 99.9,
+   "sat": 0.509,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cliff_side",
+   "name": "Cliff Side",
+   "downloads": 54008,
+   "categories": [
+    "outdoor",
+    "rock",
+    "natural",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "cliff",
+    "rock face",
+    "rugged",
+    "eroded",
+    "boulder",
+    "landscape",
+    "mountain",
+    "terrain",
+    "orange",
+    "sediment",
+    "canyon"
+   ],
+   "dimensions": [
+    1830.0000429153442,
+    1830.0000429153442
+   ],
+   "mean": [
+    72.7,
+    47.0,
+    30.8
+   ],
+   "lum": 51.3,
+   "sat": 0.602,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_13",
+   "name": "Rock Wall 13",
+   "downloads": 53877,
+   "categories": [
+    "wall",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "outdoor",
+    "weathered",
+    "weatherbeaten",
+    "concrete",
+    "rocks",
+    "rock",
+    "stone",
+    "rugged",
+    "ancient walls",
+    "fortress walls",
+    "exterior",
+    "timeworn",
+    "masonry"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    52.0,
+    45.2,
+    39.7
+   ],
+   "lum": 46.3,
+   "sat": 0.272,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_ground_02",
+   "name": "Rock Ground 02",
+   "downloads": 53321,
+   "categories": [
+    "terrain",
+    "natural",
+    "rock",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "broken",
+    "gravel",
+    "ground",
+    "scattered plants ",
+    "stones",
+    "loose stones",
+    "dirt",
+    "sand",
+    "rocks",
+    "scattered rocks"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    77.4,
+    69.8,
+    57.5
+   ],
+   "lum": 70.5,
+   "sat": 0.278,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_10",
+   "name": "Rock Wall 10",
+   "downloads": 52477,
+   "categories": [
+    "outdoor",
+    "wall",
+    "rock"
+   ],
+   "tags": [
+    "uneven",
+    "rock",
+    "rocks",
+    "wall",
+    "rocky",
+    "cracks",
+    "dirt",
+    "exterior",
+    "stone",
+    "hard",
+    "earthy",
+    "stone wall"
+   ],
+   "dimensions": [
+    1799.9995946884155,
+    1799.9995946884155
+   ],
+   "mean": [
+    50.1,
+    37.6,
+    28.4
+   ],
+   "lum": 39.6,
+   "sat": 0.491,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_08",
+   "name": "Cobblestone Floor 08",
+   "downloads": 52446,
+   "categories": [
+    "road",
+    "floor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "smooth",
+    "old",
+    "moss",
+    "pavement"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    104.8,
+    98.8,
+    89.5
+   ],
+   "lum": 99.4,
+   "sat": 0.176,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "metal_grate_rusty",
+   "name": "Metal Grate Rusty",
+   "downloads": 52011,
+   "categories": [
+    "man made",
+    "metal",
+    "outdoor"
+   ],
+   "tags": [
+    "rusty",
+    "rust",
+    "metallic",
+    "grate",
+    "weathered",
+    "worn",
+    "old",
+    "manhole",
+    "pattern",
+    "pavement",
+    "iron",
+    "urban",
+    "city",
+    "steel",
+    "metal",
+    "rough",
+    "industrial"
+   ],
+   "dimensions": [
+    500,
+    500
+   ],
+   "mean": [
+    95.5,
+    60.4,
+    40.5
+   ],
+   "lum": 66.4,
+   "sat": 0.6,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "clean_pebbles",
+   "name": "Clean Pebbles",
+   "downloads": 51588,
+   "categories": [
+    "rock",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "rock",
+    "gravel",
+    "pebbles",
+    "stones",
+    "uneven",
+    "path"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    89.1,
+    78.2,
+    69.2
+   ],
+   "lum": 79.9,
+   "sat": 0.238,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brown_mud_rocks_01",
+   "name": "Brown Mud Rocks 01",
+   "downloads": 51468,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "gravel",
+    "mud",
+    "moss",
+    "stones",
+    "forest",
+    "rocks",
+    "loose stones",
+    "plants",
+    "weeds",
+    "scattered weeds",
+    "plant debris",
+    "riverbank",
+    "organic matter",
+    "rocky soil",
+    "wet ground"
+   ],
+   "dimensions": [
+    1299.996018409729,
+    1299.996018409729
+   ],
+   "mean": [
+    61.2,
+    53.9,
+    44.7
+   ],
+   "lum": 54.8,
+   "sat": 0.29,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "red_mud_stones",
+   "name": "Red Mud Stones",
+   "downloads": 51255,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "mud",
+    "dirt",
+    "flat",
+    "dry",
+    "rocks",
+    "compact soil",
+    "organic debris",
+    "roots",
+    "gothic",
+    "soil",
+    "cracked",
+    "earthy",
+    "plant debris"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    73.7,
+    41.0,
+    25.8
+   ],
+   "lum": 46.8,
+   "sat": 0.671,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sparse_grass",
+   "name": "Sparse Grass",
+   "downloads": 51020,
+   "categories": [
+    "floor",
+    "natural"
+   ],
+   "tags": [
+    "grass",
+    "nature",
+    "sparse",
+    "roots",
+    "root",
+    "vegetation",
+    "greenery",
+    "landscape",
+    "soil",
+    "environment",
+    "dirt",
+    "plants",
+    "ground",
+    "growth",
+    "flora"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    45.5,
+    32.8,
+    15.5
+   ],
+   "lum": 34.2,
+   "sat": 0.679,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "clay_floor_001",
+   "name": "Clay Floor 001",
+   "downloads": 50852,
+   "categories": [
+    "floor",
+    "man made",
+    "plaster-concrete",
+    "dirty"
+   ],
+   "tags": [
+    "flat",
+    "cracked",
+    "floor",
+    "plain",
+    "brown",
+    "discolored",
+    "clay",
+    "yellow",
+    "painted"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    99.7,
+    80.4,
+    59.3
+   ],
+   "lum": 83.0,
+   "sat": 0.425,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "floor_pebbles_01",
+   "name": "Floor Pebbles 01",
+   "downloads": 50619,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "pebbles",
+    "pathway",
+    "stones",
+    "walkway",
+    "driveway stones",
+    "stony",
+    "pebbly",
+    "gravelly",
+    "driveway gravel",
+    "scattered pebbles",
+    "loose stones"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    101.9,
+    90.2,
+    71.9
+   ],
+   "lum": 91.4,
+   "sat": 0.308,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "ground_grey",
+   "name": "Ground Grey",
+   "downloads": 50213,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "road"
+   ],
+   "tags": [
+    "gravel",
+    "grey",
+    "gravelly",
+    "rough",
+    "uneven",
+    "coarse",
+    "concrete"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    76.0,
+    68.8,
+    61.9
+   ],
+   "lum": 69.9,
+   "sat": 0.204,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "thatch_roof_angled",
+   "name": "Thatch Roof Angled",
+   "downloads": 49602,
+   "categories": [
+    "outdoor",
+    "man made",
+    "roofing"
+   ],
+   "tags": [
+    "rough",
+    "thatch",
+    "reed",
+    "roof",
+    "roofing",
+    "structure",
+    "structural",
+    "weathered",
+    "straw",
+    "grass",
+    "hut",
+    "medieval",
+    "village",
+    "house",
+    "hay"
+   ],
+   "dimensions": [
+    539.9999618530273,
+    539.9999618530273
+   ],
+   "mean": [
+    55.3,
+    51.0,
+    46.1
+   ],
+   "lum": 51.5,
+   "sat": 0.186,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "terrain_red_01",
+   "name": "Terrain Red 01",
+   "downloads": 48769,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "road",
+    "rock"
+   ],
+   "tags": [
+    "gravel",
+    "stones",
+    "rough",
+    "pebbles",
+    "railroad",
+    "pathway",
+    "path"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    42.1,
+    32.7,
+    26.1
+   ],
+   "lum": 34.2,
+   "sat": 0.401,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "seaside_rock",
+   "name": "Seaside Rock",
+   "downloads": 47939,
+   "categories": [
+    "natural",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "seaside",
+    "rock face",
+    "rock",
+    "coastal",
+    "cliff",
+    "shore",
+    "solid rock",
+    "coastal landscape"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    49.4,
+    45.2,
+    39.5
+   ],
+   "lum": 45.7,
+   "sat": 0.224,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "scuffed_cement",
+   "name": "Scuffed Cement",
+   "downloads": 47621,
+   "categories": [
+    "man made",
+    "floor",
+    "indoor",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "weathered",
+    "worn",
+    "chipped",
+    "plaster",
+    "concrete",
+    "paving",
+    "scratched",
+    "grey",
+    "floor",
+    "cracked",
+    "flat"
+   ],
+   "dimensions": [
+    1619.999885559082,
+    1619.999885559082
+   ],
+   "mean": [
+    93.5,
+    80.1,
+    63.8
+   ],
+   "lum": 81.7,
+   "sat": 0.338,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_11",
+   "name": "Rock Wall 11",
+   "downloads": 47347,
+   "categories": [
+    "man made",
+    "wall",
+    "rock"
+   ],
+   "tags": [
+    "weathered",
+    "wall",
+    "discolored",
+    "worn",
+    "stonework",
+    "fortress walls",
+    "rocks",
+    "rock",
+    "outdoor",
+    "exterior",
+    "weatherbeaten"
+   ],
+   "dimensions": [
+    1909.9996089935303,
+    1909.9996089935303
+   ],
+   "mean": [
+    130.4,
+    110.9,
+    83.6
+   ],
+   "lum": 113.1,
+   "sat": 0.38,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_ground",
+   "name": "Rock Ground",
+   "downloads": 47224,
+   "categories": [
+    "terrain",
+    "natural",
+    "rock",
+    "outdoor"
+   ],
+   "tags": [
+    "gravel",
+    "rough",
+    "broken",
+    "rock",
+    "ground"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    70.2,
+    61.7,
+    53.0
+   ],
+   "lum": 62.9,
+   "sat": 0.262,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coast_land_rocks_01",
+   "name": "Coast Land Rocks 01",
+   "downloads": 47221,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "aerial",
+    "sand",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "moss",
+    "rock",
+    "dirt",
+    "cracked",
+    "seaside",
+    "ocean",
+    "costal",
+    "rocks",
+    "brown",
+    "gravel",
+    "nature",
+    "ground",
+    "cliff"
+   ],
+   "dimensions": [
+    19999.950408935547,
+    20000
+   ],
+   "mean": [
+    60.4,
+    49.4,
+    37.7
+   ],
+   "lum": 50.9,
+   "sat": 0.401,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "coast_sand_05",
+   "name": "Coast Sand 05",
+   "downloads": 46593,
+   "categories": [
+    "sand",
+    "natural",
+    "terrain",
+    "dirty",
+    "rock",
+    "outdoor",
+    "aerial"
+   ],
+   "tags": [
+    "costal",
+    "seaside",
+    "stones",
+    "ground",
+    "brown",
+    "gravel",
+    "beach",
+    "coastal",
+    "dirt",
+    "path",
+    "weathered",
+    "dirty",
+    "sand",
+    "worn"
+   ],
+   "dimensions": [
+    24999.998092651367,
+    25000.001907348633
+   ],
+   "mean": [
+    49.2,
+    44.3,
+    37.4
+   ],
+   "lum": 44.8,
+   "sat": 0.26,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "castle_wall_varriation",
+   "name": "Castle Wall Variation",
+   "downloads": 46546,
+   "categories": [
+    "rock",
+    "wall",
+    "outdoor",
+    "clean",
+    "man made"
+   ],
+   "tags": [
+    "wall",
+    "rough",
+    "blocks",
+    "old",
+    "castle"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    88.2,
+    79.1,
+    63.4
+   ],
+   "lum": 79.9,
+   "sat": 0.303,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_08",
+   "name": "Rock Wall 08",
+   "downloads": 46518,
+   "categories": [
+    "outdoor",
+    "man made",
+    "wall",
+    "rock"
+   ],
+   "tags": [
+    "uneven",
+    "rock",
+    "rocks",
+    "wall",
+    "weathered",
+    "stone",
+    "timeworn",
+    "worn",
+    "stonework",
+    "gray",
+    "grey"
+   ],
+   "dimensions": [
+    1799.9999523162842,
+    1799.9999523162842
+   ],
+   "mean": [
+    53.5,
+    48.4,
+    42.7
+   ],
+   "lum": 49.0,
+   "sat": 0.236,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "mud_cracked_dry_03",
+   "name": "Mud Cracked Dry 03",
+   "downloads": 46515,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "sand"
+   ],
+   "tags": [
+    "dry",
+    "mud",
+    "sand",
+    "uneven",
+    "ground",
+    "cracked",
+    "cracks",
+    "nature"
+   ],
+   "dimensions": [
+    1500,
+    1500.0001192092896
+   ],
+   "mean": [
+    135.3,
+    107.8,
+    79.6
+   ],
+   "lum": 111.6,
+   "sat": 0.435,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_wall_006",
+   "name": "Concrete Wall 006",
+   "downloads": 45911,
+   "categories": [
+    "man made",
+    "wall",
+    "dirty",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "damaged",
+    "chipped",
+    "wall",
+    "stained",
+    "dirty",
+    "scratched",
+    "plaster",
+    "concrete"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    65.5,
+    56.8,
+    49.0
+   ],
+   "lum": 58.1,
+   "sat": 0.271,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "floor_pattern_02",
+   "name": "Floor Pattern 02",
+   "downloads": 45870,
+   "categories": [
+    "floor",
+    "road",
+    "outdoor",
+    "man made",
+    "cobblestone"
+   ],
+   "tags": [
+    "pavement",
+    "cobblestone",
+    "patterned stone",
+    "pavement patterned",
+    "pavers",
+    "decorative paving",
+    "historical style",
+    "sidewalk"
+   ],
+   "dimensions": [
+    1200.0000476837158,
+    1200.0000476837158
+   ],
+   "mean": [
+    72.3,
+    68.0,
+    61.6
+   ],
+   "lum": 68.5,
+   "sat": 0.194,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocks_ground_03",
+   "name": "Rocks Ground 03",
+   "downloads": 45728,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor",
+    "rock"
+   ],
+   "tags": [
+    "rocks",
+    "rough",
+    "stones",
+    "uneven",
+    "pebbles",
+    "pebbly",
+    "scattered pebbles",
+    "scattered rocks",
+    "gravel",
+    "gravelly",
+    "plant debris"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    80.5,
+    69.2,
+    51.9
+   ],
+   "lum": 70.4,
+   "sat": 0.384,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_surface",
+   "name": "Rock Surface",
+   "downloads": 45234,
+   "categories": [
+    "natural",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "discolored",
+    "dirty",
+    "stone",
+    "rock",
+    "boulder",
+    "coarse"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    81.2,
+    68.9,
+    57.3
+   ],
+   "lum": 70.7,
+   "sat": 0.312,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forest_leaves_03",
+   "name": "Forest Leaves 03",
+   "downloads": 45232,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain"
+   ],
+   "tags": [
+    "leaves",
+    "autumn",
+    "dry",
+    "nature",
+    "forest",
+    "ground",
+    "cover",
+    "dirt",
+    "debris",
+    "brown",
+    "yellow",
+    "green"
+   ],
+   "dimensions": [
+    2299.999952316284,
+    2300.0001907348633
+   ],
+   "mean": [
+    59.7,
+    51.4,
+    40.3
+   ],
+   "lum": 52.4,
+   "sat": 0.358,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_04",
+   "name": "Rock Wall 04",
+   "downloads": 44964,
+   "categories": [
+    "outdoor",
+    "wall",
+    "rock",
+    "man made"
+   ],
+   "tags": [
+    "old",
+    "rough",
+    "wall",
+    "stones",
+    "worn",
+    "rocks",
+    "dirty",
+    "weathered",
+    "stone",
+    "brown",
+    "rock"
+   ],
+   "dimensions": [
+    2269.9999809265137,
+    2269.9999809265137
+   ],
+   "mean": [
+    70.6,
+    56.7,
+    43.4
+   ],
+   "lum": 58.7,
+   "sat": 0.415,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "burned_ground_01",
+   "name": "Burned Ground 01",
+   "downloads": 44425,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "mud",
+    "burned",
+    "fire",
+    "dirt",
+    "ash",
+    "plant debris",
+    "plant litter",
+    "leaves",
+    "dry leaves",
+    "dry grass",
+    "gravel",
+    "gravelly",
+    "fallen leaves",
+    "organic debris",
+    "loose stones",
+    "charred soil",
+    "scorched earth"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    74.7,
+    65.6,
+    56.7
+   ],
+   "lum": 66.9,
+   "sat": 0.271,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rough_plaster_broken",
+   "name": "Rough Plaster Broken",
+   "downloads": 43764,
+   "categories": [
+    "plaster-concrete",
+    "man made",
+    "wall",
+    "outdoor",
+    "dirty"
+   ],
+   "tags": [
+    "rough",
+    "brown",
+    "weathered",
+    "uneven",
+    "old",
+    "peeling",
+    "patches",
+    "cement",
+    "plastered",
+    "damaged"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    117.1,
+    95.8,
+    67.4
+   ],
+   "lum": 98.2,
+   "sat": 0.443,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_color",
+   "name": "Cobblestone Color",
+   "downloads": 43650,
+   "categories": [
+    "floor",
+    "man made",
+    "outdoor",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "old",
+    "moss",
+    "pavement"
+   ],
+   "dimensions": [
+    2400.0000953674316,
+    2400.0000953674316
+   ],
+   "mean": [
+    113.5,
+    104.1,
+    93.7
+   ],
+   "lum": 105.4,
+   "sat": 0.204,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "stone_wall_04",
+   "name": "Stone Wall 04",
+   "downloads": 43580,
+   "categories": [
+    "wall",
+    "rock",
+    "man made"
+   ],
+   "tags": [
+    "weathered",
+    "rough",
+    "worn",
+    "wall",
+    "uneven",
+    "rocks",
+    "rock",
+    "fortress walls",
+    "sturdy",
+    "ancient walls",
+    "rugged",
+    "durable",
+    "fort",
+    "stonework"
+   ],
+   "dimensions": [
+    1700.0000476837158,
+    1700.0000476837158
+   ],
+   "mean": [
+    75.1,
+    67.7,
+    61.5
+   ],
+   "lum": 68.8,
+   "sat": 0.217,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coast_sand_02",
+   "name": "Coast Sand 02",
+   "downloads": 43444,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "sand",
+    "natural",
+    "collection: smugglers_cove",
+    "aerial"
+   ],
+   "tags": [
+    "beach",
+    "sand",
+    "seaside",
+    "rough",
+    "coastal",
+    "ocean",
+    "uneven",
+    "stones",
+    "brown",
+    "dirt"
+   ],
+   "dimensions": [
+    15000,
+    15000
+   ],
+   "mean": [
+    89.7,
+    76.2,
+    58.5
+   ],
+   "lum": 77.8,
+   "sat": 0.366,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "plank_flooring",
+   "name": "Plank Flooring",
+   "downloads": 42658,
+   "categories": [
+    "floor",
+    "wood",
+    "indoor"
+   ],
+   "tags": [
+    "brown",
+    "worn",
+    "dirty",
+    "stained",
+    "damaged",
+    "smooth",
+    "scratched",
+    "floor",
+    "wood",
+    "chipped",
+    "varnished",
+    "flat"
+   ],
+   "dimensions": [
+    1339.9999141693115,
+    1340.0001525878906
+   ],
+   "mean": [
+    90.6,
+    68.9,
+    54.6
+   ],
+   "lum": 72.5,
+   "sat": 0.454,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "snow_03",
+   "name": "Snow 03",
+   "downloads": 42656,
+   "categories": [
+    "terrain",
+    "natural",
+    "snow",
+    "dirty",
+    "outdoor"
+   ],
+   "tags": [
+    "snow",
+    "uneven",
+    "rough",
+    "trampled",
+    "mud"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    102.7,
+    98.3,
+    92.3
+   ],
+   "lum": 98.8,
+   "sat": 0.131,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "red_dirt_mud_01",
+   "name": "Red Dirt Mud 01",
+   "downloads": 42625,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "gravel",
+    "mud",
+    "dirt",
+    "rough",
+    "pathway",
+    "path",
+    "road",
+    "village"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    85.0,
+    55.4,
+    38.0
+   ],
+   "lum": 60.4,
+   "sat": 0.58,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "leaves_forest_ground",
+   "name": "Leaves Forest Ground",
+   "downloads": 42559,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain"
+   ],
+   "tags": [
+    "dirt",
+    "forest",
+    "leaves",
+    "twigs",
+    "yellow",
+    "green",
+    "sticks",
+    "autumn",
+    "nature",
+    "brown"
+   ],
+   "dimensions": [
+    1259.9999904632568,
+    1260.0001096725464
+   ],
+   "mean": [
+    72.6,
+    53.9,
+    34.7
+   ],
+   "lum": 56.5,
+   "sat": 0.56,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dirt_aerial_02",
+   "name": "Dirt Aerial 02",
+   "downloads": 42217,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "sand",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "mud",
+    "rough",
+    "soil",
+    "erosion",
+    "compacted",
+    "tracks"
+   ],
+   "dimensions": [
+    20000,
+    20000
+   ],
+   "mean": [
+    86.7,
+    63.1,
+    41.9
+   ],
+   "lum": 66.6,
+   "sat": 0.537,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forrest_ground_03",
+   "name": "Forest Ground 03",
+   "downloads": 41792,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "pine",
+    "needles",
+    "forest",
+    "plant debris",
+    "dirt soil",
+    "leaf litter",
+    "twigs",
+    "fallen leaves",
+    "ground cover",
+    "fallen pine needles",
+    "dry grass"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    104.3,
+    81.5,
+    60.9
+   ],
+   "lum": 84.9,
+   "sat": 0.432,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "grey_plaster_03",
+   "name": "Grey Plaster 03",
+   "downloads": 41599,
+   "categories": [
+    "plaster",
+    "outdoor",
+    "indoor",
+    "man made",
+    "dirty",
+    "wall",
+    "floor",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "grey",
+    "uneven"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    116.1,
+    102.3,
+    84.2
+   ],
+   "lum": 104.0,
+   "sat": 0.294,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "palm_tree_bark",
+   "name": "Palm Tree Bark",
+   "downloads": 41422,
+   "categories": [
+    "outdoor",
+    "bark",
+    "wood",
+    "natural"
+   ],
+   "tags": [
+    "seaside",
+    "palm",
+    "tree",
+    "bark",
+    "damaged",
+    "forest",
+    "tropical",
+    "nature"
+   ],
+   "dimensions": [
+    1299.9999523162842,
+    1300.0000715255737
+   ],
+   "mean": [
+    114.1,
+    104.6,
+    93.8
+   ],
+   "lum": 105.8,
+   "sat": 0.192,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "grass_path_3",
+   "name": "Grass Path 3",
+   "downloads": 40804,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "grass",
+    "pathway",
+    "path",
+    "ground",
+    "stones",
+    "sidewalk",
+    "rural",
+    "farm"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    82.2,
+    71.5,
+    51.9
+   ],
+   "lum": 72.4,
+   "sat": 0.398,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "asphalt_06",
+   "name": "Asphalt 06",
+   "downloads": 40352,
+   "categories": [
+    "asphalt",
+    "outdoor",
+    "floor",
+    "road"
+   ],
+   "tags": [
+    "rough",
+    "dirty",
+    "scuffed",
+    "driveway texture",
+    "sidewalk",
+    "hard surface",
+    "handmade",
+    "raw"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    113.1,
+    104.2,
+    93.6
+   ],
+   "lum": 105.4,
+   "sat": 0.189,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "yellow_plaster",
+   "name": "Yellow Plaster",
+   "downloads": 39957,
+   "categories": [
+    "wall",
+    "plaster-concrete",
+    "man made",
+    "indoor",
+    "outdoor",
+    "dirty"
+   ],
+   "tags": [
+    "yellow",
+    "plastered",
+    "worn",
+    "scratched",
+    "smooth",
+    "concrete",
+    "cement",
+    "moss"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    96.8,
+    79.7,
+    47.2
+   ],
+   "lum": 81.0,
+   "sat": 0.529,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sandy_gravel",
+   "name": "Sandy Gravel",
+   "downloads": 39762,
+   "categories": [
+    "outdoor",
+    "sand",
+    "gravel"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "stones",
+    "sand",
+    "sandy",
+    "gravel",
+    "gravelly ground",
+    "gravelly texture",
+    "gravelly",
+    "gritty",
+    "coarse"
+   ],
+   "dimensions": [
+    2099.99942779541,
+    2099.99942779541
+   ],
+   "mean": [
+    124.7,
+    114.8,
+    103.7
+   ],
+   "lum": 116.1,
+   "sat": 0.178,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coral_fort_wall_01",
+   "name": "Coral Fort Wall 01",
+   "downloads": 39676,
+   "categories": [
+    "wall",
+    "outdoor",
+    "man made",
+    "rock",
+    "plaster",
+    "plaster-concrete",
+    "dirty"
+   ],
+   "tags": [
+    "ocean",
+    "coastal",
+    "coral",
+    "fort",
+    "wall",
+    "weathered",
+    "damaged",
+    "damp",
+    "rough",
+    "uneven",
+    "grey",
+    "brown",
+    "cracked",
+    "seaside",
+    "beige",
+    "old"
+   ],
+   "dimensions": [
+    1360.0000143051147,
+    1360.0001335144043
+   ],
+   "mean": [
+    125.6,
+    124.7,
+    118.8
+   ],
+   "lum": 124.4,
+   "sat": 0.063,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "mud_forest",
+   "name": "Mud Forest",
+   "downloads": 39549,
+   "categories": [
+    "outdoor",
+    "floor",
+    "natural",
+    "dirty"
+   ],
+   "tags": [
+    "brown",
+    "ground",
+    "dirty",
+    "leaves",
+    "mud",
+    "forest",
+    "sticks"
+   ],
+   "dimensions": [
+    2349.9999046325684,
+    2349.9999046325684
+   ],
+   "mean": [
+    37.0,
+    28.0,
+    21.3
+   ],
+   "lum": 29.4,
+   "sat": 0.445,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "coral_fort_wall_02",
+   "name": "Coral Fort Wall 02",
+   "downloads": 39319,
+   "categories": [
+    "wall",
+    "man made",
+    "outdoor",
+    "dirty",
+    "plaster-concrete",
+    "concrete",
+    "plaster"
+   ],
+   "tags": [
+    "ocean",
+    "coral",
+    "fort",
+    "wall",
+    "rough",
+    "uneven",
+    "weathered",
+    "old",
+    "stones",
+    "damaged",
+    "seaside",
+    "chipped",
+    "rock",
+    "coastal"
+   ],
+   "dimensions": [
+    991.7500019073486,
+    991.7501211166382
+   ],
+   "mean": [
+    108.2,
+    98.9,
+    83.0
+   ],
+   "lum": 99.7,
+   "sat": 0.259,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dry_mud_field_001",
+   "name": "Dry Mud Field 001",
+   "downloads": 38993,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "road",
+    "mud",
+    "dry",
+    "uneven",
+    "dirt",
+    "farm",
+    "ground",
+    "rough",
+    "brown"
+   ],
+   "dimensions": [
+    3000,
+    3000.000238418579
+   ],
+   "mean": [
+    81.6,
+    72.7,
+    59.1
+   ],
+   "lum": 73.6,
+   "sat": 0.295,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forest_floor",
+   "name": "Forest Floor",
+   "downloads": 38465,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain"
+   ],
+   "tags": [
+    "sand",
+    "leaves",
+    "autumn",
+    "forest",
+    "dirt",
+    "nature",
+    "dry",
+    "mud",
+    "debris",
+    "pathway",
+    "twigs",
+    "yellow",
+    "ground"
+   ],
+   "dimensions": [
+    2139.9996280670166,
+    2139.9996280670166
+   ],
+   "mean": [
+    110.2,
+    85.7,
+    59.0
+   ],
+   "lum": 89.0,
+   "sat": 0.478,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_stones",
+   "name": "Gravel Stones",
+   "downloads": 37603,
+   "categories": [
+    "outdoor",
+    "gravel",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "gravel",
+    "gritty",
+    "grey",
+    "pebbles",
+    "coarse",
+    "pebbly",
+    "pathway",
+    "driveway",
+    "gravelly",
+    "gray",
+    "garden walkway",
+    "rocky",
+    "scattered pebbles",
+    "gritty texture",
+    "stony",
+    "driveway stones"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    38.7,
+    36.8,
+    34.9
+   ],
+   "lum": 37.1,
+   "sat": 0.112,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "brushed_concrete_03",
+   "name": "Brushed Concrete 03",
+   "downloads": 36750,
+   "categories": [
+    "outdoor",
+    "man made",
+    "floor",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "dirty",
+    "dry",
+    "worn",
+    "scratched",
+    "brown",
+    "concrete",
+    "chipped"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    75.9,
+    64.4,
+    51.7
+   ],
+   "lum": 65.9,
+   "sat": 0.337,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "floor_pattern_01",
+   "name": "Floor Pattern 01",
+   "downloads": 36336,
+   "categories": [
+    "floor",
+    "road",
+    "outdoor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "moss",
+    "castle",
+    "fort",
+    "pavement"
+   ],
+   "dimensions": [
+    1200.0000476837158,
+    1200.0000476837158
+   ],
+   "mean": [
+    82.4,
+    75.7,
+    62.6
+   ],
+   "lum": 76.2,
+   "sat": 0.264,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "stone_pathway",
+   "name": "Stone Pathway",
+   "downloads": 35444,
+   "categories": [
+    "outdoor",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "weathered",
+    "rock",
+    "pathway",
+    "path",
+    "uneven",
+    "rocks",
+    "discolored",
+    "dry",
+    "brown",
+    "chipped",
+    "worn",
+    "floor",
+    "walkway",
+    "slates",
+    "cracked",
+    "stones"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    95.4,
+    78.4,
+    63.1
+   ],
+   "lum": 80.9,
+   "sat": 0.356,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dirt",
+   "name": "Dirt",
+   "downloads": 35357,
+   "categories": [
+    "floor",
+    "dirty",
+    "sand"
+   ],
+   "tags": [
+    "dirt",
+    "dirty",
+    "ground",
+    "nature",
+    "earth",
+    "dusty",
+    "rocky",
+    "debris",
+    "footprints"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    67.0,
+    53.2,
+    39.4
+   ],
+   "lum": 55.2,
+   "sat": 0.43,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "white_plaster_rough_01",
+   "name": "White Plaster Rough 01",
+   "downloads": 35291,
+   "categories": [
+    "plaster-concrete",
+    "wall",
+    "floor",
+    "man made",
+    "outdoor"
+   ],
+   "tags": [
+    "moss",
+    "smooth",
+    "flat",
+    "even",
+    "patches"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    80.5,
+    70.4,
+    51.5
+   ],
+   "lum": 71.2,
+   "sat": 0.381,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_floor_damaged_01",
+   "name": "Concrete Floor Damaged 01",
+   "downloads": 35083,
+   "categories": [
+    "floor",
+    "man made",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "weathered",
+    "chipped",
+    "cracked",
+    "damaged",
+    "dry",
+    "concrete",
+    "rocks",
+    "cracked cement",
+    "timeworn",
+    "floor",
+    "cement",
+    "crumbling",
+    "pitted",
+    "deteriorated",
+    "scratched",
+    "scuffed",
+    "deteriorating",
+    "industrial floor"
+   ],
+   "dimensions": [
+    5000,
+    5000
+   ],
+   "mean": [
+    54.2,
+    45.5,
+    36.5
+   ],
+   "lum": 46.7,
+   "sat": 0.363,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "pebble_cemented_floor",
+   "name": "Pebble Cemented Floor",
+   "downloads": 34758,
+   "categories": [
+    "outdoor",
+    "man made",
+    "floor",
+    "road"
+   ],
+   "tags": [
+    "pebble",
+    "cement",
+    "floor",
+    "flat",
+    "rough",
+    "stones",
+    "small",
+    "gravel",
+    "pathway",
+    "path",
+    "pebbles",
+    "wall"
+   ],
+   "dimensions": [
+    1559.999942779541,
+    1560.0000619888306
+   ],
+   "mean": [
+    93.6,
+    83.1,
+    70.5
+   ],
+   "lum": 84.4,
+   "sat": 0.269,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "beam_wall_01",
+   "name": "Beam Wall 01",
+   "downloads": 34489,
+   "categories": [
+    "wood",
+    "outdoor",
+    "man made",
+    "wall"
+   ],
+   "tags": [
+    "wall",
+    "stacked",
+    "cabin",
+    "house",
+    "hut",
+    "forest"
+   ],
+   "dimensions": [
+    999.9990463256836,
+    999.998927116394
+   ],
+   "mean": [
+    99.1,
+    90.3,
+    70.9
+   ],
+   "lum": 90.8,
+   "sat": 0.322,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "mossy_cobblestone",
+   "name": "Mossy Cobblestone",
+   "downloads": 33936,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "cobblestone"
+   ],
+   "tags": [
+    "weathered",
+    "stone",
+    "earthy",
+    "moss",
+    "cobblestone",
+    "walkway",
+    "stonework",
+    "outdoor flooring",
+    "pathway"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    83.3,
+    73.0,
+    53.6
+   ],
+   "lum": 73.8,
+   "sat": 0.401,
+   "greenFrac": 0.008
+  },
+  {
+   "id": "rustic_stone_wall",
+   "name": "Rustic Stone Wall",
+   "downloads": 33863,
+   "categories": [
+    "outdoor",
+    "wall",
+    "rock",
+    "man made"
+   ],
+   "tags": [
+    "weathered",
+    "old",
+    "uneven",
+    "wall",
+    "rock",
+    "rocks"
+   ],
+   "dimensions": [
+    1519.9998617172241,
+    1519.9998617172241
+   ],
+   "mean": [
+    82.9,
+    69.9,
+    52.7
+   ],
+   "lum": 71.4,
+   "sat": 0.398,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocky_terrain_03",
+   "name": "Rocky Terrain 03",
+   "downloads": 33844,
+   "categories": [
+    "outdoor",
+    "natural",
+    "rock",
+    "aerial",
+    "terrain"
+   ],
+   "tags": [
+    "rocks",
+    "aerial",
+    "terrain",
+    "landscape",
+    "natural landscape",
+    "nature",
+    "boulders",
+    "landform",
+    "scenic",
+    "uneven terrain",
+    "wilderness",
+    "mountainside",
+    "greenery",
+    "rocky",
+    "ground",
+    "earth",
+    "nature scene"
+   ],
+   "dimensions": [
+    90000,
+    90000
+   ],
+   "mean": [
+    49.5,
+    39.2,
+    24.0
+   ],
+   "lum": 40.3,
+   "sat": 0.564,
+   "greenFrac": 0.048
+  },
+  {
+   "id": "snow_05",
+   "name": "Snow 05",
+   "downloads": 33616,
+   "categories": [
+    "terrain",
+    "snow",
+    "outdoor",
+    "dirty",
+    "road"
+   ],
+   "tags": [
+    "snow",
+    "mud",
+    "uneven",
+    "rough"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    120.9,
+    116.2,
+    111.3
+   ],
+   "lum": 116.9,
+   "sat": 0.111,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "asphalt_floor",
+   "name": "Asphalt Floor",
+   "downloads": 33444,
+   "categories": [
+    "outdoor",
+    "man made",
+    "floor",
+    "clean",
+    "concrete",
+    "road",
+    "asphalt",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "flat",
+    "asphalt",
+    "brown",
+    "even",
+    "dry",
+    "smooth",
+    "ground"
+   ],
+   "dimensions": [
+    2349.9999046325684,
+    2349.9999046325684
+   ],
+   "mean": [
+    105.7,
+    90.1,
+    76.3
+   ],
+   "lum": 92.4,
+   "sat": 0.293,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_01",
+   "name": "Cobblestone 01",
+   "downloads": 33118,
+   "categories": [
+    "floor",
+    "man made",
+    "outdoor",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "old",
+    "garden",
+    "moss"
+   ],
+   "dimensions": [
+    2400.0000953674316,
+    2400.0000953674316
+   ],
+   "mean": [
+    74.2,
+    67.2,
+    54.6
+   ],
+   "lum": 67.7,
+   "sat": 0.297,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "aerial_ground_rock",
+   "name": "Aerial Ground Rock",
+   "downloads": 32911,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "mud",
+    "rocks",
+    "stones",
+    "dirt",
+    "dry"
+   ],
+   "dimensions": [
+    19999.950408935547,
+    20000
+   ],
+   "mean": [
+    88.5,
+    70.3,
+    58.1
+   ],
+   "lum": 73.3,
+   "sat": 0.366,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_large_01",
+   "name": "Cobblestone Large 01",
+   "downloads": 32823,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "road",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "farm",
+    "old",
+    "village",
+    "path",
+    "dry",
+    "mud"
+   ],
+   "dimensions": [
+    4000,
+    4000
+   ],
+   "mean": [
+    106.6,
+    89.4,
+    67.0
+   ],
+   "lum": 91.4,
+   "sat": 0.397,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "rocks_ground_08",
+   "name": "Rocks Ground 08",
+   "downloads": 32720,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "mud",
+    "rough",
+    "dry",
+    "damp",
+    "dirt",
+    "rocks",
+    "scattered rocks",
+    "muddy surface",
+    "footprints",
+    "gritty",
+    "organic",
+    "outdoor",
+    "terrain",
+    "uneven",
+    "gravel"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    88.8,
+    74.2,
+    60.2
+   ],
+   "lum": 76.3,
+   "sat": 0.353,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_2",
+   "name": "Rock 2",
+   "downloads": 32332,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "rough",
+    "stone",
+    "dirty",
+    "rock face",
+    "rock",
+    "coarse",
+    "geological",
+    "uneven"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    126.8,
+    109.7,
+    87.8
+   ],
+   "lum": 111.8,
+   "sat": 0.33,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sakura_bark",
+   "name": "Sakura Bark",
+   "downloads": 32059,
+   "categories": [
+    "outdoor",
+    "bark",
+    "natural",
+    "wood"
+   ],
+   "tags": [
+    "rough",
+    "bark",
+    "tree",
+    "tree bark",
+    "nature",
+    "japanese",
+    "trunk",
+    "wood",
+    "natural",
+    "bark texture",
+    "tree trunk",
+    "forestry",
+    "organic"
+   ],
+   "dimensions": [
+    1599.9999046325684,
+    1599.9999046325684
+   ],
+   "mean": [
+    92.8,
+    79.2,
+    68.4
+   ],
+   "lum": 81.3,
+   "sat": 0.28,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dirt_aerial_03",
+   "name": "Dirt Aerial 03",
+   "downloads": 32042,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "sand",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "mud",
+    "gravel",
+    "stones",
+    "dry",
+    "organic",
+    "ground",
+    "rock fragments"
+   ],
+   "dimensions": [
+    25000,
+    25000
+   ],
+   "mean": [
+    90.5,
+    72.5,
+    56.8
+   ],
+   "lum": 75.2,
+   "sat": 0.393,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_floor_02",
+   "name": "Gravel Floor 02",
+   "downloads": 31399,
+   "categories": [
+    "floor",
+    "gravel"
+   ],
+   "tags": [
+    "rough",
+    "rocks",
+    "gravel",
+    "gravelly",
+    "gravelly ground",
+    "driveway gravel",
+    "driveway",
+    "stones",
+    "coarse",
+    "gray",
+    "driveway stones",
+    "stony",
+    "outdoors"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    111.7,
+    106.2,
+    96.6
+   ],
+   "lum": 106.7,
+   "sat": 0.142,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "medieval_blocks_06",
+   "name": "Medieval Blocks 06",
+   "downloads": 30990,
+   "categories": [
+    "wall",
+    "man made",
+    "rock",
+    "dirty",
+    "outdoor"
+   ],
+   "tags": [
+    "wall",
+    "blocks",
+    "rocks",
+    "fortress walls",
+    "stonework",
+    "ancient walls",
+    "dungeon",
+    "fort",
+    "stone blocks",
+    "rough",
+    "stone wall"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    131.9,
+    115.7,
+    99.5
+   ],
+   "lum": 118.0,
+   "sat": 0.258,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "river_small_rocks",
+   "name": "River Small Rocks",
+   "downloads": 30964,
+   "categories": [
+    "terrain",
+    "rock",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "rock",
+    "pebbles",
+    "river",
+    "pathway",
+    "debris",
+    "scattered",
+    "ground",
+    "broken",
+    "costal"
+   ],
+   "dimensions": [
+    2900.0000953674316,
+    2900.0003337860107
+   ],
+   "mean": [
+    77.4,
+    66.4,
+    53.9
+   ],
+   "lum": 67.8,
+   "sat": 0.328,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coral_ground_02",
+   "name": "Coral Ground 02",
+   "downloads": 30949,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "rock",
+    "natural"
+   ],
+   "tags": [
+    "coral",
+    "ground",
+    "costal",
+    "stones",
+    "ocean",
+    "gravel",
+    "debris",
+    "sandy",
+    "porous surface",
+    "dirt",
+    "reef",
+    "coastline",
+    "sand",
+    "exposed seabed"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    94.9,
+    72.4,
+    50.6
+   ],
+   "lum": 75.6,
+   "sat": 0.495,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_07",
+   "name": "Cobblestone Floor 07",
+   "downloads": 30685,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "stacked",
+    "moss",
+    "old",
+    "damp",
+    "garden",
+    "pavement"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    71.4,
+    66.4,
+    55.7
+   ],
+   "lum": 66.7,
+   "sat": 0.258,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "rock_3",
+   "name": "Rock 3",
+   "downloads": 30281,
+   "categories": [
+    "rock",
+    "outdoor",
+    "terrain",
+    "natural"
+   ],
+   "tags": [
+    "grey",
+    "seaside",
+    "rough",
+    "rock face",
+    "rock",
+    "uneven",
+    "boulder",
+    "mossy",
+    "mossy patches",
+    "eroded",
+    "grunge"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    89.4,
+    76.9,
+    64.9
+   ],
+   "lum": 78.7,
+   "sat": 0.306,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "brushed_concrete_2",
+   "name": "Brushed Concrete 2",
+   "downloads": 30256,
+   "categories": [
+    "man made",
+    "dirty",
+    "concrete",
+    "floor",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "dirty",
+    "discolored",
+    "ground",
+    "stained",
+    "floor"
+   ],
+   "dimensions": [
+    2500,
+    2500
+   ],
+   "mean": [
+    87.1,
+    76.2,
+    63.6
+   ],
+   "lum": 77.6,
+   "sat": 0.287,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "mud_cracked_dry_riverbed_002",
+   "name": "Mud Cracked Dry Riverbed 002",
+   "downloads": 30121,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "sand"
+   ],
+   "tags": [
+    "weathered",
+    "cracked",
+    "rough",
+    "ground",
+    "dry",
+    "uneven",
+    "mud",
+    "cracks",
+    "nature",
+    "flaked",
+    "lake"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    89.9,
+    71.8,
+    56.2
+   ],
+   "lum": 74.5,
+   "sat": 0.407,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forrest_sand_01",
+   "name": "Forest Sand 01",
+   "downloads": 29724,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "sand"
+   ],
+   "tags": [
+    "sand",
+    "pine",
+    "needles",
+    "forest",
+    "plant debris",
+    "plant litter",
+    "soil",
+    "organic matter",
+    "granular",
+    "twigs",
+    "sticks"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    101.9,
+    86.7,
+    72.4
+   ],
+   "lum": 88.9,
+   "sat": 0.322,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_face",
+   "name": "Rock Face",
+   "downloads": 29339,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "natural",
+    "rock",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "terrain",
+    "landscape",
+    "rock face",
+    "solid rock",
+    "cliff",
+    "solid"
+   ],
+   "dimensions": [
+    2380.000114440918,
+    2380.000114440918
+   ],
+   "mean": [
+    66.6,
+    46.9,
+    35.4
+   ],
+   "lum": 50.3,
+   "sat": 0.489,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_floor",
+   "name": "Concrete Floor",
+   "downloads": 28784,
+   "categories": [
+    "outdoor",
+    "man made",
+    "floor",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "rough",
+    "concrete",
+    "floor",
+    "old",
+    "brown",
+    "wall",
+    "dirty",
+    "cement",
+    "worn"
+   ],
+   "dimensions": [
+    2079.9996852874756,
+    2079.9996852874756
+   ],
+   "mean": [
+    120.1,
+    94.7,
+    70.2
+   ],
+   "lum": 98.4,
+   "sat": 0.432,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coral_mud_01",
+   "name": "Coral Mud 01",
+   "downloads": 28775,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "road",
+    "natural"
+   ],
+   "tags": [
+    "coral",
+    "ground",
+    "costal",
+    "stones",
+    "gravel",
+    "gravelly",
+    "coastal sediment",
+    "rock fragments",
+    "coastline",
+    "ocean",
+    "exposed seabed"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    110.6,
+    89.5,
+    66.0
+   ],
+   "lum": 92.3,
+   "sat": 0.426,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_001",
+   "name": "Cobblestone Floor 001",
+   "downloads": 28421,
+   "categories": [
+    "road",
+    "man made",
+    "outdoor",
+    "dirty",
+    "floor",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "mud",
+    "path",
+    "pathway",
+    "uneven",
+    "medieval"
+   ],
+   "dimensions": [
+    2400.0000953674316,
+    2400.0000953674316
+   ],
+   "mean": [
+    94.5,
+    89.9,
+    81.1
+   ],
+   "lum": 90.2,
+   "sat": 0.161,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "grass_ground",
+   "name": "Grass Ground",
+   "downloads": 28413,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "dirty"
+   ],
+   "tags": [
+    "grass",
+    "dry grass",
+    "dirt",
+    "root",
+    "dead grass",
+    "turf",
+    "dry"
+   ],
+   "dimensions": [
+    2509.999990463257,
+    2509.999990463257
+   ],
+   "mean": [
+    73.1,
+    61.7,
+    39.0
+   ],
+   "lum": 62.5,
+   "sat": 0.483,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dry_ground_01",
+   "name": "Dry Ground 01",
+   "downloads": 28098,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "dry",
+    "sand",
+    "mud",
+    "cracked",
+    "desert",
+    "baked",
+    "rough",
+    "fissured",
+    "baked earth",
+    "compact",
+    "brittle",
+    "parched"
+   ],
+   "dimensions": [
+    4000,
+    4000
+   ],
+   "mean": [
+    86.8,
+    77.2,
+    64.4
+   ],
+   "lum": 78.3,
+   "sat": 0.274,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "aerial_mud_1",
+   "name": "Aerial Mud 1",
+   "downloads": 27192,
+   "categories": [
+    "terrain",
+    "road",
+    "outdoor",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "mud",
+    "tracks",
+    "tire tracks",
+    "wet soil",
+    "uneven surface",
+    "ruts",
+    "surface depressions"
+   ],
+   "dimensions": [
+    8000,
+    8000
+   ],
+   "mean": [
+    37.7,
+    33.1,
+    30.3
+   ],
+   "lum": 33.9,
+   "sat": 0.228,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_rock_path",
+   "name": "Concrete Rock Path",
+   "downloads": 27039,
+   "categories": [
+    "outdoor",
+    "man made",
+    "dirty",
+    "floor",
+    "concrete",
+    "rock",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "old",
+    "weathered",
+    "brown",
+    "rock",
+    "dirty",
+    "ground",
+    "concrete",
+    "pathway",
+    "path",
+    "dry",
+    "cement"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    63.7,
+    53.7,
+    44.9
+   ],
+   "lum": 55.2,
+   "sat": 0.321,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "forest_ground_06",
+   "name": "Forest Ground 06",
+   "downloads": 26646,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "floor"
+   ],
+   "tags": [
+    "dirt",
+    "dirty",
+    "soil",
+    "compact soil",
+    "loose earth",
+    "scattered leaves",
+    "forest soil",
+    "forest",
+    "scattered rocks",
+    "forest debris",
+    "pathway",
+    "dry soil",
+    "pebbly",
+    "twigs",
+    "leaves",
+    "fallen leaves"
+   ],
+   "dimensions": [
+    2109.999895095825,
+    2109.999895095825
+   ],
+   "mean": [
+    52.8,
+    38.3,
+    27.1
+   ],
+   "lum": 40.5,
+   "sat": 0.513,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_05",
+   "name": "Cobblestone 05",
+   "downloads": 26460,
+   "categories": [
+    "floor",
+    "man made",
+    "outdoor",
+    "dirty",
+    "road",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "old",
+    "garden",
+    "pathway",
+    "moss",
+    "pavement"
+   ],
+   "dimensions": [
+    2400.0000953674316,
+    2400.0000953674316
+   ],
+   "mean": [
+    86.0,
+    77.2,
+    62.3
+   ],
+   "lum": 78.0,
+   "sat": 0.302,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_ground_01",
+   "name": "Gravel Ground 01",
+   "downloads": 26172,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "gravel",
+    "pathway",
+    "path",
+    "stones",
+    "ground",
+    "sidewalk",
+    "rural",
+    "farm"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    105.3,
+    92.6,
+    73.5
+   ],
+   "lum": 93.9,
+   "sat": 0.327,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_pavement_02",
+   "name": "Concrete Pavement 02",
+   "downloads": 26116,
+   "categories": [
+    "outdoor",
+    "road",
+    "cobblestone"
+   ],
+   "tags": [
+    "concrete",
+    "sidewalk",
+    "urban",
+    "city",
+    "pavement",
+    "street",
+    "cityscape",
+    "infrastructure",
+    "walkway",
+    "sidewalk texture",
+    "footpath"
+   ],
+   "dimensions": [
+    1800.0000715255737,
+    1800.0000715255737
+   ],
+   "mean": [
+    94.4,
+    84.5,
+    74.7
+   ],
+   "lum": 85.9,
+   "sat": 0.223,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dark_rock",
+   "name": "Dark Rock",
+   "downloads": 25762,
+   "categories": [
+    "natural",
+    "outdoor",
+    "rock"
+   ],
+   "tags": [
+    "uneven",
+    "rough",
+    "weathered",
+    "rock",
+    "fissured",
+    "cracked",
+    "craggy",
+    "striated",
+    "geological",
+    "rock formation",
+    "veined",
+    "stone",
+    "fractured",
+    "metamorphic",
+    "striations",
+    "exposed rock"
+   ],
+   "dimensions": [
+    2421.1976528167725,
+    2421.199083328247
+   ],
+   "mean": [
+    31.6,
+    29.7,
+    28.2
+   ],
+   "lum": 30.0,
+   "sat": 0.159,
+   "greenFrac": 0.005
+  },
+  {
+   "id": "medieval_blocks_02",
+   "name": "Medieval Blocks 02",
+   "downloads": 25596,
+   "categories": [
+    "wall",
+    "man made",
+    "dirty",
+    "outdoor",
+    "rock"
+   ],
+   "tags": [
+    "stones",
+    "sandstone",
+    "old",
+    "weathered",
+    "rough",
+    "uneven"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    114.6,
+    87.8,
+    67.6
+   ],
+   "lum": 92.1,
+   "sat": 0.443,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_wall_005",
+   "name": "Concrete Wall 005",
+   "downloads": 25572,
+   "categories": [
+    "outdoor",
+    "wall",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "wall",
+    "worn",
+    "chipped",
+    "dirty",
+    "cracked",
+    "damaged",
+    "weathered",
+    "discolored",
+    "uneven"
+   ],
+   "dimensions": [
+    1149.999976158142,
+    1150.0000953674316
+   ],
+   "mean": [
+    79.8,
+    71.8,
+    63.9
+   ],
+   "lum": 72.9,
+   "sat": 0.212,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "grey_stone_path",
+   "name": "Grey Stone Path",
+   "downloads": 25359,
+   "categories": [
+    "man made",
+    "outdoor"
+   ],
+   "tags": [
+    "rocks",
+    "exterior",
+    "stonework",
+    "outdoors",
+    "path",
+    "pathway",
+    "footpath",
+    "concrete",
+    "walkway",
+    "grey",
+    "gray"
+   ],
+   "dimensions": [
+    1799.999713897705,
+    1799.999713897705
+   ],
+   "mean": [
+    70.9,
+    64.1,
+    56.6
+   ],
+   "lum": 65.0,
+   "sat": 0.227,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_13",
+   "name": "Cobblestone Floor 13",
+   "downloads": 25014,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "farm",
+    "rural",
+    "old"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    90.0,
+    77.8,
+    57.1
+   ],
+   "lum": 78.9,
+   "sat": 0.392,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_03",
+   "name": "Cobblestone Floor 03",
+   "downloads": 25009,
+   "categories": [
+    "floor",
+    "outdoor",
+    "dirty",
+    "man made",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "plastered",
+    "mud",
+    "moss",
+    "pavement"
+   ],
+   "dimensions": [
+    2400.0000953674316,
+    2400.0000953674316
+   ],
+   "mean": [
+    82.6,
+    75.4,
+    62.1
+   ],
+   "lum": 76.0,
+   "sat": 0.276,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "red_sandstone_pavement",
+   "name": "Red Sandstone Pavement",
+   "downloads": 24967,
+   "categories": [
+    "outdoor",
+    "floor",
+    "sandstone",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "weathered",
+    "plaster",
+    "rock",
+    "sandstone",
+    "concrete",
+    "pavement",
+    "floor",
+    "dirty",
+    "discolored",
+    "brown",
+    "red",
+    "rocks",
+    "pathway",
+    "grey"
+   ],
+   "dimensions": [
+    2150.0000953674316,
+    2150.0000953674316
+   ],
+   "mean": [
+    79.9,
+    69.5,
+    59.4
+   ],
+   "lum": 71.0,
+   "sat": 0.278,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_03",
+   "name": "Rock Wall 03",
+   "downloads": 24288,
+   "categories": [
+    "outdoor",
+    "wall",
+    "rock",
+    "man made"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "old",
+    "weathered",
+    "cracked",
+    "wall",
+    "discolored",
+    "stones",
+    "brown",
+    "rock",
+    "stained",
+    "chipped",
+    "worn"
+   ],
+   "dimensions": [
+    2569.9996948242188,
+    2570.000171661377
+   ],
+   "mean": [
+    103.1,
+    84.8,
+    68.8
+   ],
+   "lum": 87.5,
+   "sat": 0.352,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "pebble_ground_01",
+   "name": "Pebble Ground 01",
+   "downloads": 24233,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "natural",
+    "road"
+   ],
+   "tags": [
+    "pebble",
+    "stones",
+    "even",
+    "pebbles",
+    "pebbly",
+    "sticks",
+    "scattered pebbles",
+    "small stones",
+    "dirt",
+    "plant litter",
+    "dry leaves"
+   ],
+   "dimensions": [
+    1500,
+    1500
+   ],
+   "mean": [
+    106.5,
+    93.9,
+    80.2
+   ],
+   "lum": 95.6,
+   "sat": 0.262,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_02",
+   "name": "Cobblestone Floor 02",
+   "downloads": 24209,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "plastered",
+    "cracked",
+    "fixed",
+    "smooth",
+    "pavement"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    73.8,
+    66.1,
+    55.0
+   ],
+   "lum": 66.9,
+   "sat": 0.29,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_square",
+   "name": "Cobblestone Square",
+   "downloads": 24115,
+   "categories": [
+    "floor",
+    "outdoor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "mud",
+    "moss",
+    "smooth"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    93.3,
+    85.1,
+    70.3
+   ],
+   "lum": 85.8,
+   "sat": 0.279,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "concrete_floor_worn_02",
+   "name": "Concrete Floor Worn 02",
+   "downloads": 23994,
+   "categories": [
+    "floor",
+    "man made",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "weathered",
+    "chipped",
+    "cracked",
+    "damaged",
+    "exterior",
+    "dry",
+    "concrete",
+    "rocks",
+    "cracked cement",
+    "timeworn",
+    "floor",
+    "outdoor flooring",
+    "cement",
+    "crumbling"
+   ],
+   "dimensions": [
+    1999.9996423721313,
+    1999.9996423721313
+   ],
+   "mean": [
+    88.2,
+    73.9,
+    58.3
+   ],
+   "lum": 75.8,
+   "sat": 0.359,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_06",
+   "name": "Rock Wall 06",
+   "downloads": 23890,
+   "categories": [
+    "wall",
+    "dirty",
+    "rock",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "wall",
+    "rock",
+    "chipped",
+    "rocks",
+    "dry"
+   ],
+   "dimensions": [
+    1309.999942779541,
+    1309.999942779541
+   ],
+   "mean": [
+    112.3,
+    98.0,
+    81.3
+   ],
+   "lum": 99.8,
+   "sat": 0.298,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coral_gravel",
+   "name": "Coral Gravel",
+   "downloads": 23428,
+   "categories": [
+    "terrain",
+    "outdoor",
+    "rock",
+    "natural"
+   ],
+   "tags": [
+    "gravel",
+    "coral",
+    "ground",
+    "stones",
+    "costal"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    87.0,
+    63.9,
+    47.5
+   ],
+   "lum": 67.6,
+   "sat": 0.476,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "worn_mossy_plasterwall",
+   "name": "Worn Mossy Plasterwall",
+   "downloads": 23017,
+   "categories": [
+    "wall",
+    "outdoor",
+    "plaster",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "weatherbeaten",
+    "moss",
+    "aged",
+    "exterior",
+    "worn",
+    "discolored",
+    "old",
+    "chipped",
+    "wall",
+    "damaged",
+    "cracked",
+    "peeling",
+    "deteriorating"
+   ],
+   "dimensions": [
+    1800.0000715255737,
+    1800.0000715255737
+   ],
+   "mean": [
+    95.5,
+    89.4,
+    79.3
+   ],
+   "lum": 89.9,
+   "sat": 0.187,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coast_sand_03",
+   "name": "Coast Sand 03",
+   "downloads": 22915,
+   "categories": [
+    "sand",
+    "terrain",
+    "rock",
+    "outdoor",
+    "natural",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "sand",
+    "pebbles",
+    "stones",
+    "beach",
+    "seaside",
+    "ocean",
+    "costal",
+    "brown",
+    "ground",
+    "gravel",
+    "dry",
+    "pathway",
+    "coral",
+    "rock",
+    "broken",
+    "nature",
+    "debris"
+   ],
+   "dimensions": [
+    3000,
+    3000.000238418579
+   ],
+   "mean": [
+    78.9,
+    71.6,
+    59.3
+   ],
+   "lum": 72.2,
+   "sat": 0.266,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_16",
+   "name": "Rock Wall 16",
+   "downloads": 22873,
+   "categories": [
+    "wall",
+    "outdoor",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "uneven",
+    "wall",
+    "rock wall",
+    "stone blocks",
+    "stonework",
+    "rock",
+    "timeworn",
+    "fortress walls",
+    "stone wall"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    33.3,
+    30.5,
+    27.2
+   ],
+   "lum": 30.9,
+   "sat": 0.211,
+   "greenFrac": 0.007
+  },
+  {
+   "id": "stone_wall_02",
+   "name": "Stone Wall 02",
+   "downloads": 22564,
+   "categories": [
+    "wall",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "cracked",
+    "damaged",
+    "weathered",
+    "dirty",
+    "wall",
+    "brown",
+    "rough",
+    "chipped",
+    "old"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    68.1,
+    56.4,
+    48.7
+   ],
+   "lum": 58.4,
+   "sat": 0.305,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "shell_floor_01",
+   "name": "Shell Floor 01",
+   "downloads": 22392,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "shells",
+    "seaside",
+    "uneven",
+    "rough",
+    "broken shells",
+    "gravel",
+    "gravelly",
+    "gravelly ground",
+    "marine debris",
+    "coastal",
+    "organic debris",
+    "beach"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    93.4,
+    80.7,
+    66.4
+   ],
+   "lum": 82.4,
+   "sat": 0.303,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "large_sandstone_blocks",
+   "name": "Large Sandstone Blocks",
+   "downloads": 21746,
+   "categories": [
+    "wall",
+    "outdoor",
+    "sandstone",
+    "man made",
+    "dirty"
+   ],
+   "tags": [
+    "grey",
+    "discolored",
+    "blocks",
+    "sandstone",
+    "wall",
+    "trimsheet",
+    "urban",
+    "stained"
+   ],
+   "dimensions": [
+    3000,
+    3000.000238418579
+   ],
+   "mean": [
+    80.9,
+    79.6,
+    74.3
+   ],
+   "lum": 79.5,
+   "sat": 0.097,
+   "greenFrac": 0.011
+  },
+  {
+   "id": "rock_wall_09",
+   "name": "Rock Wall 09",
+   "downloads": 21729,
+   "categories": [
+    "wall",
+    "rock",
+    "man made",
+    "dirty"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "wall",
+    "rock",
+    "rocks",
+    "fort",
+    "dry",
+    "weathered",
+    "fortress walls"
+   ],
+   "dimensions": [
+    1220.0000286102295,
+    1220.0000286102295
+   ],
+   "mean": [
+    41.0,
+    34.9,
+    30.2
+   ],
+   "lum": 35.9,
+   "sat": 0.294,
+   "greenFrac": 0.006
+  },
+  {
+   "id": "coral_stone_wall",
+   "name": "Coral Stone Wall",
+   "downloads": 21699,
+   "categories": [
+    "wall",
+    "man made"
+   ],
+   "tags": [
+    "rough",
+    "wall",
+    "chipped",
+    "coral",
+    "stone",
+    "rocks",
+    "rock",
+    "fort",
+    "stonework",
+    "coastal",
+    "seaside"
+   ],
+   "dimensions": [
+    1999.9996423721313,
+    1999.9996423721313
+   ],
+   "mean": [
+    95.9,
+    84.6,
+    71.9
+   ],
+   "lum": 86.1,
+   "sat": 0.279,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cobblestone_floor_05",
+   "name": "Cobblestone Floor 05",
+   "downloads": 21631,
+   "categories": [
+    "floor",
+    "outdoor",
+    "dirty",
+    "man made",
+    "road",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "uneven",
+    "old",
+    "pavement"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    86.7,
+    77.6,
+    61.5
+   ],
+   "lum": 78.4,
+   "sat": 0.311,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rocks_ground_09",
+   "name": "Rocks Ground 09",
+   "downloads": 21314,
+   "categories": [
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "rock",
+    "stones",
+    "broken",
+    "gravel",
+    "gravelly",
+    "scattered pebbles",
+    "scattered rocks",
+    "stony",
+    "gravelly ground",
+    "rocks",
+    "rock fragments",
+    "loose debris",
+    "pebbled"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    88.2,
+    79.5,
+    71.1
+   ],
+   "lum": 80.7,
+   "sat": 0.22,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rabdentse_ruins_wall",
+   "name": "Rabdentse Ruins Wall",
+   "downloads": 21302,
+   "categories": [
+    "outdoor",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "chipped",
+    "wall",
+    "weathered",
+    "damaged",
+    "worn",
+    "rocks",
+    "rock",
+    "dilapidated",
+    "fortress walls",
+    "rugged",
+    "abandoned",
+    "historic",
+    "stone",
+    "crumbling",
+    "weatherbeaten",
+    "stonework",
+    "timeworn",
+    "exterior"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    38.6,
+    33.2,
+    28.2
+   ],
+   "lum": 34.0,
+   "sat": 0.303,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "cobblestone_03",
+   "name": "Cobblestone 03",
+   "downloads": 21297,
+   "categories": [
+    "floor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "concrete",
+    "cobblestone",
+    "walkway",
+    "pavement",
+    "outdoor",
+    "floor",
+    "outdoor flooring",
+    "pavement patterned"
+   ],
+   "dimensions": [
+    1999.9996423721313,
+    1999.9996423721313
+   ],
+   "mean": [
+    77.5,
+    71.3,
+    63.8
+   ],
+   "lum": 72.1,
+   "sat": 0.202,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "moon_01",
+   "name": "Moon 01",
+   "downloads": 21092,
+   "categories": [
+    "outdoor",
+    "sand",
+    "terrain",
+    "collection: moon"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "dirt",
+    "coarse",
+    "exterior",
+    "regolith",
+    "lunar",
+    "extraterrestrial",
+    "space"
+   ],
+   "dimensions": [
+    3100.0001430511475,
+    3100.0001430511475
+   ],
+   "mean": [
+    84.4,
+    77.5,
+    69.0
+   ],
+   "lum": 78.4,
+   "sat": 0.193,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "marble_cliff_05",
+   "name": "Marble Cliff 05",
+   "downloads": 20642,
+   "categories": [
+    "aerial",
+    "rock",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "uneven",
+    "rock",
+    "chipped",
+    "stone",
+    "marble",
+    "striated",
+    "veined",
+    "fractured",
+    "cracked",
+    "cliff",
+    "craggy",
+    "fissured",
+    "striations",
+    "rock face",
+    "rock formation",
+    "exposed rock"
+   ],
+   "dimensions": [
+    20002.0694732666,
+    20001.800537109375
+   ],
+   "mean": [
+    105.5,
+    98.5,
+    90.1
+   ],
+   "lum": 99.4,
+   "sat": 0.161,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "yellow_stone_wall",
+   "name": "Yellow Stone Wall",
+   "downloads": 20391,
+   "categories": [
+    "outdoor",
+    "rock",
+    "man made"
+   ],
+   "tags": [
+    "wall",
+    "damaged",
+    "old",
+    "cracked",
+    "chipped",
+    "worn",
+    "yellow",
+    "concrete",
+    "rocks",
+    "rock",
+    "rough",
+    "discolored",
+    "scratched"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    121.6,
+    102.3,
+    78.9
+   ],
+   "lum": 104.7,
+   "sat": 0.372,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "snow_04",
+   "name": "Snow 04",
+   "downloads": 20084,
+   "categories": [
+    "terrain",
+    "snow",
+    "outdoor",
+    "natural",
+    "dirty"
+   ],
+   "tags": [
+    "snow",
+    "mud",
+    "field",
+    "uneven",
+    "rough"
+   ],
+   "dimensions": [
+    4000,
+    4000
+   ],
+   "mean": [
+    108.6,
+    105.3,
+    100.7
+   ],
+   "lum": 105.7,
+   "sat": 0.111,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "park_sand",
+   "name": "Park Sand",
+   "downloads": 19917,
+   "categories": [
+    "outdoor",
+    "natural",
+    "sand"
+   ],
+   "tags": [
+    "brown",
+    "ground",
+    "sand",
+    "trampled",
+    "tracks",
+    "park"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    95.7,
+    70.2,
+    52.4
+   ],
+   "lum": 74.4,
+   "sat": 0.479,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "cracked_red_ground",
+   "name": "Cracked Red Ground",
+   "downloads": 19868,
+   "categories": [
+    "outdoor",
+    "natural",
+    "dirty",
+    "floor",
+    "sand"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "old",
+    "weathered",
+    "worn",
+    "cracked",
+    "brown",
+    "dirty",
+    "stones",
+    "dry",
+    "ground",
+    "dirt",
+    "rocks",
+    "red",
+    "clay",
+    "cracks",
+    "eroded",
+    "nature",
+    "floor",
+    "sand"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    72.5,
+    52.2,
+    38.8
+   ],
+   "lum": 55.5,
+   "sat": 0.488,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "defense_wall",
+   "name": "Defense Wall",
+   "downloads": 19625,
+   "categories": [
+    "wall",
+    "rock",
+    "outdoor",
+    "man made"
+   ],
+   "tags": [
+    "wall",
+    "castle",
+    "fort",
+    "fortress walls",
+    "stone wall",
+    "aged",
+    "weathered"
+   ],
+   "dimensions": [
+    20000,
+    20000
+   ],
+   "mean": [
+    62.2,
+    58.3,
+    55.1
+   ],
+   "lum": 58.9,
+   "sat": 0.143,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_moss",
+   "name": "Concrete Moss",
+   "downloads": 19466,
+   "categories": [
+    "floor",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "concrete",
+    "moss",
+    "mossy",
+    "mosscovered",
+    "scratched",
+    "worn",
+    "timeworn",
+    "weatherbeaten",
+    "weathered",
+    "aged",
+    "deteriorating",
+    "abandoned"
+   ],
+   "dimensions": [
+    3000.000238418579,
+    3000.000238418579
+   ],
+   "mean": [
+    61.3,
+    59.2,
+    26.1
+   ],
+   "lum": 57.3,
+   "sat": 0.596,
+   "greenFrac": 0.041
+  },
+  {
+   "id": "cobblestone_floor_01",
+   "name": "Cobblestone Floor 01",
+   "downloads": 19187,
+   "categories": [
+    "outdoor",
+    "floor",
+    "man made",
+    "dirty",
+    "cobblestone"
+   ],
+   "tags": [
+    "cobblestone",
+    "mud",
+    "path",
+    "pavement"
+   ],
+   "dimensions": [
+    1000,
+    1000
+   ],
+   "mean": [
+    96.4,
+    85.7,
+    70.6
+   ],
+   "lum": 86.8,
+   "sat": 0.295,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_road",
+   "name": "Gravel Road",
+   "downloads": 18948,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "rock",
+    "road",
+    "asphalt",
+    "dirty",
+    "man made"
+   ],
+   "tags": [
+    "old",
+    "worn",
+    "rough",
+    "aged",
+    "stone",
+    "gravel",
+    "gravelly",
+    "gravelly texture",
+    "road",
+    "gravelly ground",
+    "driveway",
+    "driveway gravel",
+    "pebbly",
+    "gritty texture"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    84.0,
+    57.9,
+    40.6
+   ],
+   "lum": 62.2,
+   "sat": 0.537,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "slate_driveway",
+   "name": "Slate Driveway",
+   "downloads": 18091,
+   "categories": [
+    "man made",
+    "outdoor",
+    "floor"
+   ],
+   "tags": [
+    "rough",
+    "old",
+    "worn",
+    "concrete",
+    "slate",
+    "slates",
+    "rock",
+    "exterior",
+    "driveway",
+    "stone",
+    "stonework",
+    "cracked cement"
+   ],
+   "dimensions": [
+    2090.0001525878906,
+    2090.0001525878906
+   ],
+   "mean": [
+    62.0,
+    58.5,
+    56.0
+   ],
+   "lum": 59.1,
+   "sat": 0.137,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "running_track",
+   "name": "Running Track",
+   "downloads": 17973,
+   "categories": [
+    "man made",
+    "floor",
+    "outdoor",
+    "indoor"
+   ],
+   "tags": [
+    "tracks",
+    "track",
+    "athletics",
+    "running",
+    "rubber",
+    "synthetic",
+    "flat",
+    "floor",
+    "path",
+    "urban",
+    "faded"
+   ],
+   "dimensions": [
+    2419.999837875366,
+    2420.0000762939453
+   ],
+   "mean": [
+    77.3,
+    87.8,
+    91.8
+   ],
+   "lum": 85.9,
+   "sat": 0.171,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_15",
+   "name": "Rock Wall 15",
+   "downloads": 17742,
+   "categories": [
+    "wall",
+    "rock",
+    "man made"
+   ],
+   "tags": [
+    "rough",
+    "rocks",
+    "rock",
+    "concrete",
+    "wall",
+    "embedded rock",
+    "stonework",
+    "coarse"
+   ],
+   "dimensions": [
+    1850.000023841858,
+    1850.000023841858
+   ],
+   "mean": [
+    69.1,
+    52.5,
+    39.0
+   ],
+   "lum": 55.1,
+   "sat": 0.463,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "stony_dirt_path",
+   "name": "Stony Dirt Path",
+   "downloads": 17498,
+   "categories": [
+    "dirty",
+    "floor",
+    "outdoor",
+    "natural"
+   ],
+   "tags": [
+    "brown",
+    "ground",
+    "leaves",
+    "rocks",
+    "stones",
+    "dirt",
+    "pathway",
+    "path",
+    "forest",
+    "nature",
+    "autumn",
+    "twigs",
+    "rock"
+   ],
+   "dimensions": [
+    2170.0000762939453,
+    2170.0000762939453
+   ],
+   "mean": [
+    49.8,
+    38.1,
+    29.1
+   ],
+   "lum": 39.9,
+   "sat": 0.445,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "stone_pathway_02",
+   "name": "Stone Pathway 02",
+   "downloads": 17497,
+   "categories": [
+    "floor",
+    "outdoor",
+    "cobblestone"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "leaves",
+    "fallen leaves",
+    "plant debris",
+    "stones",
+    "cobblestone",
+    "garden walkway",
+    "stone pathway",
+    "path",
+    "cobblestones",
+    "scattered leaves",
+    "rough  ",
+    "damp"
+   ],
+   "dimensions": [
+    1950.0000476837158,
+    1950.0000476837158
+   ],
+   "mean": [
+    45.7,
+    38.2,
+    31.5
+   ],
+   "lum": 39.3,
+   "sat": 0.348,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "concrete_debris",
+   "name": "Concrete Debris",
+   "downloads": 16975,
+   "categories": [
+    "man made",
+    "plaster-concrete",
+    "concrete",
+    "plaster"
+   ],
+   "tags": [
+    "stones",
+    "dry",
+    "debris",
+    "crumbling",
+    "concrete",
+    "broken",
+    "grey",
+    "plaster",
+    "cement",
+    "damaged"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    83.9,
+    72.7,
+    61.5
+   ],
+   "lum": 74.3,
+   "sat": 0.288,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "japanese_sycamore",
+   "name": "Japanese Sycamore",
+   "downloads": 16246,
+   "categories": [
+    "outdoor",
+    "natural",
+    "bark",
+    "wood"
+   ],
+   "tags": [
+    "dry",
+    "tree",
+    "bark",
+    "wood",
+    "nature",
+    "forest",
+    "wooden",
+    "non square"
+   ],
+   "dimensions": [
+    1099.9999046325684,
+    2199.9998092651367
+   ],
+   "mean": [
+    116.1,
+    107.6,
+    95.0
+   ],
+   "lum": 108.5,
+   "sat": 0.197,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "square_cobblestone",
+   "name": "Square Cobblestone",
+   "downloads": 16141,
+   "categories": [
+    "outdoor",
+    "rock",
+    "floor",
+    "man made",
+    "cobblestone"
+   ],
+   "tags": [
+    "weathered",
+    "worn",
+    "chipped",
+    "discolored",
+    "grey",
+    "concrete",
+    "cobblestone",
+    "cement",
+    "dry",
+    "dirty",
+    "pavement",
+    "street"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    79.2,
+    68.5,
+    51.9
+   ],
+   "lum": 69.6,
+   "sat": 0.366,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "slate_floor_02",
+   "name": "Slate Floor 02",
+   "downloads": 16032,
+   "categories": [
+    "floor",
+    "cobblestone",
+    "rock"
+   ],
+   "tags": [
+    "old",
+    "weathered",
+    "worn",
+    "slates",
+    "slate",
+    "floor",
+    "vintage",
+    "rustic",
+    "rustic architecture",
+    "natural",
+    "traditional",
+    "stone floor"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    107.0,
+    83.0,
+    64.9
+   ],
+   "lum": 86.8,
+   "sat": 0.416,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "bitumen",
+   "name": "Bitumen",
+   "downloads": 15509,
+   "categories": [
+    "roofing"
+   ],
+   "tags": [
+    "rough",
+    "cracked",
+    "cracks",
+    "dirty",
+    "bitumen",
+    "asphalt",
+    "roofing material",
+    "tar",
+    "gritty",
+    "rough  "
+   ],
+   "dimensions": [
+    19999.996185302734,
+    19999.996185302734
+   ],
+   "mean": [
+    41.1,
+    37.8,
+    36.1
+   ],
+   "lum": 38.4,
+   "sat": 0.144,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "asphalt_03",
+   "name": "Asphalt 03",
+   "downloads": 15347,
+   "categories": [
+    "outdoor",
+    "man made",
+    "dirty",
+    "road",
+    "asphalt"
+   ],
+   "tags": [
+    "rough",
+    "worn",
+    "dirty",
+    "floor",
+    "road",
+    "asphalt",
+    "city",
+    "urban"
+   ],
+   "dimensions": [
+    2049.999713897705,
+    2049.999713897705
+   ],
+   "mean": [
+    62.0,
+    51.3,
+    44.2
+   ],
+   "lum": 53.1,
+   "sat": 0.31,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "marble_cliff_03",
+   "name": "Marble Cliff 03",
+   "downloads": 15318,
+   "categories": [
+    "outdoor",
+    "rock",
+    "natural",
+    "aerial"
+   ],
+   "tags": [
+    "rough",
+    "weathered",
+    "uneven",
+    "cliff",
+    "marble",
+    "rock",
+    "craggy",
+    "sedimentary",
+    "fractured",
+    "cracked",
+    "rock wall",
+    "strata",
+    "cracks",
+    "drone"
+   ],
+   "dimensions": [
+    5748.3086585998535,
+    5748.3086585998535
+   ],
+   "mean": [
+    100.3,
+    78.4,
+    55.1
+   ],
+   "lum": 81.4,
+   "sat": 0.496,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "red_sand",
+   "name": "Red Sand",
+   "downloads": 15292,
+   "categories": [
+    "floor",
+    "sand",
+    "outdoor"
+   ],
+   "tags": [
+    "red",
+    "sand",
+    "outdoor",
+    "footprints",
+    "dusty",
+    "ground",
+    "tracks",
+    "tyre tracks",
+    "tire tracks",
+    "trampled"
+   ],
+   "dimensions": [
+    2999.999523162842,
+    2999.999523162842
+   ],
+   "mean": [
+    92.3,
+    62.2,
+    48.2
+   ],
+   "lum": 67.6,
+   "sat": 0.497,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dry_river_pebbles",
+   "name": "Dry River Pebbles",
+   "downloads": 15274,
+   "categories": [
+    "outdoor",
+    "natural",
+    "rock"
+   ],
+   "tags": [
+    "river",
+    "rocks",
+    "pebbles",
+    "loose stones",
+    "loose rocks",
+    "rounded rocks",
+    "rounded pebbles",
+    "debris",
+    "riverbed"
+   ],
+   "dimensions": [
+    2000.9167194366455,
+    2000.917911529541
+   ],
+   "mean": [
+    65.5,
+    53.5,
+    40.7
+   ],
+   "lum": 55.1,
+   "sat": 0.441,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "coast_sand_04",
+   "name": "Coast Sand 04",
+   "downloads": 15127,
+   "categories": [
+    "outdoor",
+    "terrain",
+    "sand",
+    "natural"
+   ],
+   "tags": [
+    "stones",
+    "pebbles",
+    "sand",
+    "coastal",
+    "coast",
+    "dirt",
+    "ocean",
+    "beach",
+    "seaside",
+    "brown",
+    "gravel",
+    "debris",
+    "coral",
+    "sea"
+   ],
+   "dimensions": [
+    3940.000057220459,
+    3940.000057220459
+   ],
+   "mean": [
+    67.1,
+    58.6,
+    45.8
+   ],
+   "lum": 59.5,
+   "sat": 0.339,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "rock_wall_05",
+   "name": "Rock Wall 05",
+   "downloads": 14774,
+   "categories": [
+    "wall",
+    "rock",
+    "outdoor"
+   ],
+   "tags": [
+    "uneven",
+    "rough",
+    "weathered",
+    "stones",
+    "worn",
+    "discolored",
+    "rocks",
+    "wall",
+    "moss"
+   ],
+   "dimensions": [
+    2259.9997520446777,
+    2259.9997520446777
+   ],
+   "mean": [
+    56.6,
+    47.6,
+    37.5
+   ],
+   "lum": 48.8,
+   "sat": 0.373,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "coral_fort_wall_03",
+   "name": "Coral Fort Wall 03",
+   "downloads": 14567,
+   "categories": [
+    "outdoor",
+    "wall",
+    "man made",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "wall",
+    "dirty",
+    "weathered",
+    "stones",
+    "rocks",
+    "old",
+    "worn",
+    "castle",
+    "fort"
+   ],
+   "dimensions": [
+    1099.9999046325684,
+    1100.0001430511475
+   ],
+   "mean": [
+    77.6,
+    73.6,
+    69.8
+   ],
+   "lum": 74.2,
+   "sat": 0.112,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "old_stone_wall",
+   "name": "Old Stone Wall",
+   "downloads": 14297,
+   "categories": [
+    "wall",
+    "outdoor"
+   ],
+   "tags": [
+    "stone",
+    "wall",
+    "rock wall",
+    "stone wall",
+    "fortress walls",
+    "stonework",
+    "ancient walls",
+    "fort",
+    "masonry",
+    "rough surface",
+    "uneven",
+    "weathered",
+    "weathered stone"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    96.9,
+    83.5,
+    68.0
+   ],
+   "lum": 85.2,
+   "sat": 0.32,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "dark_rock_02",
+   "name": "Dark Rock 02",
+   "downloads": 14268,
+   "categories": [
+    "outdoor",
+    "natural",
+    "rock"
+   ],
+   "tags": [
+    "rough",
+    "rock face",
+    "rock",
+    "weathered",
+    "fractured",
+    "stratified",
+    "craggy",
+    "striated",
+    "fissured",
+    "geological",
+    "veined",
+    "weathered rock",
+    "rock formation",
+    "striations",
+    "exposed rock"
+   ],
+   "dimensions": [
+    2000.9167194366455,
+    2000.917911529541
+   ],
+   "mean": [
+    42.9,
+    38.9,
+    34.9
+   ],
+   "lum": 39.5,
+   "sat": 0.229,
+   "greenFrac": 0.002
+  },
+  {
+   "id": "tiger_rock",
+   "name": "Tiger Rock",
+   "downloads": 14244,
+   "categories": [
+    "collection: namaqualand",
+    "rock",
+    "terrain",
+    "natural",
+    "outdoor"
+   ],
+   "tags": [
+    "cliff",
+    "boulder",
+    "rock face",
+    "cave",
+    "weathered",
+    "landscape",
+    "solid rock",
+    "mountain",
+    "solid",
+    "rugged",
+    "granite"
+   ],
+   "dimensions": [
+    2549.999952316284,
+    2549.999952316284
+   ],
+   "mean": [
+    80.8,
+    59.0,
+    47.0
+   ],
+   "lum": 62.7,
+   "sat": 0.438,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "sand_02",
+   "name": "Sand 02",
+   "downloads": 14174,
+   "categories": [
+    "floor",
+    "sand"
+   ],
+   "tags": [
+    "dirty",
+    "sand",
+    "sandy",
+    "beach",
+    "gritty",
+    "coast",
+    "shore",
+    "granular"
+   ],
+   "dimensions": [
+    2140.000104904175,
+    2140.000104904175
+   ],
+   "mean": [
+    66.6,
+    57.6,
+    47.7
+   ],
+   "lum": 58.8,
+   "sat": 0.304,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "japanese_hackberry_bark",
+   "name": "Japanese Hackberry Bark",
+   "downloads": 13831,
+   "categories": [
+    "outdoor",
+    "bark",
+    "natural",
+    "wood"
+   ],
+   "tags": [
+    "tree",
+    "bark",
+    "forest",
+    "natural",
+    "tree bark",
+    "tree trunk",
+    "organic",
+    "moss",
+    "nature"
+   ],
+   "dimensions": [
+    1888.9999389648438,
+    1888.9999389648438
+   ],
+   "mean": [
+    89.4,
+    75.6,
+    53.4
+   ],
+   "lum": 76.9,
+   "sat": 0.421,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "park_dirt",
+   "name": "Park Dirt",
+   "downloads": 13638,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain",
+    "sand"
+   ],
+   "tags": [
+    "sand",
+    "park",
+    "dirt",
+    "leaves",
+    "twigs",
+    "debris",
+    "seaside",
+    "ground",
+    "damp",
+    "pathway",
+    "autumn",
+    "nature"
+   ],
+   "dimensions": [
+    3000,
+    3000
+   ],
+   "mean": [
+    84.4,
+    68.6,
+    43.8
+   ],
+   "lum": 70.2,
+   "sat": 0.503,
+   "greenFrac": 0.001
+  },
+  {
+   "id": "dry_decay_leaves",
+   "name": "Dry Decay Leaves",
+   "downloads": 13623,
+   "categories": [
+    "outdoor",
+    "natural",
+    "terrain"
+   ],
+   "tags": [
+    "leaves",
+    "forest",
+    "dry",
+    "sticks",
+    "winter",
+    "dead grass",
+    "twigs",
+    "nature",
+    "leaf litter",
+    "organic"
+   ],
+   "dimensions": [
+    2000,
+    2000
+   ],
+   "mean": [
+    76.0,
+    50.0,
+    35.7
+   ],
+   "lum": 54.5,
+   "sat": 0.559,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "gravel_concrete_02",
+   "name": "Gravel Concrete 02",
+   "downloads": 13560,
+   "categories": [
+    "outdoor",
+    "man made",
+    "floor",
+    "plaster-concrete",
+    "concrete"
+   ],
+   "tags": [
+    "rough",
+    "uneven",
+    "stones",
+    "ground",
+    "chipped",
+    "pavement",
+    "pebble",
+    "gravel"
+   ],
+   "dimensions": [
+    2099.9996662139893,
+    2099.9999046325684
+   ],
+   "mean": [
+    86.1,
+    71.9,
+    56.5
+   ],
+   "lum": 73.8,
+   "sat": 0.357,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "patterned_concrete_pavers",
+   "name": "Patterned Concrete Pavers",
+   "downloads": 13423,
+   "categories": [
+    "man made",
+    "outdoor",
+    "concrete",
+    "plaster-concrete"
+   ],
+   "tags": [
+    "interlocking",
+    "pavement",
+    "pavers",
+    "city",
+    "concrete",
+    "sidewalk",
+    "cement",
+    "paving",
+    "cemented floor",
+    "pavement patterned",
+    "floor",
+    "urban",
+    "outdoor",
+    "synthetic",
+    "stamped concrete",
+    "walkway",
+    "pattern"
+   ],
+   "dimensions": [
+    1799.9999523162842,
+    1799.9999523162842
+   ],
+   "mean": [
+    99.5,
+    89.5,
+    77.0
+   ],
+   "lum": 90.7,
+   "sat": 0.242,
+   "greenFrac": 0.0
+  },
+  {
+   "id": "excavated_soil_wall",
+   "name": "Excavated Soil Wall",
+   "downloads": 13217,
+   "categories": [
+    "outdoor",
+    "wall",
+    "sand"
+   ],
+   "tags": [
+    "sand",
+    "wall",
+    "cracks",
+    "excavation",
+    "soil",
+    "earth",
+    "dirt",
+    "dusty",
+    "dry",
+    "uneven"
+   ],
+   "dimensions": [
+    1999.9996423721313,
+    1999.9996423721313
+   ],
+   "mean": [
+    70.3,
+    47.0,
+    26.8
+   ],
+   "lum": 50.5,
+   "sat": 0.646,
+   "greenFrac": 0.0
+  }
+ ]
+}
