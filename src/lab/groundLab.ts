@@ -15,7 +15,7 @@ import { Texture } from "@babylonjs/core/Materials/Textures/texture";
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import type { LabManifest, LabAsset } from "../assets/labAssets.ts";
 import type { MaterialFactory } from "./materialFactory.ts";
-import { GROUND_ZONES, GROUND_SLOT_IDS, groundMask, makeNoise, smoothstep, uvRepeats, type GroundSlot } from "./groundLayout.ts";
+import { GROUND_ZONES, GROUND_SLOT_IDS, GROUND_SLOT_TINT, groundMask, makeNoise, smoothstep, uvRepeats, type GroundSlot } from "./groundLayout.ts";
 
 export interface GroundInfo {
   built: boolean;
@@ -85,6 +85,7 @@ export class GroundLab {
       normalTex: url("normal"),
       ormTex: url("orm"),
       normalStrength: 1,
+      baseColor: GROUND_SLOT_TINT[slot],
       // some Poly Haven ARM maps carry no AO (cobblestone_floor_001: AO ≈ 0 → black)
       ormAo: !(a as { aoMissing?: boolean }).aoMissing,
       fallback: { baseColor: orig("albedo"), normal: orig("normal"), orm: orig("orm") },

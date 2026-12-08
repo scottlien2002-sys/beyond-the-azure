@@ -21,6 +21,20 @@ export type GroundSlot = "grass" | "dirt" | "rock" | "moss" | "path";
 export const GROUND_SLOT_IDS: Record<GroundSlot, string> = { grass: "GRD-GRASS", dirt: "GRD-DIRT", rock: "GRD-ROCK", moss: "GRD-MOSS", path: "GRD-PATH" };
 export const GROUND_SLOT_LABEL: Record<GroundSlot, string> = { grass: "自然草地", dirt: "森林泥土", rock: "自然岩石", moss: "青苔石材", path: "古老石板道路" };
 
+/**
+ * Linear albedo multipliers per slot (material parameter, not post-processing). Poly Haven has no
+ * lush green grass scan: leafy_grass averages sRGB (151, 131, 89) — dry tan — while the concept
+ * art's sunlit grass is about (110, 140, 55). The multiplier keeps the scan's detail and shifts
+ * its hue; the result (~(115, 131, 59)) still needs the user's art review on iPhone.
+ */
+export const GROUND_SLOT_TINT: Record<GroundSlot, [number, number, number]> = {
+  grass: [0.55, 1.0, 0.4],
+  dirt: [1, 1, 1],
+  rock: [1, 1, 1],
+  moss: [1, 1, 1],
+  path: [1, 1, 1],
+};
+
 /** UV repeats needed so one texture repeat covers its real-world size. */
 export function uvRepeats(sizeM: [number, number], realM: [number, number]): [number, number] {
   return [sizeM[0] / Math.max(0.05, realM[0]), sizeM[1] / Math.max(0.05, realM[1])];
