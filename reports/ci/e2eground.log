@@ -1,10 +1,17 @@
 PASS  G01 [logic] 五種正式地表材質：合法來源（CC0）、授權紀錄完整、KTX2 15 張  — GRD-GRASS=grass_path_2（Rob Tuytel，CC0 1.0，1×1 m）；GRD-DIRT=dirt_floor（eye-candy.xyz，CC0 1.0，2.0699996948242188×2.0699996948242188 m）；GRD-ROCK=rock_face_03（Dario Barresi/Rico Cilliers，CC0 1.0，2.6999995708465576×2.6999995708465576 m）；GRD-MOSS=rock_pitted_mossy（Dimitrios Savva/Rico Cilliers，CC0 1.0，1×1 m）；GRD-PATH=cobblestone_floor_001（Rob Tuytel，CC0 1.0，2.4000000953674316×2.4000000953674316 m）
 PASS  G03 [logic] PBR 通道正確（Base Color sRGB；Normal、ORM 線性；1024² 完整 11 層 mip；檔案 SHA-256 一致）  — 15 張 KTX2：UASTC、albedo sRGB、normal/ORM linear、11 層
-FATAL page.waitForFunction: Timeout 60000ms exceeded.
-    at openLab (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/lib/e2eKit.ts:69:14)
-    at async <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-ground.ts:51:56) {
-  log: [],
-  name: 'TimeoutError'
-}
+PASS  G02 [browser-sim] 進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算  — 15 張，格式 ASTC 4×4 RGBA；材質貼圖 +20.00 MB（15 × 1.333 MB）；進入耗時 4615 ms
+PASS  G04 [browser-sim] 真實尺寸與 UV 比例（每種材質一次重複＝Poly Haven 實測尺寸，範圍合理）  — grass 1.00×1.00 m（4 m 樣本重複 4.00 次）；dirt 2.07×2.07 m（4 m 樣本重複 1.93 次）；rock 2.70×2.70 m（4 m 樣本重複 1.48 次）；moss 1.00×1.00 m（4 m 樣本重複 4.00 次）；path 2.40×2.40 m（4 m 樣本重複 1.67 次）
+PASS  G05 [browser-sim] 遠近 Mipmap 正常（遠處無閃爍：微小鏡頭移動前後差異小；遠處細節能量低於近處）  — 遠處 3 cm 位移 mean|Δ| 0.00；細節能量 遠 2.02 / 近 7.78
+PASS  G06 [browser-sim] 草地與泥土自然過渡（綠色比例沿過渡帶漸變，無硬邊）  — 綠色比例 0.324 → 0.345；10–90% 過渡寬度約 3.04 m
+FAIL  G07 [browser-sim] 岩石與青苔自然過渡（巨石頂部較綠、側面露出岩石）  — 綠色比例 頂部 0.324 / 側面 0.320
+PASS  G08 [browser-sim] 石板道路磨損（邊緣不規則漸變到泥土／草地、中央有磨損泥土）  — 橫切面細節能量 0.75–21.42；路中亮度 44.8／路旁 96.5
+PASS  G09 [browser-sim] 避免明顯重複（大面積草地：防重複層使週期性相關降低）  — 一個貼圖週期（1.00 m）的自相關：關 0.917 → 開 0.406
+PASS  G10 [browser-sim] 地表接收陰影（巨石陰影落在草地上）  — PCF；投射物 ground:boulder0,ground:boulder1,ground:boulder2,ground:boulder3
+PASS  G11 [browser-sim] 區域資源釋放：離開地表區釋放全部材質與 GPU 貼圖；進出 5 次無增長  — 進入前 貼圖 12.0 MB／快取 9／材質 62／網格 105；#0 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#1 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#2 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#3 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#4 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；建立 6 釋放 5
+PASS  G12 [browser-sim] 既有 PBR／KTX2 不受影響（Lab 9 張 KTX2 仍為壓縮格式）  — 9 張 ASTC 4×4 RGBA
+PASS  G13 [browser-sim] 地表區 Context Lost 恢復 3 次（畫面一致）  — mean|Δ| 0.000/0.000/0.000
+PASS  G14 [browser-sim] HUD 與診斷報告一致（地表欄位）  — 3 欄位一致
+PASS  G15 [browser-sim] 無 JS Error、Promise Rejection、NaN、Infinity  — page 0 console 0 js 0 rej 0 nan 0
 
-2/15 ground checks passed → reports/stage1-4-ground-e2e.json
+14/15 ground checks passed → reports/stage1-4-ground-e2e.json

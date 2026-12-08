@@ -1,7 +1,42 @@
 {
-  "generatedAt": "2026-12-08T16:40:16.875Z",
+  "generatedAt": "2026-12-08T16:46:48.021Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader）；非 iPhone、非美術驗收",
-  "fatal": "TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.",
+  "groundEnter": {
+    "ms": 4615,
+    "deltaBytes": 20971920,
+    "totalBytes": 108880468
+  },
+  "blendProfile": [
+    0.32415225994307095,
+    0.32458133217514085,
+    0.32463746306432806,
+    0.3251339096287553,
+    0.32594501720836944,
+    0.3260658151186018,
+    0.32739522135187404,
+    0.32827367931735363,
+    0.3266755298362145,
+    0.32803884923971666,
+    0.3313116615051359,
+    0.33114852462689826,
+    0.33567774434255176,
+    0.3396727216509812,
+    0.3392418517114132,
+    0.34158700799610453,
+    0.3445773642348967,
+    0.3421390311193641,
+    0.3393266659209161,
+    0.3453671526959018,
+    0.34311223408673197,
+    0.34012592775525113,
+    0.34402241786626614,
+    0.34430438781750183
+  ],
+  "repetition": {
+    "off": 0.9166067380526663,
+    "on": 0.40627075106604643
+  },
+  "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "checks": [
     {
       "id": "G01",
@@ -16,9 +51,100 @@
       "kind": "logic",
       "pass": true,
       "detail": "15 張 KTX2：UASTC、albedo sRGB、normal/ORM linear、11 層"
+    },
+    {
+      "id": "G02",
+      "name": "進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "15 張，格式 ASTC 4×4 RGBA；材質貼圖 +20.00 MB（15 × 1.333 MB）；進入耗時 4615 ms"
+    },
+    {
+      "id": "G04",
+      "name": "真實尺寸與 UV 比例（每種材質一次重複＝Poly Haven 實測尺寸，範圍合理）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "grass 1.00×1.00 m（4 m 樣本重複 4.00 次）；dirt 2.07×2.07 m（4 m 樣本重複 1.93 次）；rock 2.70×2.70 m（4 m 樣本重複 1.48 次）；moss 1.00×1.00 m（4 m 樣本重複 4.00 次）；path 2.40×2.40 m（4 m 樣本重複 1.67 次）"
+    },
+    {
+      "id": "G05",
+      "name": "遠近 Mipmap 正常（遠處無閃爍：微小鏡頭移動前後差異小；遠處細節能量低於近處）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "遠處 3 cm 位移 mean|Δ| 0.00；細節能量 遠 2.02 / 近 7.78"
+    },
+    {
+      "id": "G06",
+      "name": "草地與泥土自然過渡（綠色比例沿過渡帶漸變，無硬邊）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "綠色比例 0.324 → 0.345；10–90% 過渡寬度約 3.04 m"
+    },
+    {
+      "id": "G07",
+      "name": "岩石與青苔自然過渡（巨石頂部較綠、側面露出岩石）",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "綠色比例 頂部 0.324 / 側面 0.320"
+    },
+    {
+      "id": "G08",
+      "name": "石板道路磨損（邊緣不規則漸變到泥土／草地、中央有磨損泥土）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "橫切面細節能量 0.75–21.42；路中亮度 44.8／路旁 96.5"
+    },
+    {
+      "id": "G09",
+      "name": "避免明顯重複（大面積草地：防重複層使週期性相關降低）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "一個貼圖週期（1.00 m）的自相關：關 0.917 → 開 0.406"
+    },
+    {
+      "id": "G10",
+      "name": "地表接收陰影（巨石陰影落在草地上）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "PCF；投射物 ground:boulder0,ground:boulder1,ground:boulder2,ground:boulder3"
+    },
+    {
+      "id": "G11",
+      "name": "區域資源釋放：離開地表區釋放全部材質與 GPU 貼圖；進出 5 次無增長",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "進入前 貼圖 12.0 MB／快取 9／材質 62／網格 105；#0 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#1 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#2 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#3 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；#4 貼圖 12.0 MB 快取 9 材質 62 網格 105 引擎貼圖 25；建立 6 釋放 5"
+    },
+    {
+      "id": "G12",
+      "name": "既有 PBR／KTX2 不受影響（Lab 9 張 KTX2 仍為壓縮格式）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "9 張 ASTC 4×4 RGBA"
+    },
+    {
+      "id": "G13",
+      "name": "地表區 Context Lost 恢復 3 次（畫面一致）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "mean|Δ| 0.000/0.000/0.000"
+    },
+    {
+      "id": "G14",
+      "name": "HUD 與診斷報告一致（地表欄位）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "3 欄位一致"
+    },
+    {
+      "id": "G15",
+      "name": "無 JS Error、Promise Rejection、NaN、Infinity",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "page 0 console 0 js 0 rej 0 nan 0"
     }
   ],
-  "passed": 2,
+  "passed": 14,
   "total": 15,
   "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
 }
