@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T08:02:21.938Z",
+  "generatedAt": "2026-12-08T11:08:39.070Z",
   "evidence": "瀏覽器模擬測試 — headless Chromium + SwiftShader software GPU. NOT iPhone, NOT art acceptance. ASTC device result pending iPhone.",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
@@ -50,9 +50,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1236259,
       "downloadSource": "resource-timing",
-      "networkMs": 130.10000000009313,
-      "loadMs": 480.70000000006985,
-      "decodeEstimateMs": 350.5999999999767
+      "networkMs": 97.19999999995343,
+      "loadMs": 412,
+      "decodeEstimateMs": 314.80000000004657
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2",
@@ -73,9 +73,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1326496,
       "downloadSource": "resource-timing",
-      "networkMs": 133.19999999995343,
-      "loadMs": 431.9000000000233,
-      "decodeEstimateMs": 298.70000000006985
+      "networkMs": 102,
+      "loadMs": 383.4000000000233,
+      "decodeEstimateMs": 281.4000000000233
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2",
@@ -96,9 +96,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1152766,
       "downloadSource": "resource-timing",
-      "networkMs": 131,
-      "loadMs": 428.19999999995343,
-      "decodeEstimateMs": 297.19999999995343
+      "networkMs": 129.89999999996508,
+      "loadMs": 473.70000000001164,
+      "decodeEstimateMs": 343.80000000004657
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2",
@@ -119,9 +119,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1053802,
       "downloadSource": "resource-timing",
-      "networkMs": 134.70000000006985,
-      "loadMs": 510.19999999995343,
-      "decodeEstimateMs": 375.4999999998836
+      "networkMs": 124.60000000003492,
+      "loadMs": 436.19999999995343,
+      "decodeEstimateMs": 311.5999999999185
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2",
@@ -142,9 +142,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1057287,
       "downloadSource": "resource-timing",
-      "networkMs": 136.59999999997672,
-      "loadMs": 509.20000000006985,
-      "decodeEstimateMs": 372.60000000009313
+      "networkMs": 123.79999999998836,
+      "loadMs": 426.5,
+      "decodeEstimateMs": 302.70000000001164
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2",
@@ -165,9 +165,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 488915,
       "downloadSource": "resource-timing",
-      "networkMs": 126.80000000004657,
-      "loadMs": 473.4000000000233,
-      "decodeEstimateMs": 346.5999999999767
+      "networkMs": 112.29999999998836,
+      "loadMs": 348.3999999999651,
+      "decodeEstimateMs": 236.09999999997672
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2",
@@ -188,9 +188,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1218870,
       "downloadSource": "resource-timing",
-      "networkMs": 153.5,
-      "loadMs": 704,
-      "decodeEstimateMs": 550.5
+      "networkMs": 132.40000000002328,
+      "loadMs": 472.9000000000233,
+      "decodeEstimateMs": 340.5
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2",
@@ -211,9 +211,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1340241,
       "downloadSource": "resource-timing",
-      "networkMs": 164,
-      "loadMs": 704.1999999999534,
-      "decodeEstimateMs": 540.1999999999534
+      "networkMs": 136.79999999998836,
+      "loadMs": 519.0999999999767,
+      "decodeEstimateMs": 382.29999999998836
     },
     {
       "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2",
@@ -234,9 +234,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1112037,
       "downloadSource": "resource-timing",
-      "networkMs": 180.19999999995343,
-      "loadMs": 823.0999999999767,
-      "decodeEstimateMs": 642.9000000000233
+      "networkMs": 140.60000000003492,
+      "loadMs": 519.3999999999651,
+      "decodeEstimateMs": 378.79999999993015
     }
   ],
   "initialState": {
@@ -394,11 +394,11 @@
   ],
   "switchTimes": {
     "toOriginal": {
-      "ms": 218.59999999997672,
+      "ms": 222.70000000006985,
       "peakBytes": 96993476
     },
     "toKtx2": {
-      "ms": 288.9000000000233,
+      "ms": 294.5999999999767,
       "peakBytes": 96993476
     }
   },
@@ -623,11 +623,11 @@
     "ktx.gpu": "總 44.5 MB＝材質 12.0＋環境 20.0＋標籤 4.0＋其他 0.5＋RT 8.0",
     "ktx.modes": "KTX2 44.5 MB／原始 80.5 MB／切換峰值 92.5 MB（Estimated）",
     "ktx.cpu": "33.5 MB（Estimated）",
-    "ktx.decode": "最長 173 ms／合計 1387 ms（Estimated＝載入−網路）",
+    "ktx.decode": "最長 428 ms／合計 3577 ms（Estimated＝載入−網路）",
     "ktx.upload": "Unavailable（WebGL 無法單獨量測）",
-    "ktx.load": "最長 268 ms；網路最長 105 ms",
+    "ktx.load": "最長 515 ms；網路最長 108 ms",
     "ktx.fail": "1 / 1",
-    "ktx.switch": "→ktx2 288 ms／峰值 92.5 MB"
+    "ktx.switch": "→ktx2 523 ms／峰值 92.5 MB"
   },
   "reportTextureHud": {
     "ktx.mode": "KTX2（Basis UASTC）",
@@ -640,14 +640,14 @@
     "ktx.gpu": "總 44.5 MB＝材質 12.0＋環境 20.0＋標籤 4.0＋其他 0.5＋RT 8.0",
     "ktx.modes": "KTX2 44.5 MB／原始 80.5 MB／切換峰值 92.5 MB（Estimated）",
     "ktx.cpu": "33.5 MB（Estimated）",
-    "ktx.decode": "最長 173 ms／合計 1387 ms（Estimated＝載入−網路）",
+    "ktx.decode": "最長 428 ms／合計 3577 ms（Estimated＝載入−網路）",
     "ktx.upload": "Unavailable（WebGL 無法單獨量測）",
-    "ktx.load": "最長 268 ms；網路最長 105 ms",
+    "ktx.load": "最長 515 ms；網路最長 108 ms",
     "ktx.fail": "1 / 1",
-    "ktx.switch": "→ktx2 288 ms／峰值 92.5 MB"
+    "ktx.switch": "→ktx2 523 ms／峰值 92.5 MB"
   },
   "consoleErrors": [
-    "BJS - [08:02:46]: texture missing KTX identifier"
+    "BJS - [11:09:03]: texture missing KTX identifier"
   ],
   "fileSizes": [
     {
@@ -802,7 +802,7 @@
       "name": "原始／壓縮貼圖切換（同材質參數、同鏡頭）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "→原始 219 ms（材質貼圖 48.0 MB），→KTX2 289 ms；比較時設定一致=true"
+      "detail": "→原始 223 ms（材質貼圖 48.0 MB），→KTX2 295 ms；比較時設定一致=true"
     },
     {
       "id": "K11",
