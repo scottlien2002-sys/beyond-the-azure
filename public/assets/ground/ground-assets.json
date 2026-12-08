@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T16:27:57.056Z",
+  "apiCredit": "Asset data via the Poly Haven public API (api.polyhaven.com) — Powered by Poly Haven. Assets are CC0.",
+  "assets": [
+    {
+      "labId": "GRD-GRASS",
+      "kind": "texture",
+      "name": "Grass Path 2",
+      "polyhavenId": "grass_path_2",
+      "sourceUrl": "https://polyhaven.com/a/grass_path_2",
+      "apiInfoUrl": "https://api.polyhaven.com/info/grass_path_2",
+      "authors": [
+        {
+          "name": "Rob Tuytel",
+          "role": "All"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "自然草地",
+      "candidateFor": "TEX-TER-001",
+      "fetchedAt": "2026-12-08T16:27:53.892Z",
+      "originalResolution": "最高 8192×8192（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "KTX2 / Basis UASTC（scripts/encode-ktx2.mjs，與 Stage 1.1-R1 相同設定）",
+      "realSizeM": [
+        1,
+        1
+      ],
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_diff_1k.jpg",
+          "md5": "48cebe95af233211c9469a9bfe2f42f2",
+          "bytes": 716010,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/ground/grass_path_2/grass_path_2_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/grass_path_2/grass_path_2_albedo_1k.ktx2",
+            "bytes": 1305475,
+            "sha256": "8ca9cbff3d4a074d3a129e5c691e787303d78ea36b0ef5218d8750d146b5b84e",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_nor_gl_1k.jpg",
+          "md5": "aa04d930b6af2bd7e3252e31776822bd",
+          "bytes": 831959,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/grass_path_2/grass_path_2_normal_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/grass_path_2/grass_path_2_normal_1k.ktx2",
+            "bytes": 1287904,
+            "sha256": "9fbaf42890c2472467d524a8946c3e200730152480be102dd0f9961b3409373e",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_2/grass_path_2_arm_1k.jpg",
+          "md5": "707c614eee91685bebb8af64cb74dc08",
+          "bytes": 201977,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/grass_path_2/grass_path_2_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/grass_path_2/grass_path_2_orm_1k.ktx2",
+            "bytes": 1113527,
+            "sha256": "bf0de87cd6b97a64469c5b719aeb245f25b34fcd8bb82f18c62b8eb852ab0f2f",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        }
+      ],
+      "derived": []
+    },
+    {
+      "labId": "GRD-DIRT",
+      "kind": "texture",
+      "name": "Dirt Floor",
+      "polyhavenId": "dirt_floor",
+      "sourceUrl": "https://polyhaven.com/a/dirt_floor",
+      "apiInfoUrl": "https://api.polyhaven.com/info/dirt_floor",
+      "authors": [
+        {
+          "name": "eye-candy.xyz",
+          "role": "All"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "森林泥土",
+      "candidateFor": "TEX-TER-002",
+      "fetchedAt": "2026-12-08T16:27:53.892Z",
+      "originalResolution": "最高 8192×8192（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "KTX2 / Basis UASTC（scripts/encode-ktx2.mjs，與 Stage 1.1-R1 相同設定）",
+      "realSizeM": [
+        2.0699996948242188,
+        2.0699996948242188
+      ],
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirt_floor/dirt_floor_diff_1k.jpg",
+          "md5": "8cc8bfdfb74fd7761c6d518d13dc4e45",
+          "bytes": 903417,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/ground/dirt_floor/dirt_floor_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/dirt_floor/dirt_floor_albedo_1k.ktx2",
+            "bytes": 1175052,
+            "sha256": "053d1619d6b389855c6f236677ef9fed19951a3976cb4221b2ef69824150d94b",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirt_floor/dirt_floor_nor_gl_1k.jpg",
+          "md5": "c0af23552b3c47498bec6ee9ff9fe194",
+          "bytes": 1167485,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/dirt_floor/dirt_floor_normal_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/dirt_floor/dirt_floor_normal_1k.ktx2",
+            "bytes": 1286650,
+            "sha256": "1c98c80103f5b208cab52ed7a89da2b503db8c78395e394cb33452cd78297fd9",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dirt_floor/dirt_floor_arm_1k.jpg",
+          "md5": "ee5692e68b10f9851f07bfc8785fcf93",
+          "bytes": 652716,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/dirt_floor/dirt_floor_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/dirt_floor/dirt_floor_orm_1k.ktx2",
+            "bytes": 1025861,
+            "sha256": "088d6218492fe5227940656bab3392fac09d28ce3e9643c02083e9e5f3b17b0d",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        }
+      ],
+      "derived": []
+    },
+    {
+      "labId": "GRD-ROCK",
+      "kind": "texture",
+      "name": "Rock Face 03",
+      "polyhavenId": "rock_face_03",
+      "sourceUrl": "https://polyhaven.com/a/rock_face_03",
+      "apiInfoUrl": "https://api.polyhaven.com/info/rock_face_03",
+      "authors": [
+        {
+          "name": "Dario Barresi",
+          "role": "Photography"
+        },
+        {
+          "name": "Rico Cilliers",
+          "role": "Processing"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "自然岩石",
+      "candidateFor": "TEX-TER-003",
+      "fetchedAt": "2026-12-08T16:27:53.892Z",
+      "originalResolution": "最高 16384×16384（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "KTX2 / Basis UASTC（scripts/encode-ktx2.mjs，與 Stage 1.1-R1 相同設定）",
+      "realSizeM": [
+        2.6999995708465576,
+        2.6999995708465576
+      ],
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+          "md5": "e4c34abb1aad5befe12754fad507147a",
+          "bytes": 927082,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/ground/rock_face_03/rock_face_03_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2",
+            "bytes": 1236259,
+            "sha256": "0e617cf8bbbe66b04b7639422c37ce2a6f67146956c598cea2d0e282670b6e8a",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+          "md5": "cbd30858439ece391480c5e67e09de89",
+          "bytes": 1146788,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/rock_face_03/rock_face_03_normal_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2",
+            "bytes": 1326496,
+            "sha256": "5ceefd352d29e17b9ded22e49b1223bb0ad086c6b18dfb72b81ab33704de9680",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+          "md5": "351c58daba868568fb5a191194aa5302",
+          "bytes": 793241,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/rock_face_03/rock_face_03_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2",
+            "bytes": 1152766,
+            "sha256": "2e438f87b519f786ea3db0457d8eb9a47fb6edc625a5afd7e2fdc7b0a25859ea",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        }
+      ],
+      "derived": []
+    },
+    {
+      "labId": "GRD-MOSS",
+      "kind": "texture",
+      "name": "Rock Pitted Mossy",
+      "polyhavenId": "rock_pitted_mossy",
+      "sourceUrl": "https://polyhaven.com/a/rock_pitted_mossy",
+      "apiInfoUrl": "https://api.polyhaven.com/info/rock_pitted_mossy",
+      "authors": [
+        {
+          "name": "Dimitrios Savva",
+          "role": "Photography"
+        },
+        {
+          "name": "Rico Cilliers",
+          "role": "Processing"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "青苔石材",
+      "candidateFor": "TEX-MOS-001",
+      "fetchedAt": "2026-12-08T16:27:53.892Z",
+      "originalResolution": "最高 8192×8192（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "KTX2 / Basis UASTC（scripts/encode-ktx2.mjs，與 Stage 1.1-R1 相同設定）",
+      "realSizeM": [
+        1,
+        1
+      ],
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_diff_1k.jpg",
+          "md5": "03b18a8408cda2cd99c08da2b567c6ce",
+          "bytes": 1087680,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/ground/rock_pitted_mossy/rock_pitted_mossy_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/rock_pitted_mossy/rock_pitted_mossy_albedo_1k.ktx2",
+            "bytes": 1319036,
+            "sha256": "5abd514d8dd673869bb2933d79740aed6449c21d3ab865317b2042c8f1f7bd23",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_nor_gl_1k.jpg",
+          "md5": "b59f8349d301c3c3e886acfba561352b",
+          "bytes": 1137508,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/rock_pitted_mossy/rock_pitted_mossy_normal_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/rock_pitted_mossy/rock_pitted_mossy_normal_1k.ktx2",
+            "bytes": 1352430,
+            "sha256": "ff0d8752a76822a14c32b0a9dbe7cb5818aced2caaf1544fd85dcbfaf044e838",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_pitted_mossy/rock_pitted_mossy_arm_1k.jpg",
+          "md5": "84f15346d2dbab1d584b62f22c1d9667",
+          "bytes": 774539,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/rock_pitted_mossy/rock_pitted_mossy_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/rock_pitted_mossy/rock_pitted_mossy_orm_1k.ktx2",
+            "bytes": 1158959,
+            "sha256": "c86abdac8dd568f1b823bdcf741b794e59589c2f37eab116b9ee66e675dcfdf9",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        }
+      ],
+      "derived": []
+    },
+    {
+      "labId": "GRD-PATH",
+      "kind": "texture",
+      "name": "Cobblestone Floor 001",
+      "polyhavenId": "cobblestone_floor_001",
+      "sourceUrl": "https://polyhaven.com/a/cobblestone_floor_001",
+      "apiInfoUrl": "https://api.polyhaven.com/info/cobblestone_floor_001",
+      "authors": [
+        {
+          "name": "Rob Tuytel",
+          "role": "All"
+        }
+      ],
+      "license": "CC0 1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": "allowed",
+      "modification": "allowed",
+      "attributionRequired": false,
+      "use": "古老石板道路",
+      "candidateFor": "TEX-PTH-001",
+      "fetchedAt": "2026-12-08T16:27:53.892Z",
+      "originalResolution": "最高 8192×8192（Poly Haven 原始）",
+      "gameResolution": "1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024",
+      "conversion": "KTX2 / Basis UASTC（scripts/encode-ktx2.mjs，與 Stage 1.1-R1 相同設定）",
+      "realSizeM": [
+        2.4000000953674316,
+        2.4000000953674316
+      ],
+      "files": [
+        {
+          "role": "albedo",
+          "apiKey": "Diffuse",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_001/cobblestone_floor_001_diff_1k.jpg",
+          "md5": "ce056f65334ad835deef495c35e0b3c4",
+          "bytes": 626906,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "sRGB",
+          "committedPath": "assets/textures/ground/cobblestone_floor_001/cobblestone_floor_001_albedo_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/cobblestone_floor_001/cobblestone_floor_001_albedo_1k.ktx2",
+            "bytes": 1274651,
+            "sha256": "baf52c109a986f70e0153e5a9e3582bbb69a67e3698b4c795eff2ba545e970f2",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 2,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> albedo>",
+            "rationale": "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "normal",
+          "apiKey": "nor_gl",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_001/cobblestone_floor_001_nor_gl_1k.jpg",
+          "md5": "3e3bf070a31166ef8c55f9bea4cc8688",
+          "bytes": 995098,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/cobblestone_floor_001/cobblestone_floor_001_normal_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/cobblestone_floor_001/cobblestone_floor_001_normal_1k.ktx2",
+            "bytes": 1339049,
+            "sha256": "7c91f967c61593e8d5dd60c68b6845e8c9767387d1586d74cbbd41a8e2e7b2a5",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 4 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> normal>",
+            "rationale": "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        },
+        {
+          "role": "orm",
+          "apiKey": "arm",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_001/cobblestone_floor_001_arm_1k.jpg",
+          "md5": "5b3a53f55f25ac910e3ad3e8cf9fee2c",
+          "bytes": 191651,
+          "resolution": "1k",
+          "format": "jpg",
+          "colorSpace": "linear",
+          "committedPath": "assets/textures/ground/cobblestone_floor_001/cobblestone_floor_001_orm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "gpuBytesEstimate": 5592405,
+          "ktx2": {
+            "path": "assets/textures/ground-ktx2/cobblestone_floor_001/cobblestone_floor_001_orm_1k.ktx2",
+            "bytes": 1013998,
+            "sha256": "be5ee7e7b31f607b39e18e9e25cfea2b46524ba082dff4e58cde4db8e1a4c73e",
+            "width": 1024,
+            "height": 1024,
+            "levels": 11,
+            "colorModel": 166,
+            "transfer": 1,
+            "supercompression": 2,
+            "encoder": "toktx v4.3.0~28 (KTX-Software-4.3.2-Linux-x86_64.deb)",
+            "args": "toktx --t2 --mipmap --lower_left_maps_to_s0t0 --encode uastc --uastc_quality 3 --uastc_rdo_l 0.25 --zcmp 19 --assign_oetf linear --assign_primaries none <out.ktx2> <11 level PNGs: python3 scripts/ktx2-mips.py <jpg> <prefix> orm>",
+            "rationale": "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。 Mipmap：自行產生完整 11 層（1024→1），Lanczos3、環繞（wrap）邊界以避免可平鋪貼圖接縫；第 0 層為原始像素。"
+          }
+        }
+      ],
+      "derived": []
+    }
+  ],
+  "ktx2Decoder": {
+    "babylonVersion": "9.38.1",
+    "licence": "Apache-2.0 (Babylon.js, incl. KTX2 decoder and Basis Universal transcoders); zstddec: BSD-3-Clause (Zstandard)",
+    "licenceUrl": "https://github.com/BabylonJS/Babylon.js/blob/master/license.md",
+    "urlConfigKeys": [
+      "jsDecoderModule",
+      "https",
+      "wasmUASTCToASTC",
+      "wasmUASTCToBC7",
+      "wasmUASTCToRGBA_UNORM",
+      "wasmUASTCToRGBA_SRGB",
+      "wasmUASTCToR8_UNORM",
+      "wasmUASTCToRG8_UNORM",
+      "jsMSCTranscoder",
+      "wasmMSCTranscoder",
+      "wasmZSTDDecoder"
+    ],
+    "files": [
+      {
+        "key": "jsDecoderModule",
+        "path": "vendor/babylon-ktx2/9.38.1/babylon.ktx2Decoder.js",
+        "sourceUrl": "https://cdn.babylonjs.com/v9.38.1/babylon.ktx2Decoder.js",
+        "bytes": 24810,
+        "sha256": "327c43a0c07b25a4cfbc1f963e39646f929dca738ac890c09cd57814bbcf5a78"
+      },
+      {
+        "key": "wasmUASTCToASTC",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_astc.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/uastc_astc.wasm",
+        "bytes": 12212,
+        "sha256": "6846c972b4a52d938866f43896fd2b2450052da807cdd1285e898be80614d612"
+      },
+      {
+        "key": "wasmUASTCToBC7",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_bc7.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/uastc_bc7.wasm",
+        "bytes": 14650,
+        "sha256": "be442ab8c0cbf734ded98e6ad38112aaba23c83bfeecac4213ded54631fc4eef"
+      },
+      {
+        "key": "wasmUASTCToRGBA_UNORM",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_rgba8_unorm_v2.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/uastc_rgba8_unorm_v2.wasm",
+        "bytes": 30121,
+        "sha256": "b7470b26a847994cdeb9226eeba1e3711688e378ee438b7dd941e83cb598b694"
+      },
+      {
+        "key": "wasmUASTCToRGBA_SRGB",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_rgba8_srgb_v2.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/uastc_rgba8_srgb_v2.wasm",
+        "bytes": 24158,
+        "sha256": "1f4d2e8bfef4e31679b23d473e1c410c29f7e485a739e76c5b357628f4190874"
+      },
+      {
+        "key": "wasmUASTCToR8_UNORM",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_r8_unorm.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/uastc_r8_unorm.wasm",
+        "bytes": 14139,
+        "sha256": "0467c98b150a630e5a51f7810843e8b7fd9aad22e3888baf70aad255c55d02bc"
+      },
+      {
+        "key": "wasmUASTCToRG8_UNORM",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_rg8_unorm.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/uastc_rg8_unorm.wasm",
+        "bytes": 17611,
+        "sha256": "fb45a2c103c59cec21c3708a6534d43cd4381669f66d3292dd8a6e4e1956d773"
+      },
+      {
+        "key": "jsMSCTranscoder",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/msc_basis_transcoder.js",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/msc_basis_transcoder.js",
+        "bytes": 63318,
+        "sha256": "b8906bae7e55606aba070642eb3bce790a2b5aea774874e120e9fd41f7c7d60b"
+      },
+      {
+        "key": "wasmMSCTranscoder",
+        "path": "vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/msc_basis_transcoder.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/ktx2Transcoders/1/msc_basis_transcoder.wasm",
+        "bytes": 455582,
+        "sha256": "29becbf0eef2ce9f6d72109ad217704ec3799c432da0c26e3893b793ecab6bdc"
+      },
+      {
+        "key": "wasmZSTDDecoder",
+        "path": "vendor/babylon-ktx2/9.38.1/zstddec.wasm",
+        "sourceUrl": "https://cdn.babylonjs.com/zstddec.wasm",
+        "bytes": 29232,
+        "sha256": "67d12d34f82ef700ec3a3795a77590252858c70330908a87ed1e73efc268cb4b"
+      }
+    ],
+    "vendoredAt": "2026-12-08T06:53:54.882Z"
+  },
+  "ktx2Encoder": {
+    "tool": "toktx (Khronos KTX-Software)",
+    "version": "toktx v4.3.0~28",
+    "releaseAsset": "KTX-Software-4.3.2-Linux-x86_64.deb",
+    "sha256": "fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07",
+    "encodedAt": "2026-12-08T16:35:54.050Z"
+  }
+}

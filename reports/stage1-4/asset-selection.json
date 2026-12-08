@@ -1,0 +1,123 @@
+{
+  "fetchedAt": "2026-12-08T16:27:53.892Z",
+  "catalogueSize": 875,
+  "slots": [
+    {
+      "slot": "GRD-GRASS",
+      "use": "自然草地",
+      "preferred": [
+        "grass_path_2",
+        "aerial_grass_rock",
+        "leafy_grass"
+      ],
+      "searched": [
+        "brown_mud_leaves_01",
+        "leafy_grass",
+        "sparse_grass",
+        "thatch_roof_angled"
+      ],
+      "tried": [
+        {
+          "id": "grass_path_2",
+          "ok": true
+        }
+      ],
+      "chosen": "grass_path_2"
+    },
+    {
+      "slot": "GRD-DIRT",
+      "use": "森林泥土",
+      "preferred": [
+        "dirt_floor",
+        "forest_ground_04",
+        "brown_mud_leaves_01"
+      ],
+      "searched": [
+        "concrete_floor_worn_001",
+        "painted_plaster_wall",
+        "metal_plate",
+        "weathered_brown_planks",
+        "green_metal_rust",
+        "rust_coarse_01"
+      ],
+      "tried": [
+        {
+          "id": "dirt_floor",
+          "ok": true
+        }
+      ],
+      "chosen": "dirt_floor"
+    },
+    {
+      "slot": "GRD-ROCK",
+      "use": "自然岩石",
+      "preferred": [
+        "rock_face_03",
+        "rock_wall_08"
+      ],
+      "searched": [
+        "rocky_terrain_02",
+        "rock_face_03",
+        "forest_ground_04",
+        "rocks_ground_02",
+        "rock_boulder_dry",
+        "rustic_stone_wall_02"
+      ],
+      "tried": [
+        {
+          "id": "rock_face_03",
+          "ok": true
+        }
+      ],
+      "chosen": "rock_face_03"
+    },
+    {
+      "slot": "GRD-MOSS",
+      "use": "青苔石材",
+      "preferred": [
+        "rock_pitted_mossy",
+        "mossy_rock",
+        "coast_sand_rocks_02"
+      ],
+      "searched": [
+        "coast_sand_rocks_02",
+        "brown_mud_leaves_01",
+        "aerial_rocks_02",
+        "aerial_grass_rock",
+        "aerial_rocks_04",
+        "concrete_floor_02"
+      ],
+      "tried": [
+        {
+          "id": "rock_pitted_mossy",
+          "ok": true
+        }
+      ],
+      "chosen": "rock_pitted_mossy"
+    },
+    {
+      "slot": "GRD-PATH",
+      "use": "古老石板道路",
+      "preferred": [
+        "cobblestone_floor_001",
+        "cobblestone_floor_08",
+        "medieval_blocks_02"
+      ],
+      "searched": [
+        "cobblestone_floor_04",
+        "grassy_cobblestone",
+        "cobblestone_floor_08",
+        "floor_pattern_02",
+        "cobblestone_color",
+        "floor_pattern_01"
+      ],
+      "tried": [
+        {
+          "id": "cobblestone_floor_001",
+          "ok": true
+        }
+      ],
+      "chosen": "cobblestone_floor_001"
+    }
+  ]
+}

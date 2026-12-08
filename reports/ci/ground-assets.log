@@ -1,0 +1,36 @@
+OK GRD-GRASS 自然草地 <- grass_path_2 (1×1 m)
+OK GRD-DIRT 森林泥土 <- dirt_floor (2.0699996948242188×2.0699996948242188 m)
+OK GRD-ROCK 自然岩石 <- rock_face_03 (2.6999995708465576×2.6999995708465576 m)
+OK GRD-MOSS 青苔石材 <- rock_pitted_mossy (1×1 m)
+OK GRD-PATH 古老石板道路 <- cobblestone_floor_001 (2.4000000953674316×2.4000000953674316 m)
+ground assets: 5/5, problems: 0
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+installed KTX-Software-4.3.2-Linux-x86_64.deb (fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07): toktx v4.3.0~28
+OK public/assets/textures/ground-ktx2/grass_path_2/grass_path_2_albedo_1k.ktx2 1305475 B (orig 716010 B) levels=11 tf=2 4724 ms
+OK public/assets/textures/ground-ktx2/grass_path_2/grass_path_2_normal_1k.ktx2 1287904 B (orig 831959 B) levels=11 tf=1 91873 ms
+OK public/assets/textures/ground-ktx2/grass_path_2/grass_path_2_orm_1k.ktx2 1113527 B (orig 201977 B) levels=11 tf=1 5641 ms
+OK public/assets/textures/ground-ktx2/dirt_floor/dirt_floor_albedo_1k.ktx2 1175052 B (orig 903417 B) levels=11 tf=2 4554 ms
+OK public/assets/textures/ground-ktx2/dirt_floor/dirt_floor_normal_1k.ktx2 1286650 B (orig 1167485 B) levels=11 tf=1 74423 ms
+OK public/assets/textures/ground-ktx2/dirt_floor/dirt_floor_orm_1k.ktx2 1025861 B (orig 652716 B) levels=11 tf=1 5625 ms
+OK public/assets/textures/ground-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2 1236259 B (orig 927082 B) levels=11 tf=2 4759 ms
+OK public/assets/textures/ground-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2 1326496 B (orig 1146788 B) levels=11 tf=1 72557 ms
+OK public/assets/textures/ground-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2 1152766 B (orig 793241 B) levels=11 tf=1 5897 ms
+OK public/assets/textures/ground-ktx2/rock_pitted_mossy/rock_pitted_mossy_albedo_1k.ktx2 1319036 B (orig 1087680 B) levels=11 tf=2 4837 ms
+OK public/assets/textures/ground-ktx2/rock_pitted_mossy/rock_pitted_mossy_normal_1k.ktx2 1352430 B (orig 1137508 B) levels=11 tf=1 70140 ms
+OK public/assets/textures/ground-ktx2/rock_pitted_mossy/rock_pitted_mossy_orm_1k.ktx2 1158959 B (orig 774539 B) levels=11 tf=1 6064 ms
+OK public/assets/textures/ground-ktx2/cobblestone_floor_001/cobblestone_floor_001_albedo_1k.ktx2 1274651 B (orig 626906 B) levels=11 tf=2 4646 ms
+OK public/assets/textures/ground-ktx2/cobblestone_floor_001/cobblestone_floor_001_normal_1k.ktx2 1339049 B (orig 995098 B) levels=11 tf=1 81653 ms
+OK public/assets/textures/ground-ktx2/cobblestone_floor_001/cobblestone_floor_001_orm_1k.ktx2 1013998 B (orig 191651 B) levels=11 tf=1 5280 ms
+encoded 15 textures

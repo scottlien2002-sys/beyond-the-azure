@@ -1,0 +1,67 @@
+{
+  "info": {
+    "scale": "2Mx2M",
+    "type": 1,
+    "tags": [
+      "cobblestone",
+      "mud",
+      "path",
+      "pathway",
+      "uneven",
+      "medieval"
+    ],
+    "date_published": 1595528089,
+    "name": "Cobblestone Floor 001",
+    "old_id": 271,
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "dimensions": [
+      2400.0000953674316,
+      2400.0000953674316
+    ],
+    "categories": [
+      "road",
+      "man made",
+      "outdoor",
+      "dirty",
+      "floor",
+      "cobblestone"
+    ],
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "sponsors": [
+      "118714804"
+    ],
+    "files_hash": "41439589d13c50ea939f76751b9a9c1664e96d60",
+    "description": "Free 8K texture of uneven medieval cobblestone floor: worn stones, mud-filled joints, scattered moss and dirt, rough matte stone with subtle sheen.",
+    "attributes": {
+      "surface_use": "paving",
+      "condition": [
+        "weathered",
+        "worn",
+        "mossy"
+      ],
+      "origin": "man_made",
+      "setting": "outdoor"
+    },
+    "category_id": "5aa99c3f-7783-51e3-90d1-2c496368ad24",
+    "category": "Stone/Cobblestone & Paving/Cut Setts & Pavers",
+    "img_version": "5481568e",
+    "download_count": 28421,
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/cobblestone_floor_001.png?width=256&height=256&format=webp&v=5481568e"
+  },
+  "fileKeys": [
+    "Diffuse",
+    "nor_dx",
+    "nor_gl",
+    "gltf",
+    "arm",
+    "Displacement",
+    "Rough",
+    "mtlx",
+    "blend"
+  ]
+}
