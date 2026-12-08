@@ -43,6 +43,7 @@ jobs:
           npx playwright install --with-deps chromium
           npx tsx scripts/e2e-boot.ts reports/deploy-e2e.json
           npx tsx scripts/e2e-lab.ts reports/deploy-lab-e2e.json reports/deploy-lab-screens
+          npx tsx scripts/e2e-ktx2.ts reports/deploy-ktx2-e2e.json reports/deploy-ktx2
       - uses: actions/upload-artifact@v4
         if: always()
         with:

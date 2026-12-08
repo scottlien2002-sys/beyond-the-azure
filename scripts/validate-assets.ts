@@ -35,11 +35,12 @@ if (i >= 0 && j > i) {
 const LAB = "public/assets/lab/lab-assets.json";
 if (existsSync(LAB)) {
   const lab = JSON.parse(readFileSync(LAB, "utf8")) as LabManifest;
-  const lp = validateLabManifest(lab);
+  const requireKtx2 = process.env.REQUIRE_KTX2 === "1" || lab.assets.some((a) => a.files.some((f) => f.ktx2));
+  const lp = validateLabManifest(lab, { requireKtx2 });
   for (const x of lp) problems.push(`lab ${x}`);
   const kb = (n: number) => `${(n / 1024).toFixed(0)} KB`;
   const rowsLab = lab.assets.map((a) => {
-    const files = [...a.files.filter((f) => f.committedPath).map((f) => `${f.role}: ${f.format} ${f.width ?? "?"}×${f.height ?? "?"} ${kb(f.bytes)} md5 ${f.md5.slice(0, 8)}`), ...a.derived.map((d) => `${d.role}: .env ${d.size}² ${kb(d.bytes)}`)].join("<br>");
+    const files = [...a.files.filter((f) => f.committedPath).map((f) => `${f.role}: ${f.format} ${f.width ?? "?"}×${f.height ?? "?"} ${kb(f.bytes)} md5 ${f.md5.slice(0, 8)}${f.ktx2 ? `；KTX2 ${f.ktx2.width}×${f.ktx2.height} ${f.ktx2.levels} mips ${kb(f.ktx2.bytes)} sha256 ${f.ktx2.sha256.slice(0, 8)}` : ""}`), ...a.derived.map((d) => `${d.role}: .env ${d.size}² ${kb(d.bytes)}`)].join("<br>");
     const gpu = a.kind === "texture"
       ? `${(a.files.reduce((t, f) => t + (f.gpuBytesEstimate ?? 0), 0) / 1048576).toFixed(1)} MB（RGBA8+mips）`
       : a.derived.map((d) => `${d.role} ${(d.gpuBytesEstimateRgba8 / 1048576).toFixed(1)}–${(d.gpuBytesEstimateRgba16f / 1048576).toFixed(1)} MB`).join("；");
@@ -52,8 +53,24 @@ if (existsSync(LAB)) {
   const ld = readFileSync(lp2, "utf8");
   const li = ld.indexOf(LB);
   const lj = ld.indexOf(LE);
-  if (li >= 0 && lj > li) writeFileSync(lp2, ld.slice(0, li + LB.length) + "\n" + tbl + "\n" + ld.slice(lj));
-  console.log(`lab assets: ${lab.assets.length}, problems: ${lp.length}`);
+  let ldOut = li >= 0 && lj > li ? ld.slice(0, li + LB.length) + "\n" + tbl + "\n" + ld.slice(lj) : ld;
+  // KTX2 tool chain provenance (encoder used at build time, decoder self-hosted at runtime)
+  const KB = "<!-- KTX2_TOOLCHAIN:BEGIN -->";
+  const KE = "<!-- KTX2_TOOLCHAIN:END -->";
+  const enc = lab.ktx2Encoder;
+  const dec = lab.ktx2Decoder;
+  const ktbl = [
+    "| 元件 | 版本 | 授權 | 用途 | 來源 | 檔案（SHA-256 前 12 碼） |",
+    "|---|---|---|---|---|---|",
+    enc ? `| ${enc.tool}（KTX-Software 編碼器，僅建置時使用，不隨遊戲發佈） | ${enc.version} | Apache-2.0（[條款](https://github.com/KhronosGroup/KTX-Software/blob/main/LICENSE.md)） | 9 張 PBR 貼圖 → KTX2 Basis UASTC | GitHub release asset ${enc.releaseAsset} | ${enc.sha256.slice(0, 12)} |` : "| KTX-Software toktx | 尚未編碼 | — | — | — | — |",
+    dec ? `| Babylon.js KTX2 decoder + transcoders（自架，隨遊戲發佈） | ${dec.babylonVersion} | ${dec.licence}（[條款](${dec.licenceUrl})） | 執行期 KTX2 解碼、UASTC→ASTC/BC7/ETC2/RGBA 轉碼 | ${dec.files.map((f) => f.sourceUrl).join("<br>")} | ${dec.files.map((f) => `${f.path.split("/").pop()} ${f.sha256.slice(0, 12)}`).join("<br>")} |` : "| Babylon.js KTX2 decoder | 尚未自架 | — | — | — | — |",
+  ].join("\n");
+  const block = `${KB}\n${ktbl}\n${KE}`;
+  const ki = ldOut.indexOf(KB);
+  const kj = ldOut.indexOf(KE);
+  ldOut = ki >= 0 && kj > ki ? ldOut.slice(0, ki) + block + ldOut.slice(kj + KE.length) : `${ldOut.trimEnd()}\n\n## Stage 1.1-R1 KTX2 工具鏈\n\n${block}\n`;
+  writeFileSync(lp2, ldOut);
+  console.log(`lab assets: ${lab.assets.length}, requireKtx2: ${requireKtx2}, problems: ${lp.length}`);
 } else {
   console.log("lab assets: (not fetched yet)");
 }

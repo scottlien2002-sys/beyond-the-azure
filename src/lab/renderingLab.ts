@@ -23,9 +23,15 @@ import { MaterialFactory, describePbr, type MaterialDescription } from "./materi
 import { EnvironmentLighting, type EnvInfo } from "./environmentLighting.ts";
 import { HDRI_PRESETS, NORMAL_LEVELS, BASELINE, SWATCHES, ZONES, matrixValues, hexToLinear, type HdriPresetId, type ZoneId } from "./labPresets.ts";
 import type { LabManifest, LabAsset } from "../assets/labAssets.ts";
-import { estimateTextureBytes, formatFromBabylonType } from "../rendering/gpuMemory.ts";
+import { identifyFormat, estimateBytes, mipLevelsFull, expectedUastcTarget } from "../rendering/textureFormats.ts";
+import { configureKtx2, setForceRGBA, type Ktx2SetupInfo } from "./ktx2Setup.ts";
+import type { TextureRecord } from "./textureCache.ts";
+
+export type TextureMode = "ktx2" | "original";
 
 export interface LabState {
+  /** "ktx2" = normal game mode; "original" = comparison mode (original JPG maps) */
+  textureMode: TextureMode;
   preset: HdriPresetId;
   iblEnabled: boolean;
   backgroundEnabled: boolean;
@@ -37,6 +43,24 @@ export interface LabState {
 export interface SwitchTiming {
   label: string;
   ms: number;
+}
+
+export interface MemoryBreakdown {
+  /** PBR material maps (cache) — format actually reported after upload */
+  materialTextureBytes: number;
+  environmentBytes: number;
+  labelBytes: number;
+  otherTextureBytes: number;
+  renderTargetBytes: number;
+  /** all GPU textures + render targets (what the ≤ 64 MB budget refers to) */
+  totalBytes: number;
+  /** network: material maps (resource timing or manifest) */
+  materialDownloadBytes: number;
+  /** Estimated transient CPU memory to decode the current material maps */
+  cpuDecodeTempEstimateBytes: number;
+  /** Estimated totals per mode, from the manifest dimensions and the formats in use */
+  modeEstimates: { ktx2Bytes: number; originalBytes: number; switchPeakBytes: number; ktx2Family: string };
+  breakdown: { name: string; category: string; w: number; h: number; cube: boolean; format: string; levels: number; bytes: number }[];
 }
 
 export interface LabMetrics {
@@ -51,6 +75,9 @@ export interface LabMetrics {
   maxSwitch: SwitchTiming | null;
   switches: number;
   cache: ReturnType<TextureCache["stats"]>;
+  memory: MemoryBreakdown;
+  textures2: TextureRecord[];
+  ktx2: { setup: Ktx2SetupInfo | null; expectedFamily: string; actualFamilies: Record<string, number>; compressed: number; uncompressed: number; lastModeSwitch: { mode: TextureMode; ms: number; peakBytes: number } | null };
   hdri: { name: string; polyhavenId: string; originalResolution: string; gameResolution: string; iblFileBytes: number; bgFileBytes: number } | null;
 }
 
@@ -65,7 +92,7 @@ export class RenderingLab {
   readonly cache: TextureCache;
   readonly factory: MaterialFactory;
   env: EnvironmentLighting | null = null;
-  readonly state: LabState = { preset: "mid", iblEnabled: true, backgroundEnabled: true, rotationDeg: BASELINE.defaultRotationDeg, normalLevel: 1, zone: "overview" };
+  readonly state: LabState = { textureMode: "ktx2", preset: "mid", iblEnabled: true, backgroundEnabled: true, rotationDeg: BASELINE.defaultRotationDeg, normalLevel: 1, zone: "overview" };
   readonly meshes: Mesh[] = [];
   private readonly labelMats: StandardMaterial[] = [];
   private readonly engineInst: EngineInstrumentation;
@@ -76,6 +103,9 @@ export class RenderingLab {
   manifest: LabManifest | null = null;
   error: string | null = null;
   ready = false;
+  ktx2Setup: Ktx2SetupInfo | null = null;
+  lastModeSwitch: { mode: TextureMode; ms: number; peakBytes: number } | null = null;
+  switching = false;
   private readonly offClear: Color4;
 
   constructor(
@@ -103,6 +133,9 @@ export class RenderingLab {
       this.error = `外部資產清單無法載入：${String(e)}`;
       throw e;
     }
+    this.ktx2Setup = configureKtx2(this.manifest, this.baseUrl);
+    const hasKtx2 = this.manifest.assets.some((a) => a.files.some((f) => f.ktx2));
+    if (!this.ktx2Setup.configured || !hasKtx2) this.state.textureMode = "original";
     const hdri = this.manifest.assets.find((a) => a.kind === "hdri");
     const ibl = hdri?.derived.find((d) => d.role === "ibl");
     const bg = hdri?.derived.find((d) => d.role === "bg");
@@ -125,9 +158,14 @@ export class RenderingLab {
     this.ready = true;
   }
 
-  private tex(asset: LabAsset | undefined, role: string): string | undefined {
+  private tex(asset: LabAsset | undefined, role: string, mode: TextureMode = "original"): string | undefined {
     const f = asset?.files.find((x) => x.role === role);
+    if (mode === "ktx2" && f?.ktx2) return `${this.baseUrl}${f.ktx2.path}`;
     return f?.committedPath ? `${this.baseUrl}${f.committedPath}` : undefined;
+  }
+
+  private fileOf(asset: LabAsset | undefined, role: string) {
+    return asset?.files.find((x) => x.role === role);
   }
 
   private asset(labId: string): LabAsset | undefined {
@@ -189,16 +227,37 @@ export class RenderingLab {
     this.label("matrix", ["A 金屬 / 粗糙度矩陣（Base Color 線性 0.8）", "橫軸 Metallic 0 · 0.25 · 0.5 · 0.75 · 1（左→右）", "縱軸 Roughness 0 · 0.25 · 0.5 · 0.75 · 1（下→上）"], zx, 6.0, 6);
   }
 
-  private naturalSpec(id: NaturalId, normalLevel: number, nameSuffix = "") {
+  private naturalSpec(id: NaturalId, normalLevel: number, nameSuffix = "", mode: TextureMode = this.state.textureMode) {
     const a = this.asset(NATURAL_LAB_ID[id]);
-    return { name: `lab:${id}${nameSuffix}`, baseColorTex: this.tex(a, "albedo"), normalTex: this.tex(a, "normal"), ormTex: this.tex(a, "orm"), normalStrength: normalLevel } as const;
+    const k = mode === "ktx2";
+    return {
+      name: `lab:${id}${nameSuffix}`,
+      baseColorTex: this.tex(a, "albedo", mode)!,
+      normalTex: this.tex(a, "normal", mode)!,
+      ormTex: this.tex(a, "orm", mode)!,
+      normalStrength: normalLevel,
+      ...(k ? { fallback: { baseColor: this.tex(a, "albedo"), normal: this.tex(a, "normal"), orm: this.tex(a, "orm") }, levels: this.fileOf(a, "albedo")?.ktx2?.levels ?? 1, fileBytes: { baseColor: this.fileOf(a, "albedo")?.ktx2?.bytes, normal: this.fileOf(a, "normal")?.ktx2?.bytes, orm: this.fileOf(a, "orm")?.ktx2?.bytes } } : { fileBytes: { baseColor: this.fileOf(a, "albedo")?.bytes, normal: this.fileOf(a, "normal")?.bytes, orm: this.fileOf(a, "orm")?.bytes } }),
+    };
+  }
+
+  private normalSpec(lvl: number, nameSuffix = "", mode: TextureMode = this.state.textureMode) {
+    const rock = this.asset(NATURAL_LAB_ID.rock);
+    const k = mode === "ktx2";
+    return {
+      name: `lab:rock:normal${lvl}${nameSuffix}`,
+      baseColor: [0.36, 0.33, 0.3] as const,
+      normalTex: this.tex(rock, "normal", mode)!,
+      normalStrength: lvl,
+      metallic: 0,
+      roughness: 0.7,
+      ...(k ? { fallback: { normal: this.tex(rock, "normal") }, levels: this.fileOf(rock, "normal")?.ktx2?.levels ?? 1, fileBytes: { normal: this.fileOf(rock, "normal")?.ktx2?.bytes } } : { fileBytes: { normal: this.fileOf(rock, "normal")?.bytes } }),
+    };
   }
 
   private buildNatural(): void {
     const zx = ZONES.find((z) => z.id === "natural")!.x;
     NATURAL.forEach((id, i) => {
-      const spec = this.naturalSpec(id, this.state.normalLevel);
-      const mat = this.factory.get({ ...spec, baseColorTex: spec.baseColorTex!, normalTex: spec.normalTex!, ormTex: spec.ormTex! });
+      const mat = this.factory.get(this.naturalSpec(id, this.state.normalLevel) as Parameters<MaterialFactory["get"]>[0]);
       const x = zx + (i - 1) * 2.4;
       const sphere = MeshBuilder.CreateSphere(`natural:${id}:sphere`, { diameter: 1.2, segments: 48 }, this.scene);
       sphere.position.set(x, 0.6, -1.3);
@@ -219,9 +278,8 @@ export class RenderingLab {
     const zx = ZONES.find((z) => z.id === "normal")!.x;
     // Uniform base colour + rock normal map only: isolates the normal map so strength,
     // orientation (inversion) and sharpness can be judged without albedo/AO detail.
-    const rock = this.asset(NATURAL_LAB_ID.rock);
     NORMAL_LEVELS.forEach((lvl, i) => {
-      const mat = this.factory.get({ name: `lab:rock:normal${lvl}`, baseColor: [0.36, 0.33, 0.3], normalTex: this.tex(rock, "normal")!, normalStrength: lvl, metallic: 0, roughness: 0.7 });
+      const mat = this.factory.get(this.normalSpec(lvl) as Parameters<MaterialFactory["get"]>[0]);
       const s = MeshBuilder.CreateSphere(`normal:${lvl}`, { diameter: 1.3, segments: 48 }, this.scene);
       s.position.set(zx + (i - 1.5) * 1.6, 0.75, 0);
       s.material = mat;
@@ -337,26 +395,75 @@ export class RenderingLab {
     return true;
   }
 
-  metrics(): LabMetrics {
+  /** Exact-as-possible GPU memory estimate by category, from formats actually in use. */
+  memory(): MemoryBreakdown {
+    const records = this.cache.records();
+    const cacheIts = this.cache.internalTextures();
     const seen = new Set<unknown>();
-    const breakdown: LabMetrics["textureGpuBreakdown"] = [];
-    let total = 0;
+    const breakdown: MemoryBreakdown["breakdown"] = [];
+    let material = 0, env = 0, labels = 0, other = 0, rts = 0;
+    for (const r of records) {
+      material += r.gpuBytes;
+      breakdown.push({ name: r.url.split("/").pop()!, category: "material", w: r.width, h: r.height, cube: false, format: r.gpuFormat, levels: r.levels, bytes: r.gpuBytes });
+    }
     for (const t of this.scene.textures) {
       const it = t.getInternalTexture();
-      if (!it || seen.has(it)) continue;
+      if (!it || seen.has(it) || cacheIts.has(it)) continue;
       seen.add(it);
-      const fmt = formatFromBabylonType(it.type);
-      const bytes = estimateTextureBytes({ width: it.width, height: it.height, cube: it.isCube, mipmaps: it.generateMipMaps || it.isCube, format: fmt });
-      total += bytes;
-      breakdown.push({ name: t.name, w: it.width, h: it.height, cube: it.isCube, format: fmt, bytes });
+      const f = identifyFormat(it.format, it.type);
+      const isRt = !!(t as unknown as { isRenderTarget?: boolean }).isRenderTarget;
+      const levels = isRt ? 1 : it.isCube || it.generateMipMaps ? mipLevelsFull(it.width, it.height) : 1;
+      const bytes = estimateBytes(it.width, it.height, f, levels, it.isCube ? 6 : 1);
+      const category = isRt ? "renderTarget" : t.name.startsWith("env:") ? "environment" : t.name.startsWith("label:") ? "label" : "other";
+      if (category === "renderTarget") rts += bytes;
+      else if (category === "environment") env += bytes;
+      else if (category === "label") labels += bytes;
+      else other += bytes;
+      breakdown.push({ name: t.name, category, w: it.width, h: it.height, cube: it.isCube, format: f.name, levels, bytes });
     }
+    const nonMaterial = env + labels + other + rts;
+    // per-mode estimates for the 9 PBR maps (manifest dimensions)
+    const maps = (this.manifest?.assets ?? []).filter((a) => a.kind === "texture").flatMap((a) => a.files);
+    const ktxRec = records.find((r) => r.container === "KTX2" && r.compressed);
+    const ktxFamily = ktxRec?.gpuFamily ?? "ASTC (expected)";
+    const ktxFmt = ktxRec ? identifyFormat(ktxRec.rawFormat ?? undefined, ktxRec.rawType ?? undefined) : identifyFormat(0x93b0, 0);
+    const rgba = identifyFormat(undefined, 0);
+    let ktx2Maps = 0, origMaps = 0;
+    for (const f of maps) {
+      const w = f.width ?? 1024, h = f.height ?? 1024;
+      ktx2Maps += estimateBytes(w, h, ktxFmt, f.ktx2?.levels ?? mipLevelsFull(w, h));
+      origMaps += estimateBytes(w, h, rgba, mipLevelsFull(w, h));
+    }
+    const download = records.reduce((t, r) => t + (r.downloadBytes ?? 0), 0);
+    const cpu = records.reduce((t, r) => t + (r.container === "KTX2" ? 2 * r.gpuBytes + (r.downloadBytes ?? 0) : r.width * r.height * 4), 0);
+    return {
+      materialTextureBytes: material,
+      environmentBytes: env,
+      labelBytes: labels,
+      otherTextureBytes: other,
+      renderTargetBytes: rts,
+      totalBytes: material + nonMaterial,
+      materialDownloadBytes: download,
+      cpuDecodeTempEstimateBytes: cpu,
+      modeEstimates: { ktx2Bytes: ktx2Maps + nonMaterial, originalBytes: origMaps + nonMaterial, switchPeakBytes: ktx2Maps + origMaps + nonMaterial, ktx2Family: ktxFamily },
+      breakdown,
+    };
+  }
+
+  metrics(): LabMetrics {
+    const mem = this.memory();
+    const records = mem.breakdown;
     const hdri = this.manifest?.assets.find((a) => a.kind === "hdri");
     const sc = this.engineInst.shaderCompilationTimeCounter;
+    const recs = this.cache.records();
+    const fam: Record<string, number> = {};
+    for (const r of recs) fam[r.gpuFamily] = (fam[r.gpuFamily] ?? 0) + 1;
+    const caps = this.scene.getEngine().getCaps();
     return {
       materials: this.scene.materials.length,
-      textures: seen.size,
-      textureGpuBytes: total,
-      textureGpuBreakdown: breakdown,
+      textures: records.length,
+      textureGpuBytes: mem.totalBytes,
+      textureGpuBreakdown: records.map((r) => ({ name: r.name, w: r.w, h: r.h, cube: r.cube, format: r.format, bytes: r.bytes })),
       shaderCompileMs: sc.total,
       shaderCompileCount: sc.count,
       assetLoads: this.cache.stats().loads,
@@ -364,6 +471,16 @@ export class RenderingLab {
       maxSwitch: this.maxSwitch,
       switches: this.switches,
       cache: this.cache.stats(),
+      memory: mem,
+      textures2: recs,
+      ktx2: {
+        setup: this.ktx2Setup,
+        expectedFamily: expectedUastcTarget({ astc: !!caps.astc, bptc: !!caps.bptc, etc2: !!caps.etc2, s3tc: !!caps.s3tc }, { useRGBAIfASTCBC7NotAvailableWhenUASTC: false }),
+        actualFamilies: fam,
+        compressed: recs.filter((r) => r.compressed).length,
+        uncompressed: recs.filter((r) => !r.compressed).length,
+        lastModeSwitch: this.lastModeSwitch,
+      },
       hdri: hdri
         ? {
             name: hdri.name,
@@ -375,6 +492,117 @@ export class RenderingLab {
           }
         : null,
     };
+  }
+
+  /**
+   * Switch between KTX2 (normal game mode) and the original JPG maps (comparison mode).
+   * New materials are built and fully loaded first, swapped onto the meshes, then the old ones
+   * are released (their textures are disposed by the cache) — the two sets coexist only for the
+   * duration of the switch. Same HDRI, light, material parameters, normal strength and camera.
+   */
+  async setTextureMode(mode: TextureMode, timeoutMs = 120_000): Promise<{ ms: number; peakBytes: number }> {
+    if (this.switching) throw new Error("texture mode switch already in progress");
+    if (mode === "ktx2" && !this.ktx2Setup?.configured) throw new Error("KTX2 not configured");
+    this.switching = true;
+    const t0 = performance.now();
+    try {
+      const pairs: [string, string][] = [];
+      const tmp = (n: string) => `${n}~${mode}`;
+      for (const id of NATURAL) {
+        const spec = this.naturalSpec(id, this.state.normalLevel, "", mode);
+        this.factory.get({ ...(spec as Parameters<MaterialFactory["get"]>[0]), name: tmp(spec.name) });
+        pairs.push([spec.name, tmp(spec.name)]);
+      }
+      for (const lvl of NORMAL_LEVELS) {
+        const spec = this.normalSpec(lvl, "", mode);
+        this.factory.get({ ...(spec as Parameters<MaterialFactory["get"]>[0]), name: tmp(spec.name) });
+        pairs.push([spec.name, tmp(spec.name)]);
+      }
+      let peak = 0;
+      const start = performance.now();
+      while (!pairs.every(([, n]) => this.factory.texturesReady(n))) {
+        peak = Math.max(peak, this.memory().totalBytes);
+        if (performance.now() - start > timeoutMs) throw new Error(`texture mode switch timed out (${mode})`);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      peak = Math.max(peak, this.memory().totalBytes);
+      for (const [oldName, newName] of pairs) {
+        const oldMat = this.scene.getMaterialByName(oldName);
+        const newMat = this.scene.getMaterialByName(newName);
+        for (const m of this.meshes) if (m.material === oldMat && newMat) m.material = newMat;
+        this.factory.release(oldName);
+        this.factory.rekey(newName, oldName);
+      }
+      this.state.textureMode = mode;
+      const ms = performance.now() - t0;
+      this.lastModeSwitch = { mode, ms, peakBytes: peak };
+      return { ms, peakBytes: peak };
+    } finally {
+      this.switching = false;
+    }
+  }
+
+  /** [瀏覽器模擬] Reload the KTX2 maps with some GPU capabilities hidden (fallback selection test). */
+  async reloadWithCaps(hide: ("astc" | "bptc" | "etc2" | "s3tc" | "etc1")[], forceRGBA = false): Promise<TextureRecord[]> {
+    const caps = this.scene.getEngine().getCaps() as unknown as Record<string, unknown>;
+    const saved = Object.fromEntries(hide.map((k) => [k, caps[k]]));
+    try {
+      for (const k of hide) caps[k] = null;
+      setForceRGBA(forceRGBA);
+      await this.setTextureMode("original");
+      await this.setTextureMode("ktx2");
+      return this.cache.records();
+    } finally {
+      for (const k of hide) caps[k] = saved[k];
+      setForceRGBA(false);
+      await this.setTextureMode("original");
+      await this.setTextureMode("ktx2");
+    }
+  }
+
+  /** Texture sharing / residency audit (test hook): distinct GPU textures used by lab materials. */
+  sharingInfo(): { materialTextureSlots: number; distinctInternalTextures: number; cacheEntries: number; ktx2InScene: number; jpgInScene: number; sceneTextures: number; internalTexturesAlive: number } {
+    const its = new Set<unknown>();
+    let slots = 0;
+    for (const m of this.scene.materials) {
+      if (!m.name.startsWith("lab:")) continue;
+      for (const t of m.getActiveTextures()) {
+        const it = t.getInternalTexture();
+        if (!it || !this.cache.internalTextures().has(it)) continue;
+        slots++;
+        its.add(it);
+      }
+    }
+    const urls = this.scene.textures.map((t) => (t as unknown as { url?: string | null }).url ?? "");
+    return {
+      materialTextureSlots: slots,
+      distinctInternalTextures: its.size,
+      cacheEntries: this.cache.stats().entries,
+      ktx2InScene: urls.filter((u) => /\.ktx2$/i.test(u)).length,
+      jpgInScene: urls.filter((u) => /\.jpe?g$/i.test(u)).length,
+      sceneTextures: this.scene.textures.length,
+      internalTexturesAlive: this.scene.getEngine().getLoadedTexturesCache().length,
+    };
+  }
+
+  /** [瀏覽器模擬] Load a missing KTX2 file with an original-image fallback; returns the record, then releases it. */
+  async ktx2FailureTest(): Promise<{ record: TextureRecord | null; failuresDelta: number; fallbacksDelta: number; released: boolean }> {
+    const before = this.cache.stats();
+    const fallbackUrl = this.tex(this.asset(NATURAL_LAB_ID.rock), "albedo");
+    const url = `${this.baseUrl}assets/textures/lab-ktx2/__missing__/missing_1k.ktx2`;
+    const req = { url, kind: "color" as const, ...(fallbackUrl ? { fallbackUrl } : {}) };
+    this.cache.acquire(req);
+    const start = performance.now();
+    let rec: TextureRecord | null = null;
+    while (performance.now() - start < 60_000) {
+      rec = this.cache.records().find((r) => r.requestUrl === url) ?? null;
+      if (rec?.usedFallback && rec.loaded) break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    const after = this.cache.stats();
+    this.cache.releaseRequest(req);
+    const released = !this.cache.records().some((r) => r.requestUrl === url);
+    return { record: rec, failuresDelta: after.failures - before.failures, fallbacksDelta: after.fallbacks - before.fallbacks, released };
   }
 
   /** Loads a tiny glTF that uses the same rock textures and compares the loader's material conventions. */

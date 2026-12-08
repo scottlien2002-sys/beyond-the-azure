@@ -92,7 +92,7 @@ if (!report.pass) {
   const presetKey = () => {
     const st = boot?.lab.state;
     if (!st) return "";
-    return `${st.preset}${st.iblEnabled ? "" : "/IBL關"}${st.backgroundEnabled ? "" : "/背景關"}`;
+    return `${st.preset}${st.iblEnabled ? "" : "/IBL關"}${st.backgroundEnabled ? "" : "/背景關"}${st.textureMode === "original" ? "/原始JPG" : ""}`;
   };
   let assetCount: number | null = null;
 
@@ -128,7 +128,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics() } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -183,6 +183,17 @@ if (!report.pass) {
     normal: (l) => boot?.lab.setNormalLevel(l),
     zone: (z: ZoneId) => boot?.lab.setZone(z),
     resetCamera: () => boot?.lab.resetCamera(),
+    textureMode: (mode) => {
+      if (!boot || boot.lab.switching || boot.lab.state.textureMode === mode) return;
+      overlay.toast(mode === "ktx2" ? "切換至 KTX2…" : "切換至原始 JPG（比較模式）…");
+      boot.lab.setTextureMode(mode).then(
+        (r) => overlay.toast(`已切換（${r.ms.toFixed(0)} ms，切換期間峰值 ${mb(r.peakBytes).toFixed(1)} MB）`),
+        (e: unknown) => {
+          tel.log.record("error", `貼圖模式切換失敗：${String(e)}`);
+          overlay.toast(`切換失敗：${String(e)}`);
+        },
+      );
+    },
   });
 
   const render = () => {
@@ -306,8 +317,16 @@ if (!report.pass) {
     if (boot) {
       const ls = boot.lab.state;
       const p = HDRI_PRESETS.find((x) => x.id === ls.preset)!;
-      panel.render({ preset: p.label, ibl: ls.iblEnabled, background: ls.backgroundEnabled, rotationDeg: ls.rotationDeg, normalLevel: ls.normalLevel, zone: boot.lab.zoneLabel(), iblIntensity: p.useHdri ? p.iblIntensity : 0, backgroundLevel: p.useHdri ? p.backgroundLevel : 0, ready: boot.lab.ready, error: boot.lab.error });
+      panel.render({ preset: p.label, ibl: ls.iblEnabled, background: ls.backgroundEnabled, rotationDeg: ls.rotationDeg, normalLevel: ls.normalLevel, zone: boot.lab.zoneLabel(), iblIntensity: p.useHdri ? p.iblIntensity : 0, backgroundLevel: p.useHdri ? p.backgroundLevel : 0, ready: boot.lab.ready, error: boot.lab.error, textureMode: ls.textureMode, switching: boot.lab.switching, textureFormat: texFormatSummary(boot) });
     }
+  };
+
+  const texFormatSummary = (b: BootHandle): string => {
+    const recs = b.lab.metrics().textures2;
+    if (!recs.length) return "—";
+    const by: Record<string, number> = {};
+    for (const r of recs) by[r.gpuFormat] = (by[r.gpuFormat] ?? 0) + 1;
+    return Object.entries(by).map(([f, n]) => `${f}×${n}`).join("、");
   };
 
   const labSection = (b: BootHandle): HudSection => {
@@ -328,6 +347,7 @@ if (!report.pass) {
       { k: "lab.load", label: "資產載入", value: `貼圖 ${loads.length} 張 最慢 ${loads.length ? Math.max(...loads).toFixed(0) : "—"} ms；環境 ${envLoad.toFixed(0)} ms` },
       { k: "lab.switch", label: "材質切換", value: m.lastSwitch ? `最近 ${m.lastSwitch.ms.toFixed(0)} ms（${m.lastSwitch.label}）／最長 ${m.maxSwitch!.ms.toFixed(0)} ms` : "—" },
       { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
+      ...ktx2Rows(m, b.lab.state.textureMode),
     ];
     for (const p of HDRI_PRESETS) {
       for (const [key, h] of Object.entries(per)) {
@@ -337,6 +357,36 @@ if (!report.pass) {
     }
     return { title: "Rendering Lab（Stage 1.1）", rows };
   };
+  function ktx2Rows(m: ReturnType<BootHandle["lab"]["metrics"]>, mode: string): HudRow[] {
+    const recs = m.textures2;
+    const k = m.ktx2;
+    const mem = m.memory;
+    const fams = Object.entries(k.actualFamilies).map(([f, n]) => `${f}×${n}`).join("、") || "—";
+    const ktxRecs = recs.filter((r) => r.container === "KTX2" && !r.usedFallback);
+    const fmtStatus = (fam: string) => (ktxRecs.some((r) => r.gpuFamily === fam) ? "使用中" : "未使用");
+    const dec = ktxRecs.map((r) => r.decodeEstimateMs).filter((x): x is number => x !== null);
+    const net = recs.map((r) => r.networkMs).filter((x): x is number => x !== null);
+    const loadMs = recs.map((r) => r.loadMs).filter((x): x is number => x !== null);
+    const dlSrc = new Set(recs.map((r) => r.downloadSource));
+    return [
+      { k: "ktx.mode", label: "貼圖模式", value: mode === "ktx2" ? "KTX2（Basis UASTC）" : "原始 JPG（比較模式）" },
+      { k: "ktx.decoder", label: "KTX2 解碼器", value: k.setup?.configured ? `自架 Babylon ${k.setup.babylonVersion}（${k.setup.keys.length} 個 URL）` : `未設定：${k.setup?.error ?? "—"}`, warn: !k.setup?.configured },
+      { k: "ktx.actual", label: "實際 GPU 格式", value: fams },
+      { k: "ktx.expected", label: "預期 UASTC 轉碼目標", value: `${k.expectedFamily}（依 GPU 能力推算，非實測）` },
+      { k: "ktx.status", label: "ASTC／ETC2／BC7／後備", value: `ASTC ${fmtStatus("ASTC")}／ETC2 ${fmtStatus("ETC2")}／BC7 ${fmtStatus("BC7")}／RGBA 後備 ${ktxRecs.some((r) => !r.compressed) ? "使用中" : "未使用"}` },
+      { k: "ktx.count", label: "壓縮／未壓縮貼圖", value: `${k.compressed} 壓縮 / ${k.uncompressed} 未壓縮（材質貼圖）` },
+      { k: "ktx.download", label: "材質下載量", value: `${mb(mem.materialDownloadBytes).toFixed(2)} MB（${[...dlSrc].map((s) => (s === "resource-timing" ? "實測" : s === "manifest" ? "清單值" : "無法取得")).join("/")}）` },
+      { k: "ktx.gpu", label: "GPU 記憶體（估算）", value: `總 ${mb(mem.totalBytes).toFixed(1)} MB＝材質 ${mb(mem.materialTextureBytes).toFixed(1)}＋環境 ${mb(mem.environmentBytes).toFixed(1)}＋標籤 ${mb(mem.labelBytes).toFixed(1)}＋其他 ${mb(mem.otherTextureBytes).toFixed(1)}＋RT ${mb(mem.renderTargetBytes).toFixed(1)}`, warn: mb(mem.totalBytes) > 64 },
+      { k: "ktx.modes", label: "模式估算", value: `KTX2 ${mb(mem.modeEstimates.ktx2Bytes).toFixed(1)} MB／原始 ${mb(mem.modeEstimates.originalBytes).toFixed(1)} MB／切換峰值 ${mb(mem.modeEstimates.switchPeakBytes).toFixed(1)} MB（Estimated）` },
+      { k: "ktx.cpu", label: "CPU 解碼暫存", value: `${mb(mem.cpuDecodeTempEstimateBytes).toFixed(1)} MB（Estimated）` },
+      { k: "ktx.decode", label: "KTX2 解碼＋轉碼", value: dec.length ? `最長 ${Math.max(...dec).toFixed(0)} ms／合計 ${dec.reduce((a, b) => a + b, 0).toFixed(0)} ms（Estimated＝載入−網路）` : "Unavailable" },
+      { k: "ktx.upload", label: "GPU 上傳時間", value: "Unavailable（WebGL 無法單獨量測）" },
+      { k: "ktx.load", label: "材質載入時間", value: loadMs.length ? `最長 ${Math.max(...loadMs).toFixed(0)} ms；網路最長 ${net.length ? Math.max(...net).toFixed(0) : "—"} ms` : "—" },
+      { k: "ktx.fail", label: "壓縮失敗／後備次數", value: `${m.cache.failures} / ${m.cache.fallbacks}`, warn: m.cache.failures > 0 },
+      { k: "ktx.switch", label: "貼圖模式切換", value: k.lastModeSwitch ? `→${k.lastModeSwitch.mode} ${k.lastModeSwitch.ms.toFixed(0)} ms／峰值 ${mb(k.lastModeSwitch.peakBytes).toFixed(1)} MB` : "—" },
+    ];
+  }
+
   overlay.onToggle = render;
   render();
   setInterval(render, 500);
@@ -365,6 +415,17 @@ if (!report.pass) {
           materialNames: () => b.lab.factory.names(),
           envInfo: () => b.lab.envInfo(),
           metrics: () => b.lab.metrics(),
+          textureMode: () => b.lab.state.textureMode,
+          switching: () => b.lab.switching,
+          setTextureMode: (mode: "ktx2" | "original") => b.lab.setTextureMode(mode),
+          memory: () => b.lab.memory(),
+          ktxRecords: () => b.lab.metrics().textures2,
+          ktx2Setup: () => b.lab.ktx2Setup,
+          reloadWithCaps: (hide: ("astc" | "bptc" | "etc2" | "s3tc" | "etc1")[], forceRGBA = false) => b.lab.reloadWithCaps(hide, forceRGBA),
+          ktx2FailureTest: () => b.lab.ktx2FailureTest(),
+          sharingInfo: () => b.lab.sharingInfo(),
+          caps: () => { const c = b.engine.getCaps(); return { astc: !!c.astc, bptc: !!c.bptc, etc2: !!c.etc2, s3tc: !!c.s3tc, etc1: !!c.etc1, pvrtc: !!c.pvrtc }; },
+          readPixelsAt: (x: number, y: number, w: number, h: number) => b.engine.readPixels(x, y, w, h).then((d) => Array.from(d as Uint8Array)),
           perPreset: () => perPreset.snapshot(),
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
           sceneCounts: () => ({ materials: b.scene.materials.length, textures: b.scene.textures.length, meshes: b.scene.meshes.length, engineTextures: b.engine.getLoadedTexturesCache().length }),

@@ -85,6 +85,34 @@ jobs:
             } 2>&1 | tee reports/ci/lab-assets.log
           fi
 
+      - name: Stage 1.1-R1 self-host Babylon KTX2 decoder (version-pinned) — only when missing
+        id: ktx2decoder
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          if node -e "const m=require('./public/assets/lab/lab-assets.json');process.exit(m.ktx2Decoder&&m.ktx2Decoder.files.length?0:1)"; then
+            echo "KTX2 decoder already vendored" | tee reports/ci/ktx2-decoder.log
+          else
+            node scripts/vendor-ktx2-decoder.mjs 2>&1 | tee reports/ci/ktx2-decoder.log
+          fi
+
+      - name: Stage 1.1-R1 encode PBR maps to KTX2 (toktx, Basis UASTC) — only when missing
+        id: ktx2encode
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if node -e "const m=require('./public/assets/lab/lab-assets.json');const f=m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files);process.exit(f.length===9&&f.every(x=>x.ktx2)?0:1)"; then
+            echo "KTX2 maps already encoded" | tee reports/ci/ktx2-encode.log
+          else
+            { bash scripts/install-toktx.sh && python3 -m pip install --user -q pillow && npx tsx scripts/encode-ktx2.mjs; } 2>&1 | tee reports/ci/ktx2-encode.log
+          fi
+          mkdir -p reports/stage1-1-r1
+          node -e "const m=require('./public/assets/lab/lab-assets.json');const out={encoder:m.ktx2Encoder??null,decoder:m.ktx2Decoder??null,maps:m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files.map(f=>({asset:a.labId,role:f.role,jpg:{path:f.committedPath,bytes:f.bytes,w:f.width,h:f.height},ktx2:f.ktx2??null})))};require('fs').writeFileSync('reports/stage1-1-r1/ktx2-files.json',JSON.stringify(out,null,2))"
+
       - name: Full TypeScript typecheck
         id: typecheck
         continue-on-error: true
@@ -101,6 +129,8 @@ jobs:
         id: assets
         continue-on-error: true
         shell: bash
+        env:
+          REQUIRE_KTX2: "1"
         run: set -o pipefail; npm run validate:assets 2>&1 | tee reports/ci/validate-assets.log
 
       - name: Production build (GitHub Pages base path)
@@ -126,6 +156,12 @@ jobs:
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-lab.ts reports/stage1-1-lab-e2e.json reports/stage1-1/screens 2>&1 | tee reports/ci/e2e-lab.log
 
+      - name: Stage 1.1-R1 KTX2 browser tests + comparison renders
+        id: e2ektx2
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-ktx2.ts reports/stage1-1-r1-ktx2-e2e.json reports/stage1-1-r1 2>&1 | tee reports/ci/e2e-ktx2.log
+
       - name: Summary
         if: always()
         shell: bash
@@ -148,6 +184,9 @@ jobs:
             echo "| lab assets | ${{ steps.labassets.outcome }} |"
             echo "| e2e boot test | ${{ steps.e2e.outcome }} |"
             echo "| e2e lab test | ${{ steps.e2elab.outcome }} |"
+            echo "| KTX2 decoder vendoring | ${{ steps.ktx2decoder.outcome }} |"
+            echo "| KTX2 encoding | ${{ steps.ktx2encode.outcome }} |"
+            echo "| e2e KTX2 test | ${{ steps.e2ektx2.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -166,7 +205,8 @@ jobs:
           # add each path separately: one missing file must not prevent the others from being committed
           for f in package.json package-lock.json reports/ci reports/stage0-r2-e2e.json reports/stage0-r2-e2e-screenshot.png \
                    public/assets/lab public/assets/hdri public/assets/textures/lab reports/assets \
-                   reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md; do
+                   reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
+                   public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -177,6 +217,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}"; do
             [ "$o" = "success" ] || exit 1
           done
