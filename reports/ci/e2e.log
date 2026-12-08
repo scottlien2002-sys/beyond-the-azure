@@ -1,21 +1,21 @@
 PASS  E00 engine boot
-PASS  T20 正式部署子路徑：JS 與資產皆由 /beyond-the-azure/ 載入且無 404  — assets=31, js=52, bad=0
+PASS  T20 正式部署子路徑：JS 與資產皆由 /beyond-the-azure/ 載入且無 404  — assets=31, js=55, bad=0
 PASS  T13 [模擬] 引擎不重複初始化（第二次 boot 回傳同一實例）  — engineInits=1, dupAttempts=1
 PASS  T14 [模擬] Scene 不重複初始化  — sceneInits=1
 PASS  T15 [模擬] Render Loop 不重複啟動  — active=1, starts=1
 PASS  E01 DOM 事件監聽無重複註冊  — {"window:error":1,"window:unhandledrejection":1,"canvas:webglcontextlost":1,"canvas:webglcontextrestored":1,"document:visibilitychange":1,"window:pagehide":1,"window:pageshow":1,"window:resize":1,"screen.orientation:change":1}
-PASS  T17 [模擬] 效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大  — stable frames=3 avg=1.7 1%L=0.8 p95=1177.9000000000233 p99=1177.9000000000233 max=1177.9000000000233
+PASS  T17 [模擬] 效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大  — stable frames=4 avg=2.3 1%L=1.1 p95=920.8000000000175 p99=920.8000000000175 max=920.8000000000175
 PASS  T01 [模擬] 單次 Context Lost 只計數一次（HUD 按鈕）  — testLost=1, naturalLost=0
-PASS  T02 [模擬] DOM 與 Babylon 事件不重複計數  — babylonLostSeen=true, restored=1, rebuildMs=50.70000000001164
-PASS  T16 [模擬] 恢復後材質、陰影、畫面與鏡頭操作正常  — ready=true/true/true casters=9 lum 94.4→94.4 diff=0.00 cameraΔ=-0.876 (before: {"sceneReady":true,"materialsReady":true,"shadowMapReady":true,"shadowCasters":9,"cameraAlpha":-1.5707963267948966,"cameraRadius":30,"contextLost":false})
-PASS  T10 [模擬] 連續 10 次手動 Context Lost 及恢復  — test lost/restored/recovered=11/11/11, unrecovered=0, maxRecovery=1561ms
+PASS  T02 [模擬] DOM 與 Babylon 事件不重複計數  — babylonLostSeen=true, restored=1, rebuildMs=45.39999999999418
+PASS  T16 [模擬] 恢復後材質、陰影、畫面與鏡頭操作正常  — ready=true/true/true casters=9 lum 94.4→94.4 diff=0.00 cameraΔ=-0.884 (before: {"sceneReady":true,"materialsReady":true,"shadowMapReady":true,"shadowCasters":9,"cameraAlpha":-1.5707963267948966,"cameraRadius":30,"contextLost":false})
+PASS  T10 [模擬] 連續 10 次手動 Context Lost 及恢復  — test lost/restored/recovered=11/11/11, unrecovered=0, maxRecovery=1555ms
 PASS  T04 [模擬] Context Restored 與遺失事件正確配對  — 11 events
-PASS  T11 [模擬] 連續 20 次背景/前景切換（另含 3 次 pagehide/pageshow）  — pauses=23, resumes=23, loops start/stop=24/23, active=1, session max 10229.400000000023→10229.400000000023 ms (background gaps of 1.2 s not recorded as frames)
+PASS  T11 [模擬] 連續 20 次背景/前景切換（另含 3 次 pagehide/pageshow）  — pauses=23, resumes=23, loops start/stop=24/23, active=1, session max 8213.199999999983→8213.199999999983 ms (background gaps of 1.2 s not recorded as frames)
 PASS  T12 [模擬] 連續 20 次畫面方向及尺寸切換  — rotations +20, resizes +40, render 1688x780 (expect width 1688)
-PASS  T03 [模擬] 手動與自然事件正確分類（未經測試觸發的遺失 → 自然，原因 Unknown）  — kind=natural, cause=Unknown, natural=1, test=11, diag={"visibilityState":"visible","hidden":false,"orientation":"landscape","lastRotationAgoMs":12180.099999999977,"lastResizeAgoMs":11206.099999999977,"lastVisibilityChangeAgoMs":44022,"renderWidth":1688,"renderHeight":780,"dpr":3,"engineInits":1,"sceneInits":1,"activeRenderLoops":1}
-PASS  T18 [模擬] 重新開始效能取樣不影響錯誤及 Context Lost 累計  — session frames 354→0
+PASS  T03 [模擬] 手動與自然事件正確分類（未經測試觸發的遺失 → 自然，原因 Unknown）  — kind=natural, cause=Unknown, natural=1, test=11, diag={"visibilityState":"visible","hidden":false,"orientation":"landscape","lastRotationAgoMs":9852.200000000012,"lastResizeAgoMs":9093.800000000047,"lastVisibilityChangeAgoMs":33231.00000000003,"renderWidth":1688,"renderHeight":780,"dpr":3,"engineInits":1,"sceneInits":1,"activeRenderLoops":1}
+PASS  T18 [模擬] 重新開始效能取樣不影響錯誤及 Context Lost 累計  — session frames 358→0
 PASS  T09 [模擬] HUD 實際顯示數字與監測資料一致（含所有必要欄位）  — 18 values match
-PASS  T19 [模擬] 複製完整診斷報告可正確輸出  — clipboard, 40605 chars, events=12
+PASS  T19 [模擬] 複製完整診斷報告可正確輸出  — clipboard, 40745 chars, events=12
 PASS  E02 工作階段內 JS Error / Rejection / NaN 皆為 0  — 0/0/0
 PASS  E03 無 Console Error（排除模擬遺失期間的 GL 訊息）
 PASS  E04 無 Page Error / 未處理例外

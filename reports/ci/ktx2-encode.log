@@ -415,19 +415,19 @@ node:internal/errors:983
   const err = new Error(message);
               ^
 
-Error: Command failed: toktx --t2 --genmipmap --filter lanczos4 --wmode wrap --encode uastc --uastc_quality 3 --uastc_rdo_l 0.5 --zcmp 19 --assign_oetf srgb --assign_primaries bt709 public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2 .lab-cache/png/rock_face_03_albedo.png
+Error: Command failed: toktx --t2 --genmipmap --filter lanczos4 --wmode wrap --encode uastc --uastc_quality 3 --uastc_rdo_l=0.5 --zcmp=19 --assign_oetf srgb --assign_primaries bt709 -- public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2 .lab-cache/png/rock_face_03_albedo.png
     at genericNodeError (node:internal/errors:983:15)
     at wrappedFn (node:internal/errors:537:14)
     at checkExecSyncError (node:child_process:916:11)
     at execFileSync (node:child_process:952:15)
-    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/encode-ktx2.mjs:44:5)
+    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/encode-ktx2.mjs:45:5)
     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
   status: 1,
   signal: null,
   output: [ null, null, null ],
-  pid: 3394,
+  pid: 3059,
   stdout: null,
   stderr: null
 }
