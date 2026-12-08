@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:24:11.196Z",
+  "generatedAt": "2026-12-08T12:59:19.939Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader）。非 iPhone、非美術驗收；frame time 為 CPU 軟體渲染，只供相對比較。",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
@@ -298,8 +298,8 @@
       "mapSize": 1024,
       "cascades": 3,
       "distance": 60,
-      "bias": 0.00005,
-      "normalBias": 0,
+      "bias": 0.002,
+      "normalBias": 0.03,
       "quality": "medium",
       "lightSizeUV": 0.1,
       "lambda": 0.7,
@@ -323,7 +323,7 @@
     "groupCasters": 9,
     "shadowDrawCalls": 9,
     "lightDepthRange": 4.490132600635462,
-    "biasWorldEstimate": 0.0002245066300317731,
+    "biasWorldEstimate": 0.008980265201270925,
     "lastSwitchMs": null,
     "lastSwitchCompileMs": null,
     "rebuilds": 0,
@@ -1100,7 +1100,7 @@
         "acne": [
           13.079536190476185,
           4.212184285714284,
-          3.3934609523809502
+          3.4312123809523793
         ],
         "acneMax": 13.079536190476185,
         "contactRatio": 0.7041399760497224,
@@ -1113,8 +1113,8 @@
         "normalBias": 0,
         "acne": [
           10.562034285714294,
-          3.966464285714292,
-          0.6336252380952376
+          3.968164285714292,
+          0.6302042857142864
         ],
         "acneMax": 10.562034285714294,
         "contactRatio": 0.7041399760497224,
@@ -1126,11 +1126,11 @@
         "bias": 0.0005,
         "normalBias": 0,
         "acne": [
-          5.89880285714285,
-          3.5433333333333294,
+          5.901784761904754,
+          3.5863090476190433,
           0.0050961904761908094
         ],
-        "acneMax": 5.89880285714285,
+        "acneMax": 5.901784761904754,
         "contactRatio": 0.7041399760497224,
         "depthRange": null,
         "biasWorld": null
@@ -1140,11 +1140,11 @@
         "bias": 0.001,
         "normalBias": 0,
         "acne": [
-          0.06670428571428419,
-          2.3930599999999993,
+          0.10342428571428401,
+          2.4404480952380956,
           0
         ],
-        "acneMax": 2.3930599999999993,
+        "acneMax": 2.4404480952380956,
         "contactRatio": 0.7041399760497224,
         "depthRange": null,
         "biasWorld": null
@@ -1155,10 +1155,10 @@
         "normalBias": 0,
         "acne": [
           0,
-          0.7322642857142864,
+          0.7312519047619056,
           0
         ],
-        "acneMax": 0.7322642857142864,
+        "acneMax": 0.7312519047619056,
         "contactRatio": 0.7041399760497224,
         "depthRange": null,
         "biasWorld": null
@@ -1184,7 +1184,7 @@
         "acne": [
           10.158731428571436,
           3.6729947619047554,
-          2.115367619047613
+          2.124547619047613
         ],
         "acneMax": 10.158731428571436,
         "contactRatio": 0.7041399760497224,
@@ -1198,7 +1198,7 @@
         "acne": [
           7.2087504761904615,
           3.384234285714287,
-          0.26438142857142743
+          0.2711804761904757
         ],
         "acneMax": 7.2087504761904615,
         "contactRatio": 0.7041399760497224,
@@ -1210,11 +1210,11 @@
         "bias": 0.0005,
         "normalBias": 0.01,
         "acne": [
-          4.70483904761905,
-          2.7318833333333297,
+          4.719124761904764,
+          2.727146190476187,
           0.004590000000000316
         ],
-        "acneMax": 4.70483904761905,
+        "acneMax": 4.719124761904764,
         "contactRatio": 0.7041399760497224,
         "depthRange": null,
         "biasWorld": null
@@ -1225,10 +1225,10 @@
         "normalBias": 0.01,
         "acne": [
           0,
-          1.5699290476190457,
+          1.5966847619047588,
           0
         ],
-        "acneMax": 1.5699290476190457,
+        "acneMax": 1.5966847619047588,
         "contactRatio": 0.7041399760497224,
         "depthRange": null,
         "biasWorld": null
@@ -1239,10 +1239,10 @@
         "normalBias": 0.01,
         "acne": [
           0,
-          0.4785066666666682,
+          0.5033285714285732,
           0
         ],
-        "acneMax": 0.4785066666666682,
+        "acneMax": 0.5033285714285732,
         "contactRatio": 0.7041399760497224,
         "depthRange": null,
         "biasWorld": null
@@ -1267,8 +1267,8 @@
         "normalBias": 0.03,
         "acne": [
           5.800204285714279,
-          1.9912733333333315,
-          1.1358214285714263
+          1.9820933333333317,
+          1.1541814285714267
         ],
         "acneMax": 5.800204285714279,
         "contactRatio": 0.7060928117754324,
@@ -1280,11 +1280,11 @@
         "bias": 0.0002,
         "normalBias": 0.03,
         "acne": [
-          4.192180952380951,
+          4.224114285714284,
           1.7431509523809465,
           0.0231285714285705
         ],
-        "acneMax": 4.192180952380951,
+        "acneMax": 4.224114285714284,
         "contactRatio": 0.7060928117754324,
         "depthRange": null,
         "biasWorld": null
@@ -1294,11 +1294,11 @@
         "bias": 0.0005,
         "normalBias": 0.03,
         "acne": [
-          0.029150476190475047,
-          0.8430814285714282,
+          0.049031904761903417,
+          0.8305080952380949,
           0
         ],
-        "acneMax": 0.8430814285714282,
+        "acneMax": 0.8305080952380949,
         "contactRatio": 0.7060928117754324,
         "depthRange": null,
         "biasWorld": null
@@ -1309,10 +1309,10 @@
         "normalBias": 0.03,
         "acne": [
           0,
-          0.7777809523809535,
+          0.7808619047619059,
           0
         ],
-        "acneMax": 0.7777809523809535,
+        "acneMax": 0.7808619047619059,
         "contactRatio": 0.7060928117754324,
         "depthRange": null,
         "biasWorld": null
@@ -1356,8 +1356,8 @@
           "mapSize": 1024,
           "cascades": 3,
           "distance": 60,
-          "bias": 0.00005,
-          "normalBias": 0,
+          "bias": 0.002,
+          "normalBias": 0.03,
           "quality": "medium",
           "lightSizeUV": 0.1,
           "lambda": 0.7,
@@ -1381,22 +1381,22 @@
         "groupCasters": 35,
         "shadowDrawCalls": 31,
         "lightDepthRange": 21.40850282430651,
-        "biasWorldEstimate": 0.0010704251412153255,
-        "lastSwitchMs": 37.39999999990687,
-        "lastSwitchCompileMs": 0,
+        "biasWorldEstimate": 0.04281700564861302,
+        "lastSwitchMs": 55.39999999990687,
+        "lastSwitchCompileMs": 6.500000000232831,
         "rebuilds": 9,
         "disposedGenerators": 7,
         "ready": true
       },
       "switch": {
-        "ms": 37.39999999990687,
+        "ms": 55.39999999990687,
         "rebuilt": true,
-        "compileMs": 0
+        "compileMs": 6.500000000232831
       },
       "drawCalls": 45,
       "edges": {
-        "pole": 3.7846748957879828,
-        "plate": 51.74324744345086
+        "pole": 18.923374478939913,
+        "plate": 48.174747619764595
       }
     },
     "03_pcf": {
@@ -1407,8 +1407,8 @@
           "mapSize": 1024,
           "cascades": 3,
           "distance": 60,
-          "bias": 0.00005,
-          "normalBias": 0,
+          "bias": 0.002,
+          "normalBias": 0.03,
           "quality": "medium",
           "lightSizeUV": 0.1,
           "lambda": 0.7,
@@ -1432,22 +1432,22 @@
         "groupCasters": 35,
         "shadowDrawCalls": 31,
         "lightDepthRange": 21.40850282430651,
-        "biasWorldEstimate": 0.0010704251412153255,
-        "lastSwitchMs": 53.700000000186265,
-        "lastSwitchCompileMs": 0,
+        "biasWorldEstimate": 0.04281700564861302,
+        "lastSwitchMs": 40.10000000009313,
+        "lastSwitchCompileMs": 9.200000000186265,
         "rebuilds": 10,
         "disposedGenerators": 8,
         "ready": true
       },
       "switch": {
-        "ms": 53.700000000186265,
+        "ms": 40.10000000009313,
         "rebuilt": true,
-        "compileMs": 0
+        "compileMs": 9.200000000186265
       },
       "drawCalls": 45,
       "edges": {
-        "pole": 1.513869958315193,
-        "plate": 51.74324744345086
+        "pole": 20.437244437255107,
+        "plate": 52.63537239937243
       }
     },
     "04_pcss": {
@@ -1458,8 +1458,8 @@
           "mapSize": 1024,
           "cascades": 3,
           "distance": 60,
-          "bias": 0.00005,
-          "normalBias": 0,
+          "bias": 0.002,
+          "normalBias": 0.03,
           "quality": "medium",
           "lightSizeUV": 0.1,
           "lambda": 0.7,
@@ -1483,21 +1483,21 @@
         "groupCasters": 35,
         "shadowDrawCalls": 31,
         "lightDepthRange": 21.40850282430651,
-        "biasWorldEstimate": 0.0010704251412153255,
-        "lastSwitchMs": 39.699999999953434,
+        "biasWorldEstimate": 0.04281700564861302,
+        "lastSwitchMs": 44.10000000009313,
         "lastSwitchCompileMs": 0,
         "rebuilds": 11,
         "disposedGenerators": 9,
         "ready": true
       },
       "switch": {
-        "ms": 39.699999999953434,
+        "ms": 44.10000000009313,
         "rebuilt": true,
         "compileMs": 0
       },
       "drawCalls": 45,
       "edges": {
-        "pole": 18.166439499782317,
+        "pole": 5.298544854103175,
         "plate": 84.75187081254883
       }
     },
@@ -1509,8 +1509,8 @@
           "mapSize": 1024,
           "cascades": 3,
           "distance": 60,
-          "bias": 0.00005,
-          "normalBias": 0,
+          "bias": 0.002,
+          "normalBias": 0.03,
           "quality": "medium",
           "lightSizeUV": 0.1,
           "lambda": 0.7,
@@ -1543,40 +1543,40 @@
         "shadowDrawCalls": 105,
         "lightDepthRange": null,
         "biasWorldEstimate": null,
-        "lastSwitchMs": 40.800000000046566,
-        "lastSwitchCompileMs": 0,
+        "lastSwitchMs": 71,
+        "lastSwitchCompileMs": 9.300000000279397,
         "rebuilds": 12,
         "disposedGenerators": 10,
         "ready": true
       },
       "switch": {
-        "ms": 40.800000000046566,
+        "ms": 71,
         "rebuilt": true,
-        "compileMs": 0
+        "compileMs": 9.300000000279397
       },
       "drawCalls": 119,
       "edges": {
         "pole": 18.923374478939913,
-        "plate": 52.63537239937243
+        "plate": 49.06687257568616
       }
     }
   },
   "edgeWidths": {
     "02_hard": {
-      "pole": 3.7846748957879828,
-      "plate": 51.74324744345086
+      "pole": 18.923374478939913,
+      "plate": 48.174747619764595
     },
     "03_pcf": {
-      "pole": 1.513869958315193,
-      "plate": 51.74324744345086
+      "pole": 20.437244437255107,
+      "plate": 52.63537239937243
     },
     "04_pcss": {
-      "pole": 18.166439499782317,
+      "pole": 5.298544854103175,
       "plate": 84.75187081254883
     },
     "05_csm": {
       "pole": 18.923374478939913,
-      "plate": 52.63537239937243
+      "plate": 49.06687257568616
     }
   },
   "biasContact": [
@@ -1609,57 +1609,57 @@
   ],
   "motion": {
     "corridorDark": [
-      0.18583333333333332,
-      0.18299319727891156,
-      0.22402402402402402,
-      0.19821092278719396,
-      0.21984126984126984,
-      0.22673107890499195,
-      0.22712328767123288,
-      0.2229957805907173,
-      0.2267547481420314,
-      0.22238843181251558,
-      0.22894228113780724,
-      0.225,
-      0.22392817059483727,
-      0.22029710000852104,
-      0.21781015037593984,
-      0.18598285996320726
+      0.17166666666666666,
+      0.1816326530612245,
+      0.21981981981981982,
+      0.1873822975517891,
+      0.21031746031746032,
+      0.21256038647342995,
+      0.2158904109589041,
+      0.21286919831223627,
+      0.21635012386457472,
+      0.21166791323859388,
+      0.2081377151799687,
+      0.21137566137566138,
+      0.20996632996632997,
+      0.20348226205016048,
+      0.20065789473684212,
+      0.1743617355408983
     ],
     "corridorJumps": [
-      0.0028401360544217658,
-      0.041030826745112464,
-      0.02581310123683006,
-      0.021630347054075877,
-      0.006889809063722108,
-      0.0003922087662409368,
-      0.004127507080515569,
-      0.0037589675513140797,
-      0.0043663163295158125,
-      0.006553849325291655,
-      0.00394228113780723,
-      0.001071829405162733,
-      0.003631070586316232,
-      0.002486949632581198,
-      0.03182729041273258
+      0.00996598639455784,
+      0.03818716675859532,
+      0.03243752226803073,
+      0.02293516276567123,
+      0.0022429261559696323,
+      0.003330024485474148,
+      0.0030212126466678257,
+      0.0034809255523384486,
+      0.004682210625980843,
+      0.0035301980586251724,
+      0.003237946195692676,
+      0.0014093314093314158,
+      0.006484067916169484,
+      0.0028243673133183655,
+      0.02629615919594383
     ],
     "orbitDiffs": [
-      1.613311920057102,
-      1.5909639373236804,
-      1.5701879609802523,
-      1.5762465585806056,
-      1.5782349342306516,
-      1.5772067570782775,
-      1.5797389619659428
+      0.8776979028585025,
+      0.8460878284218756,
+      0.8342170558444648,
+      0.8487050066279188,
+      0.8442099180857211,
+      0.8544661976139493,
+      0.8457819244757147
     ]
   },
   "modeTable": [
     {
       "key": "off",
       "zone": "sEdge",
-      "switchMs": 8.5,
+      "switchMs": 12.300000000279397,
       "compileMs": 0,
-      "frameMsSwiftShader": 147.64705882352942,
+      "frameMsSwiftShader": 192.76923076923077,
       "drawCalls": 14,
       "shadowDrawCalls": 0,
       "casters": 0,
@@ -1670,9 +1670,9 @@
     {
       "key": "off",
       "zone": "sRange",
-      "switchMs": 8.5,
+      "switchMs": 12.300000000279397,
       "compileMs": 0,
-      "frameMsSwiftShader": 125.55,
+      "frameMsSwiftShader": 104.625,
       "drawCalls": 18,
       "shadowDrawCalls": 0,
       "casters": 0,
@@ -1683,9 +1683,9 @@
     {
       "key": "hard-1024",
       "zone": "sEdge",
-      "switchMs": 39.39999999990687,
-      "compileMs": 0,
-      "frameMsSwiftShader": 119.28571428571429,
+      "switchMs": 256.60000000009313,
+      "compileMs": 123.39999999990687,
+      "frameMsSwiftShader": 114.04545454545455,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1699,9 +1699,9 @@
     {
       "key": "hard-1024",
       "zone": "sRange",
-      "switchMs": 39.39999999990687,
-      "compileMs": 0,
-      "frameMsSwiftShader": 147.64705882352942,
+      "switchMs": 256.60000000009313,
+      "compileMs": 123.39999999990687,
+      "frameMsSwiftShader": 147.7058823529412,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1715,9 +1715,9 @@
     {
       "key": "pcf-512",
       "zone": "sEdge",
-      "switchMs": 142.89999999990687,
+      "switchMs": 218.79999999981374,
       "compileMs": 0,
-      "frameMsSwiftShader": 119.38095238095238,
+      "frameMsSwiftShader": 139.44444444444446,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1731,9 +1731,9 @@
     {
       "key": "pcf-512",
       "zone": "sRange",
-      "switchMs": 142.89999999990687,
+      "switchMs": 218.79999999981374,
       "compileMs": 0,
-      "frameMsSwiftShader": 132.1578947368421,
+      "frameMsSwiftShader": 125.65,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1747,9 +1747,9 @@
     {
       "key": "pcf-1024",
       "zone": "sEdge",
-      "switchMs": 52.699999999953434,
+      "switchMs": 98.1999999997206,
       "compileMs": 0,
-      "frameMsSwiftShader": 125.5,
+      "frameMsSwiftShader": 139.33333333333334,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1763,9 +1763,9 @@
     {
       "key": "pcf-1024",
       "zone": "sRange",
-      "switchMs": 52.699999999953434,
+      "switchMs": 98.1999999997206,
       "compileMs": 0,
-      "frameMsSwiftShader": 114.13636363636364,
+      "frameMsSwiftShader": 114.22727272727273,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1779,9 +1779,9 @@
     {
       "key": "pcf-2048",
       "zone": "sEdge",
-      "switchMs": 73.9000000001397,
+      "switchMs": 118.20000000018626,
       "compileMs": 0,
-      "frameMsSwiftShader": 156.8125,
+      "frameMsSwiftShader": 157.0625,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1795,9 +1795,9 @@
     {
       "key": "pcf-2048",
       "zone": "sRange",
-      "switchMs": 73.9000000001397,
+      "switchMs": 118.20000000018626,
       "compileMs": 0,
-      "frameMsSwiftShader": 114.04545454545455,
+      "frameMsSwiftShader": 147.7058823529412,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1811,9 +1811,9 @@
     {
       "key": "pcss-1024",
       "zone": "sEdge",
-      "switchMs": 41,
+      "switchMs": 219.60000000009313,
       "compileMs": 0,
-      "frameMsSwiftShader": 157,
+      "frameMsSwiftShader": 139.33333333333334,
       "drawCalls": 45,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1827,9 +1827,9 @@
     {
       "key": "pcss-1024",
       "zone": "sRange",
-      "switchMs": 41,
+      "switchMs": 219.60000000009313,
       "compileMs": 0,
-      "frameMsSwiftShader": 501.8,
+      "frameMsSwiftShader": 418,
       "drawCalls": 49,
       "shadowDrawCalls": 31,
       "casters": 31,
@@ -1843,9 +1843,9 @@
     {
       "key": "csm2-pcf-1024",
       "zone": "sEdge",
-      "switchMs": 86.5999999998603,
-      "compileMs": 0,
-      "frameMsSwiftShader": 251,
+      "switchMs": 1092.9000000003725,
+      "compileMs": 745.7999999998137,
+      "frameMsSwiftShader": 209.25,
       "drawCalls": 84,
       "shadowDrawCalls": 70,
       "casters": 35,
@@ -1859,9 +1859,9 @@
     {
       "key": "csm2-pcf-1024",
       "zone": "sRange",
-      "switchMs": 86.5999999998603,
-      "compileMs": 0,
-      "frameMsSwiftShader": 114.0909090909091,
+      "switchMs": 1092.9000000003725,
+      "compileMs": 745.7999999998137,
+      "frameMsSwiftShader": 147.52941176470588,
       "drawCalls": 88,
       "shadowDrawCalls": 70,
       "casters": 35,
@@ -1875,7 +1875,7 @@
     {
       "key": "csm3-pcf-1024",
       "zone": "sEdge",
-      "switchMs": 41.5,
+      "switchMs": 104.89999999990687,
       "compileMs": 0,
       "frameMsSwiftShader": 119.52380952380952,
       "drawCalls": 119,
@@ -1891,9 +1891,9 @@
     {
       "key": "csm3-pcf-1024",
       "zone": "sRange",
-      "switchMs": 41.5,
+      "switchMs": 104.89999999990687,
       "compileMs": 0,
-      "frameMsSwiftShader": 179.28571428571428,
+      "frameMsSwiftShader": 167.46666666666667,
       "drawCalls": 123,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -1907,9 +1907,9 @@
     {
       "key": "csm3-pcss-1024",
       "zone": "sEdge",
-      "switchMs": 824,
-      "compileMs": 368.9000000001397,
-      "frameMsSwiftShader": 228.1818181818182,
+      "switchMs": 873.3000000002794,
+      "compileMs": 382.10000000102445,
+      "frameMsSwiftShader": 193.30769230769232,
       "drawCalls": 119,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -1923,9 +1923,9 @@
     {
       "key": "csm3-pcss-1024",
       "zone": "sRange",
-      "switchMs": 824,
-      "compileMs": 368.9000000001397,
-      "frameMsSwiftShader": 627.25,
+      "switchMs": 873.3000000002794,
+      "compileMs": 382.10000000102445,
+      "frameMsSwiftShader": 627,
       "drawCalls": 123,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -1939,9 +1939,9 @@
     {
       "key": "csm3-pcf-2048",
       "zone": "sEdge",
-      "switchMs": 633.8000000000466,
-      "compileMs": 0,
-      "frameMsSwiftShader": 418.3333333333333,
+      "switchMs": 1530.3999999999069,
+      "compileMs": 1022.6000000000931,
+      "frameMsSwiftShader": 501.2,
       "drawCalls": 119,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -1955,9 +1955,9 @@
     {
       "key": "csm3-pcf-2048",
       "zone": "sRange",
-      "switchMs": 633.8000000000466,
-      "compileMs": 0,
-      "frameMsSwiftShader": 250.6,
+      "switchMs": 1530.3999999999069,
+      "compileMs": 1022.6000000000931,
+      "frameMsSwiftShader": 193.30769230769232,
       "drawCalls": 123,
       "shadowDrawCalls": 105,
       "casters": 35,
@@ -1982,12 +1982,12 @@
     "sh.rtMem": "12.00 MB（Estimated）",
     "sh.sunDir": "方位 215.0° 仰角 52.0°（手動，HDRI 已對齊）",
     "sh.sunInt": "2.20／線性 1.000, 0.865, 0.755（5600 K）",
-    "sh.bias": "0.00005 / 0（約 0.1 cm，Estimated）",
+    "sh.bias": "0.002 / 0.03（約 4.3 cm，Estimated）",
     "sh.quality": "medium",
     "sh.compile": "0 ms",
-    "sh.switch": "142 ms（重建 55 次／釋放 48 個）",
+    "sh.switch": "72 ms（重建 55 次／釋放 48 個）",
     "sh.passTime": "Unavailable（WebGL 無 GPU 計時器）",
-    "sh.perMode": "pcf-1024 64.4 FPS 15.5 ms；影:off/日:afternoon 7.5 FPS 134.2 ms；影:hard-1024/日:afternoon 7.5 FPS 132.5 ms；影:pcss-1024/日:afternoon 3.4 FPS 292.7 ms；影:csm3-pcf-1024/日:afternoon 6.9 FPS 145.0 ms；影:csm2-pcf-1024/日:afternoon 7.1 FPS 139.9 ms；影:pcf-512/日:afternoon 7.5 FPS 133.8 ms；影:pcf-2048/日:afternoon 7.7 FPS 129.4 ms；影:csm3-pcss-1024/日:afternoon 3.7 FPS 267.6 ms；影:csm3-pcf-2048/日:afternoon 3.0 FPS 328.2 ms"
+    "sh.perMode": "pcf-1024 49.7 FPS 20.1 ms；影:off/日:afternoon 8.0 FPS 124.3 ms；影:hard-1024/日:afternoon 7.5 FPS 133.9 ms；影:pcss-1024/日:afternoon 3.4 FPS 295.7 ms；影:csm3-pcf-1024/日:afternoon 6.6 FPS 152.4 ms；影:pcf-512/日:afternoon 7.1 FPS 141.4 ms；影:pcf-2048/日:afternoon 6.7 FPS 149.1 ms；影:csm2-pcf-1024/日:afternoon 5.8 FPS 173.6 ms；影:csm3-pcss-1024/日:afternoon 3.5 FPS 285.3 ms；影:csm3-pcf-2048/日:afternoon 2.9 FPS 342.7 ms"
   },
   "consoleErrors": [],
   "pageErrors": [],
@@ -2262,14 +2262,14 @@
       "name": "太陽方位角調整正確（方向向量＋渲染受光面）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "方位 90°（太陽在 +X）：球右半 96.3 / 左半 73.7；方位 270°：右 59.9 / 左 94.6；向量誤差 < 1e-6 = true"
+      "detail": "方位 90°（太陽在 +X）：球右半 101.4 / 左半 75.8；方位 270°：右 60.0 / 左 101.2；向量誤差 < 1e-6 = true"
     },
     {
       "id": "S03",
       "name": "太陽仰角調整正確（方向、受光強度、柱頂投影位置）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "空地亮度 仰角15° 86.2,85.3 → 60° 110.3,110.3；仰角45° 柱影末端前 0.6 m 83.1（應在影中）／末端後 0.8 m 106.2（應受光）"
+      "detail": "空地亮度 仰角15° 86.2,85.3 → 60° 110.3,110.3；仰角45° 柱影末端前 0.6 m 86.4（應在影中）／末端後 0.8 m 106.2（應受光）"
     },
     {
       "id": "S04",
@@ -2283,35 +2283,35 @@
       "name": "陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "陰影區暗像素 開 30.0% / 關 10.7%；RT 12.00 → 0.00 MB；恢復 PCF"
+      "detail": "陰影區暗像素 開 24.8% / 關 10.7%；RT 12.00 → 0.00 MB；恢復 PCF"
     },
     {
       "id": "S06",
       "name": "Hard Shadow 正常",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "generator ShadowGenerator；陰影像素 33.3%；邊緣寬 柱 3.8 px／懸空板 51.7 px；切換 37 ms"
+      "detail": "generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 48.2 px；切換 55 ms"
     },
     {
       "id": "S07",
       "name": "PCF 正常（邊緣比 Hard 柔和）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "陰影像素 30.0%；邊緣寬 柱 1.5 px／板 51.7 px（Hard 3.8／51.7）"
+      "detail": "陰影像素 24.8%；邊緣寬 柱 20.4 px／板 52.6 px（Hard 18.9／48.2）"
     },
     {
       "id": "S08",
       "name": "PCSS 正常或正確回報不支援（遠離遮擋物的半影較寬）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "PCSS 柱底（接觸處）邊緣 18.2 px／1.5 m 懸空板 84.8 px（PCF 1.5／51.7）→ 接觸硬化 true"
+      "detail": "PCSS 柱底（接觸處）邊緣 5.3 px／1.5 m 懸空板 84.8 px（PCF 20.4／52.6）→ 接觸硬化 true"
     },
     {
       "id": "S09",
       "name": "CSM 正常或正確回報不支援（Cascade 層數、2D Array RT、走廊近遠皆有陰影）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "CSM 3 層 + PCF；RT RGBA16F 1024² 24.0 MB、DEPTH32F 1024² 12.0 MB；柱影/旁邊地面亮度 2 m 39/0，5 m 96/136，10 m 105/144，20 m 106/143，40 m 110/147"
+      "detail": "CSM 3 層 + PCF；RT RGBA16F 1024² 24.0 MB、DEPTH32F 1024² 12.0 MB；柱影/旁邊地面亮度 2 m 39/0，5 m 96/136，10 m 105/144，20 m 106/143，40 m 111/147"
     },
     {
       "id": "S10",
@@ -2345,8 +2345,8 @@
       "id": "S14",
       "name": "Alpha Cutout 陰影正常（50% 鏤空板投影約 50%，不是整片黑色矩形；葉片斑駁）",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "鏤空板投影暗像素 44.3%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 100.0%、細節能量 0.03"
+      "pass": true,
+      "detail": "鏤空板投影暗像素 44.0%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 86.7%、細節能量 2.23"
     },
     {
       "id": "S15",
@@ -2360,7 +2360,7 @@
       "name": "鏡頭移動時陰影正常（連續序列：陰影覆蓋變化平順、全程就緒）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "20 m 柱影固定區域 16 格暗像素比例 18.6/18.3/22.4/19.8/22.0/22.7/22.7/22.3/22.7/22.2/22.9/22.5/22.4/22.0/21.8/18.6%，最大跳動 4.1%；環繞相鄰幀 mean|Δ| 1.61/1.59/1.57/1.58/1.58/1.58/1.58"
+      "detail": "20 m 柱影固定區域 16 格暗像素比例 17.2/18.2/22.0/18.7/21.0/21.3/21.6/21.3/21.6/21.2/20.8/21.1/21.0/20.3/20.1/17.4%，最大跳動 3.8%；環繞相鄰幀 mean|Δ| 0.88/0.85/0.83/0.85/0.84/0.85/0.85"
     },
     {
       "id": "S17",
@@ -2374,7 +2374,7 @@
       "name": "連續切換陰影模式 20 次",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "20 次；切換時間 最短 39 / 最長 582 ms "
+      "detail": "20 次；切換時間 最短 99 / 最長 461 ms "
     },
     {
       "id": "S19",
@@ -2508,7 +2508,7 @@
       "caption": "Shadow Lab 完整畫面（S1–S4，PCF 1024，午後 B）"
     }
   ],
-  "passed": 24,
+  "passed": 25,
   "total": 25,
   "serverLogTail": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
 }
