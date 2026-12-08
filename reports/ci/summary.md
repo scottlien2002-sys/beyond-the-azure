@@ -1,7 +1,7 @@
 # CI summary
-- commit: c81a697091a9754c157726068771a9f5f48e570d
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/47995425498
-- date: 2026-12-08T05:46:28Z
+- commit: 3c713cf0ba905e2713b2e20d47aa847ff91b989e
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/47997047863
+- date: 2026-12-08T05:54:05Z
 - lockfile created this run: false
 
 | step | outcome |
@@ -13,5 +13,5 @@
 | build | success |
 | chromium install | success |
 | lab assets | success |
-| e2e boot test | failure |
+| e2e boot test | success |
 | e2e lab test | failure |
