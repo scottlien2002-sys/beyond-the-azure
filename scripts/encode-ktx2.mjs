@@ -2,7 +2,36 @@
 // Originals are kept untouched. Resolution 1024×1024 and the full mip chain are preserved.
 // Requires toktx (scripts/install-toktx.sh) and Pillow (lossless JPG → PNG staging). CI only.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+
+/** Option-by-option bisection so a CI failure names the rejected option (toktx prints only usage). */
+function diagnose(png) {
+  const tmp = ".lab-cache/diag.ktx2";
+  const steps = [
+    [],
+    ["--encode", "uastc"],
+    ["--encode", "uastc", "--uastc_quality", "3"],
+    ["--encode", "uastc", "--genmipmap"],
+    ["--encode", "uastc", "--genmipmap", "--filter", "lanczos4"],
+    ["--encode", "uastc", "--genmipmap", "--wmode", "wrap"],
+    ["--encode", "uastc", "--zcmp=19"],
+    ["--encode", "uastc", "--zcmp", "19"],
+    ["--encode", "uastc", "--uastc_rdo_l=0.5"],
+    ["--encode", "uastc", "--uastc_rdo_l", "0.5"],
+    ["--encode", "uastc", "--assign_oetf", "srgb"],
+    ["--encode", "uastc", "--assign_primaries", "bt709"],
+    ["--encode", "uastc", "--assign_oetf", "srgb", "--assign_primaries", "bt709"],
+  ];
+  for (const st of steps) {
+    const r = spawnSync("toktx", ["--t2", ...st, tmp, png], { encoding: "utf8" });
+    const msg = `${r.stderr ?? ""}${r.stdout ?? ""}`.split("\n").filter((l) => l && !/^\s/.test(l) && !/^Usage/.test(l)).slice(0, 3).join(" | ");
+    console.error(`  diag [${st.join(" ")}] → status ${r.status}${msg ? " : " + msg : ""}`);
+  }
+  for (const c of [["toktx", ["--version"]], ["ktx", ["--version"]], ["file", [png]]]) {
+    const r = spawnSync(c[0], c[1], { encoding: "utf8" });
+    console.error(`  ${c[0]} ${c[1].join(" ")} → ${(r.stdout || r.stderr || String(r.error)).trim().split("\n")[0]}`);
+  }
+}
 import { createHash } from "node:crypto";
 
 const LAB = "public/assets/lab/lab-assets.json";
@@ -42,7 +71,12 @@ for (const a of lab.assets.filter((x) => x.kind === "texture")) {
     // options with optional values use --opt=value; "--" separates options from file names
     const args = [...COMMON, ...cfg.args, "--", out, png];
     const t0 = Date.now();
-    execFileSync("toktx", args, { stdio: "inherit" });
+    const run = spawnSync("toktx", args, { encoding: "utf8" });
+    if (run.status !== 0) {
+      console.error(`toktx failed (status ${run.status}) for ${out}\nstderr (first 30 lines):\n${(run.stderr ?? "").split("\n").slice(0, 30).join("\n")}\nstdout (first 10 lines):\n${(run.stdout ?? "").split("\n").slice(0, 10).join("\n")}`);
+      diagnose(png);
+      process.exit(1);
+    }
     const buf = readFileSync(out);
     const { parseKtx2, checkKtx2ForRole } = await import("../src/assets/ktx2Header.ts");
     const info = parseKtx2(new Uint8Array(buf));

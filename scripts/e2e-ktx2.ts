@@ -388,6 +388,10 @@ try {
   await capture("A", A);
   await setMode(page, "ktx2");
   const stateB = await lab(page, "state()");
+  const recsB = await lab(page, "ktxRecords()");
+  // the B renders are only valid evidence if they were really drawn with KTX2 textures
+  const bIsKtx2 = stateB.textureMode === "ktx2" && recsB.length === 9 && recsB.every((r: any) => r.container === "KTX2" && r.loaded && !r.usedFallback);
+  result.bRendersUseKtx2 = bIsKtx2;
   const envB = await lab(page, "envState()");
   await capture("B", Bs);
   const sameSettings = JSON.stringify({ ...stateA, textureMode: 0, zone: 0 }) === JSON.stringify({ ...stateB, textureMode: 0, zone: 0 }) && JSON.stringify(envA) === JSON.stringify(envB);
@@ -409,7 +413,7 @@ try {
     const fileOk = maps.filter((m) => m.role === "albedo").every((m) => m.ktx2 && m.ktx2.transfer === DF_TRANSFER.SRGB) && maps.filter((m) => m.role !== "albedo").every((m) => m.ktx2 && m.ktx2.transfer === DF_TRANSFER.LINEAR);
     const uploadSrgb = alb.map((r: any) => identifyFormat(r.rawFormat ?? undefined, r.rawType ?? undefined).srgb);
     const shift = ["rock", "wood", "moss"].map((k) => stats[k]!.maxChannelMeanDiff);
-    const ok = fileOk && alb.length === 3 && shift.every((d) => d < 3);
+    const ok = bIsKtx2 && fileOk && alb.length === 3 && shift.every((d) => d < 3);
     check("K06", "Base Color 色彩空間（sRGB 檔頭、實際 sRGB 上傳、渲染色差）", ok,
       `檔頭：albedo sRGB / normal、ORM linear = ${fileOk}；albedo 上傳格式 ${alb.map((r: any) => r.gpuFormat).join(", ")}（硬體 sRGB=${uploadSrgb.join("/")}；若為 false 則由 shader 轉換）；岩石/木材/青苔平均色差 ${shift.map((d) => d.toFixed(2)).join(" / ")}（門檻 < 3/255）`);
   });
@@ -430,7 +434,7 @@ try {
     for (const r of rects) e.push((await compare(page, strip, strip, r)).hfA);
     const mono = e[0]! < e[1]! && e[1]! < e[2]! && e[2]! < e[3]!;
     const ratio = s.hfB / s.hfA;
-    const ok = s.hpCorr > 0.8 && ratio > 0.85 && ratio < 1.15 && mono;
+    const ok = bIsKtx2 && s.hpCorr > 0.8 && ratio > 0.85 && ratio < 1.15 && mono;
     check("K07", "Normal 方向及強度（與原始圖細節相關、強度遞增）", ok, `近拍 ${fmt(s)}（相關 > 0.8 表示方向未反轉／未翻轉，能量比 ${ratio.toFixed(3)}）；KTX2 強度 0/0.5/1/2 細節能量 ${e.map((x) => x.toFixed(2)).join(" < ")}`);
   });
 
@@ -438,13 +442,14 @@ try {
   await guard("K08", "ORM 通道（AO/Roughness/Metallic 未對調：渲染亮度、高光與暗部一致）", async () => {
     const r = stats.roughness!, a = stats.ao!;
     const nat = ["rock", "wood", "moss"].map((k) => stats[k]!);
-    const ok = [r, a, ...nat].every((s) => s.maxChannelMeanDiff < 3 && s.hpCorr > 0.75) && !maps.some((m) => m.role === "orm" && /swizzle/.test(String(m.ktx2?.args ?? "")));
+    const ok = bIsKtx2 && [r, a, ...nat].every((s) => s.maxChannelMeanDiff < 3 && s.hpCorr > 0.75) && !maps.some((m) => m.role === "orm" && /swizzle/.test(String(m.ktx2?.args ?? "")));
     check("K08", "ORM 通道（AO/Roughness/Metallic 未對調：渲染亮度、高光與暗部一致）", ok, `粗糙度反射 ${fmt(r)}；AO 暗部 ${fmt(a)}；編碼無 swizzle`);
   });
 
   // ---------- K09 mipmaps ----------
   await guard("K09", "完整 Mipmap（1024² → 11 層，遠距渲染一致）", async () => {
     const recs = await lab(page, "ktxRecords()");
+    if (!maps.every((m) => m.ktx2)) throw new Error("manifest has no KTX2 entries");
     const files = maps.map((m) => {
       const buf = readFileSync(`public/${m.ktx2!.path}`);
       const info = parseKtx2(new Uint8Array(buf));
@@ -503,7 +508,7 @@ try {
   await guard("K13", "快取與共用（9 張 GPU 貼圖；材質共用；法線 clone 共用 GPU 貼圖）", async () => {
     const sh = await lab(page, "sharingInfo()");
     const m = await lab(page, "metrics()");
-    const ok = sh.distinctInternalTextures === 9 && sh.cacheEntries === 9 && sh.materialTextureSlots >= 12 && m.cache.refs === 13 && m.cache.hits === 4;
+    const ok = sh.distinctInternalTextures === 9 && sh.cacheEntries === 9 && sh.materialTextureSlots >= 12 && m.cache.refs === 13 && sh.ktx2Urls === 9 && sh.jpgUrls === 0;
     check("K13", "快取與共用（9 張 GPU 貼圖；材質共用；法線 clone 共用 GPU 貼圖）", ok, `${JSON.stringify(sh)}；refs ${m.cache.refs} hits ${m.cache.hits}`);
   });
 
@@ -513,7 +518,7 @@ try {
     const so = await lab(page, "sharingInfo()");
     await setMode(page, "ktx2");
     const sk = await lab(page, "sharingInfo()");
-    const ok = so.ktx2InScene === 0 && so.jpgInScene === 9 && sk.jpgInScene === 0 && sk.ktx2InScene === 9 && so.internalTexturesAlive === sk.internalTexturesAlive;
+    const ok = so.ktx2Urls === 0 && so.jpgUrls === 9 && sk.jpgUrls === 0 && sk.ktx2Urls === 9 && so.internalTexturesAlive === sk.internalTexturesAlive && sk.distinctInternalTextures === 9;
     check("K14", "釋放（切換後舊貼圖從場景與 GPU 移除，兩套不同時常駐）", ok, `原始模式 ${JSON.stringify(so)}；KTX2 模式 ${JSON.stringify(sk)}`);
   });
 
@@ -615,8 +620,14 @@ try {
   // ---------- K19 errors ----------
   await guard("K19", "無 JS 錯誤／NaN／Infinity（故意缺檔的 404 除外）", async () => {
     const t = (await snap(page)).totals;
-    const intended = /__missing__|404 \(Not Found\)|Failed to load resource/;
-    const ce = consoleErrors.filter((e) => !intended.test(e));
+    // K05 deliberately requests one missing .ktx2: the browser logs the failed request and Babylon logs
+    // one KTX parse error for it. Exactly those (at most 1 each) are excluded and reported; anything else fails.
+    let ktxParse = 0, net = 0;
+    const ce = consoleErrors.filter((e) => {
+      if (/__missing__|Failed to load resource/.test(e) && net < 1) return (net++, false);
+      if (/missing KTX identifier/.test(e) && ktxParse < 1) return (ktxParse++, false);
+      return true;
+    });
     const ok = pageErrors.length === 0 && ce.length === 0 && t.jsErrors === 0 && t.rejections === 0 && t.nonFinite === 0;
     check("K19", "無 JS 錯誤／NaN／Infinity（故意缺檔的 404 除外）", ok, `pageErrors ${pageErrors.length}; console errors ${ce.length}（排除故意 404 ${consoleErrors.length - ce.length}）; jsErrors ${t.jsErrors}; rejections ${t.rejections}; NaN/Inf ${t.nonFinite}${ce.length ? "：" + ce.slice(0, 3).join(" | ") : ""}`);
     result.consoleErrors = consoleErrors;
@@ -625,6 +636,7 @@ try {
   // ---------- K20 licence & provenance ----------
   await guard("K20", "授權及來源紀錄完整（KTX2 檔、編碼器、解碼器；SHA-256 與部署檔一致）", async () => {
     const lp = validateLabManifest(manifest, { requireKtx2: true });
+    if (!maps.every((m) => m.ktx2)) throw new Error(`manifest has no KTX2 entries; problems: ${lp.join(" | ")}`);
     const mism: string[] = [];
     const items = [...maps.map((m) => ({ path: m.ktx2!.path, sha: m.ktx2!.sha256 })), ...(manifest.ktx2Decoder?.files ?? []).map((f) => ({ path: f.path, sha: f.sha256 }))];
     for (const it of items) {

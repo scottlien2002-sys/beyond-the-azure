@@ -561,7 +561,7 @@ export class RenderingLab {
   }
 
   /** Texture sharing / residency audit (test hook): distinct GPU textures used by lab materials. */
-  sharingInfo(): { materialTextureSlots: number; distinctInternalTextures: number; cacheEntries: number; ktx2InScene: number; jpgInScene: number; sceneTextures: number; internalTexturesAlive: number } {
+  sharingInfo(): { materialTextureSlots: number; distinctInternalTextures: number; cacheEntries: number; ktx2InScene: number; jpgInScene: number; ktx2Urls: number; jpgUrls: number; sceneTextures: number; internalTexturesAlive: number } {
     const its = new Set<unknown>();
     let slots = 0;
     for (const m of this.scene.materials) {
@@ -580,6 +580,9 @@ export class RenderingLab {
       cacheEntries: this.cache.stats().entries,
       ktx2InScene: urls.filter((u) => /\.ktx2$/i.test(u)).length,
       jpgInScene: urls.filter((u) => /\.jpe?g$/i.test(u)).length,
+      // distinct files (per-material normal-map clones share one URL and one GPU texture)
+      ktx2Urls: new Set(urls.filter((u) => /\.ktx2$/i.test(u))).size,
+      jpgUrls: new Set(urls.filter((u) => /\.jpe?g$/i.test(u))).size,
       sceneTextures: this.scene.textures.length,
       internalTexturesAlive: this.scene.getEngine().getLoadedTexturesCache().length,
     };

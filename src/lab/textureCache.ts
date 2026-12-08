@@ -106,7 +106,9 @@ export class TextureCache {
 
   private create(url: string, r: TexRequest, entry: Entry, onError: (msg: string) => void): Texture {
     const isColor = r.kind === "color";
-    const tex = new Texture(url, this.scene, {
+    // eslint-disable-next-line prefer-const
+    let tex: Texture | null = null;
+    tex = new Texture(url, this.scene, {
       noMipmap: false,
       invertY: true,
       samplingMode: Texture.TRILINEAR_SAMPLINGMODE,
@@ -114,7 +116,11 @@ export class TextureCache {
       onLoad: () => {
         entry.loadedAt = performance.now();
       },
-      onError: (message?: string, exception?: unknown) => onError(`${message ?? "load error"}${exception ? `: ${String(exception)}` : ""}`),
+      onError: (message?: string, exception?: unknown) => {
+        // a texture that was already replaced (fallback) or released must not count again
+        if (tex !== null && entry.tex !== tex) return;
+        onError(`${message ?? "load error"}${exception ? `: ${String(exception)}` : ""}`);
+      },
     });
     tex.gammaSpace = isColor;
     tex.uScale = r.uScale ?? 1;
