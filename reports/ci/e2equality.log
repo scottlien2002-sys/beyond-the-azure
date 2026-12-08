@@ -1,0 +1,14 @@
+PASS  Q01 [browser-sim] 預設中畫質＝既有已驗收配置（2×DPR、PCF 1024、各向異性 4、無後處理管線）  — medium scaling 0.5 1688×780 PCF aniso 4 pipeline false
+PASS  Q02 [render-evidence] 低畫質：解析度、陰影、貼圖濾波、後處理全部生效  — 1266×585（scaling 0.667）／PCF ×1 30 m／aniso 1／管線 關／切換 1717 ms／SwiftShader 0.6 FPS、9 draw calls
+PASS  Q03 [render-evidence] 中畫質（預設）：解析度、陰影、貼圖濾波、後處理全部生效  — 1688×780（scaling 0.500）／PCF ×1 30 m／aniso 4／管線 關／切換 1350 ms／SwiftShader 1.2 FPS、9 draw calls
+FAIL  Q04 [browser-sim] 高畫質（待 iPhone 驗證）：解析度、陰影、貼圖濾波、後處理全部生效  — exception: TimeoutError: page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+FAIL  Q05 [browser-sim] 三等級實際渲染：有可見差異但構圖與色調一致（無破圖、無全黑／全白）  — exception: TypeError: Cannot read properties of undefined (reading 'png')
+FATAL TypeError: Cannot convert undefined or null to object
+    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-quality.ts:94:33)
+
+3/15 quality checks passed → reports/stage1-5-quality-e2e.json

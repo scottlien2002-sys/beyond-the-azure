@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-08T16:51:13.363Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 3，844×390）；非 iPhone、非美術驗收；FPS 僅供各等級相對比較",
+  "fatal": "TypeError: Cannot convert undefined or null to object",
+  "checks": [
+    {
+      "id": "Q01",
+      "name": "預設中畫質＝既有已驗收配置（2×DPR、PCF 1024、各向異性 4、無後處理管線）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "medium scaling 0.5 1688×780 PCF aniso 4 pipeline false"
+    },
+    {
+      "id": "Q02",
+      "name": "低畫質：解析度、陰影、貼圖濾波、後處理全部生效",
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "1266×585（scaling 0.667）／PCF ×1 30 m／aniso 1／管線 關／切換 1717 ms／SwiftShader 0.6 FPS、9 draw calls"
+    },
+    {
+      "id": "Q03",
+      "name": "中畫質（預設）：解析度、陰影、貼圖濾波、後處理全部生效",
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "1688×780（scaling 0.500）／PCF ×1 30 m／aniso 4／管線 關／切換 1350 ms／SwiftShader 1.2 FPS、9 draw calls"
+    },
+    {
+      "id": "Q04",
+      "name": "高畫質（待 iPhone 驗證）：解析度、陰影、貼圖濾波、後處理全部生效",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "exception: TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    },
+    {
+      "id": "Q05",
+      "name": "三等級實際渲染：有可見差異但構圖與色調一致（無破圖、無全黑／全白）",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "exception: TypeError: Cannot read properties of undefined (reading 'png')"
+    }
+  ],
+  "passed": 3,
+  "total": 15,
+  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+}
