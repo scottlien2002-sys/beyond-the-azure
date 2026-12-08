@@ -6,380 +6,321 @@ TAP version 13
 # Subtest: project manifest is valid
 ok 1 - project manifest is valid
   ---
-  duration_ms: 1.762578
+  duration_ms: 1.8322
   type: 'test'
   ...
 # Subtest: every asset has all required manifest fields
 ok 2 - every asset has all required manifest fields
   ---
-  duration_ms: 0.377749
+  duration_ms: 0.43331
   type: 'test'
   ...
 # Subtest: no art asset is marked PASS in Stage 0
 ok 3 - no art asset is marked PASS in Stage 0
   ---
-  duration_ms: 0.134332
+  duration_ms: 0.174852
   type: 'test'
   ...
 # Subtest: licensed asset cannot be integrated before license is verified
 ok 4 - licensed asset cannot be integrated before license is verified
   ---
-  duration_ms: 0.156786
+  duration_ms: 0.20801
   type: 'test'
   ...
 # Subtest: verified license needs source, author, license and known commercial terms
 ok 5 - verified license needs source, author, license and known commercial terms
   ---
-  duration_ms: 0.164148
+  duration_ms: 0.255492
   type: 'test'
   ...
 # Subtest: commercial-use-forbidden assets are rejected
 ok 6 - commercial-use-forbidden assets are rejected
   ---
-  duration_ms: 0.130445
+  duration_ms: 0.17957
   type: 'test'
   ...
 # Subtest: duplicate ids and bad id format are caught
 ok 7 - duplicate ids and bad id format are caught
   ---
-  duration_ms: 0.232237
+  duration_ms: 0.268331
   type: 'test'
   ...
 # Subtest: ErrorMonitor records NaN and context loss
 ok 8 - ErrorMonitor records NaN and context loss
   ---
-  duration_ms: 0.295606
+  duration_ms: 0.483787
   type: 'test'
   ...
 # Subtest: every asset has a unique priority and a non-empty acceptance
 ok 9 - every asset has a unique priority and a non-empty acceptance
   ---
-  duration_ms: 0.312539
+  duration_ms: 0.428522
   type: 'test'
   ...
 # Subtest: render features must have zero triangle budget
 ok 10 - render features must have zero triangle budget
   ---
-  duration_ms: 0.429294
+  duration_ms: 0.586434
   type: 'test'
   ...
 # Subtest: K-L01 ASTC/BC7/ETC2 1024² full mip chain = 1,398,128 bytes; RGBA8 = 5,592,404 bytes
 ok 11 - K-L01 ASTC/BC7/ETC2 1024² full mip chain = 1,398,128 bytes; RGBA8 = 5,592,404 bytes
   ---
-  duration_ms: 0.951386
+  duration_ms: 1.366958
   type: 'test'
   ...
 # Subtest: K-L02 sRGB compressed variants are recognised as sRGB
 ok 12 - K-L02 sRGB compressed variants are recognised as sRGB
   ---
-  duration_ms: 0.142557
+  duration_ms: 0.202538
   type: 'test'
   ...
 # Subtest: K-L03 capability selection for UASTC: ASTC > BC7 > ETC2 > RGBA8; forceRGBA honoured
 ok 13 - K-L03 capability selection for UASTC: ASTC > BC7 > ETC2 > RGBA8; forceRGBA honoured
   ---
-  duration_ms: 0.165948
+  duration_ms: 0.226513
   type: 'test'
   ...
 # Subtest: K-L04 KTX2 parser: header, level index and DFD colour model / transfer
 ok 14 - K-L04 KTX2 parser: header, level index and DFD colour model / transfer
   ---
-  duration_ms: 4.35746
+  duration_ms: 0.89635
   type: 'test'
   ...
 # Subtest: K-L05 role checks: albedo must be sRGB, normal/ORM linear, full mip chain, UASTC
 ok 15 - K-L05 role checks: albedo must be sRGB, normal/ORM linear, full mip chain, UASTC
   ---
-  duration_ms: 1.032386
+  duration_ms: 1.611353
   type: 'test'
   ...
 # Subtest: K-L06 committed KTX2 files: 9 maps, full mips, UASTC, correct transfer per role, same size as originals
-not ok 16 - K-L06 committed KTX2 files: 9 maps, full mips, UASTC, correct transfer per role, same size as originals
+ok 16 - K-L06 committed KTX2 files: 9 maps, full mips, UASTC, correct transfer per role, same size as originals
   ---
-  duration_ms: 4.834372
+  duration_ms: 13.798439
   type: 'test'
-  location: '/home/runner/work/beyond-the-azure/beyond-the-azure/tests/ktx2.test.ts:1:4569'
-  failureType: 'testCodeFailure'
-  error: 'KTX2 entries must exist in CI'
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/tests/ktx2.test.ts:106:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: K-L07 licence/provenance incl. KTX2 encoder + self-hosted decoder records complete
-not ok 17 - K-L07 licence/provenance incl. KTX2 encoder + self-hosted decoder records complete
+ok 17 - K-L07 licence/provenance incl. KTX2 encoder + self-hosted decoder records complete
   ---
-  duration_ms: 3.511434
+  duration_ms: 1.163773
   type: 'test'
-  location: '/home/runner/work/beyond-the-azure/beyond-the-azure/tests/ktx2.test.ts:1:5220'
-  failureType: 'testCodeFailure'
-  error: |-
-    Expected values to be strictly deep-equal:
-    + actual - expected
-    
-    + [
-    +   'LAB-TEX-ROCK/albedo: missing ktx2',
-    +   'LAB-TEX-ROCK/normal: missing ktx2',
-    +   'LAB-TEX-ROCK/orm: missing ktx2',
-    +   'LAB-TEX-WOOD/albedo: missing ktx2',
-    +   'LAB-TEX-WOOD/normal: missing ktx2',
-    +   'LAB-TEX-WOOD/orm: missing ktx2',
-    +   'LAB-TEX-MOSS/albedo: missing ktx2',
-    +   'LAB-TEX-MOSS/normal: missing ktx2',
-    +   'LAB-TEX-MOSS/orm: missing ktx2',
-    +   'ktx2Encoder record incomplete'
-    + ]
-    - []
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-  actual:
-    0: 'LAB-TEX-ROCK/albedo: missing ktx2'
-    1: 'LAB-TEX-ROCK/normal: missing ktx2'
-    2: 'LAB-TEX-ROCK/orm: missing ktx2'
-    3: 'LAB-TEX-WOOD/albedo: missing ktx2'
-    4: 'LAB-TEX-WOOD/normal: missing ktx2'
-    5: 'LAB-TEX-WOOD/orm: missing ktx2'
-    6: 'LAB-TEX-MOSS/albedo: missing ktx2'
-    7: 'LAB-TEX-MOSS/normal: missing ktx2'
-    8: 'LAB-TEX-MOSS/orm: missing ktx2'
-    9: 'ktx2Encoder record incomplete'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/tests/ktx2.test.ts:123:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: L01 HDRI presets: A off has no HDRI; B < C < D intensity
 ok 18 - L01 HDRI presets: A off has no HDRI; B < C < D intensity
   ---
-  duration_ms: 0.903483
+  duration_ms: 1.282874
   type: 'test'
   ...
 # Subtest: L02 metallic/roughness matrix covers 0..1 in both axes (25 unique pairs)
 ok 19 - L02 metallic/roughness matrix covers 0..1 in both axes (25 unique pairs)
   ---
-  duration_ms: 0.839734
+  duration_ms: 1.020775
   type: 'test'
   ...
 # Subtest: L03 normal levels are off / low / standard / high
 ok 20 - L03 normal levels are off / low / standard / high
   ---
-  duration_ms: 0.119544
+  duration_ms: 0.109467
   type: 'test'
   ...
 # Subtest: L04 colour-space swatches convert sRGB → linear correctly
 ok 21 - L04 colour-space swatches convert sRGB → linear correctly
   ---
-  duration_ms: 0.238104
+  duration_ms: 0.249428
   type: 'test'
   ...
 # Subtest: L05 baseline values are fixed and documented
 ok 22 - L05 baseline values are fixed and documented
   ---
-  duration_ms: 0.107959
+  duration_ms: 0.096189
   type: 'test'
   ...
 # Subtest: L06 GPU memory estimates (2D/cube, mips, formats)
 ok 23 - L06 GPU memory estimates (2D/cube, mips, formats)
   ---
-  duration_ms: 0.173248
+  duration_ms: 0.231908
   type: 'test'
   ...
 # Subtest: L07 image size parser reads PNG and JPEG headers
 ok 24 - L07 image size parser reads PNG and JPEG headers
   ---
-  duration_ms: 0.27147
+  duration_ms: 0.402773
   type: 'test'
   ...
 # Subtest: L08 lab asset licence record: complete record passes
 ok 25 - L08 lab asset licence record: complete record passes
   ---
-  duration_ms: 0.606038
+  duration_ms: 0.881428
   type: 'test'
   ...
 # Subtest: L09 lab asset licence record: missing author / wrong licence / wrong colour space / missing map fail
 ok 26 - L09 lab asset licence record: missing author / wrong licence / wrong colour space / missing map fail
   ---
-  duration_ms: 0.497077
+  duration_ms: 0.682474
   type: 'test'
   ...
 # Subtest: L10 per-setting stable stats are segmented and resettable
 ok 27 - L10 per-setting stable stats are segmented and resettable
   ---
-  duration_ms: 1.393082
+  duration_ms: 3.715693
   type: 'test'
   ...
 # Subtest: steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
 ok 28 - steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
   ---
-  duration_ms: 0.992679
+  duration_ms: 1.516853
   type: 'test'
   ...
 # Subtest: 1% low reflects the slowest 1% of frames
 ok 29 - 1% low reflects the slowest 1% of frames
   ---
-  duration_ms: 0.266616
+  duration_ms: 0.55576
   type: 'test'
   ...
 # Subtest: NaN / Infinity / negative samples are rejected and counted
 ok 30 - NaN / Infinity / negative samples are rejected and counted
   ---
-  duration_ms: 0.163681
+  duration_ms: 0.256572
   type: 'test'
   ...
 # Subtest: empty window returns zeros, never NaN
 ok 31 - empty window returns zeros, never NaN
   ---
-  duration_ms: 0.080326
+  duration_ms: 0.187222
   type: 'test'
   ...
 # Subtest: ring buffer keeps only the latest N frames
 ok 32 - ring buffer keeps only the latest N frames
   ---
-  duration_ms: 0.513544
+  duration_ms: 0.916428
   type: 'test'
   ...
 # Subtest: PerfMonitor ticks produce frame times from timestamps
 ok 33 - PerfMonitor ticks produce frame times from timestamps
   ---
-  duration_ms: 0.971517
+  duration_ms: 1.470219
   type: 'test'
   ...
 # Subtest: currentFps uses recent frames; pause() drops the background gap
 ok 34 - currentFps uses recent frames; pause() drops the background gap
   ---
-  duration_ms: 0.310865
+  duration_ms: 0.448452
   type: 'test'
   ...
 # Subtest: T01 one context loss is counted once
 ok 35 - T01 one context loss is counted once
   ---
-  duration_ms: 1.213388
+  duration_ms: 1.944769
   type: 'test'
   ...
 # Subtest: T02 DOM + Babylon events for the same loss are not double counted
 ok 36 - T02 DOM + Babylon events for the same loss are not double counted
   ---
-  duration_ms: 0.429657
+  duration_ms: 0.493255
   type: 'test'
   ...
 # Subtest: T03 manual vs natural classification (only armed, in-window losses are tests)
 ok 37 - T03 manual vs natural classification (only armed, in-window losses are tests)
   ---
-  duration_ms: 3.13064
+  duration_ms: 0.406867
   type: 'test'
   ...
 # Subtest: T04 restore pairs with its loss and records timings
 ok 38 - T04 restore pairs with its loss and records timings
   ---
-  duration_ms: 0.226311
+  duration_ms: 0.164888
   type: 'test'
   ...
 # Subtest: T05 duplicate lost/restored callbacks do not add counts
 ok 39 - T05 duplicate lost/restored callbacks do not add counts
   ---
-  duration_ms: 0.250059
+  duration_ms: 0.331989
   type: 'test'
   ...
 # Subtest: T06 more than 200 events: cumulative totals stay exact
 ok 40 - T06 more than 200 events: cumulative totals stay exact
   ---
-  duration_ms: 1.455093
+  duration_ms: 1.958955
   type: 'test'
   ...
 # Subtest: T07 JS error total is not limited by the ring buffer
 ok 41 - T07 JS error total is not limited by the ring buffer
   ---
-  duration_ms: 0.309723
+  duration_ms: 0.417341
   type: 'test'
   ...
 # Subtest: T08 NaN/Infinity total is not limited by the ring buffer
 ok 42 - T08 NaN/Infinity total is not limited by the ring buffer
   ---
-  duration_ms: 0.453301
+  duration_ms: 0.76362
   type: 'test'
   ...
 # Subtest: T17 frame statistics: avg, 1% Low, P95, P99, max
 ok 43 - T17 frame statistics: avg, 1% Low, P95, P99, max
   ---
-  duration_ms: 3.008215
+  duration_ms: 5.597842
   type: 'test'
   ...
 # Subtest: T17b stable stats exclude load, warm-up, background and context loss; recovery is separate
 ok 44 - T17b stable stats exclude load, warm-up, background and context loss; recovery is separate
   ---
-  duration_ms: 5.906507
+  duration_ms: 3.16189
   type: 'test'
   ...
 # Subtest: T18 resetting perf sampling does not touch error / context-loss totals
 ok 45 - T18 resetting perf sampling does not touch error / context-loss totals
   ---
-  duration_ms: 0.369426
+  duration_ms: 0.745987
   type: 'test'
   ...
 # Subtest: T19 diagnostic report contains summary + parseable JSON
 ok 46 - T19 diagnostic report contains summary + parseable JSON
   ---
-  duration_ms: 0.542179
+  duration_ms: 0.817881
   type: 'test'
   ...
 # Subtest: T03b a request armed by the code that performs the loss may use a longer window
 ok 47 - T03b a request armed by the code that performs the loss may use a longer window
   ---
-  duration_ms: 0.096544
+  duration_ms: 0.158666
   type: 'test'
   ...
 # Subtest: null context (no WebGL2) fails with WebGL2 missing
 ok 48 - null context (no WebGL2) fails with WebGL2 missing
   ---
-  duration_ms: 1.533371
+  duration_ms: 1.918647
   type: 'test'
   ...
 # Subtest: iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
 ok 49 - iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
   ---
-  duration_ms: 0.383661
+  duration_ms: 0.284739
   type: 'test'
   ...
 # Subtest: limit below minimum is a required failure
 ok 50 - limit below minimum is a required failure
   ---
-  duration_ms: 0.359363
+  duration_ms: 0.349775
   type: 'test'
   ...
 # Subtest: non-numeric limit values are treated as 0, never NaN
 ok 51 - non-numeric limit values are treated as 0, never NaN
   ---
-  duration_ms: 0.21239
+  duration_ms: 0.164651
   type: 'test'
   ...
 # Subtest: missing optional extensions do not fail the check
 ok 52 - missing optional extensions do not fail the check
   ---
-  duration_ms: 0.177277
+  duration_ms: 0.119051
   type: 'test'
   ...
 1..52
 # tests 52
 # suites 0
-# pass 50
-# fail 2
+# pass 52
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 456.874303
+# duration_ms 624.717207

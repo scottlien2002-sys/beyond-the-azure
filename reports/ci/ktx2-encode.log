@@ -12,53 +12,13 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 installed KTX-Software-4.3.2-Linux-x86_64.deb (fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07): toktx v4.3.0~28
-toktx failed (status 1) for public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2
-stderr (first 30 lines):
-Usage: toktx [options] <outfile> [<infile>.{jpg,png,pam,pgm,ppm} ...]
-
-  <outfile>    The destination ktx file. Parent directories will be created
-               and ".ktx" will appended if necessary. If it is '-' the
-               output will be written to stdout.
-  <infile>     One or more image files in .jpg, .png, .pam, .ppm, or .pgm
-               format. Other formats can be readily converted to these formats
-               using tools such as ImageMagick and XnView. infiles prefixed
-               with '@' are read as text files listing actual file names to
-               process with one file path per line. Paths must be absolute or
-               relative to the current directory when toktx is run. If '@@'
-               is used instead, paths must be absolute or relative to the
-               location of the list file. File paths must be encoded in UTF-8.
-
-  The target texture type (number of components in the output texture) is chosen
-  via --target_type. Swizzling of the components of the input file is specified
-  with --input_swizzle and swizzle metadata can be specified with --swizzle
-  Defaults, shown in the following tables, are based on the components of the
-  input file and whether the target texture format is uncompressed or
-  block-compressed including the universal formats. Input components are
-  arbitrarily labeled r, g, b & a.
-
-  |                      Uncompressed Formats                           |
-  |---------------------------------------------------------------------|
-  | Input components | 1 (greyscale) | 2 (greyscale alpha) |  3  |  4   |
-  | Target type      |       R       |         RG          | RGB | RGBA |
-  | Input swizzle    |       -       |         -           |  -  |  -   |
-  | Swizzle          |     rrr1      |        rrrg         |  -  |  -   |
-
-  |                      Block-compressed formats                       |
-stdout (first 10 lines):
-
-  diag [] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --uastc_quality 3] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --genmipmap] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --genmipmap --filter lanczos4] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --genmipmap --wmode wrap] → status 1 : In case of ambiguity, such as when the last option is one with an optional | parameter, options can be separated from file names with " -- ". | Any specified ASTC, ETC1S / BasisLZ, UASTC and supercompression options are
-  diag [--encode uastc --zcmp=19] → status 1 : In case of ambiguity, such as when the last option is one with an optional | parameter, options can be separated from file names with " -- ". | Any specified ASTC, ETC1S / BasisLZ, UASTC and supercompression options are
-  diag [--encode uastc --zcmp 19] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --uastc_rdo_l=0.5] → status 1 : In case of ambiguity, such as when the last option is one with an optional | parameter, options can be separated from file names with " -- ". | Any specified ASTC, ETC1S / BasisLZ, UASTC and supercompression options are
-  diag [--encode uastc --uastc_rdo_l 0.5] → status 1 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709. | toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --assign_oetf srgb] → status 0 : toktx warning! No color primaries in PNG input file "{}", defaulting to BT.709.
-  diag [--encode uastc --assign_primaries bt709] → status 1 : toktx: could not create image from .lab-cache/png/rock_face_03_albedo.png(0,0). | It has an ICC profile. These are not supported. Use --assign_oetf to specify handling.
-  diag [--encode uastc --assign_oetf srgb --assign_primaries bt709] → status 0
-  toktx --version → toktx v4.3.0~28
-  ktx --version → ktx version: v4.3.2~6
-  file .lab-cache/png/rock_face_03_albedo.png → .lab-cache/png/rock_face_03_albedo.png: PNG image data, 1024 x 1024, 8-bit/color RGB, non-interlaced
+OK public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2 1238442 B (orig 927082 B) levels=11 tf=2 9085 ms
+OK public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2 1328072 B (orig 1146788 B) levels=11 tf=1 116976 ms
+OK public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2 1158068 B (orig 793241 B) levels=11 tf=1 11689 ms
+OK public/assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2 1054121 B (orig 609525 B) levels=11 tf=2 8531 ms
+OK public/assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2 1057788 B (orig 652441 B) levels=11 tf=1 118086 ms
+OK public/assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2 488388 B (orig 383696 B) levels=11 tf=1 7638 ms
+OK public/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2 1218767 B (orig 860317 B) levels=11 tf=2 9071 ms
+OK public/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2 1339038 B (orig 1229928 B) levels=11 tf=1 116032 ms
+OK public/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2 1111149 B (orig 779153 B) levels=11 tf=1 11178 ms
+encoded 9 textures
