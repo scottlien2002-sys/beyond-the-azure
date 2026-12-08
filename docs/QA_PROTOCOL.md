@@ -67,3 +67,13 @@
 | F. 持續穩定 | 前景 15 分鐘 | 無黑屏、凍結、異常重新初始化；保存完整診斷報告 |
 
 自動化測試（headless Chromium + SwiftShader）全部屬**模擬**，不能取代上表。
+
+## 8. Stage 0 結案紀錄（2026-12-08）
+
+- 使用者完成並接受 Stage 0-R2 A–F 人工實機驗收（版本 a04feaf），證據：`reports/iphone/STAGE0_R2_IPHONE_ACCEPTANCE.md`。
+- A 項有完整數值；**B–F 的最終累計診斷數值證據尚待補存**（以使用者人工回報為依據）。
+- Stage 0 完成備份分支：`backup/stage0-complete` → a04feaf。
+
+## 9. 證據類別（Stage 1 起沿用）
+
+每項驗收必須標示：**程式邏輯測試**（Node 單元測試）、**瀏覽器模擬測試**（headless Chromium + SwiftShader）、**人工美術驗收**（使用者 iPhone 目視）。前兩者通過不等於美術 PASS。

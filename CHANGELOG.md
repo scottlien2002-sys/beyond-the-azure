@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [Stage 0 結案] — 2026-12-08
+- 使用者完成並接受 Stage 0-R2 A–F iPhone 人工驗收（a04feaf）：穩定前景 165.078 s、平均 59.98 FPS、1% Low 47.12、P99 18.1 ms、自然 Context Lost 0、錯誤 0。
+- 證據保存：`reports/iphone/STAGE0_R2_IPHONE_ACCEPTANCE.md`；B–F 最終累計數值證據待補存。
+- 備份分支 `backup/stage0-complete`（a04feaf）。
+
 ## [0.0.0-stage0-r2] — 2026-12-08 Rendering Stability & Telemetry Accuracy
 ### Fixed
 - Context Lost 重複計數（DOM + Babylon）→ 只以 DOM 事件計數，Babylon 僅診斷。
