@@ -117,7 +117,25 @@
           }
         }
       ],
-      "derived": []
+      "derived": [],
+      "channelStats": {
+        "albedo": [
+          0.5544,
+          0.5051,
+          0.3884
+        ],
+        "normal": [
+          0.5015,
+          0.4995,
+          0.9746
+        ],
+        "orm": [
+          0.8169,
+          0.9636,
+          0.0076
+        ]
+      },
+      "aoMissing": false
     },
     {
       "labId": "GRD-DIRT",
@@ -233,7 +251,25 @@
           }
         }
       ],
-      "derived": []
+      "derived": [],
+      "channelStats": {
+        "albedo": [
+          0.7152,
+          0.5472,
+          0.3911
+        ],
+        "normal": [
+          0.5003,
+          0.5027,
+          0.9618
+        ],
+        "orm": [
+          0.9012,
+          0.9201,
+          0.0033
+        ]
+      },
+      "aoMissing": false
     },
     {
       "labId": "GRD-ROCK",
@@ -353,7 +389,25 @@
           }
         }
       ],
-      "derived": []
+      "derived": [],
+      "channelStats": {
+        "albedo": [
+          0.5134,
+          0.4116,
+          0.3152
+        ],
+        "normal": [
+          0.5094,
+          0.4989,
+          0.9583
+        ],
+        "orm": [
+          0.915,
+          0.8183,
+          0.0046
+        ]
+      },
+      "aoMissing": false
     },
     {
       "labId": "GRD-MOSS",
@@ -473,7 +527,25 @@
           }
         }
       ],
-      "derived": []
+      "derived": [],
+      "channelStats": {
+        "albedo": [
+          0.7654,
+          0.6119,
+          0.4628
+        ],
+        "normal": [
+          0.4906,
+          0.496,
+          0.9261
+        ],
+        "orm": [
+          0.8931,
+          0.6732,
+          0.0041
+        ]
+      },
+      "aoMissing": false
     },
     {
       "labId": "GRD-PATH",
@@ -589,7 +661,25 @@
           }
         }
       ],
-      "derived": []
+      "derived": [],
+      "channelStats": {
+        "albedo": [
+          0.4755,
+          0.4597,
+          0.4142
+        ],
+        "normal": [
+          0.605,
+          0.6015,
+          0.9586
+        ],
+        "orm": [
+          0.0069,
+          0.674,
+          0.0072
+        ]
+      },
+      "aoMissing": true
     }
   ],
   "ktx2Decoder": {

@@ -85,6 +85,8 @@ export class GroundLab {
       normalTex: url("normal"),
       ormTex: url("orm"),
       normalStrength: 1,
+      // some Poly Haven ARM maps carry no AO (cobblestone_floor_001: AO ≈ 0 → black)
+      ormAo: !(a as { aoMissing?: boolean }).aoMissing,
       fallback: { baseColor: orig("albedo"), normal: orig("normal"), orm: orig("orm") },
       levels: f("albedo").ktx2?.levels ?? 1,
       fileBytes: { baseColor: f("albedo").ktx2?.bytes ?? f("albedo").bytes, normal: f("normal").ktx2?.bytes ?? f("normal").bytes, orm: f("orm").ktx2?.bytes ?? f("orm").bytes },

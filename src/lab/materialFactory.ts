@@ -29,6 +29,8 @@ export interface PbrSpec {
   fileBytes?: { baseColor?: number; normal?: number; orm?: number };
   normalStrength?: number;
   ormTex?: string;
+  /** read ambient occlusion from the ORM red channel (false when the source map has no AO) */
+  ormAo?: boolean;
   /** factor (×ORM blue) or absolute when no ORM texture */
   metallic?: number;
   /** factor (×ORM green) or absolute when no ORM texture */
@@ -139,7 +141,7 @@ export class MaterialFactory {
     if (spec.ormTex) {
       const t = this.cache.acquire({ url: spec.ormTex, kind: "data", ...tiling, ...(spec.fallback?.orm ? { fallbackUrl: spec.fallback.orm } : {}), ...(spec.levels ? { levels: spec.levels } : {}), ...(spec.fileBytes?.orm ? { fileBytes: spec.fileBytes.orm } : {}) });
       m.metallicTexture = t;
-      m.useAmbientOcclusionFromMetallicTextureRed = true;
+      m.useAmbientOcclusionFromMetallicTextureRed = spec.ormAo ?? true;
       m.useRoughnessFromMetallicTextureGreen = true;
       m.useMetallnessFromMetallicTextureBlue = true;
       m.metallic = spec.metallic ?? 1;

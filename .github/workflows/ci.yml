@@ -144,6 +144,7 @@ jobs:
               { [ -f public/assets/ground/ground-assets.json ] || npx tsx scripts/fetch-ground.mjs; } &&
               { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
               python3 -m pip install --user -q pillow numpy &&
+              python3 scripts/ground-channel-stats.py public/assets/ground/ground-assets.json &&
               npx tsx scripts/encode-ktx2.mjs public/assets/ground/ground-assets.json public/assets/textures/ground-ktx2 15;
             } 2>&1 | tee reports/ci/ground-assets.log
           fi
