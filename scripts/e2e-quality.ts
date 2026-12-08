@@ -1,6 +1,6 @@
 /**
  * Stage 1.5 — quality tiers + resource management: browser tests + renders.
- * Evidence: 瀏覽器模擬測試 + 實際渲染證據 (SwiftShader, DPR 3, 844×390 landscape viewport).
+ * Evidence: 瀏覽器模擬測試 + 實際渲染證據 (SwiftShader, DPR 2, 640×296 landscape viewport).
  * NOT iPhone: FPS here is a software rasteriser and only compares tiers relative to each other.
  * Usage: tsx scripts/e2e-quality.ts [outJson] [outDir]
  */
@@ -13,17 +13,20 @@ const out = process.argv[2] ?? "reports/stage1-5-quality-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage1-5";
 const shotDir = `${outDir}/screens`;
 const TOTAL = 15;
-const DPR = 3;
+// SwiftShader renders PBR at ~1 FPS at iPhone-like 1688×780; a smaller viewport keeps the same
+// tier logic (DPR 2 > low cap 1.5) testable within CI time. Resolution numbers scale accordingly.
+const DPR = 2;
+const W = 640, H = 296;
 const S = new Suite();
 const server = startServer();
-const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 3，844×390）；非 iPhone、非美術驗收；FPS 僅供各等級相對比較" };
+const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 2，640×296 橫向）；非 iPhone、非美術驗收；FPS 僅供各等級相對比較" };
 let exit = 1;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const TIERS = ["low", "medium", "high"] as const;
 
 try {
   mkdirSync(shotDir, { recursive: true });
-  const { browser, page, consoleErrors, pageErrors } = await openLab(BASE, { dpr: DPR, viewport: { width: 844, height: 390 } });
+  const { browser, page, consoleErrors, pageErrors } = await openLab(BASE, { dpr: DPR, viewport: { width: W, height: H } });
   const zone = async (z: string) => {
     await lab(page, `zone('${z}')`);
     for (let i = 0; i < 900; i++) {
@@ -49,12 +52,12 @@ try {
   await ev(page, "window.__BTA__.lab.sunPreset('afternoon')");
 
   // ---------- Q01 default ----------
-  await S.guard("Q01", "預設中畫質＝既有已驗收配置（2×DPR、PCF 1024、各向異性 4、無後處理管線）", async () => {
+  await S.guard("Q01", "預設中畫質＝既有已驗收配置（DPR 上限 2、PCF 1024、各向異性 4、無後處理管線）", async () => {
     const i = await q();
     const c = await lab(page, "colorInfo()");
     const sh = await lab(page, "shadowInfo()");
-    const ok = i.tier === "medium" && Math.abs(i.hardwareScaling - 0.5) < 1e-6 && Math.abs(i.renderWidth - 844 * 2) <= 1 && sh.config.technique === "pcf" && sh.config.mapSize === 1024 && i.appliedAnisotropy.join() === "4" && !c.pipelineActive;
-    S.check("Q01", "預設中畫質＝既有已驗收配置（2×DPR、PCF 1024、各向異性 4、無後處理管線）", ok, `${i.tier} scaling ${i.hardwareScaling} ${i.renderWidth}×${i.renderHeight} ${sh.label} aniso ${i.appliedAnisotropy} pipeline ${c.pipelineActive}`);
+    const ok = i.tier === "medium" && Math.abs(i.hardwareScaling - 0.5) < 1e-6 && Math.abs(i.renderWidth - W * 2) <= 1 && sh.config.technique === "pcf" && sh.config.mapSize === 1024 && i.appliedAnisotropy.join() === "4" && !c.pipelineActive;
+    S.check("Q01", "預設中畫質＝既有已驗收配置（DPR 上限 2、PCF 1024、各向異性 4、無後處理管線）", ok, `${i.tier} scaling ${i.hardwareScaling} ${i.renderWidth}×${i.renderHeight} ${sh.label} aniso ${i.appliedAnisotropy} pipeline ${c.pipelineActive}`);
   });
 
   // ---------- Q02–Q04 each tier applies all its parts ----------
@@ -72,18 +75,20 @@ try {
       const shadowOk = sh.config.technique === p.shadow.technique && sh.config.mapSize === p.shadow.mapSize && sh.config.distance === p.shadow.distance && (p.shadow.technique !== "csm" || (sh.config.cascades === p.shadow.cascades && sh.mapCount === p.shadow.cascades));
       // bloom only exists when the active grade has bloom; the pipeline must also carry the tier's MSAA samples
       const postOk = p.bloom ? (c.bloom === null || (c.pipelineActive && c.samples === p.aa.pipelineSamples)) : !c.pipelineActive;
-      const ok = Math.abs(i.hardwareScaling - expScale) < 1e-6 && Math.abs(i.renderWidth - 844 / expScale) <= 1 && i.appliedAnisotropy.join() === String(p.anisotropy) && shadowOk && postOk;
+      const ok = Math.abs(i.hardwareScaling - expScale) < 1e-6 && Math.abs(i.renderWidth - W / expScale) <= 1 && i.appliedAnisotropy.join() === String(p.anisotropy) && shadowOk && postOk;
+      perTier[t] = { scaling: i.hardwareScaling, render: `${i.renderWidth}×${i.renderHeight}`, shadow: sh.label, maps: sh.mapCount, aniso: i.appliedAnisotropy, pipeline: c.pipelineActive, samples: c.samples, bloom: c.bloom, fbMB: MB(i.framebufferEstimateBytes), switchMs: i.lastSwitchMs };
       await sleep(1500);
-      const perf = await fpsFor(8);
-      const png = await shot(page, `${shotDir}/tier_${t}_gField.png`);
-      perTier[t] = { scaling: i.hardwareScaling, render: `${i.renderWidth}×${i.renderHeight}`, shadow: sh.label, maps: sh.mapCount, aniso: i.appliedAnisotropy, pipeline: c.pipelineActive, samples: c.samples, bloom: c.bloom, fbMB: MB(i.framebufferEstimateBytes), switchMs: i.lastSwitchMs, ...perf, png };
-      S.check(id, `${QUALITY_TIERS[t].label}：解析度、陰影、貼圖濾波、後處理全部生效`, ok, `${i.renderWidth}×${i.renderHeight}（scaling ${i.hardwareScaling.toFixed(3)}）／${sh.label} ×${sh.mapCount} ${sh.config.distance} m／aniso ${i.appliedAnisotropy}／管線 ${c.pipelineActive ? `開 samples ${c.samples} bloom ${c.bloom ? "開" : "關"}` : "關"}／切換 ${i.lastSwitchMs?.toFixed(0)} ms／SwiftShader ${perf.fps.toFixed(1)} FPS、${perf.drawCalls} draw calls`, "render-evidence");
+      const perf = await fpsFor(10);
+      Object.assign(perTier[t], perf);
+      perTier[t].png = await shot(page, `${shotDir}/tier_${t}_gField.png`);
+      S.check(id, `${QUALITY_TIERS[t].label}：解析度、陰影、貼圖濾波、後處理全部生效`, ok, `${i.renderWidth}×${i.renderHeight}（scaling ${i.hardwareScaling.toFixed(3)}）／${sh.label} ×${sh.mapCount} ${sh.config.distance} m／aniso ${i.appliedAnisotropy}／管線 ${c.pipelineActive ? `開 samples ${c.samples} bloom ${c.bloom ? "開" : "關"}` : "關"}／切換 ${i.lastSwitchMs?.toFixed(0)} ms／SwiftShader ${perTier[t].fps.toFixed(2)} FPS（非 iPhone）、${perTier[t].drawCalls} draw calls`, "render-evidence");
     });
   }
 
   // ---------- Q05 render differences between tiers ----------
   await S.guard("Q05", "三等級實際渲染：有可見差異但構圖與色調一致（無破圖、無全黑／全白）", async () => {
-    const lo = perTier.low.png, me = perTier.medium.png, hi = perTier.high.png;
+    const lo = perTier.low?.png, me = perTier.medium?.png, hi = perTier.high?.png;
+    if (!lo || !me || !hi) throw new Error(`missing tier render: ${TIERS.filter((t) => !perTier[t]?.png).join(",")}`);
     const sLo = await regionStats(page, lo, [0, 0, 1, 1], me);
     const sHi = await regionStats(page, hi, [0, 0, 1, 1], me);
     const sMe = await regionStats(page, me, [0, 0, 1, 1]);
@@ -91,7 +96,7 @@ try {
     const ok = sMe.mean > 30 && sMe.mean < 220 && sLo.diff! > 0.05 && sHi.diff! > 0.05 && sLo.diff! < 25 && sHi.diff! < 25;
     S.check("Q05", "三等級實際渲染：有可見差異但構圖與色調一致（無破圖、無全黑／全白）", ok, `中 mean ${sMe.mean.toFixed(1)} hf ${sMe.hf.toFixed(2)}；低 vs 中 mean|Δ| ${sLo.diff!.toFixed(2)} hf ${sLo.hf.toFixed(2)}；高 vs 中 mean|Δ| ${sHi.diff!.toFixed(2)} hf ${sHi.hf.toFixed(2)}`, "render-evidence");
   });
-  for (const t of TIERS) delete perTier[t].png;
+  for (const t of TIERS) if (perTier[t]) delete perTier[t].png;
   result.perTier = perTier;
 
   // ---------- Q06 tier switch ×20 ----------
@@ -113,12 +118,12 @@ try {
   // ---------- Q07 tier resolution survives resize / rotation ----------
   await S.guard("Q07", "旋轉／Resize 後仍保持該等級的解析度上限", async () => {
     await tier("low");
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: H, height: W });
     await settle(page);
-    await page.setViewportSize({ width: 844, height: 390 });
+    await page.setViewportSize({ width: W, height: H });
     await settle(page);
     const i = await q();
-    const ok = Math.abs(i.hardwareScaling - hardwareScaling(DPR, "low")) < 1e-6 && Math.abs(i.renderWidth - 844 * 1.5) <= 1;
+    const ok = Math.abs(i.hardwareScaling - hardwareScaling(DPR, "low")) < 1e-6 && Math.abs(i.renderWidth - W * 1.5) <= 1;
     await tier("medium");
     S.check("Q07", "旋轉／Resize 後仍保持該等級的解析度上限", ok, `低畫質 直→橫 後 ${i.renderWidth}×${i.renderHeight} scaling ${i.hardwareScaling.toFixed(3)}`);
   });
@@ -149,7 +154,7 @@ try {
     const c0 = (await lab(page, "metrics()")).shaderCompileCount;
     await settle(page);
     const f0 = (await snap(page)).perf.totalFrames;
-    for (let i = 0; i < 400 && (await snap(page)).perf.totalFrames < f0 + 60; i++) await sleep(50);
+    for (let i = 0; i < 2400 && (await snap(page)).perf.totalFrames < f0 + 60; i++) await sleep(50);
     const c1 = (await lab(page, "metrics()")).shaderCompileCount;
     const r = (await lab(page, "residency()")).find((x: any) => x.id === "ground");
     S.check("Q09", "Shader 預熱：區域顯示後的前 60 幀沒有新的 Shader 編譯", c1 - c0 === 0 && r.prewarmTimeouts === 0, `預熱 ${r.lastPrewarmMs?.toFixed(0)} ms；顯示後新編譯 ${c1 - c0} 次；預熱逾時 ${r.prewarmTimeouts}`);

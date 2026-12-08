@@ -84,7 +84,8 @@ export async function openLab(url = BASE, opts: { dpr?: number; viewport?: { wid
 
 export async function frames(page: Page, n: number): Promise<void> {
   const f0 = (await snap(page)).perf.totalFrames;
-  for (let i = 0; i < 500; i++) {
+  // generous: heavy configurations in SwiftShader can take seconds per frame
+  for (let i = 0; i < 3000; i++) {
     if ((await snap(page)).perf.totalFrames >= f0 + n) return;
     await sleep(40);
   }
@@ -112,7 +113,8 @@ export async function hideUi(page: Page, hide: boolean): Promise<void> {
 export async function shot(page: Page, file?: string): Promise<Buffer> {
   await hideUi(page, true);
   await frames(page, 3);
-  const buf = await page.screenshot({ type: "png" });
+  // SwiftShader can take many seconds per frame for heavy configurations (HDR pipeline + MSAA RT)
+  const buf = await page.screenshot({ type: "png", timeout: 180_000 });
   await hideUi(page, false);
   if (file) writeFileSync(file, buf);
   return buf;
