@@ -43,3 +43,7 @@ KTX2 / ASTC 貼圖最佳化：CI 估算 GPU 記憶體 80.5 → 44.5 MB，115 項
 ## Stage 1.1 / 1.1-R1 結案（2026-12-08）
 
 使用者 iPhone 目視驗收 25/25 PASS；最終 iPhone 診斷數值待補存。批准進入 Stage 1.2 — Cinematic Sunlight & Shadow Foundation（太陽光模組、陰影技術比較、Shadow Lab；不含完整日夜循環、體積光、SSAO/SSR、正式地圖/角色/建築）。
+
+## Stage 1.2（已執行，待 iPhone 驗收）
+
+太陽光模組＋陰影技術比較＋Shadow Lab；CI 全數通過（62 程式邏輯＋22 Boot＋21 Lab＋20 KTX2＋25 Shadow）。正式陰影方案依 iPhone 結果決定；畫質分級留到 Stage 1.5。不進入 Stage 1.3。

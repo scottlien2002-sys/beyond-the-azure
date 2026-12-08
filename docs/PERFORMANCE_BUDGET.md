@@ -116,3 +116,23 @@
 - 「KTX2 檔案大小 ≠ GPU 記憶體」：KTX2 下載比 JPG 大約 49%（UASTC 為可轉碼的高品質格式），但 GPU 只佔 1/4。
 - 實際 GPU 格式以 `InternalTexture.format` 回報（CI SwiftShader：ASTC 4×4 RGBA 0x93B0）；**iPhone 實際格式待實機確認**。
 - 沒有降低任何貼圖、天空或陰影解析度，材質參數未改。
+
+## 7. Stage 1.2 陰影成本（CI SwiftShader，非 iPhone；frame time 只供相對比較）
+
+| 模式 | Shadow RT（估算） | GPU 總計（估算） | Draw Calls（S1／S4） | 陰影 Draw Calls |
+|---|---|---|---|---|
+| 關閉 | 0 | 42.2 MB | 14／18 | 0 |
+| Hard 1024 | 12 MB（RGBA16F 8 + DEPTH32F 4） | 54.2 MB | 35／36 | 21／18 |
+| PCF 512 | 3 MB | 45.2 MB | 35／36 | 21／18 |
+| **PCF 1024（預設）** | 12 MB | **54.2 MB** | 35／36 | 21／18 |
+| PCF 1024 R16F | 6 MB | 48.2 MB | 35／36 | 21／18 |
+| PCF 2048 | 48 MB | 90.2 MB（超出 80） | 35／36 | 21／18 |
+| PCSS 1024 | 12 MB | 54.2 MB | 35／36 | 21／18 |
+| CSM 2 層 PCF 1024 | 24 MB | 66.2 MB | 84／88 | 70 |
+| CSM 2 層 PCF 1024 R16F | 12 MB | 54.2 MB | 84／88 | 70 |
+| CSM 3 層 PCF 1024 | 36 MB | 78.2 MB | **119／123（超出 100）** | 105 |
+| CSM 3 層 PCF 1024 R16F | 18 MB | 60.2 MB | 119／123 | 105 |
+| CSM 3 層 PCF 2048 | 144 MB | 186.2 MB（診斷） | 119／123 | 105 |
+
+- 更正：Stage 1.1／R1 的估算漏算 PCF 比較用的深度貼圖（DEPTH32F 1024²＝4 MB）；Stage 1.2 起改為列舉引擎全部貼圖。Shadow Lab 另增 4 個標籤（4 MB）與 2 張程序遮罩（1.7 MB）。
+- 陰影 Pass 的 GPU 時間：WebGL 無計時器 → Unavailable。iPhone FPS／1% Low：PENDING。
