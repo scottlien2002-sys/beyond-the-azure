@@ -10,13 +10,20 @@
 import type { Scene } from "@babylonjs/core/scene";
 import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import type { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
-import type { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
+import type { ShadowSystem } from "./shadowSystem.ts";
+import { SunLighting } from "./sunLighting.ts";
+import { DEFAULT_SHADOW, type ShadowConfig } from "../lighting/shadowConfig.ts";
+import { buildShadowLab, SHADOW_ZONES, SHADOW_CAMERAS, RANGE_EYE_Z, type ShadowZoneId, type BuiltShadowLab } from "./shadowLab.ts";
+
+const RANGE_LABEL_Z = RANGE_EYE_Z - 14;
 import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
 import type { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTexture";
 import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Color3, Color4 } from "@babylonjs/core/Maths/math.color";
 import { Vector3, Matrix } from "@babylonjs/core/Maths/math.vector";
+import { InternalTextureSource, type InternalTexture } from "@babylonjs/core/Materials/Textures/internalTexture";
+import { Constants } from "@babylonjs/core/Engines/constants";
 import { EngineInstrumentation } from "@babylonjs/core/Instrumentation/engineInstrumentation";
 import { TextureCache } from "./textureCache.ts";
 import { MaterialFactory, describePbr, type MaterialDescription } from "./materialFactory.ts";
@@ -37,7 +44,7 @@ export interface LabState {
   backgroundEnabled: boolean;
   rotationDeg: number;
   normalLevel: number;
-  zone: ZoneId;
+  zone: ZoneId | ShadowZoneId;
 }
 
 export interface SwitchTiming {
@@ -106,19 +113,26 @@ export class RenderingLab {
   ktx2Setup: Ktx2SetupInfo | null = null;
   lastModeSwitch: { mode: TextureMode; ms: number; peakBytes: number } | null = null;
   switching = false;
+  readonly sunLighting: SunLighting;
+  shadowLab: BuiltShadowLab | null = null;
+  /** meshes per enable group: "lab" (Stage 1.1 zones), "shadow" (Stage 1.2 Shadow Lab), "common" */
+  private readonly groupOf = new Map<Mesh, "lab" | "shadow" | "common">();
+  activeArea: "lab" | "shadow" = "lab";
   private readonly offClear: Color4;
 
   constructor(
     private readonly scene: Scene,
     private readonly camera: ArcRotateCamera,
-    private readonly sun: DirectionalLight,
-    private readonly shadows: ShadowGenerator,
+    readonly sun: DirectionalLight,
+    readonly shadows: ShadowSystem,
     private readonly baseUrl: string,
   ) {
+    this.sunLighting = new SunLighting(sun);
     this.cache = new TextureCache(scene);
     this.factory = new MaterialFactory(scene, this.cache);
     this.engineInst = new EngineInstrumentation(scene.getEngine());
     this.engineInst.captureShaderCompilationTime = true;
+    shadows.compileTime = () => this.engineInst.shaderCompilationTimeCounter.total;
     const off = hexToLinear(BASELINE.offClearColor);
     this.offClear = new Color4(off[0], off[1], off[2], 1).toGammaSpace();
     scene.onAfterRenderObservable.add(() => this.checkSwitch());
@@ -143,16 +157,17 @@ export class RenderingLab {
       this.error = "lab-assets.json 缺少 HDRI 或 .env";
       throw new Error(this.error);
     }
-    this.sun.intensity = BASELINE.sunIntensity;
-    this.sun.diffuse = new Color3(...BASELINE.sunColor);
-    this.sun.specular = new Color3(...BASELINE.sunColor);
-    this.env = new EnvironmentLighting(this.scene, `${this.baseUrl}${ibl.path}`, `${this.baseUrl}${bg.path}`, this.sun, this.offClear);
+    // Sun colour / intensity / direction come from the SunLighting module; its "hdri" baseline is
+    // exactly the accepted Stage 1.1 sun (linear [1, 0.94, 0.86], 2.2, HDRI dominant direction).
+    this.env = new EnvironmentLighting(this.scene, `${this.baseUrl}${ibl.path}`, `${this.baseUrl}${bg.path}`, null, this.offClear);
+    this.sunLighting.attachEnvironment(this.env);
 
     this.buildGround();
     this.buildMatrix();
     this.buildNatural();
     this.buildNormal();
     this.buildColor();
+    this.buildShadowLab();
     this.applyPreset("mid");
     this.setZone("overview");
     this.ready = true;
@@ -172,15 +187,48 @@ export class RenderingLab {
     return this.manifest?.assets.find((a) => a.labId === labId);
   }
 
-  private add(m: Mesh, castShadow = false): Mesh {
+  private add(m: Mesh, castShadow = false, group: "lab" | "shadow" | "common" = "lab"): Mesh {
     this.meshes.push(m);
+    this.groupOf.set(m, group);
     m.receiveShadows = true;
-    if (castShadow) this.shadows.addShadowCaster(m);
+    if (castShadow) this.shadows.addCaster(group === "shadow" ? "shadow" : "lab", m);
     m.freezeWorldMatrix();
     return m;
   }
 
-  private label(name: string, lines: string[], x: number, y: number, width: number): void {
+  private buildShadowLab(): void {
+    const grey = this.factory.get({ name: "shadow:grey", baseColor: hexToLinear("#8a8a8a"), metallic: 0, roughness: 0.75 });
+    const byName = (n: string) => this.scene.getMaterialByName(n);
+    const built = buildShadowLab(this.scene, { grey, rock: byName("lab:rock"), wood: byName("lab:wood"), moss: byName("lab:moss") });
+    for (const m of built.meshes) this.add(m, built.casters.includes(m), "shadow");
+    for (const z of SHADOW_ZONES) {
+      const lines: Record<ShadowZoneId, string[]> = {
+        sEdge: ["S1 陰影邊緣：接地球／立方體／圓柱", "懸空 0.3 / 1 / 2 m、4 m 柱、1.5 m 懸空板（測試幾何）"],
+        sContact: ["S2 接地感：岩石／木材／石材（既有 PBR）", "堆疊、斜靠、2 cm 縫隙（測試幾何）"],
+        sFoliage: ["S3 植被斑駁：程序生成葉片遮罩（Alpha Cutout）", "右側 8×8 棋盤鏤空板＝50% 覆蓋（非正式森林資產）"],
+        sRange: ["S4 遠近走廊：2 / 5 / 10 / 20 / 40 / 80 / 150 m", "150 m 僅為測試尺度"],
+      };
+      // behind the test objects (beyond where their shadows fall) and inside the zone camera's view
+      this.label(z.id, lines[z.id], z.x + (z.id === "sRange" ? 0 : 1.5), z.id === "sRange" ? 4.2 : 2.9, 6, z.id === "sRange" ? RANGE_LABEL_Z : 7.5, "shadow", z.id === "sRange" ? Math.PI : 0);
+    }
+    this.shadowLab = built;
+    this.setArea("lab");
+  }
+
+  /** Manual sun with HDRI alignment owns the HDRI rotation; keep the lab state in step. */
+  private syncSun(): void {
+    this.sunLighting.apply();
+    if (this.env) this.state.rotationDeg = this.env.state.rotationDeg;
+  }
+
+  /** Enable one area's meshes (and casters); the other area is disabled (never both rendered). */
+  private setArea(area: "lab" | "shadow"): void {
+    this.activeArea = area;
+    for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
+    this.shadows.setActiveGroup(area);
+  }
+
+  private label(name: string, lines: string[], x: number, y: number, width: number, z = 0.6, group: "lab" | "shadow" = "lab", rotY = 0): void {
     const h = 256;
     const dt = new DynamicTexture(`label:${name}`, { width: 1024, height: h }, this.scene, false);
     const ctx = dt.getContext() as unknown as CanvasRenderingContext2D;
@@ -204,16 +252,17 @@ export class RenderingLab {
     mat.backFaceCulling = true;
     this.labelMats.push(mat);
     const p = MeshBuilder.CreatePlane(`label:${name}`, { width, height: width / 4 }, this.scene);
-    p.position.set(x, y, 0.6);
+    p.position.set(x, y, z);
+    p.rotation.y = rotY;
     p.material = mat;
     p.isPickable = false;
-    this.add(p);
+    this.add(p, false, group);
   }
 
   private buildGround(): void {
     const g = MeshBuilder.CreateGround("lab:ground", { width: 200, height: 200 }, this.scene);
     g.material = this.factory.get({ name: "lab:ground", baseColor: hexToLinear("#767676"), metallic: 0, roughness: 0.92 });
-    this.add(g);
+    this.add(g, false, "common");
   }
 
   private buildMatrix(): void {
@@ -321,6 +370,7 @@ export class RenderingLab {
     this.state.iblEnabled = p.useHdri;
     this.state.backgroundEnabled = p.useHdri;
     this.env?.set({ iblEnabled: p.useHdri, backgroundEnabled: p.useHdri, iblIntensity: p.iblIntensity, backgroundLevel: p.backgroundLevel, rotationDeg: this.state.rotationDeg });
+    this.syncSun();
   }
 
   setIbl(on: boolean): void {
@@ -340,6 +390,7 @@ export class RenderingLab {
   rotate(deltaDeg: number): void {
     this.state.rotationDeg = (((this.state.rotationDeg + deltaDeg) % 360) + 360) % 360;
     this.env?.set({ rotationDeg: this.state.rotationDeg });
+    this.syncSun();
   }
 
   setNormalLevel(level: number): void {
@@ -348,10 +399,26 @@ export class RenderingLab {
     for (const id of NATURAL) this.factory.setNormalStrength(`lab:${id}`, level);
   }
 
-  setZone(id: ZoneId): void {
+  setZone(id: ZoneId | ShadowZoneId): void {
     this.state.zone = id;
-    const z = ZONES.find((x) => x.id === id)!;
     const c = this.camera;
+    const sz = SHADOW_ZONES.find((x) => x.id === id);
+    if (sz) {
+      this.setArea("shadow");
+      const v = SHADOW_CAMERAS[sz.id];
+      c.inertialAlphaOffset = 0;
+      c.inertialBetaOffset = 0;
+      c.inertialRadiusOffset = 0;
+      c.inertialPanningX = 0;
+      c.inertialPanningY = 0;
+      c.setTarget(new Vector3(...v.target));
+      c.alpha = v.alpha;
+      c.beta = v.beta;
+      c.radius = v.r;
+      return;
+    }
+    this.setArea("lab");
+    const z = ZONES.find((x) => x.id === id)!;
     const preset: Record<ZoneId, { y: number; r: number; beta: number }> = {
       overview: { y: 1.5, r: 30, beta: 1.22 },
       matrix: { y: 2.6, r: 8.5, beta: 1.45 },
@@ -359,7 +426,7 @@ export class RenderingLab {
       normal: { y: 0.9, r: 6.5, beta: 1.35 },
       color: { y: 1.0, r: 6.5, beta: 1.45 },
     };
-    const v = preset[id];
+    const v = preset[id as ZoneId];
     // cancel any remaining drag/zoom inertia, otherwise the camera keeps drifting after a reset
     c.inertialAlphaOffset = 0;
     c.inertialBetaOffset = 0;
@@ -374,7 +441,43 @@ export class RenderingLab {
 
   /** Test hook: disable the baseline sun to observe IBL alone. */
   setSunEnabled(on: boolean): void {
-    this.sun.setEnabled(on);
+    this.sunLighting.set({ enabled: on });
+  }
+
+  // ---------- Stage 1.2 sun & shadow ----------
+  async setShadow(partial: Partial<ShadowConfig>): Promise<{ ms: number; rebuilt: boolean; compileMs: number }> {
+    return this.shadows.apply(partial);
+  }
+
+  /** Restore the accepted defaults: baseline sun, Stage 1.1 shadow config, HDRI C, rotation 180°. */
+  async resetLighting(): Promise<void> {
+    this.sunLighting.resetDefaults();
+    this.state.rotationDeg = BASELINE.defaultRotationDeg;
+    this.applyPreset("mid");
+    await this.shadows.apply({ ...DEFAULT_SHADOW });
+  }
+
+  /** World points used by the browser tests (ground projection along the current light). */
+  shadowProbes(): Record<string, [number, number, number] | number | [number, number, number][]> | null {
+    const lab = this.shadowLab;
+    if (!lab) return null;
+    const d = this.sun.direction.clone().normalize();
+    const toGround = (p: Vector3) => {
+      const t = p.y / -d.y;
+      return p.add(d.scale(t));
+    };
+    const v = (p: Vector3): [number, number, number] => [p.x, p.y, p.z];
+    // ground point 6 cm beside the cube's camera-visible +X face, near its front edge: inside the
+    // cube's contact shadow for suns from the −X half (afternoon / low presets); used by bias tests
+    const sideOfCube = lab.probes.cubeBase.add(new Vector3(0.56, 0, -0.2));
+    return {
+      cubeBase: v(lab.probes.cubeBase),
+      cubeShadowContact: v(sideOfCube),
+      holesShadowCenter: v(toGround(lab.probes.holesCardCenter)),
+      holesCardSize: lab.probes.holesCardSize,
+      poleTopShadow: v(toGround(lab.probes.edgePole.add(new Vector3(0, 2, 0)))),
+      rangePosts: lab.probes.rangePosts.map((p) => v(p.pos)),
+    };
   }
 
   resetCamera(): void {
@@ -406,20 +509,47 @@ export class RenderingLab {
       material += r.gpuBytes;
       breakdown.push({ name: r.url.split("/").pop()!, category: "material", w: r.width, h: r.height, cube: false, format: r.gpuFormat, levels: r.levels, bytes: r.gpuBytes });
     }
+    const est = (it: InternalTexture, isRt: boolean) => {
+      const layers = it.isCube ? 6 : it.is2DArray ? Math.max(1, it.depth) : 1;
+      const depthBpp = depthFormatBytes(it.format);
+      if (depthBpp !== null) return { bytes: it.width * it.height * depthBpp * layers, format: depthFormatName(it.format), levels: 1, layers };
+      let f = identifyFormat(it.format, it.type);
+      // uncompressed Babylon formats: honour the channel count (e.g. a single-channel shadow target)
+      const ch = uncompressedChannels(it.format);
+      if (!f.compressed && ch !== null && ch !== 4) {
+        const bpc = it.type === Constants.TEXTURETYPE_HALF_FLOAT ? 2 : it.type === Constants.TEXTURETYPE_FLOAT ? 4 : 1;
+        const suffix = bpc === 2 ? "16F" : bpc === 4 ? "32F" : "8";
+        f = { ...f, name: `${["R", "RG", "RGB"][ch - 1]}${suffix}`, blockW: 1, blockH: 1, blockBytes: ch * bpc };
+      }
+      const levels = isRt ? 1 : it.isCube || it.generateMipMaps ? mipLevelsFull(it.width, it.height) : 1;
+      return { bytes: estimateBytes(it.width, it.height, f, levels, layers), format: f.name, levels, layers };
+    };
     for (const t of this.scene.textures) {
       const it = t.getInternalTexture();
       if (!it || seen.has(it) || cacheIts.has(it)) continue;
       seen.add(it);
-      const f = identifyFormat(it.format, it.type);
       const isRt = !!(t as unknown as { isRenderTarget?: boolean }).isRenderTarget;
-      const levels = isRt ? 1 : it.isCube || it.generateMipMaps ? mipLevelsFull(it.width, it.height) : 1;
-      const bytes = estimateBytes(it.width, it.height, f, levels, it.isCube ? 6 : 1);
+      const { bytes, format, levels } = est(it, isRt);
+      const f = { name: format };
       const category = isRt ? "renderTarget" : t.name.startsWith("env:") ? "environment" : t.name.startsWith("label:") ? "label" : "other";
       if (category === "renderTarget") rts += bytes;
       else if (category === "environment") env += bytes;
       else if (category === "label") labels += bytes;
       else other += bytes;
       breakdown.push({ name: t.name, category, w: it.width, h: it.height, cube: it.isCube, format: f.name, levels, bytes });
+    }
+    // Engine-level textures not owned by a scene texture (e.g. the depth texture a PCF/PCSS
+    // shadow map compares against, BRDF LUT, render-target attachments). Renderbuffers are not
+    // textures and are not included (Unavailable).
+    for (const it of this.scene.getEngine().getLoadedTexturesCache()) {
+      if (seen.has(it) || cacheIts.has(it)) continue;
+      seen.add(it);
+      const rtSources: number[] = [InternalTextureSource.RenderTarget, InternalTextureSource.MultiRenderTarget, InternalTextureSource.Depth, InternalTextureSource.DepthStencil];
+      const isRt = rtSources.includes(it.source);
+      const { bytes, format, levels } = est(it, isRt);
+      if (isRt) rts += bytes;
+      else other += bytes;
+      breakdown.push({ name: `engine:${InternalTextureSource[it.source] ?? it.source}`, category: isRt ? "renderTarget" : "other", w: it.width, h: it.height, cube: it.isCube, format, levels, bytes });
     }
     const nonMaterial = env + labels + other + rts;
     // per-mode estimates for the 9 PBR maps (manifest dimensions)
@@ -684,8 +814,60 @@ export class RenderingLab {
   }
 
   zoneLabel(): string {
-    return ZONES.find((z) => z.id === this.state.zone)!.label;
+    return [...ZONES, ...SHADOW_ZONES].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
+  }
+
+  /** World point → normalised screen position (test hook). */
+  projectPoint(x: number, y: number, z: number): { x: number; y: number; visible: boolean } | null {
+    const cam = this.scene.activeCamera;
+    if (!cam) return null;
+    const eng = this.scene.getEngine();
+    const w = eng.getRenderWidth();
+    const h = eng.getRenderHeight();
+    const c = Vector3.Project(new Vector3(x, y, z), Matrix.IdentityReadOnly, this.scene.getTransformMatrix(), cam.viewport.toGlobal(w, h));
+    return { x: c.x / w, y: c.y / h, visible: c.z > 0 && c.z < 1 };
   }
 }
 
 export { NATURAL_LABEL };
+
+/** bytes per texel for depth formats (null = not a depth format) */
+function depthFormatBytes(format: number): number | null {
+  switch (format) {
+    case Constants.TEXTUREFORMAT_DEPTH16:
+      return 2;
+    case Constants.TEXTUREFORMAT_DEPTH24:
+    case Constants.TEXTUREFORMAT_DEPTH32_FLOAT:
+    case Constants.TEXTUREFORMAT_DEPTH24_STENCIL8:
+      return 4;
+    default:
+      return null;
+  }
+}
+
+function depthFormatName(format: number): string {
+  switch (format) {
+    case Constants.TEXTUREFORMAT_DEPTH16:
+      return "DEPTH16";
+    case Constants.TEXTUREFORMAT_DEPTH24:
+      return "DEPTH24";
+    case Constants.TEXTUREFORMAT_DEPTH32_FLOAT:
+      return "DEPTH32F";
+    default:
+      return "DEPTH24_STENCIL8";
+  }
+}
+
+/** channels of an uncompressed Babylon texture format (null = not one of these) */
+function uncompressedChannels(format: number): number | null {
+  switch (format) {
+    case Constants.TEXTUREFORMAT_RED:
+      return 1;
+    case Constants.TEXTUREFORMAT_RG:
+      return 2;
+    case Constants.TEXTUREFORMAT_RGBA:
+      return 4;
+    default:
+      return null;
+  }
+}

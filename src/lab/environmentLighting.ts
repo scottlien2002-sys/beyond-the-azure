@@ -127,6 +127,28 @@ export class EnvironmentLighting {
     this.scene.clearColor = s.backgroundEnabled ? new Color4(0, 0, 0, 1) : this.offClearColor.clone();
     const dir = this.dominantDirection();
     if (this.sun && dir && dir.y > 0.05) this.sun.direction = dir.scale(-1);
+    this.onApply?.();
+  }
+
+  /** Called after every apply() (Stage 1.2: the SunLighting module decides the sun direction). */
+  onApply: (() => void) | null = null;
+
+  /**
+   * HDRI rotation (deg) that puts the dominant light at the given world azimuth
+   * (0 = +Z, 90 = +X). Derived numerically from dominantDirection() so it always uses the
+   * same verified rotation convention. null until the IBL is loaded.
+   */
+  rotationForWorldAzimuth(azimuthDeg: number): number | null {
+    if (!this.baseDominant) return null;
+    const azAt = (rotDeg: number) => {
+      const m = Matrix.RotationY(-(rotDeg * Math.PI) / 180);
+      const v = Vector3.TransformNormal(this.baseDominant!, m);
+      return (((Math.atan2(v.x, v.z) * 180) / Math.PI) % 360 + 360) % 360;
+    };
+    const a0 = azAt(0);
+    const d90 = ((azAt(90) - a0 + 540) % 360) - 180; // ±90
+    const sign = d90 >= 0 ? 1 : -1;
+    return (((sign * (azimuthDeg - a0)) % 360) + 360) % 360;
   }
 
   isReady(): boolean {

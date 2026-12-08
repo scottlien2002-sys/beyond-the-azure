@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [0.1.3-stage1-2] — 2026-12-08 Cinematic Sunlight & Shadow Foundation
+### Added
+- SunLighting 模組（方位／仰角／強度／色溫、HDRI 同步與方位對齊、A／B／C 測試光照、保存／恢復）。
+- ShadowSystem（Hard／PCF／PCSS／CSM 2–3 層＋濾波組合、512–2048、bias／normal bias／品質／距離、單一 Generator、R16F 選項）。
+- Shadow Lab 四區、控制面板（不支援選項停用並說明）、HUD 18 個陰影欄位＋報告。
+- 測試：程式邏輯 +10（共 62）、Shadow Lab 瀏覽器測試 25 項、Babylon API 型別驗證、bias 研究、實際渲染截圖與鏡頭序列。
+### Changed
+- 預設 bias 0.002／normal bias 0.03（緊密深度範圍下原值有 acne）；GPU 記憶體估算改為引擎全部貼圖（含深度貼圖）。
+
+## [Stage 1.1 / 1.1-R1 結案] — 2026-12-08
+- 使用者 iPhone 實機目視驗收 25/25 PASS（HDRI 5、PBR 7、KTX2 6、操作穩定 7），PARTIAL 0、FAIL 0。
+- 最終 iPhone 診斷報告（實際 GPU 格式、GPU 記憶體、FPS、1% Low、自然 Context Lost）尚未取得 → 待補存。
+- 備份分支 `backup/stage1-1-r1-accepted`（e04a1b3）；批准進入 Stage 1.2。
+
 ## [0.1.2-stage1-1-r1] — 2026-12-08 KTX2 / ASTC Texture Optimization
 ### Added
 - 9 張 PBR 貼圖 KTX2（Basis UASTC，依用途設定；1024²、完整 11 層 mip；原始 JPG 保留）。

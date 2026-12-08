@@ -162,3 +162,12 @@
 - 轉碼目標：ASTC → BC7 → ETC2 → RGBA8（`useRGBAIfASTCBC7NotAvailableWhenUASTC = false`）；載入失敗自動退回原始 JPG 並記錄。
 - Base Color 目前上傳為 ASTC RGBA（非硬體 sRGB 格式），由 shader 做 sRGB→線性轉換；渲染色差 ≤ 0.09/255（CI）。
 - Rendering Lab「貼圖比較」：A 原始 JPG / B KTX2，同 HDRI、燈光、材質參數、Normal 強度、鏡頭與曝光；先建立並載入新材質，再替換網格、釋放舊材質。
+
+## 10. Stage 1.2 太陽光與陰影實作紀錄（CI run 48075868692）
+
+- **SunLighting**（`src/lab/sunLighting.ts`、`src/lighting/sunMath.ts`）：單一 DirectionalLight；方位角（0°=+Z、90°=+X）、仰角 3–85°、強度、色溫（黑體擬合→線性 RGB）；「基準」模式跟隨 HDRI 主光（Stage 1.1 已驗收的顏色 [1, 0.94, 0.86]、強度 2.2）；手動模式可旋轉 HDRI 讓主光方位一致；保存／恢復（此瀏覽器 localStorage）。測試光照 A 上午 120°/32°/5000 K/1.8、B 午後 215°/52°/5600 K/2.2、C 低角度 250°/11°/3400 K/1.6。曝光、色調映射、IBL C 固定。
+- **ShadowSystem**（`src/lab/shadowSystem.ts`）：同時只存在一個 Generator；切換技術／解析度／層數／RT 格式時先 dispose 舊的。Hard（FILTER_NONE）、PCF、PCSS（useContactHardeningShadow）、CSM（CascadedShadowGenerator + 無濾波／PCF／PCSS）。單張陰影圖：光源位置隨鏡頭焦點、`autoCalcShadowZBounds`、只投射焦點 30 m 內物件；CSM：`shadowMaxZ`=有效距離，`stabilizeCascades`、lambda 0.7、blend 0.1。
+- **預設**：PCF 1024 中品質、bias 0.002、normalBias 0.03（CI bias 研究；Stage 1.1 的 0.00005 在新的緊密深度範圍下出現 acne）、距離 30 m、PCSS 光源 0.02。
+- **API 驗證**：`reports/stage1-2/babylon-shadow-api.md`（自已安裝 9.38.1 型別定義讀取）＋ TypeScript 完整檢查。
+- **Shadow Lab**（`src/lab/shadowLab.ts`）：S1 邊緣、S2 接地感、S3 植被（程序生成 Alpha Cutout，非正式資產）、S4 遠近走廊（150 m 測試尺度）。與 Stage 1.1 測試區不同時啟用。
+- **不實作**：日夜循環、體積光、SSAO／SSR、自製接觸陰影 Shader。

@@ -113,6 +113,11 @@ jobs:
           mkdir -p reports/stage1-1-r1
           node -e "const m=require('./public/assets/lab/lab-assets.json');const out={encoder:m.ktx2Encoder??null,decoder:m.ktx2Decoder??null,maps:m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files.map(f=>({asset:a.labId,role:f.role,jpg:{path:f.committedPath,bytes:f.bytes,w:f.width,h:f.height},ktx2:f.ktx2??null})))};require('fs').writeFileSync('reports/stage1-1-r1/ktx2-files.json',JSON.stringify(out,null,2))"
 
+      - name: Stage 1.2 verify Babylon shadow/light API from installed type definitions
+        id: shadowapi
+        continue-on-error: true
+        run: set -o pipefail; node scripts/probe-shadow-api.mjs reports/stage1-2/babylon-shadow-api.md 2>&1 | tee reports/ci/shadow-api.log
+
       - name: Full TypeScript typecheck
         id: typecheck
         continue-on-error: true
@@ -162,6 +167,12 @@ jobs:
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-ktx2.ts reports/stage1-1-r1-ktx2-e2e.json reports/stage1-1-r1 2>&1 | tee reports/ci/e2e-ktx2.log
 
+      - name: Stage 1.2 Shadow Lab browser tests + render evidence
+        id: e2eshadow
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-shadow.ts reports/stage1-2-shadow-e2e.json reports/stage1-2 2>&1 | tee reports/ci/e2e-shadow.log
+
       - name: Summary
         if: always()
         shell: bash
@@ -187,6 +198,8 @@ jobs:
             echo "| KTX2 decoder vendoring | ${{ steps.ktx2decoder.outcome }} |"
             echo "| KTX2 encoding | ${{ steps.ktx2encode.outcome }} |"
             echo "| e2e KTX2 test | ${{ steps.e2ektx2.outcome }} |"
+            echo "| Babylon shadow API probe | ${{ steps.shadowapi.outcome }} |"
+            echo "| e2e shadow test | ${{ steps.e2eshadow.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -206,7 +219,8 @@ jobs:
           for f in package.json package-lock.json reports/ci reports/stage0-r2-e2e.json reports/stage0-r2-e2e-screenshot.png \
                    public/assets/lab public/assets/hdri public/assets/textures/lab reports/assets \
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
-                   public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json; do
+                   public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
+                   reports/stage1-2 reports/stage1-2-shadow-e2e.json; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -217,6 +231,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}"; do
             [ "$o" = "success" ] || exit 1
           done

@@ -1,7 +1,7 @@
 # CI summary
-- commit: 943e81e9bb4c1779238370e396ce18a1244d5b3a
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48014239203
-- date: 2026-12-08T08:07:33Z
+- commit: 1d2fb7428c7d109682a1e29c5f91243a92ed3f11
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48075868692
+- date: 2026-12-08T14:43:40Z
 - lockfile created this run: false
 
 | step | outcome |
@@ -18,3 +18,5 @@
 | KTX2 decoder vendoring | success |
 | KTX2 encoding | success |
 | e2e KTX2 test | success |
+| Babylon shadow API probe | success |
+| e2e shadow test | success |

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T07:59:00.105Z",
+  "generatedAt": "2026-12-08T14:01:32.267Z",
   "environment": "headless Chromium, SwiftShader software GPU — browser simulation, NOT iPhone, NOT art acceptance",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
   "browserVersion": "153.0.8010.12",
   "hdriLuminance": {
-    "off": 45.08703480643502,
-    "low": 67.98267669895938,
-    "mid": 86.49306871124445,
-    "high": 104.819551595358
+    "off": 45.49710284751806,
+    "low": 68.26825288289369,
+    "mid": 86.72509589947042,
+    "high": 105.00523789093208
   },
   "gltfCompat": {
     "ok": true,
@@ -125,47 +125,47 @@
     }
   },
   "hud": {
-    "version": "Stage 1.1 · 943e81e",
+    "version": "Stage 1.1 · 1d2fb74",
     "babylon": "9.38.1",
     "webgl2": "正常",
     "perfState": "取樣中",
-    "fpsNow": "4.2",
-    "fpsAvg": "6.1  1%L 0.2",
-    "frame": "374.00 ms (穩定 avg 162.73, max 4769.8)",
+    "fpsNow": "2.6",
+    "fpsAvg": "3.8  1%L 0.1",
+    "frame": "290.80 ms (穩定 avg 260.87, max 7260.1)",
     "drawCalls": "59",
     "triangles": "215,778",
     "ctxLost": "自然 0 / 測試 1",
     "jsError": "0",
-    "stable.current": "4.2",
-    "stable.avgFps": "6.1",
-    "stable.low1": "0.2",
-    "stable.avgMs": "162.73 ms",
-    "stable.p95": "357.4 ms",
-    "stable.p99": "3188.5 ms",
-    "stable.max": "4769.8 ms",
-    "stable.sec": "171.4 s",
-    "stable.frames": "1053",
-    "session.current": "4.2",
-    "session.avgFps": "6.3",
+    "stable.current": "2.6",
+    "stable.avgFps": "3.8",
+    "stable.low1": "0.1",
+    "stable.avgMs": "260.87 ms",
+    "stable.p95": "586.0 ms",
+    "stable.p99": "5056.1 ms",
+    "stable.max": "7260.1 ms",
+    "stable.sec": "284.1 s",
+    "stable.frames": "1089",
+    "session.current": "2.6",
+    "session.avgFps": "4.0",
     "session.low1": "0.2",
-    "session.avgMs": "158.50 ms",
-    "session.p95": "360.3 ms",
-    "session.p99": "3188.5 ms",
-    "session.max": "4769.8 ms",
-    "session.sec": "194.6 s",
-    "session.frames": "1228",
+    "session.avgMs": "252.82 ms",
+    "session.p95": "585.8 ms",
+    "session.p99": "4962.6 ms",
+    "session.max": "7260.1 ms",
+    "session.sec": "309.2 s",
+    "session.frames": "1223",
     "recovery.windows": "1",
-    "recovery.frames": "67",
-    "recovery.avgFps": "5.7",
-    "recovery.max": "4239.3 ms",
+    "recovery.frames": "62",
+    "recovery.avgFps": "6.2",
+    "recovery.max": "605.7 ms",
     "perf.resets": "0 次",
     "ctx.naturalLost": "0",
     "ctx.testLost": "1",
     "ctx.naturalRestored": "0",
     "ctx.testRestored": "1",
     "ctx.unrecovered": "0",
-    "ctx.lastRecovery": "644 ms",
-    "ctx.maxRecovery": "644 ms",
+    "ctx.lastRecovery": "668 ms",
+    "ctx.maxRecovery": "668 ms",
     "ctx.dupes": "遺失 0 / 恢復 0",
     "life.engineInits": "1",
     "life.sceneInits": "1",
@@ -179,12 +179,12 @@
     "lab.hdriRes": "原始 2k equirect → IBL 256² / 背景 512² cube",
     "lab.hdriFile": "IBL 1130 KB / 背景 4214 KB",
     "lab.envGpu": "20.0 MB（rgba16f/rgba16f，估算）",
-    "lab.materials": "44",
-    "lab.textures": "17",
-    "lab.texGpu": "44.5 MB",
-    "lab.shader": "280 ms / 31 次",
-    "lab.load": "貼圖 9 張 最慢 1155 ms；環境 770 ms",
-    "lab.switch": "最近 89 ms（Normal 1）／最長 1148 ms",
+    "lab.materials": "51",
+    "lab.textures": "24",
+    "lab.texGpu": "54.2 MB",
+    "lab.shader": "346 ms / 38 次",
+    "lab.load": "貼圖 9 張 最慢 1028 ms；環境 1222 ms",
+    "lab.switch": "最近 67 ms（Normal 1）／最長 1018 ms",
     "lab.cache": "9 項 / 引用 13 / 命中 4",
     "ktx.mode": "KTX2（Basis UASTC）",
     "ktx.decoder": "自架 Babylon 9.38.1（10 個 URL）",
@@ -193,20 +193,38 @@
     "ktx.status": "ASTC 使用中／ETC2 未使用／BC7 未使用／RGBA 後備 未使用",
     "ktx.count": "9 壓縮 / 0 未壓縮（材質貼圖）",
     "ktx.download": "9.52 MB（實測）",
-    "ktx.gpu": "總 44.5 MB＝材質 12.0＋環境 20.0＋標籤 4.0＋其他 0.5＋RT 8.0",
-    "ktx.modes": "KTX2 44.5 MB／原始 80.5 MB／切換峰值 92.5 MB（Estimated）",
+    "ktx.gpu": "總 54.2 MB＝材質 12.0＋環境 20.0＋標籤 8.0＋其他 2.2＋RT 12.0",
+    "ktx.modes": "KTX2 54.2 MB／原始 90.2 MB／切換峰值 102.2 MB（Estimated）",
     "ktx.cpu": "33.5 MB（Estimated）",
-    "ktx.decode": "最長 1142 ms／合計 5763 ms（Estimated＝載入−網路）",
+    "ktx.decode": "最長 1014 ms／合計 6212 ms（Estimated＝載入−網路）",
     "ktx.upload": "Unavailable（WebGL 無法單獨量測）",
-    "ktx.load": "最長 1155 ms；網路最長 16 ms",
+    "ktx.load": "最長 1028 ms；網路最長 19 ms",
     "ktx.fail": "0 / 0",
     "ktx.switch": "—",
-    "lab.perf.off/IBL關/背景關": "6.8 FPS / 1%L 0.4 / 6 s",
-    "lab.perf.low": "7.4 FPS / 1%L 0.2 / 10 s",
-    "lab.perf.mid": "5.9 FPS / 1%L 0.2 / 135 s",
-    "lab.perf.mid/IBL關": "6.8 FPS / 1%L 3.2 / 5 s",
-    "lab.perf.mid/背景關": "8.0 FPS / 1%L 3.7 / 5 s",
-    "lab.perf.high": "5.9 FPS / 1%L 0.2 / 10 s",
+    "sh.tech": "PCF",
+    "sh.size": "1024²",
+    "sh.cascades": "—（單張）",
+    "sh.splits": "—",
+    "sh.maps": "1",
+    "sh.distance": "30 m（鏡頭焦點水平半徑內的投射物）",
+    "sh.casters": "9 / 區域內 9",
+    "sh.draws": "9（實測，含在總 Draw Calls 內）",
+    "sh.rtFormat": "RGBA16F 1024²、DEPTH32F 1024²（深度）",
+    "sh.rtMem": "12.00 MB（Estimated）",
+    "sh.sunDir": "方位 216.7° 仰角 54.7°（跟隨 HDRI）",
+    "sh.sunInt": "2.20／線性 1.000, 0.940, 0.860（基準色）",
+    "sh.bias": "0.002 / 0.03（約 0.9 cm，Estimated）",
+    "sh.quality": "medium",
+    "sh.compile": "—",
+    "sh.switch": "—",
+    "sh.passTime": "Unavailable（WebGL 無 GPU 計時器）",
+    "sh.perMode": "pcf-1024 3.7 FPS 267.8 ms",
+    "lab.perf.off/IBL關/背景關": "6.5 FPS / 1%L 0.3 / 10 s",
+    "lab.perf.low": "3.3 FPS / 1%L 0.1 / 16 s",
+    "lab.perf.mid": "3.7 FPS / 1%L 0.1 / 229 s",
+    "lab.perf.mid/IBL關": "4.5 FPS / 1%L 2.0 / 8 s",
+    "lab.perf.mid/背景關": "5.2 FPS / 1%L 2.5 / 6 s",
+    "lab.perf.high": "3.3 FPS / 1%L 0.1 / 16 s",
     "err.js": "0",
     "err.rejection": "0",
     "err.nan": "0",
@@ -225,13 +243,13 @@
     "cap.maxTex": "8192",
     "cap.msaa": "4",
     "assets": "manifest OK (31)",
-    "uptime": "196.5 s · 1231 frames",
-    "build": "2026-12-08T07:56:35.842Z",
-    "recent.0": "contextrestored: #1 test restored in 605 ms",
+    "uptime": "311.4 s · 1226 frames",
+    "build": "2026-12-08T13:58:25.361Z",
+    "recent.0": "contextrestored: #1 test restored in 604 ms",
     "recent.1": "contextlost: #1 test (automation) cause=Unknown",
     "recent.2": "info: foreground (visibilitychange)",
     "recent.3": "info: background (visibilitychange)",
-    "recent.4": "info: rendering lab ready in 1464 ms — warm-up started",
+    "recent.4": "info: rendering lab ready in 1379 ms — warm-up started",
     "note": "測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能",
     "lab.state": "就緒",
     "lab.preset": "C 中強度（IBL 1 / 背景 1）",
@@ -240,12 +258,17 @@
     "lab.rot": "180°",
     "lab.normal": "1",
     "lab.zone": "總覽",
-    "lab.texMode": "KTX2／ASTC 4×4 RGBA×9"
+    "lab.texMode": "KTX2／ASTC 4×4 RGBA×9",
+    "lab.shadow": "PCF 1024，距離 30 m，品質 medium",
+    "lab.sun": "hdri／方位 217° 仰角 55°／基準色／強度 2.2",
+    "lab.disabled.shLight-": "僅 PCSS 使用光源尺寸",
+    "lab.disabled.shLight+": "僅 PCSS 使用光源尺寸",
+    "lab.disabled.sunAlign": "基準模式：太陽方向直接跟隨 HDRI"
   },
   "metrics": {
-    "materials": 44,
-    "textures": 17,
-    "textureGpuBytes": 46661840,
+    "materials": 51,
+    "textures": 24,
+    "textureGpuBytes": 56798072,
     "textureGpuBreakdown": [
       {
         "name": "rock_face_03_albedo_1k.ktx2",
@@ -382,66 +405,122 @@
         "cube": false,
         "format": "RGBA8（未壓縮）",
         "bytes": 1048576
+      },
+      {
+        "name": "shadowlab:leafmask",
+        "w": 512,
+        "h": 512,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "bytes": 1398100
+      },
+      {
+        "name": "shadowlab:holes",
+        "w": 256,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "bytes": 349524
+      },
+      {
+        "name": "label:sEdge",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "bytes": 1048576
+      },
+      {
+        "name": "label:sContact",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "bytes": 1048576
+      },
+      {
+        "name": "label:sFoliage",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "bytes": 1048576
+      },
+      {
+        "name": "label:sRange",
+        "w": 1024,
+        "h": 256,
+        "cube": false,
+        "format": "RGBA8（未壓縮）",
+        "bytes": 1048576
+      },
+      {
+        "name": "engine:DepthStencil",
+        "w": 1024,
+        "h": 1024,
+        "cube": false,
+        "format": "DEPTH32F",
+        "bytes": 4194304
       }
     ],
-    "shaderCompileMs": 279.6000000000349,
-    "shaderCompileCount": 31,
+    "shaderCompileMs": 345.89999999990687,
+    "shaderCompileCount": 38,
     "assetLoads": [
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2",
         "kind": "color",
-        "ms": 668.5
+        "ms": 448.79999999998836
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2",
         "kind": "normal",
-        "ms": 616.8999999999651
+        "ms": 520
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2",
         "kind": "data",
-        "ms": 426.4000000000233
+        "ms": 519.4000000000233
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2",
         "kind": "color",
-        "ms": 1155.4000000000233
+        "ms": 1028
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2",
         "kind": "normal",
-        "ms": 526.6000000000349
+        "ms": 754.8999999999942
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2",
         "kind": "data",
-        "ms": 523.5
+        "ms": 953.5
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2",
         "kind": "color",
-        "ms": 400.6000000000349
+        "ms": 747.3999999999942
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2",
         "kind": "normal",
-        "ms": 1151.9000000000233
+        "ms": 430.29999999998836
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2",
         "kind": "data",
-        "ms": 421
+        "ms": 946.1000000000058
       }
     ],
     "lastSwitch": {
       "label": "Normal 1",
-      "ms": 88.79999999993015
+      "ms": 66.70000000001164
     },
     "maxSwitch": {
       "label": "HDRI C 中強度",
-      "ms": 1147.899999999965
+      "ms": 1018
     },
-    "switches": 26,
+    "switches": 29,
     "cache": {
       "entries": 9,
       "refs": 13,
@@ -455,63 +534,63 @@
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2",
           "kind": "color",
-          "ms": 668.5
+          "ms": 448.79999999998836
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2",
           "kind": "normal",
-          "ms": 616.8999999999651
+          "ms": 520
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2",
           "kind": "data",
-          "ms": 426.4000000000233
+          "ms": 519.4000000000233
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2",
           "kind": "color",
-          "ms": 1155.4000000000233
+          "ms": 1028
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2",
           "kind": "normal",
-          "ms": 526.6000000000349
+          "ms": 754.8999999999942
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2",
           "kind": "data",
-          "ms": 523.5
+          "ms": 953.5
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2",
           "kind": "color",
-          "ms": 400.6000000000349
+          "ms": 747.3999999999942
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2",
           "kind": "normal",
-          "ms": 1151.9000000000233
+          "ms": 430.29999999998836
         },
         {
           "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2",
           "kind": "data",
-          "ms": 421
+          "ms": 946.1000000000058
         }
       ]
     },
     "memory": {
       "materialTextureBytes": 12583152,
       "environmentBytes": 20971488,
-      "labelBytes": 4194304,
-      "otherTextureBytes": 524288,
-      "renderTargetBytes": 8388608,
-      "totalBytes": 46661840,
+      "labelBytes": 8388608,
+      "otherTextureBytes": 2271912,
+      "renderTargetBytes": 12582912,
+      "totalBytes": 56798072,
       "materialDownloadBytes": 9986673,
       "cpuDecodeTempEstimateBytes": 35152977,
       "modeEstimates": {
-        "ktx2Bytes": 46661840,
-        "originalBytes": 84410324,
-        "switchPeakBytes": 96993476,
+        "ktx2Bytes": 56798072,
+        "originalBytes": 94546556,
+        "switchPeakBytes": 107129708,
         "ktx2Family": "ASTC"
       },
       "breakdown": [
@@ -684,6 +763,76 @@
           "format": "RGBA8（未壓縮）",
           "levels": 1,
           "bytes": 1048576
+        },
+        {
+          "name": "shadowlab:leafmask",
+          "category": "other",
+          "w": 512,
+          "h": 512,
+          "cube": false,
+          "format": "RGBA8（未壓縮）",
+          "levels": 10,
+          "bytes": 1398100
+        },
+        {
+          "name": "shadowlab:holes",
+          "category": "other",
+          "w": 256,
+          "h": 256,
+          "cube": false,
+          "format": "RGBA8（未壓縮）",
+          "levels": 9,
+          "bytes": 349524
+        },
+        {
+          "name": "label:sEdge",
+          "category": "label",
+          "w": 1024,
+          "h": 256,
+          "cube": false,
+          "format": "RGBA8（未壓縮）",
+          "levels": 1,
+          "bytes": 1048576
+        },
+        {
+          "name": "label:sContact",
+          "category": "label",
+          "w": 1024,
+          "h": 256,
+          "cube": false,
+          "format": "RGBA8（未壓縮）",
+          "levels": 1,
+          "bytes": 1048576
+        },
+        {
+          "name": "label:sFoliage",
+          "category": "label",
+          "w": 1024,
+          "h": 256,
+          "cube": false,
+          "format": "RGBA8（未壓縮）",
+          "levels": 1,
+          "bytes": 1048576
+        },
+        {
+          "name": "label:sRange",
+          "category": "label",
+          "w": 1024,
+          "h": 256,
+          "cube": false,
+          "format": "RGBA8（未壓縮）",
+          "levels": 1,
+          "bytes": 1048576
+        },
+        {
+          "name": "engine:DepthStencil",
+          "category": "renderTarget",
+          "w": 1024,
+          "h": 1024,
+          "cube": false,
+          "format": "DEPTH32F",
+          "levels": 1,
+          "bytes": 4194304
         }
       ]
     },
@@ -707,9 +856,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1236259,
         "downloadSource": "resource-timing",
-        "networkMs": 13.79999999993015,
-        "loadMs": 668.5,
-        "decodeEstimateMs": 654.7000000000698
+        "networkMs": 16.100000000034925,
+        "loadMs": 448.79999999998836,
+        "decodeEstimateMs": 432.69999999995343
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2",
@@ -730,9 +879,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1326496,
         "downloadSource": "resource-timing",
-        "networkMs": 15.5,
-        "loadMs": 616.8999999999651,
-        "decodeEstimateMs": 601.3999999999651
+        "networkMs": 18.5,
+        "loadMs": 520,
+        "decodeEstimateMs": 501.5
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2",
@@ -753,9 +902,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1152766,
         "downloadSource": "resource-timing",
-        "networkMs": 14.599999999976717,
-        "loadMs": 426.4000000000233,
-        "decodeEstimateMs": 411.80000000004657
+        "networkMs": 17.099999999976717,
+        "loadMs": 519.4000000000233,
+        "decodeEstimateMs": 502.30000000004657
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2",
@@ -776,9 +925,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1053802,
         "downloadSource": "resource-timing",
-        "networkMs": 13.900000000023283,
-        "loadMs": 1155.4000000000233,
-        "decodeEstimateMs": 1141.5
+        "networkMs": 13.800000000046566,
+        "loadMs": 1028,
+        "decodeEstimateMs": 1014.1999999999534
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2",
@@ -799,9 +948,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1057287,
         "downloadSource": "resource-timing",
-        "networkMs": 14.100000000093132,
-        "loadMs": 526.6000000000349,
-        "decodeEstimateMs": 512.4999999999418
+        "networkMs": 14,
+        "loadMs": 754.8999999999942,
+        "decodeEstimateMs": 740.8999999999942
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2",
@@ -822,9 +971,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 488915,
         "downloadSource": "resource-timing",
-        "networkMs": 9.599999999976717,
-        "loadMs": 523.5,
-        "decodeEstimateMs": 513.9000000000233
+        "networkMs": 8.599999999976717,
+        "loadMs": 953.5,
+        "decodeEstimateMs": 944.9000000000233
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2",
@@ -845,9 +994,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1218870,
         "downloadSource": "resource-timing",
-        "networkMs": 14.79999999993015,
-        "loadMs": 400.6000000000349,
-        "decodeEstimateMs": 385.8000000001048
+        "networkMs": 16.29999999998836,
+        "loadMs": 747.3999999999942,
+        "decodeEstimateMs": 731.1000000000058
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2",
@@ -868,9 +1017,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1340241,
         "downloadSource": "resource-timing",
-        "networkMs": 16,
-        "loadMs": 1151.9000000000233,
-        "decodeEstimateMs": 1135.9000000000233
+        "networkMs": 16.29999999998836,
+        "loadMs": 430.29999999998836,
+        "decodeEstimateMs": 414
       },
       {
         "url": "/beyond-the-azure/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2",
@@ -891,9 +1040,9 @@
         "gpuBytes": 1398128,
         "downloadBytes": 1112037,
         "downloadSource": "resource-timing",
-        "networkMs": 15.599999999976717,
-        "loadMs": 421,
-        "decodeEstimateMs": 405.4000000000233
+        "networkMs": 15.5,
+        "loadMs": 946.1000000000058,
+        "decodeEstimateMs": 930.6000000000058
       }
     ],
     "ktx2": {
@@ -937,8 +1086,8 @@
     "bgUrl": "/beyond-the-azure/assets/hdri/kloofendal_48d_partly_cloudy_bg_512.env",
     "iblLoaded": true,
     "bgLoaded": true,
-    "iblLoadMs": 529.2999999999884,
-    "bgLoadMs": 769.7999999999884,
+    "iblLoadMs": 652.4000000000233,
+    "bgLoadMs": 1222.1000000000058,
     "iblSize": 256,
     "bgSize": 512,
     "iblGpuBytes": 4194304,
@@ -953,69 +1102,69 @@
   },
   "perPreset": {
     "mid": {
-      "frames": 801,
-      "sampleSec": 134.72669999999997,
-      "avgFps": 5.945369403392203,
-      "onePercentLowFps": 0.24411678547016755,
-      "avgFrameMs": 168.1981273408239,
-      "p95FrameMs": 378.1,
-      "p99FrameMs": 3188.5,
-      "maxFrameMs": 4769.800000000047,
+      "frames": 854,
+      "sampleSec": 228.6702,
+      "avgFps": 3.73463617034489,
+      "onePercentLowFps": 0.14968911442048802,
+      "avgFrameMs": 267.763700234192,
+      "p95FrameMs": 593.4,
+      "p99FrameMs": 5056.099999999977,
+      "maxFrameMs": 7260.100000000035,
       "invalidSamples": 0
     },
     "off/IBL關/背景關": {
-      "frames": 44,
-      "sampleSec": 6.499299999999988,
-      "avgFps": 6.769959841829132,
-      "onePercentLowFps": 0.3820293398533041,
-      "avgFrameMs": 147.71136363636336,
-      "p95FrameMs": 216.8,
-      "p99FrameMs": 2617.5999999999767,
-      "maxFrameMs": 2617.5999999999767,
+      "frames": 65,
+      "sampleSec": 9.999800000000018,
+      "avgFps": 6.500130002600041,
+      "onePercentLowFps": 0.2793140048042,
+      "avgFrameMs": 153.8430769230772,
+      "p95FrameMs": 337.6,
+      "p99FrameMs": 3580.2000000000116,
+      "maxFrameMs": 3580.2000000000116,
       "invalidSamples": 0
     },
     "low": {
-      "frames": 78,
-      "sampleSec": 10.499799999999988,
-      "avgFps": 7.428712927865301,
-      "onePercentLowFps": 0.22340877102835174,
-      "avgFrameMs": 134.61282051282038,
-      "p95FrameMs": 351.5,
-      "p99FrameMs": 4476.099999999977,
-      "maxFrameMs": 4476.099999999977,
+      "frames": 53,
+      "sampleSec": 15.999199999999954,
+      "avgFps": 3.3126656332816737,
+      "onePercentLowFps": 0.14295312567009302,
+      "avgFrameMs": 301.87169811320666,
+      "p95FrameMs": 588.1,
+      "p99FrameMs": 6995.299999999988,
+      "maxFrameMs": 6995.299999999988,
       "invalidSamples": 0
     },
     "high": {
-      "frames": 59,
-      "sampleSec": 10.012799999999988,
-      "avgFps": 5.8924576542026275,
-      "onePercentLowFps": 0.23070711731456917,
-      "avgFrameMs": 169.708474576271,
-      "p95FrameMs": 359.40000000000003,
-      "p99FrameMs": 4334.5,
-      "maxFrameMs": 4334.5,
+      "frames": 52,
+      "sampleSec": 15.902199999999953,
+      "avgFps": 3.2699878004301386,
+      "onePercentLowFps": 0.14674160271178457,
+      "avgFrameMs": 305.81153846153757,
+      "p95FrameMs": 582.1,
+      "p99FrameMs": 6814.700000000012,
+      "maxFrameMs": 6814.700000000012,
       "invalidSamples": 0
     },
     "mid/IBL關": {
       "frames": 34,
-      "sampleSec": 5.007400000000024,
-      "avgFps": 6.78995087270836,
-      "onePercentLowFps": 3.192338387869114,
-      "avgFrameMs": 147.27647058823598,
-      "p95FrameMs": 257.2,
-      "p99FrameMs": 313.29999999993015,
-      "maxFrameMs": 313.29999999993015,
+      "sampleSec": 7.598700000000012,
+      "avgFps": 4.474449576901305,
+      "onePercentLowFps": 2.031075454453133,
+      "avgFrameMs": 223.49117647058858,
+      "p95FrameMs": 487.3,
+      "p99FrameMs": 492.3999999999651,
+      "maxFrameMs": 492.3999999999651,
       "invalidSamples": 0
     },
     "mid/背景關": {
-      "frames": 37,
-      "sampleSec": 4.607400000000023,
-      "avgFps": 8.03055953466159,
-      "onePercentLowFps": 3.6913990402359325,
-      "avgFrameMs": 124.52432432432495,
-      "p95FrameMs": 250.70000000000002,
-      "p99FrameMs": 270.9000000000233,
-      "maxFrameMs": 270.9000000000233,
+      "frames": 31,
+      "sampleSec": 5.916700000000012,
+      "avgFps": 5.23940710193181,
+      "onePercentLowFps": 2.486325211337571,
+      "avgFrameMs": 190.86129032258103,
+      "p95FrameMs": 363.5,
+      "p99FrameMs": 402.20000000001164,
+      "maxFrameMs": 402.20000000001164,
       "invalidSamples": 0
     }
   },
@@ -1032,8 +1181,8 @@
     "naturalRecovered": 0,
     "testRecovered": 1,
     "unrecovered": 0,
-    "lastRecoveryMs": 643.9000000000233,
-    "maxRecoveryMs": 643.9000000000233,
+    "lastRecoveryMs": 668.2000000000116,
+    "maxRecoveryMs": 668.2000000000116,
     "duplicateLostCallbacks": 0,
     "orphanRestoreCallbacks": 0,
     "engineLostWithoutDom": 0,
@@ -1047,7 +1196,7 @@
       "name": "HDRI 正常載入（IBL 與背景 .env）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "ibl 256² rgba16f 529 ms, bg 512² rgba16f 770 ms, requests 200/200"
+      "detail": "ibl 256² rgba16f 652 ms, bg 512² rgba16f 1222 ms, requests 200/200"
     },
     {
       "id": "S02",
@@ -1068,7 +1217,7 @@
       "name": "環境光強度切換（A<B<C<D 亮度遞增，數值對應預設）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "物件區平均亮度 off 45.1 / low 68.0 / mid 86.5 / high 104.8；intensity {\"off\":0,\"low\":0.5,\"mid\":1,\"high\":1.6}"
+      "detail": "物件區平均亮度 off 45.5 / low 68.3 / mid 86.7 / high 105.0；intensity {\"off\":0,\"low\":0.5,\"mid\":1,\"high\":1.6}"
     },
     {
       "id": "S04",
@@ -1082,7 +1231,7 @@
       "name": "背景天空與 IBL 獨立控制",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "IBL 關：天空 106.6→106.6、物件 88.8→44.9；背景關：天空 →136.8、物件 →88.8"
+      "detail": "IBL 關：天空 106.6→106.6、物件 89.1→45.3；背景關：天空 →136.8、物件 →89.1"
     },
     {
       "id": "S06",
@@ -1103,7 +1252,7 @@
       "name": "Normal Map 正常運作（強度 0/0.5/1/2 對應；純法線球體高頻細節隨強度單調增加；自然區全域切換生效）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "純法線球體高頻細節 1.48 / 6.89 / 12.64 / 21.94；自然區 normal 0→1 高頻 3.75→4.92，畫面平均差 1.62"
+      "detail": "純法線球體高頻細節 1.48 / 6.89 / 12.64 / 21.94；自然區 normal 0→1 高頻 3.75→4.94，畫面平均差 1.63"
     },
     {
       "id": "S09",
@@ -1124,49 +1273,49 @@
       "name": "材質及貼圖共用（3 組素材 × 3 張貼圖 = 9 張 GPU 貼圖；自然區 9 個物件共用 3 個材質；Normal 區 4 個材質共用岩石法線）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "cache entries=9 refs=13 hits=4; materials=44; textures=17"
+      "detail": "cache entries=9 refs=13 hits=4; materials=51; textures=24"
     },
     {
       "id": "S12",
       "name": "重複切換（各設定 ×5 輪，共 80 次）不造成資源持續增加",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "materials 44→44, textures 24→24, engine textures 18→18, cache 9→9; 最長切換 1148 ms (HDRI C 中強度)"
+      "detail": "materials 51→51, textures 30→30, engine textures 24→24, cache 9→9; 最長切換 1018 ms (HDRI C 中強度)"
     },
     {
       "id": "S13",
       "name": "鏡頭旋轉及縮放（滑鼠拖曳／滾輪模擬單指旋轉、雙指縮放）及一鍵回到預設",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "alpha -1.571→-2.706; radius 7.50→2.30; reset → -1.571/7.50"
+      "detail": "alpha -1.571→-2.717; radius 7.50→2.92; reset → -1.571/7.50"
     },
     {
       "id": "S14",
       "name": "背景切換後渲染正常（HDRI 與材質保持）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "全畫面亮度 87.42 → 87.42"
+      "detail": "全畫面亮度 87.52 → 87.52"
     },
     {
       "id": "S15",
       "name": "Context Lost 恢復後 HDRI 及材質正常",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "全畫面亮度 87.42 → 87.42；env true/true；materials true"
+      "detail": "全畫面亮度 87.52 → 87.52；env true/true；materials true"
     },
     {
       "id": "S16",
       "name": "HUD 數據正確（Lab 欄位與監測資料一致、欄位齊全）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "6 項一致；texGpu 44.5 MB"
+      "detail": "6 項一致；texGpu 54.2 MB"
     },
     {
       "id": "S17",
       "name": "診斷報告可完整輸出（含 Lab 狀態、環境、材質、貼圖 GPU 明細、各設定效能）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "30366 chars"
+      "detail": "35918 chars"
     },
     {
       "id": "S18",
