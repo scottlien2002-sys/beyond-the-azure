@@ -35,3 +35,7 @@ REF-001 新增的 8 項需求（見 ART_DIRECTION §7.13、ASSET_MANIFEST）依�
 ## Stage 0-R2（已批准並執行）
 
 修正 Context Lost 監測、引擎生命週期審查、A/B 雙組效能統計、HUD 與診斷報告、20 項自動化測試。見 reports/STAGE0_R2_REPORT.md。
+
+## Stage 1.1-R1（已執行，待 iPhone 驗收）
+
+KTX2 / ASTC 貼圖最佳化：CI 估算 GPU 記憶體 80.5 → 44.5 MB，115 項自動測試全數通過（瀏覽器模擬）。iPhone 實機 ASTC 格式、FPS 與美術目視待使用者驗收；驗收前不進入 Stage 1.2。
