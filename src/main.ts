@@ -134,7 +134,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])) } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), ground: boot.lab.ground.info(), groundHud: Object.fromEntries(groundRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -357,6 +357,7 @@ if (!report.pass) {
       ...ktx2Rows(m, b.lab.state.textureMode),
       ...shadowRows(b),
       ...colorRows(b),
+      ...groundRows(b),
     ];
     for (const p of HDRI_PRESETS) {
       for (const [key, h] of Object.entries(per)) {
@@ -437,6 +438,9 @@ if (!report.pass) {
       case "gradeAuto":
         lab.color.manual = false;
         lab.setZone(lab.state.zone as never);
+        break;
+      case "gvar":
+        lab.ground.setVariation(!lab.ground.variationEnabled);
         break;
       case "fxaa":
         lab.color.setPost({ fxaa: !lab.color.post.fxaa });
@@ -525,6 +529,7 @@ if (!report.pass) {
     if (sun.state.alignHdri) on.push("sunAlign");
     if (c.redTarget) on.push("shRed");
     on.push(`cg-${b.lab.color.grade.id}`);
+    if (b.lab.ground.variationEnabled) on.push("gVar");
     if (b.lab.color.post.fxaa) on.push("cgFxaa");
     if (!b.lab.color.manual) on.push("cgAuto");
     const disabled: Record<string, string> = {};
@@ -553,6 +558,15 @@ if (!report.pass) {
         ["lab.sun", "太陽", `${si.state.presetId === "custom" ? "自訂" : si.state.presetId}／方位 ${si.azimuthDeg.toFixed(0)}° 仰角 ${si.elevationDeg.toFixed(0)}°／${si.state.fixedColor ? "基準色" : `${si.state.kelvin} K`}／強度 ${si.intensity.toFixed(1)}`],
       ],
     };
+  }
+
+  function groundRows(b: BootHandle): HudRow[] {
+    const g = b.lab.ground.info();
+    return [
+      { k: "gr.state", label: "地表材質區", value: b.lab.groundError ? `錯誤：${b.lab.groundError}` : b.lab.groundBuilding ? "載入中…" : g.built ? `已載入（${g.materials.length} 材質、${g.meshes} 網格、${g.masks} 遮罩，建立 ${g.lastBuildMs?.toFixed(0) ?? "—"} ms）` : `未載入（離開時釋放；建立 ${g.builds}／釋放 ${g.releases}）` },
+      { k: "gr.assets", label: "地表資產", value: g.slots.length ? g.slots.map((x) => `${x.slot}:${x.polyhavenId} ${x.realSizeM.map((v) => v.toFixed(2)).join("×")}m${x.ktx2 ? "" : "（無KTX2）"}`).join("；") : "清單未載入" },
+      { k: "gr.variation", label: "防重複層", value: g.variationEnabled ? "開（旋轉縮放第二層＋泥土斑塊）" : "關" },
+    ];
   }
 
   function colorRows(b: BootHandle): HudRow[] {
@@ -683,6 +697,10 @@ if (!report.pass) {
           shadowCmd: (cmd: string) => runShadowCmd(cmd),
           shadowHud: () => Object.fromEntries(shadowRows(b).map((r) => [r.k, r.value])),
           colorInfo: () => b.lab.color.info(),
+          busy: () => b.lab.busy(),
+          groundInfo: () => ({ ...b.lab.ground.info(), building: b.lab.groundBuilding, error: b.lab.groundError, ready: b.lab.ground.built && b.lab.ground.texturesReady() }),
+          groundVariation: (on: boolean) => b.lab.ground.setVariation(on),
+          groundHud: () => Object.fromEntries(groundRows(b).map((r) => [r.k, r.value])),
           ipState: () => { const ip = b.scene.imageProcessingConfiguration; return { toneMappingEnabled: ip.toneMappingEnabled, toneMappingType: ip.toneMappingType, exposure: ip.exposure, contrast: ip.contrast, curves: ip.colorCurvesEnabled, vignette: ip.vignetteEnabled, postProcesses: b.scene.postProcesses.length + (b.scene.activeCamera?._postProcesses?.filter(Boolean).length ?? 0) }; },
           setGrade: (id: string, manual = true) => b.lab.color.setGrade(id, manual),
           setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean }) => b.lab.color.setPost(p),

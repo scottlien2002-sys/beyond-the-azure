@@ -14,6 +14,8 @@ import type { ShadowSystem } from "./shadowSystem.ts";
 import { SunLighting } from "./sunLighting.ts";
 import { ColorPipeline } from "./colorPipeline.ts";
 import { DEFAULT_GAME_GRADE } from "../lighting/colorGrading.ts";
+import { GroundLab } from "./groundLab.ts";
+import { GROUND_ZONES, GROUND_CAMERAS, type GroundZoneId } from "./groundLayout.ts";
 import { DEFAULT_SHADOW, type ShadowConfig } from "../lighting/shadowConfig.ts";
 import { buildShadowLab, SHADOW_ZONES, SHADOW_CAMERAS, RANGE_EYE_Z, type ShadowZoneId, type BuiltShadowLab } from "./shadowLab.ts";
 
@@ -46,7 +48,7 @@ export interface LabState {
   backgroundEnabled: boolean;
   rotationDeg: number;
   normalLevel: number;
-  zone: ZoneId | ShadowZoneId;
+  zone: ZoneId | ShadowZoneId | GroundZoneId;
 }
 
 export interface SwitchTiming {
@@ -119,8 +121,11 @@ export class RenderingLab {
   readonly color: ColorPipeline;
   shadowLab: BuiltShadowLab | null = null;
   /** meshes per enable group: "lab" (Stage 1.1 zones), "shadow" (Stage 1.2 Shadow Lab), "common" */
-  private readonly groupOf = new Map<Mesh, "lab" | "shadow" | "common">();
-  activeArea: "lab" | "shadow" = "lab";
+  private readonly groupOf = new Map<Mesh, "lab" | "shadow" | "ground" | "common">();
+  activeArea: "lab" | "shadow" | "ground" = "lab";
+  readonly ground: GroundLab;
+  groundBuilding = false;
+  groundError: string | null = null;
   private readonly offClear: Color4;
 
   constructor(
@@ -134,6 +139,21 @@ export class RenderingLab {
     this.color = new ColorPipeline(scene, camera);
     this.cache = new TextureCache(scene);
     this.factory = new MaterialFactory(scene, this.cache);
+    this.ground = new GroundLab(
+      scene,
+      this.factory,
+      baseUrl,
+      (m, cast) => {
+        this.groupOf.set(m, "ground");
+        m.receiveShadows = true;
+        if (cast) this.shadows.addCaster("ground", m);
+        m.setEnabled(this.activeArea === "ground");
+      },
+      (m) => {
+        this.groupOf.delete(m);
+        this.shadows.removeCaster("ground", m);
+      },
+    );
     this.engineInst = new EngineInstrumentation(scene.getEngine());
     this.engineInst.captureShaderCompilationTime = true;
     shadows.compileTime = () => this.engineInst.shaderCompilationTimeCounter.total;
@@ -228,10 +248,32 @@ export class RenderingLab {
   }
 
   /** Enable one area's meshes (and casters); the other area is disabled (never both rendered). */
-  private setArea(area: "lab" | "shadow"): void {
+  private setArea(area: "lab" | "shadow" | "ground"): void {
+    const prev = this.activeArea;
     this.activeArea = area;
+    // residency: the ground area's materials / GPU textures live only while it is shown
+    if (prev === "ground" && area !== "ground") this.ground.release();
     for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
+    if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
+  }
+
+  /** busy while an area or texture set is being (re)built — tests wait on this */
+  busy(): boolean {
+    return this.switching || this.groundBuilding;
+  }
+
+  private placeCamera(v: { target: [number, number, number]; r: number; alpha: number; beta: number }): void {
+    const c = this.camera;
+    c.inertialAlphaOffset = 0;
+    c.inertialBetaOffset = 0;
+    c.inertialRadiusOffset = 0;
+    c.inertialPanningX = 0;
+    c.inertialPanningY = 0;
+    c.setTarget(new Vector3(...v.target));
+    c.alpha = v.alpha;
+    c.beta = v.beta;
+    c.radius = v.r;
   }
 
   private label(name: string, lines: string[], x: number, y: number, width: number, z = 0.6, group: "lab" | "shadow" = "lab", rotY = 0): void {
@@ -405,14 +447,39 @@ export class RenderingLab {
     for (const id of NATURAL) this.factory.setNormalStrength(`lab:${id}`, level);
   }
 
-  setZone(id: ZoneId | ShadowZoneId): void {
+  setZone(id: ZoneId | ShadowZoneId | GroundZoneId): void {
     this.state.zone = id;
     const c = this.camera;
     const sz = SHADOW_ZONES.find((x) => x.id === id);
+    const gz = GROUND_ZONES.find((x) => x.id === id);
     // neutral grade for material / shadow evaluation; the game grade for game-facing areas
     if (!this.color.manual) {
-      const want = sz?.id === "sColor" ? DEFAULT_GAME_GRADE : "baseline";
+      const want = sz?.id === "sColor" || gz ? DEFAULT_GAME_GRADE : "baseline";
       if (this.color.grade.id !== want) this.color.setGrade(want);
+    }
+    if (gz) {
+      this.placeCamera(GROUND_CAMERAS[gz.id]);
+      if (this.ground.built) {
+        this.setArea("ground");
+        return;
+      }
+      this.groundBuilding = true;
+      this.groundError = null;
+      this.ground
+        .build()
+        .then(() => {
+          // the user may have moved on while textures loaded
+          if (GROUND_ZONES.some((z) => z.id === this.state.zone)) this.setArea("ground");
+          else this.ground.release();
+        })
+        .catch((e: unknown) => {
+          this.groundError = String(e);
+          console.error(`ground area build failed: ${String(e)}`);
+        })
+        .finally(() => {
+          this.groundBuilding = false;
+        });
+      return;
     }
     if (sz) {
       this.setArea("shadow");
@@ -825,7 +892,7 @@ export class RenderingLab {
   }
 
   zoneLabel(): string {
-    return [...ZONES, ...SHADOW_ZONES].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
+    return [...ZONES, ...SHADOW_ZONES, ...GROUND_ZONES].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
   }
 
   /** World point → normalised screen position (test hook). */

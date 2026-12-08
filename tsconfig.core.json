@@ -22,6 +22,7 @@
     "src/lighting/shadowConfig.ts",
     "src/lighting/colorGrading.ts",
     "src/lab/shadowLabLayout.ts",
+    "src/lab/groundLayout.ts",
     "src/assets/ktx2Header.ts",
     "src/assets/labAssets.ts",
     "src/rendering/gpuMemory.ts"

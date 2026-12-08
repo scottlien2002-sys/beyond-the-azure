@@ -116,6 +116,19 @@ export class ShadowSystem {
     this.listDirty = true;
   }
 
+  removeCaster(group: string, mesh: AbstractMesh): void {
+    const g = this.groups.get(group);
+    if (!g) return;
+    const i = g.indexOf(mesh);
+    if (i >= 0) g.splice(i, 1);
+    const list = this.gen?.getShadowMap()?.renderList;
+    if (list) {
+      const j = list.indexOf(mesh);
+      if (j >= 0) list.splice(j, 1);
+    }
+    this.listDirty = true;
+  }
+
   setActiveGroup(group: string): void {
     if (this.activeGroup === group) return;
     this.activeGroup = group;

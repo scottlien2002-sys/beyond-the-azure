@@ -46,6 +46,7 @@ jobs:
           npx tsx scripts/e2e-ktx2.ts reports/deploy-ktx2-e2e.json reports/deploy-ktx2
           npx tsx scripts/e2e-shadow.ts reports/deploy-shadow-e2e.json reports/deploy-shadow
           npx tsx scripts/e2e-color.ts reports/deploy-color-e2e.json reports/deploy-color
+          npx tsx scripts/e2e-ground.ts reports/deploy-ground-e2e.json reports/deploy-ground
       - uses: actions/upload-artifact@v4
         if: always()
         with:
