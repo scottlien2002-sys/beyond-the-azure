@@ -86,7 +86,8 @@ for (const [cls, rel] of Object.entries(files)) {
       if (where[n]) break;
       for (const f of walk(d)) {
         const t = readFileSync(f, "utf8");
-        if (new RegExp(`(?:^\\s+|[{;]\\s*)(?:static\\s+)?(?:readonly\\s+)?(?:get\\s+|set\\s+)?["']?${n}["']?\\s*[(:<?=]`, "m").test(t)) {
+        // declaration-files contain no code, so "<name>:", "<name>?:", "<name>(" is a declaration
+        if (new RegExp(`(?:^|[\\s{;,*/])["']?${n}["']?\\??\\s*[(:<]`, "m").test(t)) {
           where[n] = f.replace(root + "/", "");
           names.add(n);
           break;
@@ -108,6 +109,24 @@ for (const [cls, rel] of Object.entries(files)) {
   // relevant doc comments for key members
   const interesting = [...names].filter((n) => /shadow|bias|filter|quality|cascade|lambda|stabil|contact|pcf|pcss|poisson|esm|blur|darkness|depth|frustum|split|transparen|soft|penumbra|extend|ortho|alpha/i.test(n));
   lines.push(`相關成員（${interesting.length}）：${interesting.sort().map((n) => `\`${n}\``).join(" ")}`, "");
+}
+// evidence for anything still missing: every raw occurrence in the package (first 3)
+if (missing.length) {
+  const all = [];
+  const walkAll = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walkAll(join(d, e.name)) : e.name.endsWith(".d.ts") && all.push(join(d, e.name))));
+  walkAll(root);
+  for (const m of missing) {
+    const n = m.split(".").pop();
+    const hits = [];
+    for (const f of all) {
+      if (hits.length >= 3) break;
+      const t = readFileSync(f, "utf8");
+      const i = t.indexOf(n);
+      if (i >= 0) hits.push(`${f.replace(root + "/", "")}: ${t.slice(Math.max(0, t.lastIndexOf("\n", i) + 1), t.indexOf("\n", i)).trim().slice(0, 160)}`);
+    }
+    lines.push(`- ${m} 原始出現位置：${hits.length ? hits.join(" ｜ ") : "無"}`);
+  }
+  lines.push("");
 }
 lines.push("## 結果", "", missing.length ? `**缺少：** ${missing.join(", ")}` : "所有使用中的 API 均存在於已安裝版本。", "");
 mkdirSync(dirname(out), { recursive: true });

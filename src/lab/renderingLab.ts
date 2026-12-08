@@ -513,7 +513,14 @@ export class RenderingLab {
       const layers = it.isCube ? 6 : it.is2DArray ? Math.max(1, it.depth) : 1;
       const depthBpp = depthFormatBytes(it.format);
       if (depthBpp !== null) return { bytes: it.width * it.height * depthBpp * layers, format: depthFormatName(it.format), levels: 1, layers };
-      const f = identifyFormat(it.format, it.type);
+      let f = identifyFormat(it.format, it.type);
+      // uncompressed Babylon formats: honour the channel count (e.g. a single-channel shadow target)
+      const ch = uncompressedChannels(it.format);
+      if (!f.compressed && ch !== null && ch !== 4) {
+        const bpc = it.type === Constants.TEXTURETYPE_HALF_FLOAT ? 2 : it.type === Constants.TEXTURETYPE_FLOAT ? 4 : 1;
+        const suffix = bpc === 2 ? "16F" : bpc === 4 ? "32F" : "8";
+        f = { ...f, name: `${["R", "RG", "RGB"][ch - 1]}${suffix}`, blockW: 1, blockH: 1, blockBytes: ch * bpc };
+      }
       const levels = isRt ? 1 : it.isCube || it.generateMipMaps ? mipLevelsFull(it.width, it.height) : 1;
       return { bytes: estimateBytes(it.width, it.height, f, levels, layers), format: f.name, levels, layers };
     };
@@ -848,5 +855,19 @@ function depthFormatName(format: number): string {
       return "DEPTH32F";
     default:
       return "DEPTH24_STENCIL8";
+  }
+}
+
+/** channels of an uncompressed Babylon texture format (null = not one of these) */
+function uncompressedChannels(format: number): number | null {
+  switch (format) {
+    case Constants.TEXTUREFORMAT_RED:
+      return 1;
+    case Constants.TEXTUREFORMAT_RG:
+      return 2;
+    case Constants.TEXTUREFORMAT_RGBA:
+      return 4;
+    default:
+      return null;
   }
 }
