@@ -108,7 +108,7 @@ jobs:
           if node -e "const m=require('./public/assets/lab/lab-assets.json');const f=m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files);process.exit(f.length===9&&f.every(x=>x.ktx2)?0:1)"; then
             echo "KTX2 maps already encoded" | tee reports/ci/ktx2-encode.log
           else
-            { bash scripts/install-toktx.sh && python3 -m pip install --user -q pillow && npx tsx scripts/encode-ktx2.mjs; } 2>&1 | tee reports/ci/ktx2-encode.log
+            { bash scripts/install-toktx.sh && python3 -m pip install --user -q pillow numpy && npx tsx scripts/encode-ktx2.mjs; } 2>&1 | tee reports/ci/ktx2-encode.log
           fi
           mkdir -p reports/stage1-1-r1
           node -e "const m=require('./public/assets/lab/lab-assets.json');const out={encoder:m.ktx2Encoder??null,decoder:m.ktx2Decoder??null,maps:m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files.map(f=>({asset:a.labId,role:f.role,jpg:{path:f.committedPath,bytes:f.bytes,w:f.width,h:f.height},ktx2:f.ktx2??null})))};require('fs').writeFileSync('reports/stage1-1-r1/ktx2-files.json',JSON.stringify(out,null,2))"
