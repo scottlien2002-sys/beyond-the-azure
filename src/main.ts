@@ -426,6 +426,9 @@ if (!report.pass) {
       case "nbias":
         await shadowChange({ normalBias: step(NORMAL_BIAS_STEPS, c.normalBias, Number(arg)) }, "Normal Bias");
         break;
+      case "red":
+        await shadowChange({ redTarget: !c.redTarget }, c.redTarget ? "RGBA RT" : "R 通道 RT");
+        break;
       case "quality":
         await shadowChange({ quality: arg as ShadowConfig["quality"] }, `品質 ${arg}`);
         break;
@@ -508,6 +511,7 @@ if (!report.pass) {
     const on = [`shTech-${c.technique}`, `shSize-${c.mapSize}`, `shQ-${c.quality}`, `sunP-${sun.state.presetId}`, `labZone-${b.lab.state.zone}`];
     if (c.technique === "csm") on.push(`shCsmF-${c.csmFilter}`, `shCasc-${c.cascades}`);
     if (sun.state.alignHdri) on.push("sunAlign");
+    if (c.redTarget) on.push("shRed");
     const disabled: Record<string, string> = {};
     const check = (id: string, p: Partial<ShadowConfig>) => {
       const s2 = sh.support(p);

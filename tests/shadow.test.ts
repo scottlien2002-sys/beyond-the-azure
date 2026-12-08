@@ -80,6 +80,7 @@ test("SH-L07 rebuild only for structural changes (technique / map size / cascade
   assert.equal(needsRebuild(csm, { ...csm, cascades: 2 }), true);
   assert.equal(needsRebuild(csm, { ...csm, csmFilter: "pcss" }), true);
   assert.equal(needsRebuild(a, { ...a, cascades: 2 }), false, "cascade count is irrelevant for a single map");
+  assert.equal(needsRebuild(a, { ...a, redTarget: true }), true, "render-target format change needs a new generator");
 });
 
 test("SH-L08 support matrix: PCF/PCSS/CSM need WebGL2 depth comparison; oversize maps rejected with a reason", () => {
@@ -106,4 +107,6 @@ test("SH-L10 shadow render-target bytes and mode keys", () => {
   assert.equal(shadowModeKey(DEFAULT_SHADOW), "pcf-1024");
   assert.equal(shadowModeKey({ ...DEFAULT_SHADOW, technique: "csm", cascades: 2, csmFilter: "pcss" }), "csm2-pcss-1024");
   assert.equal(shadowModeKey({ ...DEFAULT_SHADOW, technique: "off" }), "off");
+  assert.equal(shadowModeKey({ ...DEFAULT_SHADOW, redTarget: true }), "pcf-1024-r");
+  assert.equal(DEFAULT_SHADOW.redTarget, false, "RGBA16F (accepted on iPhone in Stage 1.1) until R target is verified on iPhone");
 });

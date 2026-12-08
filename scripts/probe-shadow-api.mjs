@@ -80,13 +80,13 @@ for (const [cls, rel] of Object.entries(files)) {
   // extends-chain walk: look for their declaration in the class's folder and the Material base.
   const where = {};
   for (const n of need.filter((x) => !names.has(x))) {
-    const dirs = [dirname(p), `${root}/Materials`, `${root}/Lights`];
+    const dirs = [dirname(p), `${root}/Materials`, `${root}/Lights`, root];
     const walk = (d) => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".d.ts") ? [join(d, e.name)] : [])) : []);
     for (const d of dirs) {
       if (where[n]) break;
       for (const f of walk(d)) {
         const t = readFileSync(f, "utf8");
-        if (new RegExp(`^\\s+(?:static\\s+)?(?:readonly\\s+)?(?:get\\s+|set\\s+)?${n}\\s*[(:<?=]`, "m").test(t)) {
+        if (new RegExp(`(?:^\\s+|[{;]\\s*)(?:static\\s+)?(?:readonly\\s+)?(?:get\\s+|set\\s+)?["']?${n}["']?\\s*[(:<?=]`, "m").test(t)) {
           where[n] = f.replace(root + "/", "");
           names.add(n);
           break;

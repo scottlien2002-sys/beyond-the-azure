@@ -174,12 +174,12 @@ export class ShadowSystem {
     }
     let g: Gen;
     if (c.technique === "csm") {
-      const csm = new CascadedShadowGenerator(c.mapSize, this.light, undefined, this.camera);
+      const csm = new CascadedShadowGenerator(c.mapSize, this.light, undefined, this.camera, c.redTarget);
       csm.numCascades = c.cascades;
       csm.autoCalcDepthBounds = false;
       g = csm;
     } else {
-      g = new ShadowGenerator(c.mapSize, this.light);
+      g = new ShadowGenerator(c.mapSize, this.light, undefined, undefined, c.redTarget);
       this.light.autoUpdateExtends = true;
       this.light.autoCalcShadowZBounds = true;
     }

@@ -30,6 +30,12 @@ export interface ShadowConfig {
   stabilize: boolean;
   /** CSM cascade blend percentage (0–1) */
   blend: number;
+  /**
+   * Store shadow depth in a single-channel (R) colour target instead of RGBA (Babylon
+   * useRedTextureType): ¼ of the colour-RT memory, same depth values. Off by default until verified
+   * on iPhone (the accepted Stage 1.1 used RGBA16F).
+   */
+  redTarget: boolean;
 }
 
 export const MAP_SIZES = [512, 1024, 2048] as const;
@@ -60,6 +66,7 @@ export const DEFAULT_SHADOW: ShadowConfig = {
   lambda: 0.7,
   stabilize: true,
   blend: 0.1,
+  redTarget: false,
 };
 
 export const BIAS_STEPS = [0, 0.00005, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.02] as const;
@@ -83,7 +90,7 @@ export function clampShadow(c: ShadowConfig): ShadowConfig {
 
 /** Changing these needs a new generator (and render target); the rest is applied in place. */
 export function needsRebuild(a: ShadowConfig, b: ShadowConfig): boolean {
-  return a.technique !== b.technique || a.mapSize !== b.mapSize || (b.technique === "csm" && (a.cascades !== b.cascades || a.csmFilter !== b.csmFilter));
+  return a.technique !== b.technique || a.mapSize !== b.mapSize || a.redTarget !== b.redTarget || (b.technique === "csm" && (a.cascades !== b.cascades || a.csmFilter !== b.csmFilter));
 }
 
 export interface ShadowCaps {
@@ -157,6 +164,7 @@ export function techniqueLabel(c: Pick<ShadowConfig, "technique" | "csmFilter" |
 /** Stable key for per-mode performance segments. */
 export function shadowModeKey(c: ShadowConfig): string {
   if (c.technique === "off") return "off";
-  if (c.technique === "csm") return `csm${c.cascades}-${c.csmFilter}-${c.mapSize}`;
-  return `${c.technique}-${c.mapSize}`;
+  const r = c.redTarget ? "-r" : "";
+  if (c.technique === "csm") return `csm${c.cascades}-${c.csmFilter}-${c.mapSize}${r}`;
+  return `${c.technique}-${c.mapSize}${r}`;
 }

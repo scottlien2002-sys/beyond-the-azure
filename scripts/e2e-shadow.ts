@@ -559,6 +559,20 @@ try {
       parts.push(`${size}: ${rt.map((x: any) => `${x.format}`).join("+")} ${MB(bytes).toFixed(2)} MB`);
       prev = bytes;
     }
+    // single-channel colour target (useRedTextureType): memory and image difference vs RGBA at 1024
+    await setShadow({ technique: "pcf", mapSize: 1024, redTarget: false });
+    await zone("sEdge");
+    const rgbaPng = await shot(page);
+    const rgbaRt = (await lab(page, "memory()")).renderTargetBytes;
+    await setShadow({ redTarget: true });
+    await zone("sEdge");
+    const redPng = await shot(page, `${shotDir}/06_pcf_1024_red.png`);
+    const redMem = await lab(page, "memory()");
+    const [rdiff] = await analyze(page, redPng, [{ t: "diff", other: rgbaPng.toString("base64"), rect: [0, 0, 1, 1] }]);
+    result.redTarget = { rgbaRtBytes: rgbaRt, redRtBytes: redMem.renderTargetBytes, rt: redMem.breakdown.filter((x: any) => x.category === "renderTarget").map((x: any) => `${x.format} ${x.w}`), meanAbsDiff: rdiff };
+    await setShadow({ redTarget: false });
+    parts.push(`R 通道 RT 1024：${MB(redMem.renderTargetBytes).toFixed(2)} MB（RGBA ${MB(rgbaRt).toFixed(2)} MB），畫面 mean|Δ| ${rdiff.toFixed(3)}`);
+    ok &&= redMem.renderTargetBytes < rgbaRt && rdiff < 1;
     check("S11", "Shadow Map 解析度切換（512／1024／2048；RT 尺寸與記憶體）", ok, parts.join("；"));
   });
   await setShadow({ technique: "pcf", mapSize: 1024 });
@@ -825,10 +839,13 @@ try {
     ["hard-1024", { technique: "hard", mapSize: 1024 }],
     ["pcf-512", { technique: "pcf", mapSize: 512 }],
     ["pcf-1024", { technique: "pcf", mapSize: 1024 }],
+    ["pcf-1024-r", { technique: "pcf", mapSize: 1024, redTarget: true }],
     ["pcf-2048", { technique: "pcf", mapSize: 2048 }],
     ["pcss-1024", { technique: "pcss", mapSize: 1024 }],
     ["csm2-pcf-1024", { technique: "csm", cascades: 2, csmFilter: "pcf", mapSize: 1024 }],
     ["csm3-pcf-1024", { technique: "csm", cascades: 3, csmFilter: "pcf", mapSize: 1024 }],
+    ["csm3-pcf-1024-r", { technique: "csm", cascades: 3, csmFilter: "pcf", mapSize: 1024, redTarget: true }],
+    ["csm2-pcf-1024-r", { technique: "csm", cascades: 2, csmFilter: "pcf", mapSize: 1024, redTarget: true }],
     ["csm3-pcss-1024", { technique: "csm", cascades: 3, csmFilter: "pcss", mapSize: 1024 }],
     ["csm3-pcf-2048", { technique: "csm", cascades: 3, csmFilter: "pcf", mapSize: 2048 }],
   ];
@@ -838,7 +855,7 @@ try {
       modeTable.push({ key, unsupported: sup.reason });
       continue;
     }
-    const sw = await setShadow({ distance: 60, ...cfg });
+    const sw = await setShadow({ distance: 60, redTarget: false, ...cfg });
     for (const z of ["sEdge", "sRange"]) {
       await zone(z);
       const s0 = await snap(page);
@@ -853,7 +870,7 @@ try {
     }
   }
   result.modeTable = modeTable;
-  await setShadow({ technique: "pcf", mapSize: 1024 });
+  await setShadow({ ...DEFAULT_SHADOW });
 
   // full Shadow Lab overview and sheets
   await zone("sEdge");
