@@ -18,8 +18,7 @@ import { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
 import { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
-import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
-import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
+import { ShadowSystem } from "../lab/shadowSystem.ts";
 import { ImageProcessingConfiguration } from "@babylonjs/core/Materials/imageProcessingConfiguration";
 import { SceneInstrumentation } from "@babylonjs/core/Instrumentation/sceneInstrumentation";
 import { Color4 } from "@babylonjs/core/Maths/math.color";
@@ -163,13 +162,11 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   camera.maxZ = 2000;
   camera.attachControl(canvas, true);
 
-  // Fixed baseline sun for observing PBR (Stage 1.2 does the full shadow study).
+  // ONE main sun (Stage 1.2 SunLighting module) and ONE shadow generator owned by ShadowSystem.
+  // Default = the accepted Stage 1.1 configuration (1024 map, PCF medium).
   const sun = new DirectionalLight("sun", new Vector3(-0.5, -1, -0.35).normalize(), scene);
   sun.position = new Vector3(0, 30, -20);
-  const shadows = new ShadowGenerator(BASELINE.shadowMapSize, sun);
-  shadows.usePercentageCloserFiltering = true;
-  shadows.filteringQuality = ShadowGenerator.QUALITY_MEDIUM;
-  sun.autoUpdateExtends = true;
+  const shadows = new ShadowSystem(scene, sun, camera);
 
   const lab = new RenderingLab(scene, camera, sun, shadows, baseUrl);
 
@@ -289,11 +286,11 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
       counters: { ...counters },
     }),
     health: () => {
-      const map = shadows.getShadowMap();
+      const map = shadows.gen?.getShadowMap() ?? null;
       return {
         sceneReady: scene.isReady(),
         materialsReady: lab.ready && lab.allMaterialsReady(),
-        shadowMapReady: !!map && map.isReady(),
+        shadowMapReady: shadows.ready() && (!shadows.gen || !!map),
         shadowCasters: map?.renderList?.length ?? 0,
         cameraAlpha: camera.alpha,
         cameraRadius: camera.radius,

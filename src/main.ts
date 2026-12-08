@@ -8,7 +8,9 @@ import { BUILD } from "./core/buildInfo.ts";
 import type { BootHandle } from "./core/engineBoot.ts";
 import { SegmentedStats } from "./lab/presetPerf.ts";
 import { LabPanel } from "./lab/labPanel.ts";
-import { HDRI_PRESETS, type HdriPresetId, type ZoneId } from "./lab/labPresets.ts";
+import { HDRI_PRESETS, BASELINE, type HdriPresetId, type ZoneId } from "./lab/labPresets.ts";
+import { DEFAULT_SHADOW, DISTANCES, BIAS_STEPS, NORMAL_BIAS_STEPS, LIGHT_SIZE_STEPS, clampShadow, shadowModeKey, type ShadowConfig } from "./lighting/shadowConfig.ts";
+import type { SunPresetId } from "./lighting/sunMath.ts";
 import { mb } from "./rendering/gpuMemory.ts";
 
 type BtaWindow = Window & {
@@ -92,7 +94,11 @@ if (!report.pass) {
   const presetKey = () => {
     const st = boot?.lab.state;
     if (!st) return "";
-    return `${st.preset}${st.iblEnabled ? "" : "/IBL關"}${st.backgroundEnabled ? "" : "/背景關"}${st.textureMode === "original" ? "/原始JPG" : ""}`;
+    const sh = boot!.lab.shadows.config;
+    const shKey = shadowModeKey(sh);
+    const sunId = boot!.lab.sunLighting.state.presetId;
+    // Stage 1.1 keys stay unchanged for the accepted default (PCF 1024 + baseline sun)
+    return `${st.preset}${st.iblEnabled ? "" : "/IBL關"}${st.backgroundEnabled ? "" : "/背景關"}${st.textureMode === "original" ? "/原始JPG" : ""}${shKey === "pcf-1024" ? "" : `/影:${shKey}`}${sunId === "hdri" ? "" : `/日:${sunId}`}`;
   };
   let assetCount: number | null = null;
 
@@ -128,7 +134,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])) } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -183,6 +189,7 @@ if (!report.pass) {
     normal: (l) => boot?.lab.setNormalLevel(l),
     zone: (z: ZoneId) => boot?.lab.setZone(z),
     resetCamera: () => boot?.lab.resetCamera(),
+    shadowCmd: (cmd: string) => void runShadowCmd(cmd),
     textureMode: (mode) => {
       if (!boot || boot.lab.switching || boot.lab.state.textureMode === mode) return;
       overlay.toast(mode === "ktx2" ? "切換至 KTX2…" : "切換至原始 JPG（比較模式）…");
@@ -317,7 +324,7 @@ if (!report.pass) {
     if (boot) {
       const ls = boot.lab.state;
       const p = HDRI_PRESETS.find((x) => x.id === ls.preset)!;
-      panel.render({ preset: p.label, ibl: ls.iblEnabled, background: ls.backgroundEnabled, rotationDeg: ls.rotationDeg, normalLevel: ls.normalLevel, zone: boot.lab.zoneLabel(), iblIntensity: p.useHdri ? p.iblIntensity : 0, backgroundLevel: p.useHdri ? p.backgroundLevel : 0, ready: boot.lab.ready, error: boot.lab.error, textureMode: ls.textureMode, switching: boot.lab.switching, textureFormat: texFormatSummary(boot) });
+      panel.render({ preset: p.label, ibl: ls.iblEnabled, background: ls.backgroundEnabled, rotationDeg: ls.rotationDeg, normalLevel: ls.normalLevel, zone: boot.lab.zoneLabel(), iblIntensity: p.useHdri ? p.iblIntensity : 0, backgroundLevel: p.useHdri ? p.backgroundLevel : 0, ready: boot.lab.ready, error: boot.lab.error, textureMode: ls.textureMode, switching: boot.lab.switching, textureFormat: texFormatSummary(boot), ...shadowPanelStatus(boot) });
     }
   };
 
@@ -348,6 +355,7 @@ if (!report.pass) {
       { k: "lab.switch", label: "材質切換", value: m.lastSwitch ? `最近 ${m.lastSwitch.ms.toFixed(0)} ms（${m.lastSwitch.label}）／最長 ${m.maxSwitch!.ms.toFixed(0)} ms` : "—" },
       { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
       ...ktx2Rows(m, b.lab.state.textureMode),
+      ...shadowRows(b),
     ];
     for (const p of HDRI_PRESETS) {
       for (const [key, h] of Object.entries(per)) {
@@ -357,6 +365,209 @@ if (!report.pass) {
     }
     return { title: "Rendering Lab（Stage 1.1）", rows };
   };
+  // ---------- Stage 1.2 Shadow Lab ----------
+  let shadowBusy = false;
+  async function runShadowCmd(cmd: string): Promise<void> {
+    if (!boot || shadowBusy) return;
+    const lab = boot.lab;
+    const sh = lab.shadows;
+    const sun = lab.sunLighting;
+    const [op, arg = ""] = cmd.split(":");
+    const step = <T extends number>(list: readonly T[], cur: number, dir: number): T => {
+      let best = 0;
+      list.forEach((v, i) => {
+        if (Math.abs(v - cur) < Math.abs(list[best]! - cur)) best = i;
+      });
+      return list[Math.max(0, Math.min(list.length - 1, best + dir))]!;
+    };
+    const shadowChange = async (p: Partial<ShadowConfig>, label: string) => {
+      const sup = sh.support(p);
+      if (!sup.ok) {
+        overlay.toast(`不支援：${sup.reason}`);
+        return;
+      }
+      shadowBusy = true;
+      try {
+        const r = await lab.setShadow(p);
+        overlay.toast(`${label}：${r.rebuilt ? "重建" : "更新"} ${r.ms.toFixed(0)} ms（Shader ${r.compileMs.toFixed(0)} ms）`);
+      } catch (e) {
+        tel.log.record("error", `陰影設定失敗：${String(e)}`);
+        overlay.toast(`陰影設定失敗：${String(e)}`);
+      } finally {
+        shadowBusy = false;
+      }
+    };
+    const c = sh.config;
+    switch (op) {
+      case "zone":
+        lab.setZone(arg as never);
+        break;
+      case "camera":
+        lab.resetCamera();
+        break;
+      case "tech":
+        await shadowChange({ technique: arg as ShadowConfig["technique"] }, `陰影 ${arg}`);
+        break;
+      case "csmf":
+        await shadowChange({ technique: "csm", csmFilter: arg as ShadowConfig["csmFilter"] }, `CSM ${arg}`);
+        break;
+      case "casc":
+        await shadowChange({ technique: "csm", cascades: Number(arg) }, `CSM ${arg} 層`);
+        break;
+      case "size":
+        await shadowChange({ mapSize: Number(arg) }, `Shadow Map ${arg}`);
+        break;
+      case "dist":
+        await shadowChange({ distance: step(DISTANCES, c.distance, Number(arg)) }, "陰影距離");
+        break;
+      case "bias":
+        await shadowChange({ bias: step(BIAS_STEPS, c.bias, Number(arg)) }, "Bias");
+        break;
+      case "nbias":
+        await shadowChange({ normalBias: step(NORMAL_BIAS_STEPS, c.normalBias, Number(arg)) }, "Normal Bias");
+        break;
+      case "quality":
+        await shadowChange({ quality: arg as ShadowConfig["quality"] }, `品質 ${arg}`);
+        break;
+      case "lsize":
+        await shadowChange({ lightSizeUV: step(LIGHT_SIZE_STEPS, c.lightSizeUV, Number(arg)) }, "PCSS 光源");
+        break;
+      case "sun":
+        sun.setPreset(arg as SunPresetId);
+        if (arg === "hdri") lab.rotate(BASELINE.defaultRotationDeg - lab.state.rotationDeg);
+        break;
+      case "az":
+        sun.set({ mode: "manual", azimuthDeg: sun.state.azimuthDeg + Number(arg) });
+        break;
+      case "el":
+        sun.set({ mode: "manual", elevationDeg: sun.state.elevationDeg + Number(arg) });
+        break;
+      case "int":
+        sun.set({ intensity: Math.round((sun.state.intensity + Number(arg)) * 10) / 10 });
+        break;
+      case "kelvin":
+        sun.set({ kelvin: sun.state.kelvin + Number(arg) });
+        break;
+      case "align":
+        sun.set({ alignHdri: !sun.state.alignHdri });
+        break;
+      case "settings":
+        if (arg === "save") overlay.toast(sun.save() && saveShadow(sh.config) ? "已保存（此瀏覽器）" : "無法保存（瀏覽器儲存不可用）");
+        else if (arg === "restore") {
+          const okSun = sun.restore();
+          const cfg = loadShadow();
+          if (cfg) await shadowChange(cfg, "恢復陰影設定");
+          overlay.toast(okSun || cfg ? "已恢復保存的設定" : "沒有保存的設定");
+        } else {
+          shadowBusy = true;
+          try {
+            await lab.resetLighting();
+            lab.resetCamera();
+            clearShadow();
+            overlay.toast("已恢復預設設定（基準太陽、PCF 1024、HDRI C）");
+          } finally {
+            shadowBusy = false;
+          }
+        }
+        break;
+    }
+    render();
+  }
+
+  const SHADOW_KEY = "bta.shadow.v1";
+  function saveShadow(c: ShadowConfig): boolean {
+    try {
+      localStorage.setItem(SHADOW_KEY, JSON.stringify(c));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function loadShadow(): ShadowConfig | null {
+    try {
+      const raw = localStorage.getItem(SHADOW_KEY);
+      if (!raw) return null;
+      const o = JSON.parse(raw) as ShadowConfig;
+      return typeof o === "object" && o && typeof o.technique === "string" ? clampShadow({ ...DEFAULT_SHADOW, ...o }) : null;
+    } catch {
+      return null;
+    }
+  }
+  function clearShadow(): void {
+    try {
+      localStorage.removeItem(SHADOW_KEY);
+    } catch {
+      /* unavailable */
+    }
+  }
+
+  function shadowPanelStatus(b: BootHandle): { extraRows: [string, string, string][]; on: string[]; disabled: Record<string, string> } {
+    const sh = b.lab.shadows;
+    const c = sh.config;
+    const sun = b.lab.sunLighting;
+    const on = [`shTech-${c.technique}`, `shSize-${c.mapSize}`, `shQ-${c.quality}`, `sunP-${sun.state.presetId}`, `labZone-${b.lab.state.zone}`];
+    if (c.technique === "csm") on.push(`shCsmF-${c.csmFilter}`, `shCasc-${c.cascades}`);
+    if (sun.state.alignHdri) on.push("sunAlign");
+    const disabled: Record<string, string> = {};
+    const check = (id: string, p: Partial<ShadowConfig>) => {
+      const s2 = sh.support(p);
+      if (!s2.ok) disabled[id] = s2.reason;
+    };
+    for (const t of ["hard", "pcf", "pcss", "csm"] as const) check(`shTech-${t}`, { technique: t });
+    for (const f of ["none", "pcf", "pcss"] as const) check(`shCsmF-${f}`, { technique: "csm", csmFilter: f });
+    for (const z of [512, 1024, 2048, 4096]) check(`shSize-${z}`, { mapSize: z });
+    if (c.technique !== "pcss" && !(c.technique === "csm" && c.csmFilter === "pcss")) {
+      disabled["shLight-"] = "僅 PCSS 使用光源尺寸";
+      disabled["shLight+"] = "僅 PCSS 使用光源尺寸";
+    }
+    if (c.technique === "off") for (const id of ["shDist-", "shDist+", "shBias-", "shBias+", "shNBias-", "shNBias+", "shQ-low", "shQ-medium", "shQ-high"]) disabled[id] = "陰影已關閉";
+    if (c.technique === "hard" || (c.technique === "csm" && c.csmFilter === "none")) for (const q of ["low", "medium", "high"]) disabled[`shQ-${q}`] = "Hard（無濾波）不使用 Filter Quality";
+    if (sun.state.mode === "hdri") disabled["sunAlign"] = "基準模式：太陽方向直接跟隨 HDRI";
+    const i = sh.info();
+    const si = sun.info();
+    return {
+      on,
+      disabled,
+      extraRows: [
+        ["lab.shadow", "陰影", `${i.label} ${i.mapSize || "—"}${i.mapCount > 1 ? `×${i.mapCount}` : ""}，距離 ${c.distance} m，品質 ${c.quality}${sh.support().reason ? `（${sh.support().reason}）` : ""}`],
+        ["lab.sun", "太陽", `${si.state.presetId === "custom" ? "自訂" : si.state.presetId}／方位 ${si.azimuthDeg.toFixed(0)}° 仰角 ${si.elevationDeg.toFixed(0)}°／${si.state.fixedColor ? "基準色" : `${si.state.kelvin} K`}／強度 ${si.intensity.toFixed(1)}`],
+      ],
+    };
+  }
+
+  function shadowRows(b: BootHandle): HudRow[] {
+    const sh = b.lab.shadows;
+    const i = sh.info();
+    const si = b.lab.sunLighting.info();
+    const mem = b.lab.memory();
+    const rtRows = mem.breakdown.filter((x) => x.category === "renderTarget");
+    const shadowRt = rtRows.filter((x) => /shadow|Depth|RenderTarget/i.test(x.name));
+    const rtBytes = shadowRt.reduce((t, x) => t + x.bytes, 0);
+    const per = perPreset.snapshot();
+    const perMode = Object.entries(per).filter(([k]) => k.includes("/影:") || /^mid$/.test(k));
+    const f2 = (v: number | null | undefined, d = 2) => (v === null || v === undefined || !Number.isFinite(v) ? "Unavailable" : v.toFixed(d));
+    return [
+      { k: "sh.tech", label: "陰影技術", value: i.generator === "none" ? `關閉${i.support.ok ? "" : `（不支援：${i.support.reason}）`}` : i.label },
+      { k: "sh.size", label: "Shadow Map 解析度", value: i.mapSize ? `${i.mapSize}²` : "—" },
+      { k: "sh.cascades", label: "Cascade 數量", value: i.cascades === null ? "—（單張）" : String(i.cascades) },
+      { k: "sh.splits", label: "Cascade 分割距離", value: i.splitsComputed ? `${i.splitsComputed.map((v) => v.toFixed(1)).join(" / ")} m（公式）${i.splitsBabylon ? `；Babylon ${i.splitsBabylon.map((v) => v.toFixed(1)).join(" / ")} m` : "；Babylon 內部值 Unavailable"}` : "—" },
+      { k: "sh.maps", label: "Shadow Map 數量", value: String(i.mapCount) },
+      { k: "sh.distance", label: "陰影有效距離", value: i.generator === "none" ? "—" : `${i.distance} m（${i.generator === "CascadedShadowGenerator" ? "shadowMaxZ" : "鏡頭焦點水平半徑內的投射物"}）` },
+      { k: "sh.casters", label: "陰影投射物件", value: `${i.activeCasters} / 區域內 ${i.groupCasters}` },
+      { k: "sh.draws", label: "陰影 Draw Calls", value: i.shadowDrawCalls === null ? "Unavailable" : `${i.shadowDrawCalls}（實測，含在總 Draw Calls 內）` },
+      { k: "sh.rtFormat", label: "Shadow RT 格式", value: shadowRt.length ? shadowRt.map((x) => `${x.format} ${x.w}²${x.name.includes("Depth") ? "（深度）" : ""}`).join("、") : "—" },
+      { k: "sh.rtMem", label: "Shadow RT 記憶體", value: `${(rtBytes / 1048576).toFixed(2)} MB（Estimated）` },
+      { k: "sh.sunDir", label: "太陽方向", value: `方位 ${si.azimuthDeg.toFixed(1)}° 仰角 ${si.elevationDeg.toFixed(1)}°（${si.state.mode === "hdri" ? "跟隨 HDRI" : `手動${si.state.alignHdri ? "，HDRI 已對齊" : ""}`}）` },
+      { k: "sh.sunInt", label: "太陽強度／色彩", value: `${si.intensity.toFixed(2)}／線性 ${si.colorLinear.map((v) => v.toFixed(3)).join(", ")}${si.state.fixedColor ? "（基準色）" : `（${si.state.kelvin} K）`}` },
+      { k: "sh.bias", label: "Bias／Normal Bias", value: `${i.config.bias} / ${i.config.normalBias}${i.biasWorldEstimate !== null ? `（約 ${f2(i.biasWorldEstimate * 100, 1)} cm，Estimated）` : ""}` },
+      { k: "sh.quality", label: "Filter Quality", value: i.config.technique === "hard" || (i.config.technique === "csm" && i.config.csmFilter === "none") ? "—（無濾波）" : `${i.config.quality}${i.config.technique === "pcss" || (i.config.technique === "csm" && i.config.csmFilter === "pcss") ? `；PCSS 光源 ${i.config.lightSizeUV}` : ""}` },
+      { k: "sh.compile", label: "Shader 編譯（切換）", value: i.lastSwitchCompileMs === null ? "—" : `${i.lastSwitchCompileMs.toFixed(0)} ms` },
+      { k: "sh.switch", label: "陰影模式切換時間", value: i.lastSwitchMs === null ? "—" : `${i.lastSwitchMs.toFixed(0)} ms（重建 ${i.rebuilds} 次／釋放 ${i.disposedGenerators} 個）` },
+      { k: "sh.passTime", label: "陰影 Pass GPU 時間", value: "Unavailable（WebGL 無 GPU 計時器）" },
+      { k: "sh.perMode", label: "各模式 FPS／Frame Time", value: perMode.length ? perMode.map(([k, h]) => `${k.replace(/^mid\/?/, "") || "pcf-1024"} ${h.avgFps.toFixed(1)} FPS ${(1000 / Math.max(h.avgFps, 1e-6)).toFixed(1)} ms`).join("；") : "取樣中" },
+    ];
+  }
+
   function ktx2Rows(m: ReturnType<BootHandle["lab"]["metrics"]>, mode: string): HudRow[] {
     const recs = m.textures2;
     const k = m.ktx2;
@@ -424,6 +635,21 @@ if (!report.pass) {
           reloadWithCaps: (hide: ("astc" | "bptc" | "etc2" | "s3tc" | "etc1")[], forceRGBA = false) => b.lab.reloadWithCaps(hide, forceRGBA),
           ktx2FailureTest: () => b.lab.ktx2FailureTest(),
           sharingInfo: () => b.lab.sharingInfo(),
+          shadowInfo: () => b.lab.shadows.info(),
+          lights: () => b.scene.lights.map((l) => ({ name: l.name, cls: l.getClassName(), enabled: l.isEnabled() })),
+          casterNames: () => (b.lab.shadows.gen?.getShadowMap()?.renderList ?? []).map((m) => m.name),
+          receivers: () => b.scene.meshes.filter((m) => m.isEnabled()).map((m) => ({ name: m.name, receive: m.receiveShadows })),
+          camState: () => { const c = b.scene.activeCamera as unknown as { alpha: number; beta: number; radius: number; target: { x: number; y: number; z: number } }; return { alpha: c.alpha, beta: c.beta, radius: c.radius, target: [c.target.x, c.target.y, c.target.z] }; },
+          shadowCaps: () => b.lab.shadows.caps(),
+          shadowSupport: (p: Partial<ShadowConfig>) => b.lab.shadows.support(p),
+          setShadow: (p: Partial<ShadowConfig>) => b.lab.setShadow(p),
+          sunInfo: () => b.lab.sunLighting.info(),
+          sunPreset: (id: SunPresetId) => b.lab.sunLighting.setPreset(id),
+          setSun: (p: Record<string, unknown>) => b.lab.sunLighting.set(p),
+          resetLighting: () => b.lab.resetLighting(),
+          shadowProbes: () => b.lab.shadowProbes(),
+          shadowCmd: (cmd: string) => runShadowCmd(cmd),
+          shadowHud: () => Object.fromEntries(shadowRows(b).map((r) => [r.k, r.value])),
           caps: () => { const c = b.engine.getCaps(); return { astc: !!c.astc, bptc: !!c.bptc, etc2: !!c.etc2, s3tc: !!c.s3tc, etc1: !!c.etc1, pvrtc: !!c.pvrtc }; },
           readPixelsAt: (x: number, y: number, w: number, h: number) => b.engine.readPixels(x, y, w, h).then((d) => Array.from(d as Uint8Array)),
           perPreset: () => perPreset.snapshot(),
@@ -441,6 +667,7 @@ if (!report.pass) {
           },
           /** screen-space centre (0..1) and approx radius of a mesh's bounding sphere */
           project: (meshName: string) => b.lab.project(meshName),
+          projectPoint: (x: number, y: number, z: number) => b.lab.projectPoint(x, y, z),
         };
         w.__BTA__.test = {
           loseContext: (ms?: number) => b.simulateContextLoss("automation", ms),

@@ -3,6 +3,21 @@
  * collapsible, landscape + portrait. Every control has an id; every status value has data-k.
  */
 import { HDRI_PRESETS, NORMAL_LEVELS, NORMAL_LEVEL_LABELS, ZONES, type HdriPresetId, type ZoneId } from "./labPresets.ts";
+import { SHADOW_ZONES } from "./shadowLab.ts";
+
+/**
+ * Stage 1.2 Shadow Lab commands (button id → command). Commands are interpreted by main.ts.
+ * Unsupported options are disabled by render() with the reason shown in the status area.
+ */
+export const SHADOW_BUTTONS: { group: string; items: [string, string, string][] }[] = [
+  { group: "Shadow Lab 測試區（只渲染所選區域）", items: [...SHADOW_ZONES.map((z) => [`labZone-${z.id}`, z.label, `zone:${z.id}`] as [string, string, string]), ["labShResetCam", "回到預設鏡頭", "camera:reset"]] },
+  { group: "陰影技術（同時只存在一個 Shadow Generator）", items: [["shTech-off", "陰影關", "tech:off"], ["shTech-hard", "Hard", "tech:hard"], ["shTech-pcf", "PCF", "tech:pcf"], ["shTech-pcss", "PCSS", "tech:pcss"], ["shTech-csm", "CSM", "tech:csm"]] },
+  { group: "CSM 濾波／層數", items: [["shCsmF-none", "CSM 無濾波", "csmf:none"], ["shCsmF-pcf", "CSM+PCF", "csmf:pcf"], ["shCsmF-pcss", "CSM+PCSS", "csmf:pcss"], ["shCasc-2", "2 層", "casc:2"], ["shCasc-3", "3 層", "casc:3"], ["shCasc-4", "4 層（診斷）", "casc:4"]] },
+  { group: "Shadow Map 解析度", items: [["shSize-512", "512", "size:512"], ["shSize-1024", "1024", "size:1024"], ["shSize-2048", "2048", "size:2048"], ["shSize-4096", "4096（診斷）", "size:4096"]] },
+  { group: "陰影參數", items: [["shDist-", "距離 −", "dist:-1"], ["shDist+", "距離 +", "dist:1"], ["shBias-", "Bias −", "bias:-1"], ["shBias+", "Bias +", "bias:1"], ["shNBias-", "Normal Bias −", "nbias:-1"], ["shNBias+", "Normal Bias +", "nbias:1"], ["shQ-low", "品質 低", "quality:low"], ["shQ-medium", "品質 中", "quality:medium"], ["shQ-high", "品質 高", "quality:high"], ["shLight-", "PCSS 光源 −", "lsize:-1"], ["shLight+", "PCSS 光源 +", "lsize:1"]] },
+  { group: "太陽光（曝光固定）", items: [["sunP-hdri", "基準（HDRI）", "sun:hdri"], ["sunP-morning", "A 上午", "sun:morning"], ["sunP-afternoon", "B 午後", "sun:afternoon"], ["sunP-low", "C 低角度", "sun:low"], ["sunAz-", "方位 −15°", "az:-15"], ["sunAz+", "方位 +15°", "az:15"], ["sunEl-", "仰角 −5°", "el:-5"], ["sunEl+", "仰角 +5°", "el:5"], ["sunI-", "強度 −0.2", "int:-0.2"], ["sunI+", "強度 +0.2", "int:0.2"], ["sunK-", "色溫 −300K", "kelvin:-300"], ["sunK+", "色溫 +300K", "kelvin:300"], ["sunAlign", "HDRI 方位對齊", "align:toggle"]] },
+  { group: "設定", items: [["setSave", "保存設定", "settings:save"], ["setRestore", "恢復已保存", "settings:restore"], ["setReset", "恢復預設設定", "settings:reset"]] },
+];
 
 export interface LabPanelHandlers {
   preset(id: HdriPresetId): void;
@@ -13,6 +28,7 @@ export interface LabPanelHandlers {
   zone(id: ZoneId): void;
   resetCamera(): void;
   textureMode(mode: "ktx2" | "original"): void;
+  shadowCmd(cmd: string): void;
 }
 
 export interface LabPanelStatus {
@@ -29,6 +45,12 @@ export interface LabPanelStatus {
   textureMode: "ktx2" | "original";
   textureFormat: string;
   switching: boolean;
+  /** Stage 1.2 extra status rows [data-k, label, value] */
+  extraRows?: [string, string, string][];
+  /** button ids to highlight */
+  on?: string[];
+  /** button id → reason (disabled) */
+  disabled?: Record<string, string>;
 }
 
 const CSS = `
@@ -42,6 +64,7 @@ const CSS = `
 #labPanel .btns{display:flex;flex-wrap:wrap;gap:5px}
 #labPanel button{font:11px -apple-system,sans-serif;color:#0b1a2a;background:#cfe3f5;border:0;border-radius:5px;padding:4px 8px;min-height:30px}
 #labPanel button.on{background:#ffd27a}
+#labPanel button:disabled{background:#56616b;color:#a9b2ba}
 #labPanel .st{margin-top:5px;white-space:nowrap}
 #labPanel .st span[data-k]{color:#fff}
 `;
@@ -106,6 +129,7 @@ export class LabPanel {
       ["labTexOrig", "A：原始 JPG（比較模式）", () => h.textureMode("original")],
     ]);
     group("測試區", [...ZONES.map((z) => [`labZone-${z.id}`, z.label, () => h.zone(z.id)] as [string, string, () => void]), ["labResetCam", "回到預設鏡頭", () => h.resetCamera()]]);
+    for (const g of SHADOW_BUTTONS) group(g.group, g.items.map(([id, label, cmd]) => [id, label, () => h.shadowCmd(cmd)] as [string, string, () => void]));
     this.status = doc.createElement("div");
     this.status.className = "st";
     this.el.append(hd, this.body, this.status);
@@ -132,6 +156,8 @@ export class LabPanel {
       ["lab.normal", "Normal 強度", String(s.normalLevel)],
       ["lab.zone", "測試區", s.zone],
       ["lab.texMode", "貼圖", `${s.textureMode === "ktx2" ? "KTX2" : "原始 JPG"}${s.switching ? "（切換中…）" : ""}／${s.textureFormat}`],
+      ...(s.extraRows ?? []),
+      ...Object.entries(s.disabled ?? {}).map(([id, why]) => [`lab.disabled.${id}`, `停用 ${this.el.querySelector(`[id="${id}"]`)?.textContent ?? id}`, why] as [string, string, string]),
     ];
     this.status.replaceChildren(
       ...rows.map(([k, l, v]) => {
@@ -148,5 +174,15 @@ export class LabPanel {
     this.el.querySelector("#labTexKtx2")?.classList.toggle("on", s.textureMode === "ktx2");
     this.el.querySelector("#labTexOrig")?.classList.toggle("on", s.textureMode === "original");
     for (const p of HDRI_PRESETS) this.el.querySelector(`#labPreset-${p.id}`)?.classList.toggle("on", s.preset.startsWith(p.label));
+    const on = new Set(s.on ?? []);
+    for (const g of SHADOW_BUTTONS)
+      for (const [id] of g.items) {
+        const b = this.el.querySelector<HTMLButtonElement>(`[id="${id}"]`);
+        if (!b) continue;
+        b.classList.toggle("on", on.has(id));
+        const why = s.disabled?.[id];
+        b.disabled = !!why;
+        b.title = why ?? "";
+      }
   }
 }

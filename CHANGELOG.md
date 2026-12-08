@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## [Stage 1.1 / 1.1-R1 結案] — 2026-12-08
+- 使用者 iPhone 實機目視驗收 25/25 PASS（HDRI 5、PBR 7、KTX2 6、操作穩定 7），PARTIAL 0、FAIL 0。
+- 最終 iPhone 診斷報告（實際 GPU 格式、GPU 記憶體、FPS、1% Low、自然 Context Lost）尚未取得 → 待補存。
+- 備份分支 `backup/stage1-1-r1-accepted`（e04a1b3）；批准進入 Stage 1.2。
+
 ## [0.1.2-stage1-1-r1] — 2026-12-08 KTX2 / ASTC Texture Optimization
 ### Added
 - 9 張 PBR 貼圖 KTX2（Basis UASTC，依用途設定；1024²、完整 11 層 mip；原始 JPG 保留）。
