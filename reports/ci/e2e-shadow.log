@@ -3,19 +3,19 @@ PASS  S02 [browser-sim] 太陽方位角調整正確（方向向量＋渲染受�
 PASS  S03 [browser-sim] 太陽仰角調整正確（方向、受光強度、柱頂投影位置）  — 空地亮度 仰角15° 86.2,85.3 → 60° 110.3,110.3；仰角45° 柱影末端前 0.6 m 86.4（應在影中）／末端後 0.8 m 106.2（應受光）
 PASS  S04 [browser-sim] HDRI 太陽方向同步（跟隨 HDRI、旋轉後仍跟隨、手動模式 HDRI 方位對齊）  — 跟隨 true；HDRI 旋轉 +45° 後仍跟隨 true（方位 160.0°→171.7°）；手動 200° 對齊後 HDRI 主光方位 200.00°（旋轉 196.7°）
 PASS  S05 [browser-sim] 陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）  — 陰影區暗像素 開 24.8% / 關 10.7%；RT 12.00 → 0.00 MB；恢復 PCF
-PASS  S06 [browser-sim] Hard Shadow 正常  — generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 48.2 px；切換 55 ms
+PASS  S06 [browser-sim] Hard Shadow 正常  — generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 48.2 px；切換 35 ms
 PASS  S07 [browser-sim] PCF 正常（邊緣比 Hard 柔和）  — 陰影像素 24.8%；邊緣寬 柱 20.4 px／板 52.6 px（Hard 18.9／48.2）
 PASS  S08 [browser-sim] PCSS 正常或正確回報不支援（遠離遮擋物的半影較寬）  — PCSS 柱底（接觸處）邊緣 5.3 px／1.5 m 懸空板 84.8 px（PCF 20.4／52.6）→ 接觸硬化 true
 PASS  S09 [browser-sim] CSM 正常或正確回報不支援（Cascade 層數、2D Array RT、走廊近遠皆有陰影）  — CSM 3 層 + PCF；RT RGBA16F 1024² 24.0 MB、DEPTH32F 1024² 12.0 MB；柱影/旁邊地面亮度 2 m 39/0，5 m 96/136，10 m 105/144，20 m 106/143，40 m 111/147
 PASS  S10 [browser-sim] Cascade 分割正確（Babylon 實際值＝公式；最後一層＝有效距離）  — 2 層：公式 10.73 / 60.00 m；Babylon 10.73 / 60.00；3 層：公式 6.61 / 16.99 / 60.00 m；Babylon 6.61 / 16.99 / 60.00
-PASS  S11 [browser-sim] Shadow Map 解析度切換（512／1024／2048；RT 尺寸與記憶體）  — 512: RGBA16F+DEPTH32F 3.00 MB；1024: RGBA16F+DEPTH32F 12.00 MB；2048: RGBA16F+DEPTH32F 48.00 MB
+FAIL  S11 [browser-sim] Shadow Map 解析度切換（512／1024／2048；RT 尺寸與記憶體）  — 512: RGBA16F+DEPTH32F 3.00 MB；1024: RGBA16F+DEPTH32F 12.00 MB；2048: RGBA16F+DEPTH32F 48.00 MB；R 通道 RT 1024：12.00 MB（RGBA 12.00 MB），畫面 mean|Δ| 0.000
 PASS  S12 [browser-sim] Bias 調整正常（值套用；Bias 越大接觸處越亮＝Peter Panning 方向正確）  — 立方體背光側接觸點亮度／受光地面：bias 0.00005 → 0.721；0.005 → 0.721；0.05 → 0.794
 PASS  S13 [browser-sim] Normal Bias 調整正常（值套用；渲染隨之改變）  — 接觸點亮度比：normalBias 0 → 0.721；0.05 → 0.721；0.4 → 0.991
 PASS  S14 [browser-sim] Alpha Cutout 陰影正常（50% 鏤空板投影約 50%，不是整片黑色矩形；葉片斑駁）  — 鏤空板投影暗像素 44.0%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 86.7%、細節能量 2.23
 PASS  S15 [browser-sim] 陰影投射與接收設定正確（只投射所選區域；標籤與走道不投射；全部接收）  — 投射 31（區域內 35）；啟用中網格 42，Stage 1.1 測試區已停用 true；地面接收 true
 PASS  S16 [browser-sim] 鏡頭移動時陰影正常（連續序列：陰影覆蓋變化平順、全程就緒）  — 20 m 柱影固定區域 16 格暗像素比例 17.2/18.2/22.0/18.7/21.0/21.3/21.6/21.3/21.6/21.2/20.8/21.1/21.0/20.3/20.1/17.4%，最大跳動 3.8%；環繞相鄰幀 mean|Δ| 0.88/0.85/0.83/0.85/0.84/0.85/0.85
 PASS  S17 [browser-sim] 回到預設鏡頭正常  — 鏡頭 {"alpha":-1.5707963267948966,"beta":1.15,"radius":7.5,"target":[50,0.5,1.4]}
-PASS  S18 [browser-sim] 連續切換陰影模式 20 次  — 20 次；切換時間 最短 99 / 最長 461 ms 
+PASS  S18 [browser-sim] 連續切換陰影模式 20 次  — 20 次；切換時間 最短 48 / 最長 572 ms 
 PASS  S19 [browser-sim] 舊 Shadow Generator 正確釋放（每次重建都先釋放上一個）  — 重建 21、釋放 17（其中 4 次由「關閉」重建，無舊 Generator 可釋放）；引擎貼圖 24 → 24
 PASS  S20 [browser-sim] Render Target 無持續增加  — RT 12.00 → 12.00 MB；RT 數 2 → 2；場景貼圖 30 → 30
 PASS  S21 [browser-sim] 背景切換後陰影正常  — mean|Δ| 0.000；PCF ready true
@@ -24,4 +24,4 @@ PASS  S23 [browser-sim] KTX2 材質及 HDRI 不受影響  — KTX2 9 張 ASTC 4�
 PASS  S24 [browser-sim] HUD 及診斷數據一致（陰影欄位）  — 18 欄位；13 項一致
 PASS  S25 [browser-sim] 無 JS Error、NaN 及 Infinity  — pageErrors 0; console errors 0; jsErrors 0; rejections 0; NaN/Inf 0
 
-25/25 shadow checks passed → reports/stage1-2-shadow-e2e.json
+24/25 shadow checks passed → reports/stage1-2-shadow-e2e.json
