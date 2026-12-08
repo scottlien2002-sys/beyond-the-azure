@@ -47,3 +47,13 @@ KTX2 / ASTC 貼圖最佳化：CI 估算 GPU 記憶體 80.5 → 44.5 MB，115 項
 ## Stage 1.2（已執行，待 iPhone 驗收）
 
 太陽光模組＋陰影技術比較＋Shadow Lab；CI 全數通過（62 程式邏輯＋22 Boot＋21 Lab＋20 KTX2＋25 Shadow）。正式陰影方案依 iPhone 結果決定；畫質分級留到 Stage 1.5。不進入 Stage 1.3。
+
+## Autonomous Development Protocol V1.0（2026-12-08 啟用）
+
+使用者授權自主模式：Stage 1.2 收尾 → 1.3 色彩／曝光／Tone Mapping → 1.4 正式地表材質 → 1.5 畫質分級與資源管理 → 1.6 渲染框架整合展示，中途不逐階段等待批准；完成 Stage 1.6 後部署並停止，等待使用者 iPhone 人工驗收。不進入 Stage 2（正式森林地圖）。規範見 `docs/AUTONOMOUS_DEVELOPMENT_PROTOCOL.md`。
+
+真實狀態（不得改為 PASS）：Stage 1.2 iPhone 效能與美術驗收未完成；Stage 1.1-R1 最終 iPhone 診斷數值未補存。
+
+## Stage 1.2 收尾（工程）
+
+PCF 1024 為穩定基準；PCSS、CSM 2 層為品質候選；CSM 3 層不作預設（Draw Calls 119–123）；緊縮 RT（R16F）預設關閉，具能力檢測與執行期退回。決策紀錄：`docs/decisions/STAGE1_2_SHADOWS.md`。Shadow Lab 瀏覽器測試 25/25（CI run 48104521817）。
