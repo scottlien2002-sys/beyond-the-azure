@@ -55,6 +55,8 @@ export class PerfSampler {
   recoveryWindows = 0;
   resets = 0;
   totalFrames = 0;
+  /** Called with each frame time that enters the stable (B) statistics. */
+  onStableSample: ((frameMs: number) => void) | null = null;
 
   constructor(opts: PerfSamplerOptions = {}) {
     this.warmupMs = opts.warmupMs ?? 10_000;
@@ -92,7 +94,10 @@ export class PerfSampler {
     else if (s === "recovery") {
       this.recovery.add(dt);
       this.recoveryLeft = Math.max(0, this.recoveryLeft - dt);
-    } else if (s === "sampling") this.stable.add(dt);
+    } else if (s === "sampling") {
+      this.stable.add(dt);
+      this.onStableSample?.(dt);
+    }
   }
 
   setBackground(hidden: boolean): void {

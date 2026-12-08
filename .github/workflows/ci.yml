@@ -61,6 +61,30 @@ jobs:
             echo "runner: $RUNNER_OS $ImageOS $ImageVersion"
           } 2>&1 | tee reports/ci/versions.txt
 
+      - name: Install Chromium (asset conversion + browser tests)
+        id: browser
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
+
+      - name: Stage 1.1 lab assets (Poly Haven download, MD5 check, HDR → .env) — only when missing
+        id: labassets
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -f public/assets/lab/lab-assets.json ]; then
+            echo "lab assets already present" | tee reports/ci/lab-assets.log
+          else
+            {
+              node scripts/fetch-polyhaven.mjs &&
+              npx vite build --config vite.tools.config.ts &&
+              npx tsx scripts/convert-env.ts &&
+              npx tsx scripts/build-lab-manifest.ts &&
+              cp .lab-cache/fetch-result.json reports/assets/fetch-result.json &&
+              cp .lab-cache/convert-result.json reports/assets/convert-result.json
+            } 2>&1 | tee reports/ci/lab-assets.log
+          fi
+
       - name: Full TypeScript typecheck
         id: typecheck
         continue-on-error: true
@@ -90,16 +114,17 @@ jobs:
           npm run build 2>&1 | tee reports/ci/build.log
           (cd dist && find . -type f | sort | xargs ls -l) > reports/ci/dist-files.txt
 
-      - name: Install Chromium for boot test
-        id: browser
-        continue-on-error: true
-        run: npx playwright install --with-deps chromium
-
       - name: Production artifact boot test (headless, sub-path)
         id: e2e
         continue-on-error: true
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-boot.ts reports/stage0-r2-e2e.json 2>&1 | tee reports/ci/e2e.log
+
+      - name: Stage 1.1 Rendering Lab browser tests + screenshots
+        id: e2elab
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-lab.ts reports/stage1-1-lab-e2e.json reports/stage1-1/screens 2>&1 | tee reports/ci/e2e-lab.log
 
       - name: Summary
         if: always()
@@ -120,7 +145,9 @@ jobs:
             echo "| asset validation | ${{ steps.assets.outcome }} |"
             echo "| build | ${{ steps.build.outcome }} |"
             echo "| chromium install | ${{ steps.browser.outcome }} |"
+            echo "| lab assets | ${{ steps.labassets.outcome }} |"
             echo "| e2e boot test | ${{ steps.e2e.outcome }} |"
+            echo "| e2e lab test | ${{ steps.e2elab.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -137,7 +164,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # add each path separately: one missing file must not prevent the others from being committed
-          for f in package.json package-lock.json reports/ci reports/stage0-r2-e2e.json reports/stage0-r2-e2e-screenshot.png; do
+          for f in package.json package-lock.json reports/ci reports/stage0-r2-e2e.json reports/stage0-r2-e2e-screenshot.png \
+                   public/assets/lab public/assets/hdri public/assets/textures/lab reports/assets \
+                   reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -148,6 +177,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}"; do
             [ "$o" = "success" ] || exit 1
           done

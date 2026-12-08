@@ -5,3 +5,5 @@ dist/
 .DS_Store
 reports/tmp/
 !reports/ci/*.log
+dist-tools/
+.lab-cache/

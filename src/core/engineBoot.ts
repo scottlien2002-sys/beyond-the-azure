@@ -1,6 +1,6 @@
 /**
- * Stage 0-R2 minimal engine boot test. NOT formal game content and NOT representative of
- * future game performance: one PBR probe sphere + test plane + one shadowed sun.
+ * Engine bootstrap + lifecycle (Stage 0-R2) hosting the Stage 1.1 Rendering Lab
+ * (src/lab/renderingLab.ts). The lab is a technical/art test field, NOT formal game content.
  *
  * Lifecycle rules (verified by scripts/e2e-boot.ts):
  *  - exactly one Engine and one Scene per page (module-level singleton; a second boot call
@@ -18,18 +18,17 @@ import { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
 import { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
-import { HemisphericLight } from "@babylonjs/core/Lights/hemisphericLight";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
-import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
-import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { ImageProcessingConfiguration } from "@babylonjs/core/Materials/imageProcessingConfiguration";
 import { SceneInstrumentation } from "@babylonjs/core/Instrumentation/sceneInstrumentation";
-import { Color3, Color4 } from "@babylonjs/core/Maths/math.color";
+import { Color4 } from "@babylonjs/core/Maths/math.color";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { MAX_HARDWARE_SCALING_DPR } from "./config.ts";
 import type { PerfSampler } from "../performance/perfSampler.ts";
 import type { Telemetry } from "../debug/telemetry.ts";
+import { RenderingLab } from "../lab/renderingLab.ts";
+import { BASELINE } from "../lab/labPresets.ts";
 
 export interface EngineCapsSummary {
   babylonVersion: string;
@@ -82,6 +81,7 @@ export interface RenderHealth {
 export interface BootHandle {
   engine: Engine;
   scene: Scene;
+  lab: RenderingLab;
   status(): EngineStatus;
   health(): RenderHealth;
   /** Arms a test request (classified as "test") and forces a context loss; restores after `restoreAfterMs`. */
@@ -121,7 +121,7 @@ function summarizeCaps(engine: Engine): EngineCapsSummary {
 
 const isPortrait = () => window.innerHeight > window.innerWidth;
 
-export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Telemetry): BootHandle {
+export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Telemetry, baseUrl = "/"): BootHandle {
   if (active) {
     tel.lifecycle.duplicateBootAttempts++;
     tel.log.record("info", "duplicate bootEngine call ignored (singleton)");
@@ -148,41 +148,30 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   const ip = scene.imageProcessingConfiguration;
   ip.toneMappingEnabled = true;
   ip.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
-  ip.exposure = 1.0;
+  ip.exposure = BASELINE.exposure;
+  ip.contrast = BASELINE.contrast;
 
   const camera = new ArcRotateCamera("bootCam", -Math.PI / 3, Math.PI / 2.6, 6, new Vector3(0, 1, 0), scene);
-  camera.lowerRadiusLimit = 2;
-  camera.upperRadiusLimit = 20;
+  camera.lowerRadiusLimit = 1.5;
+  camera.upperRadiusLimit = 60;
+  camera.lowerBetaLimit = 0.15;
+  camera.upperBetaLimit = Math.PI / 2 - 0.02;
+  camera.panningSensibility = 0; // one finger rotates, two fingers zoom; zones are selected by buttons
+  camera.pinchPrecision = 40;
+  camera.wheelPrecision = 20;
+  camera.minZ = 0.1;
+  camera.maxZ = 2000;
   camera.attachControl(canvas, true);
 
-  const sky = new HemisphericLight("skyFill", new Vector3(0, 1, 0), scene);
-  sky.intensity = 0.35;
-  sky.groundColor = new Color3(0.25, 0.22, 0.18);
-
+  // Fixed baseline sun for observing PBR (Stage 1.2 does the full shadow study).
   const sun = new DirectionalLight("sun", new Vector3(-0.5, -1, -0.35).normalize(), scene);
-  sun.position = new Vector3(10, 20, 7);
-  sun.intensity = 3.0;
-
-  const ground = MeshBuilder.CreateGround("testPlane", { width: 12, height: 12 }, scene);
-  const groundMat = new PBRMaterial("testPlaneMat", scene);
-  groundMat.albedoColor = new Color3(0.32, 0.36, 0.3);
-  groundMat.metallic = 0;
-  groundMat.roughness = 0.9;
-  ground.material = groundMat;
-  ground.receiveShadows = true;
-
-  const probe = MeshBuilder.CreateSphere("pbrProbe", { diameter: 1.6, segments: 48 }, scene);
-  probe.position.y = 1;
-  const probeMat = new PBRMaterial("pbrProbeMat", scene);
-  probeMat.albedoColor = new Color3(0.8, 0.62, 0.36);
-  probeMat.metallic = 0.6;
-  probeMat.roughness = 0.35;
-  probe.material = probeMat;
-
-  const shadows = new ShadowGenerator(1024, sun);
+  sun.position = new Vector3(0, 30, -20);
+  const shadows = new ShadowGenerator(BASELINE.shadowMapSize, sun);
   shadows.usePercentageCloserFiltering = true;
   shadows.filteringQuality = ShadowGenerator.QUALITY_MEDIUM;
-  shadows.addShadowCaster(probe);
+  sun.autoUpdateExtends = true;
+
+  const lab = new RenderingLab(scene, camera, sun, shadows, baseUrl);
 
   const inst = new SceneInstrumentation(scene);
   inst.captureFrameTime = true;
@@ -196,7 +185,6 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   let hidden = false;
 
   const frame = () => {
-    probe.rotation.y += engine.getDeltaTime() * 0.0004;
     scene.render();
     perf.tick(performance.now());
     tel.ctx.frameRendered();
@@ -271,10 +259,16 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   tel.ctx.onLost(() => perf.contextLost());
   tel.ctx.onRestored(() => perf.contextRestored());
 
-  scene.executeWhenReady(() => {
-    perf.markLoaded();
-    tel.log.record("info", "scene ready — warm-up started");
-  });
+  const labT0 = performance.now();
+  lab
+    .build()
+    .then(() => {
+      scene.executeWhenReady(() => {
+        perf.markLoaded();
+        tel.log.record("info", `rendering lab ready in ${Math.round(performance.now() - labT0)} ms — warm-up started`);
+      });
+    })
+    .catch((e: unknown) => tel.log.record("error", `rendering lab failed: ${String(e)}`));
 
   hidden = document.visibilityState === "hidden";
   perf.setBackground(hidden);
@@ -283,6 +277,7 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   const handle: BootHandle = {
     engine,
     scene,
+    lab,
     status: () => ({
       caps: summarizeCaps(engine),
       renderWidth: renderSize().w,
@@ -297,7 +292,7 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
       const map = shadows.getShadowMap();
       return {
         sceneReady: scene.isReady(),
-        materialsReady: !!probeMat.isReady(probe) && !!groundMat.isReady(ground),
+        materialsReady: lab.ready && lab.allMaterialsReady(),
         shadowMapReady: !!map && map.isReady(),
         shadowCasters: map?.renderList?.length ?? 0,
         cameraAlpha: camera.alpha,

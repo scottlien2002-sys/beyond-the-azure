@@ -30,7 +30,15 @@ Tripo 產出物的商業使用權依使用者的 Tripo 帳號方案與當時服�
 - ambientCG（ambientcg.com）— PBR 材質，標示 CC0。
 選定具體檔案時，以該檔案頁面當下標示之授權為準並登記。
 
-## 5. 登記表
+## 5. Stage 1.1 Rendering Lab 外部資產（測試場用，自動產生）
+
+來源：`public/assets/lab/lab-assets.json`（CI 透過 Poly Haven 公開 API 下載並驗證 MD5；原始 API 資訊存於 `reports/assets/polyhaven/`）。這些是**測試場資產**，不等於 31 項正式資產已交付；`candidateFor` 欄記錄可能轉為哪一項正式資產。Poly Haven 資產為 CC0，不需署名；API 使用依其 API Terms，於此致謝：Powered by Poly Haven。
+
+<!-- LAB_ASSETS:BEGIN -->
+（尚未下載）
+<!-- LAB_ASSETS:END -->
+
+## 6. 登記表
 
 | Asset ID | 檔案 | 來源網址 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 驗證日期 | 狀態 |
 |---|---|---|---|---|---|---|---|---|---|
