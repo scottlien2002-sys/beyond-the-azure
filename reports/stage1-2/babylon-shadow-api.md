@@ -1,6 +1,6 @@
 # Babylon.js 9.38.1 — Shadow / Light API（自已安裝的型別定義讀取，非記憶）
 
-來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-08T13:58:15.740Z（CI）。
+來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-08T16:25:35.605Z（CI）。
 
 ## ShadowGenerator（Lights/Shadows/shadowGenerator.d.ts）
 
@@ -49,6 +49,24 @@
 使用中 API：`TEXTUREFORMAT_DEPTH16` ✓、`TEXTUREFORMAT_DEPTH24` ✓、`TEXTUREFORMAT_DEPTH32_FLOAT` ✓、`TEXTUREFORMAT_DEPTH24_STENCIL8` ✓、`TEXTUREFORMAT_RED` ✓、`TEXTUREFORMAT_RGBA` ✓、`TEXTURETYPE_FLOAT` ✓、`TEXTURETYPE_HALF_FLOAT` ✓、`TEXTURETYPE_UNSIGNED_BYTE` ✓
 
 數值：TEXTUREFORMAT_DEPTH16 = 15；TEXTUREFORMAT_DEPTH24 = 16；TEXTUREFORMAT_DEPTH32_FLOAT = 14；TEXTUREFORMAT_DEPTH24_STENCIL8 = 13；TEXTUREFORMAT_RED = 6；TEXTUREFORMAT_RGBA = 5；TEXTURETYPE_FLOAT = 1；TEXTURETYPE_HALF_FLOAT = 2；TEXTURETYPE_UNSIGNED_BYTE = 0
+
+## ImageProcessingConfiguration（Materials/imageProcessingConfiguration.d.ts；含 Materials/imageProcessingConfiguration.pure.d.ts、Materials/imageProcessingConfiguration.types.d.ts）
+
+使用中 API：`toneMappingEnabled` ✓、`toneMappingType` ✓、`exposure` ✓、`contrast` ✓、`colorCurves` ✓、`colorCurvesEnabled` ✓、`vignetteEnabled` ✓、`vignetteWeight` ✓、`vignetteStretch` ✓、`vignetteCameraFov` ✓、`TONEMAPPING_STANDARD` ✓、`TONEMAPPING_ACES` ✓、`TONEMAPPING_KHR_PBR_NEUTRAL` ✓
+
+相關成員（1）：`colorGradingWithGreenDepth`
+
+## ColorCurves（Materials/colorCurves.d.ts；含 Materials/colorCurves.pure.d.ts、Materials/colorCurves.types.d.ts）
+
+使用中 API：`globalHue` ✓、`globalDensity` ✓、`globalSaturation` ✓、`globalExposure` ✓、`highlightsHue` ✓、`highlightsDensity` ✓、`highlightsSaturation` ✓、`highlightsExposure` ✓、`midtonesHue` ✓、`midtonesDensity` ✓、`midtonesSaturation` ✓、`midtonesExposure` ✓、`shadowsHue` ✓、`shadowsDensity` ✓、`shadowsSaturation` ✓、`shadowsExposure` ✓
+
+相關成員（4）：`shadowsDensity` `shadowsExposure` `shadowsHue` `shadowsSaturation`
+
+## DefaultRenderingPipeline（PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.d.ts；含 PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.pure.d.ts、PostProcesses/RenderPipeline/postProcessRenderPipeline.d.ts、PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.types.d.ts）
+
+使用中 API：`bloomEnabled` ✓、`bloomThreshold` ✓、`bloomWeight` ✓、`bloomKernel` ✓、`bloomScale` ✓、`fxaaEnabled` ✓、`imageProcessingEnabled` ✓、`dispose` ✓
+
+相關成員（3）：`depthOfField` `depthOfFieldBlurLevel` `depthOfFieldEnabled`
 
 ## 結果
 
