@@ -5,6 +5,11 @@
 // Selection is deterministic and audited: each slot tries its preferred ids in order; a slot
 // without a usable preferred id falls back to a tag search over the Poly Haven texture catalogue
 // (highest download count first). Every candidate considered is written to
+// reports/stage1-4/asset-selection.json. Preferred ids were re-chosen (Stage 1.4 R1) from measured
+// thumbnail statistics and contact sheets (scripts/probe-polyhaven.py → reports/stage1-4/probe_*.png)
+// against the concept art: green grass, dark forest soil, grey irregular flagstones, grey rock with
+// green moss — the first selection (grass_path_2 / dirt_floor / rock_pitted_mossy /
+// cobblestone_floor_001) rendered dry, orange, moss-less and (missing AO) black. Also written to
 // reports/stage1-4/asset-selection.json. Run with: npx tsx scripts/fetch-ground.mjs
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -17,11 +22,11 @@ const API = "https://api.polyhaven.com";
 
 /** formal ground slots (ASSET_MANIFEST ids in candidateFor) */
 const SLOTS = [
-  { labId: "GRD-GRASS", use: "自然草地", candidateFor: "TEX-TER-001", prefer: ["grass_path_2", "aerial_grass_rock", "leafy_grass"], search: { all: ["grass"], none: ["dry", "dead", "path", "road", "brick", "tiles", "aerial", "rock"] } },
-  { labId: "GRD-DIRT", use: "森林泥土", candidateFor: "TEX-TER-002", prefer: ["dirt_floor", "forest_ground_04", "brown_mud_leaves_01"], search: { all: ["dirt"], none: ["dry", "road", "brick", "tiles"] } },
+  { labId: "GRD-GRASS", use: "自然草地", candidateFor: "TEX-TER-001", prefer: ["leafy_grass", "forrest_ground_01", "grass_ground"], search: { all: ["grass"], none: ["dry", "dead", "path", "road", "brick", "tiles", "aerial", "rock"] } },
+  { labId: "GRD-DIRT", use: "森林泥土", candidateFor: "TEX-TER-002", prefer: ["forest_ground_04", "brown_mud_leaves_01", "forest_ground_06"], search: { all: ["dirt"], none: ["dry", "road", "brick", "tiles"] } },
   { labId: "GRD-ROCK", use: "自然岩石", candidateFor: "TEX-TER-003", prefer: ["rock_face_03", "rock_wall_08"], search: { all: ["rock"], none: ["moss", "brick", "tiles"] } },
-  { labId: "GRD-MOSS", use: "青苔石材", candidateFor: "TEX-MOS-001", prefer: ["rock_pitted_mossy", "mossy_rock", "coast_sand_rocks_02"], search: { all: ["moss"], none: ["brick", "tiles", "wood"] } },
-  { labId: "GRD-PATH", use: "古老石板道路", candidateFor: "TEX-PTH-001", prefer: ["cobblestone_floor_001", "cobblestone_floor_08", "medieval_blocks_02"], search: { all: ["cobblestone"], none: ["wall", "brick"] } },
+  { labId: "GRD-MOSS", use: "青苔石材", candidateFor: "TEX-MOS-001", prefer: ["mossy_rock", "concrete_moss", "lichen_rock"], search: { all: ["moss"], none: ["brick", "tiles", "wood"] } },
+  { labId: "GRD-PATH", use: "古老石板道路", candidateFor: "TEX-PTH-001", prefer: ["grey_stone_path", "grassy_cobblestone", "mossy_cobblestone"], search: { all: ["cobblestone"], none: ["wall", "brick"] } },
 ];
 
 const TEX_MAPS = {
