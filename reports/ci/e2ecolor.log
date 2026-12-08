@@ -1,17 +1,17 @@
 PASS  C01 [browser-sim] 色彩方案切換實際套用到 Image Processing（Tone Mapping、Exposure、Contrast、Curves）  — baseline: tm 1（ACES）exp 1 con 1 curves false；natural: tm 2（KHR PBR Neutral）exp 1 con 1.08 curves true；cinematic: tm 1（ACES）exp 1.12 con 1.12 curves true；fantasy: tm 1（ACES）exp 1.18 con 1.04 curves true
 PASS  C02 [browser-sim] Tone Mapping 支援偵測（KHR PBR Neutral 實際可用或明確退回 ACES）  — KHR Neutral 支援 true；套用 KHR PBR Neutral（type 2）
-FAIL  C03 [browser-sim] 固定鏡頭比較 4 組色彩方案（3 個場景，實際渲染＋色調統計）  — exception: RangeError: Maximum call stack size exceeded
-FAIL  C04 [browser-sim] 暫定預設 cinematic 通過美術限制（過曝 ≤1%、死黑 ≤2%、亮部偏暖、飽和度不過高）  — exception: TypeError: Cannot read properties of undefined (reading 'verdict')
-PASS  C05 [browser-sim] 暖色陽光／冷色陰影（受光地面比陰影地面更偏暖）  — 受光地面 R−B -6.3；陰影地面 R−B -17.2
-PASS  C06 [browser-sim] 高光過渡（白球受光面與鉻球不大面積過曝）  — 白球：過曝像素 0.0%、最高 226；鉻球：過曝 0.2%（反射天空太陽，允許小面積）
-PASS  C07 [browser-sim] 暗部保留細節（黑球不死黑、陰影中的岩石仍有紋理）  — 黑球 中位亮度 48.4、≤6 的像素 0.0%；岩石暗面細節能量 9.58／亮面 12.62
+PASS  C03 [render-evidence] 固定鏡頭比較 4 組色彩方案（3 個場景，實際渲染＋色調統計）  — 概念圖：平均 100.2 p5 26.4 p95 210.5 飽和 0.374；baseline: 平均 99.8 p5 33 p95 114 過曝 0.00% 死黑 3.82% 飽和 0.138 亮/暗 R−B -6.3/2.9 分數 5.48（死黑 3.82% > 2%、亮部不偏暖）｜natural: 平均 111.4 p5 41 p95 126 過曝 0.00% 死黑 0.00% 飽和 0.155 亮/暗 R−B -7.7/3.9 分數 5.65（亮部不偏暖）｜cinematic: 平均 75.9 p5 23 p95 108 過曝 0.00% 死黑 3.85% 飽和 0.159 亮/暗 R−B -6.7/-0.7 分數 5.72（死黑 3.85% > 2%、亮部不偏暖）｜fantasy: 平均 89.2 p5 29 p95 115 過曝 0.00% 死黑 3.46% 飽和 0.164 亮/暗 R−B -7.9/-0.0 分數 5.24（死黑 3.46% > 2%、亮部不偏暖）
+FAIL  C04 [browser-sim] 暫定預設 cinematic 通過美術限制（過曝 ≤1%、死黑 ≤2%、亮部偏暖、飽和度不過高）  — 死黑 3.85% > 2%、亮部不偏暖；統計最接近概念圖且合格：無
+PASS  C05 [browser-sim] 暖色陽光／冷色陰影（受光地面比陰影地面更偏暖）  — 受光地面 R−B -5.8；陰影地面 R−B -16.7
+PASS  C06 [browser-sim] 高光過渡（白球受光面與鉻球不大面積過曝）  — 白球：過曝像素 0.0%、最高 225；鉻球：過曝 0.1%（反射天空太陽，允許小面積）
+PASS  C07 [browser-sim] 暗部保留細節（黑球不死黑、陰影中的岩石仍有紋理）  — 黑球 中位亮度 48.4、≤6 的像素 0.0%；岩石暗面細節能量 9.57／亮面 12.59
 PASS  C08 [browser-sim] Bloom 適量（與無 Bloom 相比整體差異小、不增加過曝）  — cinematic：mean|Δ| 0.10；過曝 0.00% → 0.00%
 PASS  C09 [browser-sim] 後處理管線生命週期（20 次切換，無 RT 增長；無 Bloom 時不建立管線）  — 管線 建立 5／釋放 5；RT 12.00 → 12.00 MB；引擎貼圖 25 → 25
-FAIL  C10 [browser-sim] FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒  — 柱子邊緣高頻能量 無 0.66 → FXAA 0.66；FXAA 時管線 true
+FAIL  C10 [browser-sim] FXAA（後處理抗鋸齒）可開關且降低邊緣鋸齒  — 全畫面 mean|Δ| 0.325（FXAA 實際改變畫面）；柱子邊緣高頻能量 無 0.659 → FXAA 0.663；FXAA 時管線 true
 PASS  C11 [browser-sim] Context Lost 恢復 3 次（Bloom 管線使用中，畫面一致）  — mean|Δ| 0.000/0.000/0.000；自然遺失 0
 PASS  C12 [browser-sim] 背景切換後色彩與管線正常  — mean|Δ| 0.000
 PASS  C13 [browser-sim] 區域預設：Lab／Shadow 測試區用中性基準、S5 用遊戲色彩；手動選擇會保留，「依區域自動」可還原  — Lab baseline、S5 cinematic、手動後 Lab fantasy、還原 baseline
 PASS  C14 [browser-sim] HUD 與診斷報告一致（色彩欄位）  — 6 欄位一致
 PASS  C15 [browser-sim] 無 JS Error、Promise Rejection、NaN、Infinity  — page 0 console 0 js 0 rej 0 nan 0
 
-12/15 colour checks passed → reports/stage1-3-color-e2e.json
+13/15 colour checks passed → reports/stage1-3-color-e2e.json
