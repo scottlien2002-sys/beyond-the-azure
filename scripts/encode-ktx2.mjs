@@ -34,7 +34,11 @@ function diagnose(png) {
 }
 import { createHash } from "node:crypto";
 
-const LAB = "public/assets/lab/lab-assets.json";
+// usage: npx tsx scripts/encode-ktx2.mjs [manifest] [outRoot] [expectedCount]
+// (defaults: the Rendering Lab manifest; Stage 1.4 passes the ground manifest)
+const LAB = process.argv[2] ?? "public/assets/lab/lab-assets.json";
+const OUT_ROOT = process.argv[3] ?? "public/assets/textures/lab-ktx2";
+const EXPECTED = Number(process.argv[4] ?? 9);
 const lab = JSON.parse(readFileSync(LAB, "utf8"));
 const toktx = JSON.parse(readFileSync(".lab-cache/toktx.json", "utf8"));
 
@@ -69,7 +73,7 @@ const MIP_NOTE = "Mipmap：自行產生完整 11 層（1024→1），Lanczos3、
 mkdirSync(".lab-cache/png", { recursive: true });
 let n = 0;
 for (const a of lab.assets.filter((x) => x.kind === "texture")) {
-  const outDir = `public/assets/textures/lab-ktx2/${a.polyhavenId}`;
+  const outDir = `${OUT_ROOT}/${a.polyhavenId}`;
   mkdirSync(outDir, { recursive: true });
   for (const f of a.files) {
     const cfg = ROLE[f.role];
@@ -114,5 +118,5 @@ for (const a of lab.assets.filter((x) => x.kind === "texture")) {
 lab.ktx2Encoder = { tool: toktx.tool, version: toktx.version, releaseAsset: toktx.releaseAsset, sha256: toktx.sha256, encodedAt: new Date().toISOString() };
 writeFileSync(LAB, JSON.stringify(lab, null, 2));
 console.log(`encoded ${n} textures`);
-if (n !== 9) process.exit(1);
+if (n !== EXPECTED) process.exit(1);
 if (!existsSync(LAB)) process.exit(1);

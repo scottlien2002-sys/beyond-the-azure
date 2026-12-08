@@ -118,6 +118,26 @@ jobs:
           mkdir -p reports/stage1-1-r1
           node -e "const m=require('./public/assets/lab/lab-assets.json');const out={encoder:m.ktx2Encoder??null,decoder:m.ktx2Decoder??null,maps:m.assets.filter(a=>a.kind==='texture').flatMap(a=>a.files.map(f=>({asset:a.labId,role:f.role,jpg:{path:f.committedPath,bytes:f.bytes,w:f.width,h:f.height},ktx2:f.ktx2??null})))};require('fs').writeFileSync('reports/stage1-1-r1/ktx2-files.json',JSON.stringify(out,null,2))"
 
+      - name: Stage 1.4 ground materials (Poly Haven CC0 fetch + KTX2) — only when missing
+        id: groundassets
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p reports/stage1-4
+          if node -e "const fs=require('fs');const p='public/assets/ground/ground-assets.json';if(!fs.existsSync(p))process.exit(1);const m=JSON.parse(fs.readFileSync(p));process.exit(m.assets.length===5&&m.assets.every(a=>a.files.every(f=>f.ktx2))?0:1)"; then
+            echo "ground assets already present" | tee reports/ci/ground-assets.log
+          else
+            {
+              { [ -f public/assets/ground/ground-assets.json ] || npx tsx scripts/fetch-ground.mjs; } &&
+              { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
+              python3 -m pip install --user -q pillow numpy &&
+              npx tsx scripts/encode-ktx2.mjs public/assets/ground/ground-assets.json public/assets/textures/ground-ktx2 15;
+            } 2>&1 | tee reports/ci/ground-assets.log
+          fi
+
       - name: Stage 1.2 verify Babylon shadow/light API from installed type definitions
         id: shadowapi
         continue-on-error: true
@@ -214,6 +234,7 @@ jobs:
             echo "| e2e lab test | ${{ steps.e2elab.outcome }} |"
             echo "| KTX2 decoder vendoring | ${{ steps.ktx2decoder.outcome }} |"
             echo "| KTX2 encoding | ${{ steps.ktx2encode.outcome }} |"
+            echo "| Stage 1.4 ground assets | ${{ steps.groundassets.outcome }} |"
             echo "| e2e KTX2 test | ${{ steps.e2ektx2.outcome }} |"
             echo "| Babylon shadow API probe | ${{ steps.shadowapi.outcome }} |"
             echo "| e2e shadow test | ${{ steps.e2eshadow.outcome }} |"
@@ -238,7 +259,8 @@ jobs:
                    public/assets/lab public/assets/hdri public/assets/textures/lab reports/assets \
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
-                   reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3; do
+                   reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -249,7 +271,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done
