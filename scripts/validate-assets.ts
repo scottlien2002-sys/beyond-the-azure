@@ -8,12 +8,12 @@ const problems = validateManifest(manifest);
 const rows = [...manifest.assets].sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999));
 const esc = (v: unknown) => String(v ?? "—").replaceAll("|", "\\|");
 const header =
-  "| 優先 | Asset ID | 名稱 | 用途 | 尺寸 | 朝向 | Pivot | 面數預算 | 貼圖 | 材質數 | LOD | 碰撞 | 製作方式 | 授權狀態 | 交付 | 美術驗收 | 首次需要 |\n" +
-  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|";
+  "| 優先 | Asset ID | 名稱 | 用途 | 尺寸 | 朝向 | Pivot | 面數預算 | 貼圖 | 材質數 | LOD | 碰撞 | 效能預算 | 製作方式 | 授權狀態 | 交付 | 美術驗收 | 預定階段 | 驗收條件 |\n" +
+  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|";
 const body = rows
   .map((a) =>
     [a.priority, a.id, a.name, a.purpose, a.sizeMeters, a.forward, a.pivot, a.triangleBudget || "N/A", a.textureResolution,
-      a.materialCount, a.lod, a.collision, a.source, a.licenseStatus, a.delivery, a.artReview, a.neededBy]
+      a.materialCount, a.lod, a.collision, a.perfBudget, a.source, a.licenseStatus, a.delivery, a.artReview, a.neededBy, a.acceptance]
       .map(esc).join(" | "),
   )
   .map((r) => `| ${r} |`)

@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [docs] — 2026-12-08 Stage 0-R1 美術方向對齊
+### Changed
+- WORLD_LAYOUT：主道路改為古老石板路、森林支線泥土小徑；水車木屋移至主道路同側、石橋前方並以引水渠接溪；單拱石橋＋木護欄；溪岸局部繩索圍欄；新增遠景高崖大瀑布；保留溪中小落差與小瀑布；白灰多尖塔城堡＋淡雪山脈；遠景不計入 150 × 150 m；新增 REF-001 參考視點與 360° 原則。
+- ART_DIRECTION：差異項目定案；新增 §8 正式美術品質要求；角色占比只作構圖參考。
+- RENDERING_SPEC：地表反重複 §1.3、植被反人工感、環境點綴與氛圍效果 §6.1、360° 驗收 §6.2。
+- PERFORMANCE_BUDGET：因新增需求重新分配預算（總 draw call 維持 250；3 名 NPC 同時可見時三角形預計超出約 18k，列為已知風險）。
+- DEVELOPMENT_ROADMAP、PROJECT_SPEC：同步新增需求的階段。
+### Added
+- 資產清單新增 8 項：TEX-TER-005、ENV-BNR-001、ENV-FNC-001、ENV-WFL-001、VFX-LGT-001、VFX-SMK-001、CHR-NPC-001、REN-GOD-001（共 31 項）。
+- 資產 schema：必填 `acceptance`（驗收條件）與 `neededBy`（預定階段），新增選填 `perfBudget`，新增 `render` 類別；驗證器與單元測試同步（22 項）。
+- reports/CONTEXT_LOST_AUDIT.md：Context Lost 監測審查（確認雙重計數等 3 項缺陷，提出 Stage 0-R2 修正方案；未修改監測程式）。
+
 ## [docs] — 2026-12-08 正式美術概念圖入庫
 - `docs/references/BTA_ART_TARGET_001.png`（原始 PNG 1672×941，未修改）。
 - ART_DIRECTION.md：完成 13 項依圖美術分析（含實測代表色與亮度分布）；列出與 WORLD_LAYOUT 的差異（石板路、水車屋位置、遠景大瀑布）及 7 項概念圖新增元素，均待使用者確認。圖中 UI 不列入規格。
