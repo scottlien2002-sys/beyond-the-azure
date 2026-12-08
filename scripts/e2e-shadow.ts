@@ -857,7 +857,7 @@ try {
 
   // full Shadow Lab overview and sheets
   await zone("sEdge");
-  await lab(page, "lookAt(55, 1, -20, 45, -Math.PI/2 + 0.35, 1.2)");
+  await lab(page, "lookAt(60, 0, -30, 58, 0.35, 0.9)");
   await settle(page);
   await shot(page, `${shotDir}/15_shadow_lab_full.png`);
   screens.push({ file: "15_shadow_lab_full.png", caption: "Shadow Lab 完整畫面（S1–S4，PCF 1024，午後 B）" });
