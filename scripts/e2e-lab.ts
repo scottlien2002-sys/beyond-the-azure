@@ -94,6 +94,35 @@ async function regions(page: Page, png: Buffer, rects: Rect[]): Promise<RegionSt
   }, [png.toString("base64"), rects] as const);
 }
 
+/** Luminance-weighted horizontal centroid of the bright part of a region, −1 (left) … +1 (right). */
+async function brightCentroidX(page: Page, png: Buffer, rect: Rect): Promise<number> {
+  return page.evaluate(async ([b64, r]) => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + b64;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext("2d")!;
+    g.drawImage(img, 0, 0);
+    const [x0, y0, x1, y1] = r as number[];
+    const X0 = Math.floor(x0! * c.width), Y0 = Math.floor(y0! * c.height), W = Math.floor((x1! - x0!) * c.width), H = Math.floor((y1! - y0!) * c.height);
+    const d = g.getImageData(X0, Y0, W, H).data;
+    let mean = 0;
+    for (let i = 0; i < d.length; i += 4) mean += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+    mean /= d.length / 4;
+    let wsum = 0, xsum = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      const l = 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]! - mean;
+      if (l <= 0) continue;
+      wsum += l;
+      xsum += l * ((x + 0.5) / W * 2 - 1);
+    }
+    return wsum > 0 ? xsum / wsum : 0;
+  }, [png.toString("base64"), rect] as const);
+}
+
 async function meshRect(page: Page, name: string, shrink = 0.6): Promise<Rect> {
   const p = await lab(page, `project(${JSON.stringify(name)})`);
   if (!p) throw new Error(`mesh not found: ${name}`);
@@ -156,6 +185,28 @@ try {
   check("S02", "環境貼圖初始化（scene.environmentTexture、球諧主方向、太陽方向對齊）", es.envTexture === "env:ibl" && Math.abs(es.envIntensity - 1) < 1e-6 && !!dom && sunAligned,
     `env=${es.envTexture} intensity=${es.envIntensity} dominant=${dom?.map((v) => v.toFixed(3))} sun=${es.sunDir?.map((v: number) => v.toFixed(3))}`);
 
+  // ---------- 2b IBL light direction vs computed sun direction (rotation sign) ----------
+  await lab(page, "zone('matrix')");
+  await lab(page, "sun(false)");
+  const dirChecks: string[] = [];
+  let dirOk = true;
+  for (const [delta, label] of [[-90, 90], [180, 270]] as const) {
+    await lab(page, `rotate(${delta})`);
+    await settle(page);
+    await sleep(300);
+    const st = await lab(page, "envState()");
+    const towardLightX = -st.sunDir[0]; // sunDir = light travel direction
+    const png = await shot(page);
+    const cx = await brightCentroidX(page, png, await meshRect(page, "matrix:m0:r1", 0.95));
+    const agree = Math.sign(cx) === Math.sign(towardLightX) && Math.abs(cx) > 0.05;
+    dirOk &&= agree;
+    dirChecks.push(`${label}°: 亮側 x=${cx.toFixed(2)}，計算光源 x=${towardLightX.toFixed(2)} ${agree ? "一致" : "不一致"}`);
+  }
+  await lab(page, "rotate(-90)");
+  await lab(page, "sun(true)");
+  await settle(page);
+  check("S02b", "IBL 實際光照方向與計算的太陽方向一致（僅 IBL 照明的粗糙白球，旋轉 90°/270°）", dirOk, dirChecks.join("；"));
+
   // ---------- 3 intensity presets + screenshots (natural zone, same camera) ----------
   await lab(page, "zone('natural')");
   const lumByPreset: Record<string, number> = {};
@@ -198,7 +249,7 @@ try {
   const [sky45] = await regions(page, r45, [SKY]);
   const [skyBack] = await regions(page, rBack, [SKY]);
   check("S04", "環境貼圖旋轉（IBL 與背景同步，轉回後一致）",
-    Math.abs(es.iblRotationY - Math.PI / 4) < 1e-6 && Math.abs(es.bgRotationY - Math.PI / 4) < 1e-6 && Math.abs(sky45!.lum - sky0!.lum) + Math.abs(sky45!.b - sky0!.b) > 0.5 && Math.abs(skyBack!.lum - sky0!.lum) < 0.5 && es0.iblRotationY === 0,
+    Math.abs(es.iblRotationY - es0.iblRotationY - Math.PI / 4) < 1e-6 && Math.abs(es.bgRotationY - es.iblRotationY) < 1e-9 && Math.abs(sky45!.lum - sky0!.lum) + Math.abs(sky45!.b - sky0!.b) > 0.5 && Math.abs(skyBack!.lum - sky0!.lum) < 0.5 && Math.abs(es0.iblRotationY - Math.PI) < 1e-6,
     `rotY ${es.iblRotationY.toFixed(4)}/${es.bgRotationY.toFixed(4)}；天空亮度 ${sky0!.lum.toFixed(2)} → ${sky45!.lum.toFixed(2)} → ${skyBack!.lum.toFixed(2)}`);
 
   // ---------- 5 background vs IBL independent ----------
@@ -300,7 +351,7 @@ try {
   // ---------- 11 sharing ----------
   const m0 = await lab(page, "metrics()");
   check("S11", "材質及貼圖共用（3 組素材 × 3 張貼圖 = 9 張；自然區 9 個物件共用 3 個材質；Normal 區共用岩石貼圖）",
-    m0.cache.entries === 9 && m0.cache.hits >= 12 && names.filter((n) => /^lab:(rock|wood|moss)$/.test(n)).length === 3,
+    m0.cache.entries === 9 && m0.cache.hits >= 12 && names.filter((n) => /^lab:(rock|wood|moss)$/.test(n)).length === 3 && m0.textureGpuBreakdown.filter((t: { name: string }) => /_1k\.(jpg|png)/.test(t.name)).length === 9,
     `cache entries=${m0.cache.entries} refs=${m0.cache.refs} hits=${m0.cache.hits}; materials=${m0.materials}; textures=${m0.textures}`);
 
   // ---------- 12 repeated switching ----------
@@ -324,7 +375,7 @@ try {
   const c1 = await lab(page, "sceneCounts()");
   const m1 = await lab(page, "metrics()");
   check("S12", "重複切換（各設定 ×5 輪，共 80 次）不造成資源持續增加",
-    c1.materials === c0.materials && c1.textures === c0.textures && c1.engineTextures === c0.engineTextures && m1.cache.entries === m0.cache.entries && (await lab(page, "state()")).rotationDeg === 0,
+    c1.materials === c0.materials && c1.textures === c0.textures && c1.engineTextures === c0.engineTextures && m1.cache.entries === m0.cache.entries && (await lab(page, "state()")).rotationDeg === 180,
     `materials ${c0.materials}→${c1.materials}, textures ${c0.textures}→${c1.textures}, engine textures ${c0.engineTextures}→${c1.engineTextures}, cache ${m0.cache.entries}→${m1.cache.entries}; 最長切換 ${Math.round(m1.maxSwitch?.ms ?? 0)} ms (${m1.maxSwitch?.label})`);
 
   // ---------- 13 camera ----------

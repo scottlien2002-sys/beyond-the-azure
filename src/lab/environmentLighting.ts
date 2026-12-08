@@ -103,7 +103,10 @@ export class EnvironmentLighting {
   /** Dominant light direction in world space after rotation (points TOWARDS the light). */
   dominantDirection(): Vector3 | null {
     if (!this.baseDominant) return null;
-    const m = Matrix.RotationY((this.state.rotationDeg * Math.PI) / 180);
+    // CubeTexture.rotationY sets reflectionMatrix = RotationY(θ) and the shader samples the
+    // texture with M · worldDir, so a texture-space direction maps to world as M⁻¹ · dir.
+    // Verified by e2e S02b (IBL-only shading of a matte sphere at 90° / 270°).
+    const m = Matrix.RotationY(-(this.state.rotationDeg * Math.PI) / 180);
     return Vector3.TransformNormal(this.baseDominant, m).normalize();
   }
 

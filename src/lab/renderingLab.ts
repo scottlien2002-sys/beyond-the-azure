@@ -144,14 +144,21 @@ export class RenderingLab {
 
   private label(name: string, lines: string[], x: number, y: number, width: number): void {
     const h = 256;
-    const dt = new DynamicTexture(`label:${name}`, { width: 1024, height: h }, this.scene, true);
+    const dt = new DynamicTexture(`label:${name}`, { width: 1024, height: h }, this.scene, false);
     const ctx = dt.getContext() as unknown as CanvasRenderingContext2D;
     ctx.fillStyle = "#0d1823";
     ctx.fillRect(0, 0, 1024, h);
     ctx.fillStyle = "#e8eef5";
-    const fs = Math.floor(h / (lines.length + 0.6));
-    ctx.font = `${Math.min(fs, 64)}px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif`;
-    lines.forEach((l, i) => ctx.fillText(l, 24, fs * (i + 0.9)));
+    const family = `-apple-system, "PingFang TC", "Noto Sans TC", sans-serif`;
+    let fs = Math.min(64, Math.floor(h / (lines.length + 0.6)));
+    // shrink until the longest line fits inside the 1024 px canvas
+    for (;;) {
+      ctx.font = `${fs}px ${family}`;
+      const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
+      if (widest <= 1024 - 48 || fs <= 18) break;
+      fs -= 2;
+    }
+    lines.forEach((l, i) => ctx.fillText(l, 24, fs * (i + 1.05)));
     dt.update();
     const mat = new StandardMaterial(`labelMat:${name}`, this.scene);
     mat.emissiveTexture = dt;
@@ -166,7 +173,7 @@ export class RenderingLab {
   }
 
   private buildGround(): void {
-    const g = MeshBuilder.CreateGround("lab:ground", { width: 64, height: 16 }, this.scene);
+    const g = MeshBuilder.CreateGround("lab:ground", { width: 200, height: 200 }, this.scene);
     g.material = this.factory.get({ name: "lab:ground", baseColor: hexToLinear("#767676"), metallic: 0, roughness: 0.92 });
     this.add(g);
   }
@@ -179,7 +186,7 @@ export class RenderingLab {
       s.material = this.factory.get({ name: `matrix:m${v.metallic}:r${v.roughness}`, baseColor: [0.8, 0.8, 0.8], metallic: v.metallic, roughness: v.roughness });
       this.add(s);
     }
-    this.label("matrix", ["A 金屬 / 粗糙度矩陣（Base Color 線性 0.8）", "橫軸 Metallic 0 · 0.25 · 0.5 · 0.75 · 1（左→右）", "縱軸 Roughness 0 · 0.25 · 0.5 · 0.75 · 1（下→上）"], zx, 5.6, 6);
+    this.label("matrix", ["A 金屬 / 粗糙度矩陣（Base Color 線性 0.8）", "橫軸 Metallic 0 · 0.25 · 0.5 · 0.75 · 1（左→右）", "縱軸 Roughness 0 · 0.25 · 0.5 · 0.75 · 1（下→上）"], zx, 6.0, 6);
   }
 
   private naturalSpec(id: NaturalId, normalLevel: number, nameSuffix = "") {
@@ -299,6 +306,11 @@ export class RenderingLab {
     c.radius = v.r;
   }
 
+  /** Test hook: disable the baseline sun to observe IBL alone. */
+  setSunEnabled(on: boolean): void {
+    this.sun.setEnabled(on);
+  }
+
   resetCamera(): void {
     this.setZone(this.state.zone);
   }
@@ -405,8 +417,12 @@ export class RenderingLab {
       cmp("roughnessFromGreen", factory.roughnessFromGreen, loader.roughnessFromGreen);
       cmp("metallicFromBlue", factory.metallicFromBlue, loader.metallicFromBlue);
       cmp("albedoSRGB", factory.albedoSRGB, loader.albedoSRGB);
-      cmp("bumpGammaSpace", factory.bumpGammaSpace, loader.bumpGammaSpace);
-      cmp("metallicGammaSpace", factory.metallicGammaSpace, loader.metallicGammaSpace);
+      // Babylon never gamma-decodes normal / metallic-roughness maps in the shader (gammaSpace is
+      // ignored for them); what matters is that neither uses hardware sRGB decoding.
+      cmp("bumpSRGBBuffer", factory.bumpSRGBBuffer, loader.bumpSRGBBuffer);
+      cmp("metallicSRGBBuffer", factory.metallicSRGBBuffer, loader.metallicSRGBBuffer);
+      if (factory.bumpSRGBBuffer !== false) diffs.push("normal map must not use sRGB decoding");
+      if (factory.metallicSRGBBuffer !== false) diffs.push("ORM map must not use sRGB decoding");
     }
     container.dispose();
     return { ok: diffs.length === 0, factory, loader, diffs };

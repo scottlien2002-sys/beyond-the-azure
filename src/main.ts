@@ -370,6 +370,7 @@ if (!report.pass) {
           sceneCounts: () => ({ materials: b.scene.materials.length, textures: b.scene.textures.length, meshes: b.scene.meshes.length, engineTextures: b.engine.getLoadedTexturesCache().length }),
           envState: () => ({ envTexture: b.scene.environmentTexture?.name ?? null, envIntensity: b.scene.environmentIntensity, iblRotationY: b.lab.env?.ibl.rotationY ?? null, bgRotationY: b.lab.env?.background.rotationY ?? null, bgLevel: b.lab.env?.background.level ?? null, sunDir: b.scene.lights.find((l) => l.name === "sun") ? (() => { const d = (b.scene.lights.find((l) => l.name === "sun") as unknown as { direction: { x: number; y: number; z: number } }).direction; return [d.x, d.y, d.z]; })() : null }),
           gltfCompat: () => b.lab.gltfCompat(),
+          sun: (on: boolean) => b.lab.setSunEnabled(on),
           lookAt: (x: number, y: number, z: number, radius: number, alpha: number, beta: number) => {
             const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number };
             c.setTarget(new (b.lab.constructor as unknown as { V: new (x: number, y: number, z: number) => unknown }).V(x, y, z));

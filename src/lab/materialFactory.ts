@@ -41,10 +41,12 @@ export interface MaterialDescription {
   bumpTexture: string | null;
   bumpLevel: number | null;
   bumpGammaSpace: boolean | null;
+  bumpSRGBBuffer: boolean | null;
   invertNormalMapX: boolean;
   invertNormalMapY: boolean;
   metallicTexture: string | null;
   metallicGammaSpace: boolean | null;
+  metallicSRGBBuffer: boolean | null;
   aoFromRed: boolean;
   roughnessFromGreen: boolean;
   metallicFromBlue: boolean;
@@ -59,6 +61,7 @@ interface Owned {
   mat: PBRMaterial;
   textures: Texture[];
   spec: PbrSpec;
+  normalClone: Texture | null;
 }
 
 export class MaterialFactory {
@@ -82,11 +85,19 @@ export class MaterialFactory {
       m.albedoTexture = t;
       textures.push(t);
     }
+    let normalClone: Texture | null = null;
     if (spec.normalTex) {
-      const t = this.cache.acquire({ url: spec.normalTex, kind: "normal", ...tiling });
-      m.bumpTexture = t;
+      // Babylon stores bump strength on the texture (texture.level). The cached texture is
+      // shared, so each material gets a lightweight clone that shares the same GPU texture
+      // (Babylon reuses the internal texture for the same URL) but has its own level.
+      const base = this.cache.acquire({ url: spec.normalTex, kind: "normal", ...tiling });
+      const t = base.clone();
+      t.name = `${base.name}#${spec.name}`;
+      t.gammaSpace = false;
       t.level = spec.normalStrength ?? 1;
-      textures.push(t);
+      m.bumpTexture = t;
+      textures.push(base);
+      normalClone = t;
       // glTF loader convention for OpenGL (+Y) normal maps
       m.invertNormalMapX = !s.useRightHandedSystem;
       m.invertNormalMapY = s.useRightHandedSystem;
@@ -111,7 +122,7 @@ export class MaterialFactory {
     }
     if (spec.emissiveColor) m.emissiveColor = new Color3(spec.emissiveColor[0], spec.emissiveColor[1], spec.emissiveColor[2]);
     m.emissiveIntensity = spec.emissiveIntensity ?? 1;
-    this.mats.set(spec.name, { mat: m, textures, spec });
+    this.mats.set(spec.name, { mat: m, textures, spec, normalClone });
     this.created++;
     return m;
   }
@@ -134,6 +145,7 @@ export class MaterialFactory {
     if (!o) return;
     this.mats.delete(name);
     o.mat.dispose(false, false);
+    o.normalClone?.dispose();
     for (const t of o.textures) this.cache.release(t);
     this.disposed++;
   }
@@ -152,7 +164,7 @@ export class MaterialFactory {
 /** Works for factory materials and for materials created by the glTF loader. */
 export function describePbr(m: PBRMaterial): MaterialDescription {
   const tn = (t: unknown) => (t ? ((t as { name?: string }).name ?? "tex") : null);
-  const srgb = (t: unknown) => (t ? { gammaSpace: !!(t as { gammaSpace: boolean }).gammaSpace, srgbBuffer: !!(t as { _useSRGBBuffer?: boolean })._useSRGBBuffer } : null);
+  const srgb = (t: unknown) => (t ? { gammaSpace: !!(t as { gammaSpace: boolean }).gammaSpace, srgbBuffer: !!(t as { _texture?: { _useSRGBBuffer?: boolean } })._texture?._useSRGBBuffer } : null);
   const bump = m.bumpTexture as Texture | null;
   const met = m.metallicTexture as Texture | null;
   const alb = m.albedoTexture as Texture | null;
@@ -163,10 +175,12 @@ export function describePbr(m: PBRMaterial): MaterialDescription {
     bumpTexture: tn(bump),
     bumpLevel: bump ? bump.level : null,
     bumpGammaSpace: bump ? bump.gammaSpace : null,
+    bumpSRGBBuffer: bump ? !!(bump as unknown as { _texture?: { _useSRGBBuffer?: boolean } })._texture?._useSRGBBuffer : null,
     invertNormalMapX: m.invertNormalMapX,
     invertNormalMapY: m.invertNormalMapY,
     metallicTexture: tn(met),
     metallicGammaSpace: met ? met.gammaSpace : null,
+    metallicSRGBBuffer: met ? !!(met as unknown as { _texture?: { _useSRGBBuffer?: boolean } })._texture?._useSRGBBuffer : null,
     aoFromRed: m.useAmbientOcclusionFromMetallicTextureRed,
     roughnessFromGreen: m.useRoughnessFromMetallicTextureGreen,
     metallicFromBlue: m.useMetallnessFromMetallicTextureBlue,

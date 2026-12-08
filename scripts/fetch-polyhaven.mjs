@@ -24,7 +24,9 @@ const SPECS = [
 // map role -> [API key candidates, preferred formats]
 const TEX_MAPS = {
   albedo: { keys: ["Diffuse", "diff", "diffuse"], formats: ["jpg", "png"], colorSpace: "sRGB" },
-  normal: { keys: ["nor_gl", "Normal_GL", "normal_gl"], formats: ["png", "jpg"], colorSpace: "linear" },
+  // JPG: Poly Haven 1k PNG normals are 16-bit (~5.8 MB each) but browsers decode images to
+  // 8 bits per channel anyway, so PNG gives no GPU precision gain for the download cost.
+  normal: { keys: ["nor_gl", "Normal_GL", "normal_gl"], formats: ["jpg", "png"], colorSpace: "linear" },
   orm: { keys: ["arm", "ARM"], formats: ["jpg", "png"], colorSpace: "linear" },
 };
 

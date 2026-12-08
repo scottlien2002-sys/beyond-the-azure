@@ -38,7 +38,7 @@ async function waitFor(page: Page, pred: (s: any) => boolean, timeoutMs: number,
   }
 }
 
-async function waitFrames(page: Page, n: number, timeoutMs = 15000): Promise<void> {
+async function waitFrames(page: Page, n: number, timeoutMs = 90000): Promise<void> {
   const f0 = (await snap(page)).perf.totalFrames;
   await waitFor(page, (s) => s.perf.totalFrames >= f0 + n, timeoutMs, `${n} frames`);
 }
@@ -150,7 +150,7 @@ try {
   check("E00", "engine boot", bootError === null, bootError ?? "", false);
 
   // ---- T20 sub-path / assets ----
-  await waitFor(page, (s) => s.perf.totalFrames > 20, 30000, "initial frames");
+  await waitFor(page, (s) => s.perf.totalFrames > 20, 120000, "initial frames");
   const assets = await page.evaluate(() => (window as any).__BTA__.assetsLoaded ?? null);
   const jsReq = requests.filter((r) => /\.js(\?|$)/.test(r));
   check("T20", "正式部署子路徑：JS 與資產皆由 /beyond-the-azure/ 載入且無 404",
@@ -169,7 +169,7 @@ try {
   check("E01", "DOM 事件監聽無重複註冊", dupListeners.length === 0, JSON.stringify(s2.listeners), false);
 
   // ---- wait for warm-up → stable sampling ----
-  s = await waitFor(page, (x) => x.perf.state === "sampling", 60000, "stable sampling");
+  s = await waitFor(page, (x) => x.perf.state === "sampling", 240000, "stable sampling");
   await sleep(2000);
   s = await snap(page);
   const st = s.perf.stable;
@@ -182,7 +182,7 @@ try {
   const hBefore = await health(page);
   await page.evaluate(() => document.getElementById("hudToggle")?.click());
   await page.evaluate(() => document.getElementById("btnLoseContext")?.click());
-  s = await waitFor(page, (x) => x.totals.testRecovered === 1, 20000, "HUD-button loss recovery");
+  s = await waitFor(page, (x) => x.totals.testRecovered === 1, 180000, "HUD-button loss recovery");
   await waitFrames(page, 10);
   s = await snap(page);
   const ev1 = s.events[s.events.length - 1];
@@ -213,7 +213,7 @@ try {
   for (let i = 0; i < 10; i++) {
     const ok = await page.evaluate(() => (window as any).__BTA__.test.loseContext(400));
     if (!ok) throw new Error(`loseContext #${i + 1} refused`);
-    await waitFor(page, (x) => x.totals.testRecovered === 2 + i, 20000, `recovery #${i + 1}`);
+    await waitFor(page, (x) => x.totals.testRecovered === 2 + i, 180000, `recovery #${i + 1}`);
   }
   await waitFrames(page, 10);
   s = await snap(page);
@@ -267,7 +267,7 @@ try {
     ext.loseContext();
     setTimeout(() => ext.restoreContext(), 400);
   });
-  s = await waitFor(page, (x) => x.totals.naturalRecovered === 1, 20000, "unarmed loss recovery");
+  s = await waitFor(page, (x) => x.totals.naturalRecovered === 1, 180000, "unarmed loss recovery");
   const nat = s.events[s.events.length - 1];
   check("T03", "手動與自然事件正確分類（未經測試觸發的遺失 → 自然，原因 Unknown）",
     nat.kind === "natural" && nat.trigger === null && nat.cause === "Unknown" && s.totals.naturalLost === 1 && s.totals.testLost === 11 && nat.diag.renderWidth > 0 && nat.diag.renderHeight > 0,

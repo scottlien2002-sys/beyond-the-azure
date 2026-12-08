@@ -35,7 +35,8 @@ export const BASELINE = {
   /** "off" preset clear colour (sRGB hex) */
   offClearColor: "#8fa3b8",
   shadowMapSize: 1024,
-  defaultRotationDeg: 0,
+  /** 180°: puts this HDRI's sun on the camera side (front-left) so test zones are front-lit */
+  defaultRotationDeg: 180,
   rotationStepDeg: 45,
 } as const;
 
