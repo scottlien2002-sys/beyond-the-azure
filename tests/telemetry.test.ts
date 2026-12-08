@@ -238,3 +238,16 @@ test("T19 diagnostic report contains summary + parseable JSON", () => {
   assert.equal(json.contextLossEvents[0].diag.orientation, "landscape");
   assert.equal(json.lifecycle.engineInits, 1);
 });
+
+test("T03b a request armed by the code that performs the loss may use a longer window", () => {
+  const { tel, clock } = setup();
+  tel.ctx.armTest("HUD 按鈕", 31_500); // simulateContextLoss: restore delay + 30 s
+  clock.advance(8_000); // long SwiftShader frame delayed the queued DOM event
+  const e = tel.ctx.domLost()!;
+  assert.equal(e.kind, "test");
+  // default window is unchanged: an unarmed / default-armed late event is still natural
+  tel.ctx.domRestored();
+  tel.ctx.armTest("HUD 按鈕");
+  clock.advance(8_000);
+  assert.equal(tel.ctx.domLost()!.kind, "natural");
+});

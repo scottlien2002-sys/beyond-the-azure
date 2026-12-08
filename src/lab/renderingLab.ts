@@ -217,15 +217,17 @@ export class RenderingLab {
 
   private buildNormal(): void {
     const zx = ZONES.find((z) => z.id === "normal")!.x;
+    // Uniform base colour + rock normal map only: isolates the normal map so strength,
+    // orientation (inversion) and sharpness can be judged without albedo/AO detail.
+    const rock = this.asset(NATURAL_LAB_ID.rock);
     NORMAL_LEVELS.forEach((lvl, i) => {
-      const spec = this.naturalSpec("rock", lvl, `:normal${lvl}`);
-      const mat = this.factory.get({ ...spec, baseColorTex: spec.baseColorTex!, normalTex: spec.normalTex!, ormTex: spec.ormTex! });
+      const mat = this.factory.get({ name: `lab:rock:normal${lvl}`, baseColor: [0.36, 0.33, 0.3], normalTex: this.tex(rock, "normal")!, normalStrength: lvl, metallic: 0, roughness: 0.7 });
       const s = MeshBuilder.CreateSphere(`normal:${lvl}`, { diameter: 1.3, segments: 48 }, this.scene);
       s.position.set(zx + (i - 1.5) * 1.6, 0.75, 0);
       s.material = mat;
       this.add(s);
     });
-    this.label("normal", ["C Normal Map 強度（自然岩石）", "左→右：關閉 0 · 低 0.5 · 標準 1.0 · 高 2.0", "OpenGL(+Y) 法線，glTF 慣例"], zx, 2.2, 6);
+    this.label("normal", ["C Normal Map 強度（岩石法線，均勻底色以凸顯法線）", "左→右：關閉 0 · 低 0.5 · 標準 1.0 · 高 2.0", "OpenGL(+Y) 法線，glTF 慣例；光從畫面左前方"], zx, 2.2, 6.5);
   }
 
   private buildColor(): void {

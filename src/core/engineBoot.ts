@@ -305,7 +305,9 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
       const gl = canvas.getContext("webgl2");
       const ext = gl?.getExtension("WEBGL_lose_context");
       if (!ext || tel.ctx.hasOpenEvent) return false;
-      tel.ctx.armTest(source);
+      // This code performs the loss itself, so the request stays valid until the resulting event
+      // (bounded by the forced restore + 30 s) even if long frames delay the queued DOM event.
+      tel.ctx.armTest(source, restoreAfterMs + 30_000);
       ext.loseContext();
       setTimeout(() => ext.restoreContext(), restoreAfterMs);
       return true;

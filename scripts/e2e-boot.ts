@@ -33,7 +33,7 @@ async function waitFor(page: Page, pred: (s: any) => boolean, timeoutMs: number,
   for (;;) {
     const s = await snap(page);
     if (pred(s)) return s;
-    if (Date.now() - t0 > timeoutMs) throw new Error(`timeout waiting for ${what}`);
+    if (Date.now() - t0 > timeoutMs) throw new Error(`timeout waiting for ${what} (totals ${JSON.stringify(s.totals)}, perf ${s.perf.state}, frames ${s.perf.totalFrames})`);
     await sleep(100);
   }
 }

@@ -82,7 +82,7 @@ export class ContextLossTracker {
   private readonly lostAt = new WeakMap<LossEvent, number>();
   private nextId = 1;
   private nextRequest = 1;
-  private pendingTest: { source: string; requestId: number; at: number } | null = null;
+  private pendingTest: { source: string; requestId: number; at: number; windowMs: number } | null = null;
   private readonly c: LossCounters = {
     naturalLost: 0, testLost: 0, naturalRestored: 0, testRestored: 0, naturalRecovered: 0, testRecovered: 0,
     unrecovered: 0, lastRecoveryMs: null, maxRecoveryMs: null, duplicateLostCallbacks: 0,
@@ -115,11 +115,16 @@ export class ContextLossTracker {
     this.listeners.restored.add(fn);
   }
 
-  /** Call immediately before deliberately losing the context. Returns the request id. */
-  armTest(source: string): number {
+  /**
+   * Call immediately before deliberately losing the context. Returns the request id.
+   * `windowMs` (default: tracker setting, 3 s) bounds how long the request may wait for the
+   * resulting DOM event. The code that itself calls WEBGL_lose_context.loseContext() may pass a
+   * longer window (the event is queued as a task and can be delayed by long frames).
+   */
+  armTest(source: string, windowMs?: number): number {
     if (this.pendingTest) this.c.expiredTestRequests++;
     const requestId = this.nextRequest++;
-    this.pendingTest = { source, requestId, at: this.clock.now() };
+    this.pendingTest = { source, requestId, at: this.clock.now(), windowMs: windowMs ?? this.testWindowMs };
     return requestId;
   }
 
@@ -133,7 +138,7 @@ export class ContextLossTracker {
     let trigger: LossEvent["trigger"] = null;
     if (this.pendingTest) {
       const age = now - this.pendingTest.at;
-      if (age >= 0 && age <= this.testWindowMs) trigger = { source: this.pendingTest.source, requestId: this.pendingTest.requestId, armedAgoMs: age };
+      if (age >= 0 && age <= this.pendingTest.windowMs) trigger = { source: this.pendingTest.source, requestId: this.pendingTest.requestId, armedAgoMs: age };
       else this.c.expiredTestRequests++;
       this.pendingTest = null;
     }

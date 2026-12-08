@@ -123,6 +123,29 @@ async function brightCentroidX(page: Page, png: Buffer, rect: Rect): Promise<num
   }, [png.toString("base64"), rect] as const);
 }
 
+/** Mean absolute RGB difference of two screenshots inside a region (0..255). */
+async function pngDiff(page: Page, a: Buffer, b: Buffer, rect: Rect): Promise<number> {
+  return page.evaluate(async ([x, y, r]) => {
+    const load = async (b64: string) => {
+      const img = new Image();
+      img.src = "data:image/png;base64," + b64;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = img.width;
+      c.height = img.height;
+      const g = c.getContext("2d")!;
+      g.drawImage(img, 0, 0);
+      const [x0, y0, x1, y1] = r as number[];
+      return g.getImageData(Math.floor(x0! * c.width), Math.floor(y0! * c.height), Math.floor((x1! - x0!) * c.width), Math.floor((y1! - y0!) * c.height)).data;
+    };
+    const da = await load(x as string);
+    const db = await load(y as string);
+    let d = 0;
+    for (let i = 0; i < da.length; i += 4) d += (Math.abs(da[i]! - db[i]!) + Math.abs(da[i + 1]! - db[i + 1]!) + Math.abs(da[i + 2]! - db[i + 2]!)) / 3;
+    return d / (da.length / 4);
+  }, [a.toString("base64"), b.toString("base64"), rect] as const);
+}
+
 async function meshRect(page: Page, name: string, shrink = 0.6): Promise<Rect> {
   const p = await lab(page, `project(${JSON.stringify(name)})`);
   if (!p) throw new Error(`mesh not found: ${name}`);
@@ -197,10 +220,14 @@ try {
     const st = await lab(page, "envState()");
     const towardLightX = -st.sunDir[0]; // sunDir = light travel direction
     const png = await shot(page);
-    const cx = await brightCentroidX(page, png, await meshRect(page, "matrix:m0:r1", 0.95));
-    const agree = Math.sign(cx) === Math.sign(towardLightX) && Math.abs(cx) > 0.05;
+    const rect = await meshRect(page, "matrix:m0:r1", 0.9);
+    const mid = (rect[0] + rect[2]) / 2;
+    const [left, right] = await regions(page, png, [[rect[0], rect[1], mid, rect[3]], [mid, rect[1], rect[2], rect[3]]]);
+    const lr = right!.lum - left!.lum; // > 0: right side brighter
+    void brightCentroidX;
+    const agree = Math.sign(lr) === Math.sign(towardLightX) && Math.abs(lr) > 1.0;
     dirOk &&= agree;
-    dirChecks.push(`${label}°: 亮側 x=${cx.toFixed(2)}，計算光源 x=${towardLightX.toFixed(2)} ${agree ? "一致" : "不一致"}`);
+    dirChecks.push(`${label}°: 右−左亮度 ${lr.toFixed(1)}，計算光源 x=${towardLightX.toFixed(2)} ${agree ? "一致" : "不一致"}`);
   }
   await lab(page, "rotate(-90)");
   await lab(page, "sun(true)");
@@ -312,11 +339,11 @@ try {
   await settle(page);
   const nOn = await shot(page, "09b_natural_normal_on");
   shots.push("09b_natural_normal_off.png", "09b_natural_normal_on.png");
-  const [no] = await regions(page, nOff, [[0.2, 0.35, 0.8, 0.95]]);
-  const [nn] = await regions(page, nOn, [[0.2, 0.35, 0.8, 0.95]]);
-  check("S08", "Normal Map 正常運作（強度 0/0.5/1/2 對應；細節對比隨強度增加；全域切換生效）",
-    levels.map((d) => d.bumpLevel).join() === "0,0.5,1,2" && nStats[3]!.std > nStats[0]!.std && nn!.std > no!.std && (await lab(page, "describe('lab:rock')")).bumpLevel === 1,
-    `球體亮度標準差 ${nStats.map((s) => s.std.toFixed(1)).join(" / ")}；自然區 normal 0→1：${no!.std.toFixed(1)}→${nn!.std.toFixed(1)}`);
+  const natDiff = await pngDiff(page, nOff, nOn, [0.2, 0.35, 0.8, 0.95]);
+  const mono = nStats[0]!.std < nStats[1]!.std && nStats[1]!.std < nStats[2]!.std && nStats[2]!.std < nStats[3]!.std;
+  check("S08", "Normal Map 正常運作（強度 0/0.5/1/2 對應；純法線球體細節對比隨強度單調增加；自然區全域切換生效）",
+    levels.map((d) => d.bumpLevel).join() === "0,0.5,1,2" && mono && natDiff > 1.0 && (await lab(page, "describe('lab:rock')")).bumpLevel === 1,
+    `純法線球體亮度標準差 ${nStats.map((s) => s.std.toFixed(2)).join(" / ")}；自然區 normal 0↔1 畫面平均差 ${natDiff.toFixed(2)}`);
 
   // ---------- 9 ORM + glTF compatibility ----------
   const compat = await lab(page, "gltfCompat()");
