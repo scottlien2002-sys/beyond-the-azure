@@ -12,6 +12,7 @@ export interface LabPanelHandlers {
   normal(level: number): void;
   zone(id: ZoneId): void;
   resetCamera(): void;
+  textureMode(mode: "ktx2" | "original"): void;
 }
 
 export interface LabPanelStatus {
@@ -25,6 +26,9 @@ export interface LabPanelStatus {
   backgroundLevel: number;
   ready: boolean;
   error: string | null;
+  textureMode: "ktx2" | "original";
+  textureFormat: string;
+  switching: boolean;
 }
 
 const CSS = `
@@ -97,6 +101,10 @@ export class LabPanel {
       ["labRotR", "旋轉 +45°", () => h.rotate(45)],
     ]);
     group("Normal Map 強度（自然材質區）", NORMAL_LEVELS.map((l, i) => [`labNormal-${i}`, NORMAL_LEVEL_LABELS[i]!, () => h.normal(l)] as [string, string, () => void]));
+    group("貼圖比較（同 HDRI／燈光／參數／鏡頭）", [
+      ["labTexKtx2", "B：KTX2（正式模式）", () => h.textureMode("ktx2")],
+      ["labTexOrig", "A：原始 JPG（比較模式）", () => h.textureMode("original")],
+    ]);
     group("測試區", [...ZONES.map((z) => [`labZone-${z.id}`, z.label, () => h.zone(z.id)] as [string, string, () => void]), ["labResetCam", "回到預設鏡頭", () => h.resetCamera()]]);
     this.status = doc.createElement("div");
     this.status.className = "st";
@@ -123,6 +131,7 @@ export class LabPanel {
       ["lab.rot", "環境旋轉", `${s.rotationDeg}°`],
       ["lab.normal", "Normal 強度", String(s.normalLevel)],
       ["lab.zone", "測試區", s.zone],
+      ["lab.texMode", "貼圖", `${s.textureMode === "ktx2" ? "KTX2" : "原始 JPG"}${s.switching ? "（切換中…）" : ""}／${s.textureFormat}`],
     ];
     this.status.replaceChildren(
       ...rows.map(([k, l, v]) => {
@@ -136,6 +145,8 @@ export class LabPanel {
         return d;
       }),
     );
+    this.el.querySelector("#labTexKtx2")?.classList.toggle("on", s.textureMode === "ktx2");
+    this.el.querySelector("#labTexOrig")?.classList.toggle("on", s.textureMode === "original");
     for (const p of HDRI_PRESETS) this.el.querySelector(`#labPreset-${p.id}`)?.classList.toggle("on", s.preset.startsWith(p.label));
   }
 }

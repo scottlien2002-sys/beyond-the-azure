@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [0.1.2-stage1-1-r1] — 2026-12-08 KTX2 / ASTC Texture Optimization
+### Added
+- 9 張 PBR 貼圖 KTX2（Basis UASTC，依用途設定；1024²、完整 11 層 mip；原始 JPG 保留）。
+- 自架 Babylon 9.38.1 KTX2 decoder + WASM（版本固定、SHA-256 紀錄、不走 CDN）。
+- 實際 GPU 格式偵測（ASTC/BC7/ETC2/RGBA）、載入失敗自動退回原始圖、HUD 15 個 KTX2 欄位（含 Estimated/Unavailable 標示）並寫入診斷報告。
+- Rendering Lab「貼圖比較」A 原始 JPG / B KTX2；記憶體分類（GPU 貼圖 / render target / 下載 / CPU 解碼暫存）及兩種模式估算。
+- 測試：程式邏輯 +7（共 52）；瀏覽器模擬 e2e-ktx2 20 項 + 8 組比較圖（原始截圖 + 對照表）。
+### Changed
+- GPU 記憶體估算 80.5 MB → 44.5 MB（CI，ASTC）。
+### Fixed（CI 中發現）
+- toktx 選擇性參數不接受 `--opt=value`；`--wmode` 被拒 → 自行產生 wrap 邊界 mip。
+- KTX2 上下顛倒（細節相關 0.15）→ 以 bottom-up 方向編碼（修正後 0.988）。
+- 退回原始圖時同一錯誤被計算兩次 → 只計算目前貼圖的錯誤。
+
 ## [0.1.1-stage1-1] — 2026-12-08 HDRI Environment Lighting & PBR Material Foundation
 ### Added
 - EnvironmentLighting（.env IBL 256 + 背景 512、獨立控制、旋轉、太陽對齊）、TextureCache、MaterialFactory（ORM、sRGB/線性、glTF 慣例）、Rendering Lab 四區、Lab 控制面板、HUD Lab 指標、各設定穩定 FPS。

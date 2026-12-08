@@ -21,6 +21,12 @@ export interface PbrSpec {
   baseColor?: readonly [number, number, number];
   baseColorTex?: string;
   normalTex?: string;
+  /** original images used if a KTX2 map fails to load (compatibility fallback) */
+  fallback?: { baseColor?: string; normal?: string; orm?: string };
+  /** KTX2 mip levels per map (from the asset manifest) */
+  levels?: number;
+  /** encoded file sizes per map (manifest) */
+  fileBytes?: { baseColor?: number; normal?: number; orm?: number };
   normalStrength?: number;
   ormTex?: string;
   /** factor (×ORM blue) or absolute when no ORM texture */
@@ -63,6 +69,7 @@ interface Owned {
   textures: Texture[];
   spec: PbrSpec;
   normalClone: Texture | null;
+  normalBase: Texture | null;
 }
 
 export class MaterialFactory {
@@ -70,7 +77,28 @@ export class MaterialFactory {
   created = 0;
   disposed = 0;
 
-  constructor(private readonly scene: Scene, readonly cache: TextureCache) {}
+  constructor(private readonly scene: Scene, readonly cache: TextureCache) {
+    // a KTX2 map that failed and was replaced by its original image: swap it in every material
+    cache.onReplaced((oldTex, newTex) => {
+      for (const o of this.mats.values()) {
+        o.textures = o.textures.map((t) => (t === oldTex ? newTex : t));
+        if (o.mat.albedoTexture === oldTex) o.mat.albedoTexture = newTex;
+        if (o.mat.metallicTexture === oldTex) o.mat.metallicTexture = newTex;
+        if (o.mat.emissiveTexture === oldTex) o.mat.emissiveTexture = newTex;
+        if (o.normalBase === oldTex) {
+          const level = o.normalClone?.level ?? 1;
+          o.normalClone?.dispose();
+          const c = newTex.clone();
+          c.name = `${newTex.name}#${o.spec.name}`;
+          c.gammaSpace = false;
+          c.level = level;
+          o.mat.bumpTexture = c;
+          o.normalClone = c;
+          o.normalBase = newTex;
+        }
+      }
+    });
+  }
 
   get(spec: PbrSpec): PBRMaterial {
     const existing = this.mats.get(spec.name);
@@ -82,16 +110,17 @@ export class MaterialFactory {
     const bc = spec.baseColor ?? [1, 1, 1];
     m.albedoColor = new Color3(bc[0], bc[1], bc[2]);
     if (spec.baseColorTex) {
-      const t = this.cache.acquire({ url: spec.baseColorTex, kind: "color", ...tiling });
+      const t = this.cache.acquire({ url: spec.baseColorTex, kind: "color", ...tiling, ...(spec.fallback?.baseColor ? { fallbackUrl: spec.fallback.baseColor } : {}), ...(spec.levels ? { levels: spec.levels } : {}), ...(spec.fileBytes?.baseColor ? { fileBytes: spec.fileBytes.baseColor } : {}) });
       m.albedoTexture = t;
       textures.push(t);
     }
     let normalClone: Texture | null = null;
+    let normalBase: Texture | null = null;
     if (spec.normalTex) {
       // Babylon stores bump strength on the texture (texture.level). The cached texture is
       // shared, so each material gets a lightweight clone that shares the same GPU texture
       // (Babylon reuses the internal texture for the same URL) but has its own level.
-      const base = this.cache.acquire({ url: spec.normalTex, kind: "normal", ...tiling });
+      const base = this.cache.acquire({ url: spec.normalTex, kind: "normal", ...tiling, ...(spec.fallback?.normal ? { fallbackUrl: spec.fallback.normal } : {}), ...(spec.levels ? { levels: spec.levels } : {}), ...(spec.fileBytes?.normal ? { fileBytes: spec.fileBytes.normal } : {}) });
       const t = base.clone();
       t.name = `${base.name}#${spec.name}`;
       t.gammaSpace = false;
@@ -99,6 +128,7 @@ export class MaterialFactory {
       m.bumpTexture = t;
       textures.push(base);
       normalClone = t;
+      normalBase = base;
       // glTF loader convention for OpenGL (+Y) normal maps
       m.invertNormalMapX = !s.useRightHandedSystem;
       m.invertNormalMapY = s.useRightHandedSystem;
@@ -107,7 +137,7 @@ export class MaterialFactory {
       m.forceIrradianceInFragment = true;
     }
     if (spec.ormTex) {
-      const t = this.cache.acquire({ url: spec.ormTex, kind: "data", ...tiling });
+      const t = this.cache.acquire({ url: spec.ormTex, kind: "data", ...tiling, ...(spec.fallback?.orm ? { fallbackUrl: spec.fallback.orm } : {}), ...(spec.levels ? { levels: spec.levels } : {}), ...(spec.fileBytes?.orm ? { fileBytes: spec.fileBytes.orm } : {}) });
       m.metallicTexture = t;
       m.useAmbientOcclusionFromMetallicTextureRed = true;
       m.useRoughnessFromMetallicTextureGreen = true;
@@ -126,7 +156,7 @@ export class MaterialFactory {
     }
     if (spec.emissiveColor) m.emissiveColor = new Color3(spec.emissiveColor[0], spec.emissiveColor[1], spec.emissiveColor[2]);
     m.emissiveIntensity = spec.emissiveIntensity ?? 1;
-    this.mats.set(spec.name, { mat: m, textures, spec, normalClone });
+    this.mats.set(spec.name, { mat: m, textures, spec, normalClone, normalBase });
     this.created++;
     return m;
   }
@@ -134,6 +164,23 @@ export class MaterialFactory {
   setNormalStrength(name: string, level: number): void {
     const o = this.mats.get(name);
     if (o?.mat.bumpTexture) o.mat.bumpTexture.level = level;
+  }
+
+  /** Rename a material key (used to swap a rebuilt material in under the stable name). */
+  rekey(from: string, to: string): void {
+    const o = this.mats.get(from);
+    if (!o || this.mats.has(to)) return;
+    this.mats.delete(from);
+    o.mat.name = to;
+    o.spec = { ...o.spec, name: to };
+    this.mats.set(to, o);
+  }
+
+  /** True when every texture of the material is loaded (or replaced by its fallback). */
+  texturesReady(name: string): boolean {
+    const o = this.mats.get(name);
+    if (!o) return false;
+    return o.textures.every((t) => this.cache.isReady(t));
   }
 
   has(name: string): boolean {

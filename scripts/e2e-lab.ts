@@ -403,7 +403,7 @@ try {
   // ---------- 11 sharing ----------
   const m0 = await lab(page, "metrics()");
   check("S11", "材質及貼圖共用（3 組素材 × 3 張貼圖 = 9 張 GPU 貼圖；自然區 9 個物件共用 3 個材質；Normal 區 4 個材質共用岩石法線）",
-    m0.cache.entries === 9 && m0.cache.refs === 13 && m0.cache.hits === 4 && names.filter((n) => /^lab:(rock|wood|moss)$/.test(n)).length === 3 && m0.textureGpuBreakdown.filter((t: { name: string }) => /_1k\.(jpg|png)/.test(t.name)).length === 9,
+    m0.cache.entries === 9 && m0.cache.refs === 13 && m0.cache.hits === 4 && names.filter((n) => /^lab:(rock|wood|moss)$/.test(n)).length === 3 && m0.textureGpuBreakdown.filter((t: { name: string }) => /_1k\.(jpg|png|ktx2)/.test(t.name)).length === 9,
     `cache entries=${m0.cache.entries} refs=${m0.cache.refs} hits=${m0.cache.hits}; materials=${m0.materials}; textures=${m0.textures}`);
 
   // ---------- 12 repeated switching ----------
@@ -547,16 +547,17 @@ try {
   check("S17", "診斷報告可完整輸出（含 Lab 狀態、環境、材質、貼圖 GPU 明細、各設定效能）", repOk, `${rep.length} chars`);
 
   // ---------- 18 pages paths ----------
-  const assetReq = responses.filter((r) => /\.(env|jpg|png|json)(\?|$)/.test(r.url) && r.url.includes("/assets/"));
+  // R1: KTX2 maps (assets/) and the self-hosted KTX2 decoder (vendor/) are part of the sub-path check
+  const assetReq = responses.filter((r) => /\.(env|jpg|png|json|ktx2|wasm|js)(\?|$)/.test(r.url) && /\/(assets\/(hdri|lab|textures)|vendor)\//.test(r.url));
   const badReq = responses.filter((r) => r.status === 0 || r.status >= 400);
-  check("S18", "GitHub Pages 子路徑資產路徑正常", assetReq.length >= 12 && assetReq.every((r) => r.status === 200 && r.url.includes("/beyond-the-azure/assets/")) && badReq.length === 0,
+  check("S18", "GitHub Pages 子路徑資產路徑正常", assetReq.length >= 12 && assetReq.every((r) => r.status === 200 && /\/beyond-the-azure\/(assets|vendor)\//.test(r.url)) && badReq.length === 0,
     `${assetReq.length} asset requests, bad=${badReq.map((r) => `${r.status} ${r.url}`).join(" | ") || 0}`);
 
   // ---------- 19 licences ----------
   const labManifest = JSON.parse(readFileSync("public/assets/lab/lab-assets.json", "utf8")) as LabManifest;
-  const lp = validateLabManifest(labManifest);
-  const listed = new Set(labManifest.assets.flatMap((a) => [...a.files.map((f) => f.committedPath), ...a.derived.map((d) => d.path)]).filter(Boolean) as string[]);
-  const unlisted = assetReq.filter((r) => /\.(env|jpg|png)(\?|$)/.test(r.url)).map((r) => r.url.split("/beyond-the-azure/")[1]!).filter((p) => !listed.has(p));
+  const lp = validateLabManifest(labManifest, { requireKtx2: labManifest.assets.some((a) => a.files.some((f) => f.ktx2)) });
+  const listed = new Set([...labManifest.assets.flatMap((a) => [...a.files.map((f) => f.committedPath), ...a.files.map((f) => f.ktx2?.path), ...a.derived.map((d) => d.path)]), ...(labManifest.ktx2Decoder?.files.map((f) => f.path) ?? [])].filter(Boolean) as string[]);
+  const unlisted = assetReq.filter((r) => /\.(env|jpg|png|ktx2|wasm)(\?|$)/.test(r.url) || r.url.includes("/vendor/")).map((r) => r.url.split("/beyond-the-azure/")[1]!).filter((p) => !listed.has(p));
   check("S19", "外部資產授權紀錄完整（每個載入的外部檔案都在授權清單中）", lp.length === 0 && unlisted.length === 0, `problems=${lp.join(" | ") || 0}; unlisted=${unlisted.join(",") || 0}`);
 
   // ---------- 20 errors ----------

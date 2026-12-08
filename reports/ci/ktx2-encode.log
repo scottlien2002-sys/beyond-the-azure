@@ -1,0 +1,24 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+installed KTX-Software-4.3.2-Linux-x86_64.deb (fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07): toktx v4.3.0~28
+OK public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_albedo_1k.ktx2 1236259 B (orig 927082 B) levels=11 tf=2 4706 ms
+OK public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_normal_1k.ktx2 1326496 B (orig 1146788 B) levels=11 tf=1 71359 ms
+OK public/assets/textures/lab-ktx2/rock_face_03/rock_face_03_orm_1k.ktx2 1152766 B (orig 793241 B) levels=11 tf=1 6322 ms
+OK public/assets/textures/lab-ktx2/wood_planks/wood_planks_albedo_1k.ktx2 1053802 B (orig 609525 B) levels=11 tf=2 4666 ms
+OK public/assets/textures/lab-ktx2/wood_planks/wood_planks_normal_1k.ktx2 1057287 B (orig 652441 B) levels=11 tf=1 74471 ms
+OK public/assets/textures/lab-ktx2/wood_planks/wood_planks_orm_1k.ktx2 488915 B (orig 383696 B) levels=11 tf=1 4142 ms
+OK public/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_albedo_1k.ktx2 1218870 B (orig 860317 B) levels=11 tf=2 4910 ms
+OK public/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_normal_1k.ktx2 1340241 B (orig 1229928 B) levels=11 tf=1 72758 ms
+OK public/assets/textures/lab-ktx2/rock_wall_05/rock_wall_05_orm_1k.ktx2 1112037 B (orig 779153 B) levels=11 tf=1 5848 ms
+encoded 9 textures

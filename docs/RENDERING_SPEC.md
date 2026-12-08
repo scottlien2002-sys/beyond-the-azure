@@ -150,3 +150,15 @@
 **glTF 相容性**：e2e S09 以同一組岩石貼圖載入最小 glTF，與工廠材質比對 invertNormalMapX/Y、forceIrradianceInFragment、ORM 通道旗標、Base Color sRGB 解碼、Normal/ORM 不使用 sRGB 解碼 —— 一致。差異（已知、等價）：載入器以 ambientTexture 讀 occlusion 的 R 通道，工廠以 metallicTexture 的 R 通道（useAmbientOcclusionFromMetallicTextureRed）；Babylon 不對 Normal/ORM 做 gamma 轉換，載入器保留 gammaSpace = true 無影響，工廠明確設為 false。
 
 **本階段未做**：KTX2/ASTC 壓縮（見 PERFORMANCE_BUDGET §5 的建議）、SSAO、SSR、體積光、即時反射探針、完整後處理比較。
+
+## 9. Stage 1.1-R1 KTX2 / Basis UASTC 實作紀錄
+
+- 編碼（CI，`scripts/encode-ktx2.mjs`，toktx v4.3.0~28 / KTX-Software 4.3.2 .deb）：1024×1024，完整 11 層 mip；`--lower_left_maps_to_s0t0`（WebGL 上傳方向與 JPG invertY 一致）。
+  - Base Color：UASTC 品質 3、RDO λ 0.5、zstd 19、sRGB 傳遞函數。
+  - Normal：UASTC 品質 4（最高）、不使用 RDO、線性、保留 RGB 三通道。
+  - ORM：UASTC 品質 3、RDO λ 0.25、線性、不重排通道（R=AO、G=粗糙度、B=金屬）。
+  - Mip：`scripts/ktx2-mips.py` 自行產生（Lanczos3、wrap 邊界避免平鋪接縫；Base Color 在線性空間平均；Normal 逐層重新正規化）；第 0 層為原始像素。
+- 解碼（執行期）：Babylon 9.38.1 KTX2 decoder + WASM 轉碼器自架於 `public/vendor/babylon-ktx2/9.38.1/`（SHA-256 記錄於 lab-assets.json），`KhronosTextureContainer2.URLConfig` 指向同源絕對路徑，不使用 CDN。
+- 轉碼目標：ASTC → BC7 → ETC2 → RGBA8（`useRGBAIfASTCBC7NotAvailableWhenUASTC = false`）；載入失敗自動退回原始 JPG 並記錄。
+- Base Color 目前上傳為 ASTC RGBA（非硬體 sRGB 格式），由 shader 做 sRGB→線性轉換；渲染色差 ≤ 0.09/255（CI）。
+- Rendering Lab「貼圖比較」：A 原始 JPG / B KTX2，同 HDRI、燈光、材質參數、Normal 強度、鏡頭與曝光；先建立並載入新材質，再替換網格、釋放舊材質。
