@@ -1,7 +1,7 @@
 OK LAB-HDR-001 <- kloofendal_48d_partly_cloudy: hdr-source 6480797B
-OK LAB-TEX-ROCK <- rock_face_03: albedo 927082B, normal 5841646B, orm 793241B
-OK LAB-TEX-WOOD <- wood_planks: albedo 609525B, normal 5880709B, orm 383696B
-OK LAB-TEX-MOSS <- rock_wall_05: albedo 860317B, normal 5866194B, orm 779153B
+OK LAB-TEX-ROCK <- rock_face_03: albedo 927082B, normal 1146788B, orm 793241B
+OK LAB-TEX-WOOD <- wood_planks: albedo 609525B, normal 652441B, orm 383696B
+OK LAB-TEX-MOSS <- rock_wall_05: albedo 860317B, normal 1229928B, orm 779153B
 [36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
 transforming...
 [32m✓[39m 304 modules transformed.
@@ -56,7 +56,7 @@ computing gzip size...
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 6.68s[39m
-OK public/assets/hdri/kloofendal_48d_partly_cloudy_ibl_256.env 1156777 bytes in 11666 ms
-OK public/assets/hdri/kloofendal_48d_partly_cloudy_bg_512.env 4315577 bytes in 2480 ms
+[32m✓ built in 5.18s[39m
+OK public/assets/hdri/kloofendal_48d_partly_cloudy_ibl_256.env 1156777 bytes in 10751 ms
+OK public/assets/hdri/kloofendal_48d_partly_cloudy_bg_512.env 4315577 bytes in 1928 ms
 lab assets: 4, problems: 0

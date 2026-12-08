@@ -4,6 +4,6 @@ PASS  T13 [模擬] 引擎不重複初始化（第二次 boot 回傳同一實例�
 PASS  T14 [模擬] Scene 不重複初始化  — sceneInits=1
 PASS  T15 [模擬] Render Loop 不重複啟動  — active=1, starts=1
 PASS  E01 DOM 事件監聽無重複註冊  — {"window:error":1,"window:unhandledrejection":1,"canvas:webglcontextlost":1,"canvas:webglcontextrestored":1,"document:visibilitychange":1,"window:pagehide":1,"window:pageshow":1,"window:resize":1,"screen.orientation:change":1}
-PASS  T17 [模擬] 效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大  — stable frames=5 avg=2.9 1%L=1.6 p95=615.1999999999825 p99=615.1999999999825 max=615.1999999999825
+PASS  T17 [模擬] 效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大  — stable frames=4 avg=2.2 1%L=1.4 p95=717 p99=717 max=717
 FAIL  E99 e2e harness  — Error: timeout waiting for HUD-button loss recovery
 7/8 PASS

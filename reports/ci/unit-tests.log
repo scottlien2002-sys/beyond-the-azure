@@ -6,265 +6,265 @@ TAP version 13
 # Subtest: project manifest is valid
 ok 1 - project manifest is valid
   ---
-  duration_ms: 3.40957
+  duration_ms: 1.911604
   type: 'test'
   ...
 # Subtest: every asset has all required manifest fields
 ok 2 - every asset has all required manifest fields
   ---
-  duration_ms: 0.590268
+  duration_ms: 0.395897
   type: 'test'
   ...
 # Subtest: no art asset is marked PASS in Stage 0
 ok 3 - no art asset is marked PASS in Stage 0
   ---
-  duration_ms: 0.219983
+  duration_ms: 0.164708
   type: 'test'
   ...
 # Subtest: licensed asset cannot be integrated before license is verified
 ok 4 - licensed asset cannot be integrated before license is verified
   ---
-  duration_ms: 0.274886
+  duration_ms: 0.232781
   type: 'test'
   ...
 # Subtest: verified license needs source, author, license and known commercial terms
 ok 5 - verified license needs source, author, license and known commercial terms
   ---
-  duration_ms: 0.270829
+  duration_ms: 0.233563
   type: 'test'
   ...
 # Subtest: commercial-use-forbidden assets are rejected
 ok 6 - commercial-use-forbidden assets are rejected
   ---
-  duration_ms: 0.200786
+  duration_ms: 0.190998
   type: 'test'
   ...
 # Subtest: duplicate ids and bad id format are caught
 ok 7 - duplicate ids and bad id format are caught
   ---
-  duration_ms: 0.366868
+  duration_ms: 0.393775
   type: 'test'
   ...
 # Subtest: ErrorMonitor records NaN and context loss
 ok 8 - ErrorMonitor records NaN and context loss
   ---
-  duration_ms: 0.504988
+  duration_ms: 1.863903
   type: 'test'
   ...
 # Subtest: every asset has a unique priority and a non-empty acceptance
 ok 9 - every asset has a unique priority and a non-empty acceptance
   ---
-  duration_ms: 1.003183
+  duration_ms: 0.404089
   type: 'test'
   ...
 # Subtest: render features must have zero triangle budget
 ok 10 - render features must have zero triangle budget
   ---
-  duration_ms: 0.638368
+  duration_ms: 0.528978
   type: 'test'
   ...
 # Subtest: L01 HDRI presets: A off has no HDRI; B < C < D intensity
 ok 11 - L01 HDRI presets: A off has no HDRI; B < C < D intensity
   ---
-  duration_ms: 1.679573
+  duration_ms: 1.197787
   type: 'test'
   ...
 # Subtest: L02 metallic/roughness matrix covers 0..1 in both axes (25 unique pairs)
 ok 12 - L02 metallic/roughness matrix covers 0..1 in both axes (25 unique pairs)
   ---
-  duration_ms: 1.256559
+  duration_ms: 1.03403
   type: 'test'
   ...
 # Subtest: L03 normal levels are off / low / standard / high
 ok 13 - L03 normal levels are off / low / standard / high
   ---
-  duration_ms: 0.176952
+  duration_ms: 0.155354
   type: 'test'
   ...
 # Subtest: L04 colour-space swatches convert sRGB → linear correctly
 ok 14 - L04 colour-space swatches convert sRGB → linear correctly
   ---
-  duration_ms: 0.353283
+  duration_ms: 0.324349
   type: 'test'
   ...
 # Subtest: L05 baseline values are fixed and documented
 ok 15 - L05 baseline values are fixed and documented
   ---
-  duration_ms: 0.21285
+  duration_ms: 0.148213
   type: 'test'
   ...
 # Subtest: L06 GPU memory estimates (2D/cube, mips, formats)
 ok 16 - L06 GPU memory estimates (2D/cube, mips, formats)
   ---
-  duration_ms: 0.301145
+  duration_ms: 0.257418
   type: 'test'
   ...
 # Subtest: L07 image size parser reads PNG and JPEG headers
 ok 17 - L07 image size parser reads PNG and JPEG headers
   ---
-  duration_ms: 0.431009
+  duration_ms: 0.276718
   type: 'test'
   ...
 # Subtest: L08 lab asset licence record: complete record passes
 ok 18 - L08 lab asset licence record: complete record passes
   ---
-  duration_ms: 0.858261
+  duration_ms: 0.674919
   type: 'test'
   ...
 # Subtest: L09 lab asset licence record: missing author / wrong licence / wrong colour space / missing map fail
 ok 19 - L09 lab asset licence record: missing author / wrong licence / wrong colour space / missing map fail
   ---
-  duration_ms: 0.727827
+  duration_ms: 0.484051
   type: 'test'
   ...
 # Subtest: L10 per-setting stable stats are segmented and resettable
 ok 20 - L10 per-setting stable stats are segmented and resettable
   ---
-  duration_ms: 2.466222
+  duration_ms: 2.504489
   type: 'test'
   ...
 # Subtest: steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
 ok 21 - steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
   ---
-  duration_ms: 1.665847
+  duration_ms: 1.475456
   type: 'test'
   ...
 # Subtest: 1% low reflects the slowest 1% of frames
 ok 22 - 1% low reflects the slowest 1% of frames
   ---
-  duration_ms: 0.558739
+  duration_ms: 0.369458
   type: 'test'
   ...
 # Subtest: NaN / Infinity / negative samples are rejected and counted
 ok 23 - NaN / Infinity / negative samples are rejected and counted
   ---
-  duration_ms: 0.406203
+  duration_ms: 0.509479
   type: 'test'
   ...
 # Subtest: empty window returns zeros, never NaN
 ok 24 - empty window returns zeros, never NaN
   ---
-  duration_ms: 0.22873
+  duration_ms: 0.148104
   type: 'test'
   ...
 # Subtest: ring buffer keeps only the latest N frames
 ok 25 - ring buffer keeps only the latest N frames
   ---
-  duration_ms: 1.799748
+  duration_ms: 0.773667
   type: 'test'
   ...
 # Subtest: PerfMonitor ticks produce frame times from timestamps
 ok 26 - PerfMonitor ticks produce frame times from timestamps
   ---
-  duration_ms: 1.733485
+  duration_ms: 1.357388
   type: 'test'
   ...
 # Subtest: currentFps uses recent frames; pause() drops the background gap
 ok 27 - currentFps uses recent frames; pause() drops the background gap
   ---
-  duration_ms: 0.743305
+  duration_ms: 0.353303
   type: 'test'
   ...
 # Subtest: T01 one context loss is counted once
 ok 28 - T01 one context loss is counted once
   ---
-  duration_ms: 2.051762
+  duration_ms: 1.255174
   type: 'test'
   ...
 # Subtest: T02 DOM + Babylon events for the same loss are not double counted
 ok 29 - T02 DOM + Babylon events for the same loss are not double counted
   ---
-  duration_ms: 0.524164
+  duration_ms: 0.330899
   type: 'test'
   ...
 # Subtest: T03 manual vs natural classification (only armed, in-window losses are tests)
 ok 30 - T03 manual vs natural classification (only armed, in-window losses are tests)
   ---
-  duration_ms: 0.658316
+  duration_ms: 0.388366
   type: 'test'
   ...
 # Subtest: T04 restore pairs with its loss and records timings
 ok 31 - T04 restore pairs with its loss and records timings
   ---
-  duration_ms: 0.299903
+  duration_ms: 0.217819
   type: 'test'
   ...
 # Subtest: T05 duplicate lost/restored callbacks do not add counts
 ok 32 - T05 duplicate lost/restored callbacks do not add counts
   ---
-  duration_ms: 0.366528
+  duration_ms: 0.212591
   type: 'test'
   ...
 # Subtest: T06 more than 200 events: cumulative totals stay exact
 ok 33 - T06 more than 200 events: cumulative totals stay exact
   ---
-  duration_ms: 1.861665
+  duration_ms: 1.032988
   type: 'test'
   ...
 # Subtest: T07 JS error total is not limited by the ring buffer
 ok 34 - T07 JS error total is not limited by the ring buffer
   ---
-  duration_ms: 0.412965
+  duration_ms: 0.241444
   type: 'test'
   ...
 # Subtest: T08 NaN/Infinity total is not limited by the ring buffer
 ok 35 - T08 NaN/Infinity total is not limited by the ring buffer
   ---
-  duration_ms: 0.46372
+  duration_ms: 0.408346
   type: 'test'
   ...
 # Subtest: T17 frame statistics: avg, 1% Low, P95, P99, max
 ok 36 - T17 frame statistics: avg, 1% Low, P95, P99, max
   ---
-  duration_ms: 3.862571
+  duration_ms: 2.327422
   type: 'test'
   ...
 # Subtest: T17b stable stats exclude load, warm-up, background and context loss; recovery is separate
 ok 37 - T17b stable stats exclude load, warm-up, background and context loss; recovery is separate
   ---
-  duration_ms: 3.617748
+  duration_ms: 2.503297
   type: 'test'
   ...
 # Subtest: T18 resetting perf sampling does not touch error / context-loss totals
 ok 38 - T18 resetting perf sampling does not touch error / context-loss totals
   ---
-  duration_ms: 0.666321
+  duration_ms: 1.089784
   type: 'test'
   ...
 # Subtest: T19 diagnostic report contains summary + parseable JSON
 ok 39 - T19 diagnostic report contains summary + parseable JSON
   ---
-  duration_ms: 0.880783
+  duration_ms: 0.845716
   type: 'test'
   ...
 # Subtest: null context (no WebGL2) fails with WebGL2 missing
 ok 40 - null context (no WebGL2) fails with WebGL2 missing
   ---
-  duration_ms: 2.348088
+  duration_ms: 1.217156
   type: 'test'
   ...
 # Subtest: iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
 ok 41 - iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
   ---
-  duration_ms: 0.398669
+  duration_ms: 0.227733
   type: 'test'
   ...
 # Subtest: limit below minimum is a required failure
 ok 42 - limit below minimum is a required failure
   ---
-  duration_ms: 0.394501
+  duration_ms: 0.26527
   type: 'test'
   ...
 # Subtest: non-numeric limit values are treated as 0, never NaN
 ok 43 - non-numeric limit values are treated as 0, never NaN
   ---
-  duration_ms: 0.337163
+  duration_ms: 0.176457
   type: 'test'
   ...
 # Subtest: missing optional extensions do not fail the check
 ok 44 - missing optional extensions do not fail the check
   ---
-  duration_ms: 0.243026
+  duration_ms: 0.123045
   type: 'test'
   ...
 1..44
@@ -275,4 +275,4 @@ ok 44 - missing optional extensions do not fail the check
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 574.759157
+# duration_ms 443.673338

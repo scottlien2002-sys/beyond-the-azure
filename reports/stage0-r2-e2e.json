@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T05:10:51.602Z",
+  "generatedAt": "2026-12-08T05:23:51.469Z",
   "environment": "headless Chromium, SwiftShader software GPU — SIMULATION, NOT iPhone",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "browserVersion": "153.0.8010.12",
@@ -51,7 +51,7 @@
       "name": "效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大",
       "simulated": true,
       "pass": true,
-      "detail": "stable frames=5 avg=2.9 1%L=1.6 p95=615.1999999999825 p99=615.1999999999825 max=615.1999999999825"
+      "detail": "stable frames=4 avg=2.2 1%L=1.4 p95=717 p99=717 max=717"
     },
     {
       "id": "E99",

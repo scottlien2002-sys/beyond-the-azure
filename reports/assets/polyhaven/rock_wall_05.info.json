@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Rock Wall 05",
+    "categories": [
+      "wall",
+      "rock",
+      "outdoor"
+    ],
+    "type": 1,
+    "authors": {
+      "Dario Barresi": "Processing ",
+      "Charlotte Baglioni": "Photography"
+    },
+    "info": null,
+    "tags": [
+      "uneven",
+      "rough",
+      "weathered",
+      "stones",
+      "worn",
+      "discolored",
+      "rocks",
+      "wall",
+      "moss"
+    ],
+    "dimensions": [
+      2259.9997520446777,
+      2259.9997520446777
+    ],
+    "date_published": 1670457600,
+    "staging": null,
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "sponsors": [
+      "11167855",
+      "7934315"
+    ],
+    "files_hash": "c0dd5c42ed687e77b72dbbfe735051e4404ddedf",
+    "description": "Free 8K texture of a rough, uneven, weathered stone wall with worn, discolored rocks and subtle moss in the crevices.",
+    "category_id": "6b87bb89-210e-5f4c-a78b-3a4bdfac7fe0",
+    "category": "Stone/Walls & Rubble/Rubble & Random Stone",
+    "attributes": {
+      "surface_use": "wall",
+      "condition": [
+        "weathered",
+        "worn",
+        "mossy"
+      ],
+      "origin": "man_made",
+      "setting": "outdoor"
+    },
+    "img_version": "ce2c84b3",
+    "download_count": 14769,
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/rock_wall_05.png?width=256&height=256&format=webp&v=ce2c84b3"
+  },
+  "fileKeys": [
+    "Diffuse",
+    "nor_dx",
+    "nor_gl",
+    "blend",
+    "gltf",
+    "arm",
+    "Displacement",
+    "Rough",
+    "AO",
+    "mtlx"
+  ]
+}
