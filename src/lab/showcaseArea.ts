@@ -6,6 +6,7 @@
  * AreaResidency like the ground test area.
  */
 import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
+import { VertexBuffer } from "@babylonjs/core/Buffers/buffer";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { DynamicTexture } from "@babylonjs/core/Materials/Textures/dynamicTexture";
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
@@ -32,7 +33,9 @@ const rng = (seed: number) => {
   };
 };
 
-export const TUFT_COUNT = 700;
+export const TUFT_COUNT = 1400;
+/** grass base extends past the clearing so the HDRI horizon, not a ground edge, ends the view */
+export const GRASS_BASE_SIZE = 240;
 
 export class ShowcaseArea extends GroundKit {
   built = false;
@@ -53,8 +56,9 @@ export class ShowcaseArea extends GroundKit {
         const x0 = 20 + r() * (size - 40), h = size * (0.45 + r() * 0.5), lean = (r() - 0.5) * 60, w = 3 + r() * 4;
         const gr = g.createLinearGradient(0, size, 0, size - h);
         // darker at the root (self-shadowing), lighter dry tips — natural-looking without lighting tricks
-        gr.addColorStop(0, `rgb(${46 + r() * 14 | 0},${62 + r() * 16 | 0},${24 + r() * 10 | 0})`);
-        gr.addColorStop(1, `rgb(${118 + r() * 40 | 0},${128 + r() * 30 | 0},${62 + r() * 22 | 0})`);
+        gr.addColorStop(0, `rgb(${52 + r() * 14 | 0},${70 + r() * 16 | 0},${24 + r() * 10 | 0})`);
+        gr.addColorStop(0.55, `rgb(${96 + r() * 24 | 0},${128 + r() * 24 | 0},${44 + r() * 16 | 0})`);
+        gr.addColorStop(1, `rgb(${140 + r() * 34 | 0},${158 + r() * 26 | 0},${70 + r() * 22 | 0})`);
         g.fillStyle = gr;
         g.beginPath();
         g.moveTo(x0 - w, size);
@@ -82,6 +86,26 @@ export class ShowcaseArea extends GroundKit {
     return t;
   }
 
+  /** Vegetation normals: cards lit like the surface they stand on / like a rounded volume. */
+  private static bendNormals(m: Mesh, centre: (x: number, y: number, z: number) => [number, number, number] | null, up: number): void {
+    const pos = m.getVerticesData(VertexBuffer.PositionKind)!;
+    const nor = new Float32Array(pos.length);
+    for (let i = 0; i < pos.length; i += 3) {
+      const c = centre(pos[i]!, pos[i + 1]!, pos[i + 2]!);
+      let nx = 0, ny = 1, nz = 0;
+      if (c) {
+        nx = pos[i]! - c[0];
+        ny = pos[i + 1]! - c[1] + up;
+        nz = pos[i + 2]! - c[2];
+      }
+      const l = Math.hypot(nx, ny, nz) || 1;
+      nor[i] = nx / l;
+      nor[i + 1] = ny / l;
+      nor[i + 2] = nz / l;
+    }
+    m.setVerticesData(VertexBuffer.NormalKind, nor);
+  }
+
   private cardMaterial(name: string, tex: DynamicTexture, roughness: number): PBRMaterial {
     const m = new PBRMaterial(name, this.scene);
     m.albedoTexture = tex;
@@ -92,7 +116,8 @@ export class ShowcaseArea extends GroundKit {
     m.metallic = 0;
     m.roughness = roughness;
     m.backFaceCulling = false;
-    m.twoSidedLighting = true;
+    // normals are bent (up / outward) for both faces, so no back-face normal flip
+    m.twoSidedLighting = false;
     this.extraMats.push(m);
     return m;
   }
@@ -106,7 +131,7 @@ export class ShowcaseArea extends GroundKit {
 
     // ground layers (bottom → top): grass, grass variation, dirt (verges, trampled patches, rock rings),
     // path stones, dirt worn into the stones
-    this.add(this.patch("show:grass", cx, cz, S, S, R("grass"))).material = this.mat("grass");
+    this.add(this.patch("show:grass", cx, cz, GRASS_BASE_SIZE, GRASS_BASE_SIZE, R("grass"))).material = this.mat("grass");
     this.add(this.patch("show:grass:variation", cx, cz, S, S, R("grass"), { y: Y + 0.002, rot: 0.61, scale: 1.73 })).material = this.overlay("grass", "show:grass:variation", this.maskFrom("variation", showcaseMask("variation", 256, 5), 256));
     const verge = showcaseMask("verge", 512, 7), rockDirt = showcaseMask("rockDirt", 512, 7);
     for (let i = 0; i < verge.length; i++) verge[i] = Math.max(verge[i]!, rockDirt[i]!);
@@ -139,6 +164,21 @@ export class ShowcaseArea extends GroundKit {
     });
     const bushes = Mesh.MergeMeshes(cards, true, true, undefined, false, false)!;
     bushes.name = "show:bushes";
+    ShowcaseArea.bendNormals(
+      bushes,
+      (x, _y, z) => {
+        let best: [number, number, number] | null = null, bd = Infinity;
+        for (const [bx, bz, rad] of BUSHES) {
+          const d = Math.hypot(x - (cx + bx), z - (cz + bz));
+          if (d < bd) {
+            bd = d;
+            best = [cx + bx, rad * 0.35, cz + bz];
+          }
+        }
+        return best;
+      },
+      0.35,
+    );
     bushes.material = leafMat;
     this.add(bushes, true);
 
@@ -156,6 +196,8 @@ export class ShowcaseArea extends GroundKit {
     }
     const tufts = Mesh.MergeMeshes(quads, true, true, undefined, false, false)!;
     tufts.name = "show:tufts";
+    // grass cards take the ground's lighting (up normals), so they read as part of the lawn
+    ShowcaseArea.bendNormals(tufts, () => null, 0);
     tufts.material = bladeMat;
     this.add(tufts, false);
     this.tufts = tuftData.length;

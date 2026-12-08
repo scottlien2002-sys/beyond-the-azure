@@ -14,7 +14,7 @@ import { Texture } from "@babylonjs/core/Materials/Textures/texture";
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import type { LabManifest, LabAsset } from "../assets/labAssets.ts";
 import type { MaterialFactory } from "./materialFactory.ts";
-import { GROUND_SLOT_IDS, groundMask, makeNoise, smoothstep, uvRepeats, type GroundSlot } from "./groundLayout.ts";
+import { GROUND_SLOT_IDS, GROUND_SLOT_TINT, groundMask, makeNoise, smoothstep, uvRepeats, type GroundSlot } from "./groundLayout.ts";
 
 export const GROUND_Y = 0.012;
 const Y = GROUND_Y;
@@ -103,6 +103,9 @@ export class GroundKit {
       normalTex: url("normal"),
       ormTex: url("orm"),
       normalStrength: 1,
+      baseColor: GROUND_SLOT_TINT[slot],
+      // some Poly Haven ARM maps carry no AO (cobblestone_floor_001: AO ≈ 0 → black)
+      ormAo: !(a as { aoMissing?: boolean }).aoMissing,
       fallback: { baseColor: orig("albedo"), normal: orig("normal"), orm: orig("orm") },
       levels: f("albedo").ktx2?.levels ?? 1,
       fileBytes: { baseColor: f("albedo").ktx2?.bytes ?? f("albedo").bytes, normal: f("normal").ktx2?.bytes ?? f("normal").bytes, orm: f("orm").ktx2?.bytes ?? f("orm").bytes },

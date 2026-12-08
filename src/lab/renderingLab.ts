@@ -305,6 +305,8 @@ export class RenderingLab {
     // residency: an area's materials / GPU textures live only while it is shown (one region at a time)
     if ((prev === "ground" || prev === "showcase") && area !== prev) this.residency.release(prev);
     for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
+    // the showcase has its own (larger) ground: the grey lab floor would z-fight with it far away
+    this.scene.getMeshByName("lab:ground")?.setEnabled(area !== "showcase");
     if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
   }

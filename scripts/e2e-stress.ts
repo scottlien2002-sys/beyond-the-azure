@@ -116,20 +116,24 @@ try {
   });
 
   // ---------- X05 natural shadows / grounding ----------
-  await S.guard("X05", "自然陰影：岩石與灌木投射陰影（陰影側比受光側暗）", async () => {
+  await S.guard("X05", "自然陰影：岩石投射陰影（同一畫面開／關陰影，陰影區明顯變暗）", async () => {
     await zone("showRocks");
     const si = await lab(page, "sunInfo()");
     const d = si.direction as number[];
     const hz = Math.hypot(d[0]!, d[2]!);
     const [rx, rz, r] = ROCKS[0]!;
-    const wx = SHOWCASE.x + rx, wz = SHOWCASE.z + rz;
-    const png = await shot(page, `${shotDir}/showcase_shadow.png`);
-    const a = await proj(wx + (d[0]! / hz) * (r * 1.9), 0.02, wz + (d[2]! / hz) * (r * 1.9));
-    const b = await proj(wx - (d[0]! / hz) * (r * 2.2), 0.02, wz - (d[2]! / hz) * (r * 2.2));
-    const sa = await regionStats(page, png, [a.x - 0.012, a.y - 0.02, a.x + 0.012, a.y + 0.02]);
-    const sb = await regionStats(page, png, [b.x - 0.012, b.y - 0.02, b.x + 0.012, b.y + 0.02]);
+    const wx = SHOWCASE.x + rx + (d[0]! / hz) * r * 1.6, wz = SHOWCASE.z + rz + (d[2]! / hz) * r * 1.6;
+    const p = await proj(wx, 0.02, wz);
+    const rect: [number, number, number, number] = [p.x - 0.012, p.y - 0.02, p.x + 0.012, p.y + 0.02];
+    const on = await shot(page, `${shotDir}/showcase_shadow.png`);
+    await ev(page, "window.__BTA__.lab.setShadow({ technique: 'off' })");
+    await settle(page);
+    const off = await shot(page, `${shotDir}/showcase_shadow_off.png`);
+    await ev(page, "window.__BTA__.lab.setShadow({ technique: 'pcf' })");
+    await settle(page);
+    const a = await regionStats(page, on, rect), b = await regionStats(page, off, rect);
     const sh = await lab(page, "shadowInfo()");
-    S.check("X05", "自然陰影：岩石與灌木投射陰影（陰影側比受光側暗）", sh.activeCasters >= 5 && sa.mean < sb.mean * 0.85, `投射物 ${sh.activeCasters}；岩石陰影側 ${sa.mean.toFixed(1)} vs 受光側 ${sb.mean.toFixed(1)}`, "render-evidence");
+    S.check("X05", "自然陰影：岩石投射陰影（同一畫面開／關陰影，陰影區明顯變暗）", sh.activeCasters >= 5 && a.mean < b.mean * 0.85, `投射物 ${sh.activeCasters}；岩石陰影處 開 ${a.mean.toFixed(1)} / 關 ${b.mean.toFixed(1)}（${((a.mean / b.mean - 1) * 100).toFixed(0)}%）`, "render-evidence");
   });
 
   // ---------- X10 duplicate loading over the whole session ----------

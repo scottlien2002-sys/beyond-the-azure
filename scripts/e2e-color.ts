@@ -4,7 +4,7 @@
  * Usage: tsx scripts/e2e-color.ts [outJson] [outDir]
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { Suite, startServer, openLab, lab, ev, settle, shot, pixels, regionStats, sheet, loseAndRestore, toggleBackground, hudValues, reportJson, snap, MB, type Rect } from "./lib/e2eKit.ts";
+import { Suite, startServer, openLab, lab, ev, settle, shot, pixels, regionStats, sheet, loseAndRestore, toggleBackground, hudValues, reportJson, snap, sleep, MB, type Rect } from "./lib/e2eKit.ts";
 import { COLOR_GRADES, DEFAULT_GAME_GRADE, frameStats, gradeVerdict, ART_TARGET_STATS, type FrameStats } from "../src/lighting/colorGrading.ts";
 
 const out = process.argv[2] ?? "reports/stage1-3-color-e2e.json";
@@ -20,6 +20,14 @@ try {
   const { browser, page, consoleErrors, pageErrors } = await openLab();
   const zone = async (z: string) => {
     await lab(page, `zone('${z}')`);
+    if (z.startsWith("show")) {
+      for (let i = 0; i < 1200; i++) {
+        const s = await lab(page, "showcaseInfo()");
+        if (s.error) throw new Error(s.error);
+        if (s.active && s.ready) break;
+        await sleep(100);
+      }
+    }
     await settle(page);
   };
   const grade = async (id: string, manual = true) => {
@@ -60,10 +68,13 @@ try {
   });
 
   // ---------- C03 fixed-camera candidate comparison ----------
-  const views: [string, string][] = [["sColor", "S5 色彩比較"], ["sContact", "S2 接地感（PBR 材質）"], ["sFoliage", "S3 植被斑駁"]];
+  // S5 = neutrality check (grey card, white / black / chrome balls); the concept-art comparison uses
+  // the natural Stage 1.6 showcase views only (a grey test floor and label panels are not a scene)
+  const views: [string, string][] = [["sColor", "S5 色彩比較（中性灰卡）"], ["showcase", "S6 自然環境展示：全景"], ["showPath", "S6 石板路"], ["showRocks", "S6 岩石與青苔"]];
+  const statViews = ["showcase", "showPath", "showRocks"];
   const shots: Record<string, Record<string, Buffer>> = {};
   const stats: Record<string, FrameStats & { verdict: ReturnType<typeof gradeVerdict> }> = {};
-  await S.guard("C03", "固定鏡頭比較 4 組色彩方案（3 個場景，實際渲染＋色調統計）", async () => {
+  await S.guard("C03", "固定鏡頭比較 4 組色彩方案（中性灰卡＋3 個自然展示鏡頭，實際渲染＋色調統計）", async () => {
     for (const [z] of views) {
       shots[z] = {};
       for (const g of COLOR_GRADES) {
@@ -74,9 +85,9 @@ try {
       writeFileSync(`${shotDir}/cmp_${z}.png`, await sheet(page, COLOR_GRADES.map((g) => ({ png: shots[z]![g.id]!, caption: g.label })), `色彩方案比較 — ${views.find((v) => v[0] === z)![1]}（同鏡頭、太陽 B、PCF 1024、IBL C）`, 2));
     }
     for (const g of COLOR_GRADES) {
-      // statistics over the three views (the whole frame, like the concept art measurement)
+      // statistics over the three natural views (whole frame, like the concept art measurement)
       const px: number[] = [];
-      for (const [z] of views) for (const v of await pixels(page, shots[z]![g.id]!, [0, 0, 1, 1], 4)) px.push(v);
+      for (const z of statViews) for (const v of await pixels(page, shots[z]![g.id]!, [0, 0, 1, 1], 4)) px.push(v);
       const st = frameStats(px);
       stats[g.id] = { ...st, verdict: gradeVerdict(st, ART_TARGET_STATS) };
     }
@@ -85,7 +96,7 @@ try {
       const s = stats[g.id]!;
       return `${g.id}: 平均 ${s.meanL.toFixed(1)} p5 ${s.p5.toFixed(0)} p95 ${s.p95.toFixed(0)} 過曝 ${(s.clipped * 100).toFixed(2)}% 死黑 ${(s.crushed * 100).toFixed(2)}% 飽和 ${s.saturation.toFixed(3)} 亮/暗 R−B ${s.warmHighlights.toFixed(1)}/${s.warmShadows.toFixed(1)} 分數 ${s.verdict.score.toFixed(2)}${s.verdict.ok ? "" : "（" + s.verdict.violations.join("、") + "）"}`;
     });
-    S.check("C03", "固定鏡頭比較 4 組色彩方案（3 個場景，實際渲染＋色調統計）", Object.keys(stats).length === 4, `概念圖：平均 ${ART_TARGET_STATS.meanL} p5 ${ART_TARGET_STATS.p5} p95 ${ART_TARGET_STATS.p95} 飽和 ${ART_TARGET_STATS.saturation}；${lines.join("｜")}`, "render-evidence");
+    S.check("C03", "固定鏡頭比較 4 組色彩方案（中性灰卡＋3 個自然展示鏡頭，實際渲染＋色調統計）", Object.keys(stats).length === 4, `概念圖：平均 ${ART_TARGET_STATS.meanL} p5 ${ART_TARGET_STATS.p5} p95 ${ART_TARGET_STATS.p95} 飽和 ${ART_TARGET_STATS.saturation}；${lines.join("｜")}`, "render-evidence");
   });
 
   // ---------- C04 default grade passes limits ----------
@@ -150,14 +161,14 @@ try {
   // ---------- C08 bloom is subtle ----------
   await S.guard("C08", "Bloom 適量（與無 Bloom 相比整體差異小、不增加過曝）", async () => {
     const g = COLOR_GRADES.find((x) => x.id === DEFAULT_GAME_GRADE && x.bloom) ?? COLOR_GRADES.find((x) => x.bloom)!;
+    // bloom is an option (high quality tier only since Stage 1.5): evaluate it explicitly enabled
+    await ev(page, "window.__BTA__.lab.setPost({ bloomAllowed: true })");
     await grade(g.id);
     await zone("sColor");
     const withB = await shot(page, `${shotDir}/bloom_on_${g.id}.png`);
     await ev(page, "window.__BTA__.lab.setPost({ bloomAllowed: false })");
     await settle(page);
     const noB = await shot(page, `${shotDir}/bloom_off_${g.id}.png`);
-    await ev(page, "window.__BTA__.lab.setPost({ bloomAllowed: true })");
-    await settle(page);
     const all = await regionStats(page, withB, [0, 0, 1, 1], noB);
     const s1 = frameStats(await pixels(page, withB, [0, 0, 1, 1], 3)), s0 = frameStats(await pixels(page, noB, [0, 0, 1, 1], 3));
     S.check("C08", "Bloom 適量（與無 Bloom 相比整體差異小、不增加過曝）", all.diff! < 6 && s1.clipped <= s0.clipped + 0.005, `${g.id}：mean|Δ| ${all.diff!.toFixed(2)}；過曝 ${(s0.clipped * 100).toFixed(2)}% → ${(s1.clipped * 100).toFixed(2)}%`);
@@ -199,6 +210,7 @@ try {
 
   // ---------- C11 / C12 robustness ----------
   await S.guard("C11", "Context Lost 恢復 3 次（Bloom 管線使用中，畫面一致）", async () => {
+    await ev(page, "window.__BTA__.lab.setPost({ bloomAllowed: true })");
     await grade(COLOR_GRADES.find((g) => g.bloom)!.id);
     await zone("sColor");
     const a = await shot(page);
@@ -208,6 +220,7 @@ try {
       diffs.push((await regionStats(page, await shot(page), [0, 0, 1, 1], a)).diff!);
     }
     const t = (await snap(page)).totals;
+    await ev(page, "window.__BTA__.lab.setPost({ bloomAllowed: false })");
     S.check("C11", "Context Lost 恢復 3 次（Bloom 管線使用中，畫面一致）", diffs.every((d) => d < 1.5) && t.naturalLost === 0, `mean|Δ| ${diffs.map((d) => d.toFixed(3)).join("/")}；自然遺失 ${t.naturalLost}`);
   });
   await S.guard("C12", "背景切換後色彩與管線正常", async () => {
