@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-08T16:40:16.875Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader）；非 iPhone、非美術驗收",
+  "fatal": "TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.",
+  "checks": [
+    {
+      "id": "G01",
+      "name": "五種正式地表材質：合法來源（CC0）、授權紀錄完整、KTX2 15 張",
+      "kind": "logic",
+      "pass": true,
+      "detail": "GRD-GRASS=grass_path_2（Rob Tuytel，CC0 1.0，1×1 m）；GRD-DIRT=dirt_floor（eye-candy.xyz，CC0 1.0，2.0699996948242188×2.0699996948242188 m）；GRD-ROCK=rock_face_03（Dario Barresi/Rico Cilliers，CC0 1.0，2.6999995708465576×2.6999995708465576 m）；GRD-MOSS=rock_pitted_mossy（Dimitrios Savva/Rico Cilliers，CC0 1.0，1×1 m）；GRD-PATH=cobblestone_floor_001（Rob Tuytel，CC0 1.0，2.4000000953674316×2.4000000953674316 m）"
+    },
+    {
+      "id": "G03",
+      "name": "PBR 通道正確（Base Color sRGB；Normal、ORM 線性；1024² 完整 11 層 mip；檔案 SHA-256 一致）",
+      "kind": "logic",
+      "pass": true,
+      "detail": "15 張 KTX2：UASTC、albedo sRGB、normal/ORM linear、11 層"
+    }
+  ],
+  "passed": 2,
+  "total": 15,
+  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+}

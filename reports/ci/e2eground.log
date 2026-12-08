@@ -1,0 +1,10 @@
+PASS  G01 [logic] 五種正式地表材質：合法來源（CC0）、授權紀錄完整、KTX2 15 張  — GRD-GRASS=grass_path_2（Rob Tuytel，CC0 1.0，1×1 m）；GRD-DIRT=dirt_floor（eye-candy.xyz，CC0 1.0，2.0699996948242188×2.0699996948242188 m）；GRD-ROCK=rock_face_03（Dario Barresi/Rico Cilliers，CC0 1.0，2.6999995708465576×2.6999995708465576 m）；GRD-MOSS=rock_pitted_mossy（Dimitrios Savva/Rico Cilliers，CC0 1.0，1×1 m）；GRD-PATH=cobblestone_floor_001（Rob Tuytel，CC0 1.0，2.4000000953674316×2.4000000953674316 m）
+PASS  G03 [logic] PBR 通道正確（Base Color sRGB；Normal、ORM 線性；1024² 完整 11 層 mip；檔案 SHA-256 一致）  — 15 張 KTX2：UASTC、albedo sRGB、normal/ORM linear、11 層
+FATAL page.waitForFunction: Timeout 60000ms exceeded.
+    at openLab (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/lib/e2eKit.ts:69:14)
+    at async <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-ground.ts:51:56) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+2/15 ground checks passed → reports/stage1-4-ground-e2e.json
