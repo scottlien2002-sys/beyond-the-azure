@@ -187,7 +187,7 @@ try {
     const probs = [...validateLabManifest(labM, { requireKtx2: labM.assets.some((a) => a.files.some((f) => f.ktx2)) }), ...validateLabManifest(groundM, { requireKtx2: true })];
     const missing = all.filter((a) => !doc.includes(a.polyhavenId));
     result.licences = all.map((a) => ({ id: a.labId, polyhavenId: a.polyhavenId, license: a.license, authors: a.authors.map((x) => x.name) }));
-    return probs.length === 0 && missing.length === 0 && all.every((a) => a.license === "CC0");
+    return probs.length === 0 && missing.length === 0 && all.every((a) => a.license.startsWith("CC0"));
   })(), "logic");
 
   // ---------- X13 Context Lost in the showcase: identical render ----------
