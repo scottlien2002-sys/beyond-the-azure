@@ -12,15 +12,15 @@ const toktx = JSON.parse(readFileSync(".lab-cache/toktx.json", "utf8"));
 // Per-role UASTC settings (not one-size-fits-all):
 const ROLE = {
   albedo: {
-    args: ["--encode", "uastc", "--uastc_quality", "3", "--uastc_rdo_l", "0.5", "--zcmp", "19", "--assign_oetf", "srgb", "--assign_primaries", "bt709"],
+    args: ["--encode", "uastc", "--uastc_quality", "3", "--uastc_rdo_l=0.5", "--zcmp=19", "--assign_oetf", "srgb", "--assign_primaries", "bt709"],
     rationale: "Base Color：sRGB 傳遞函數；UASTC 品質 3（極高）；輕度 RDO λ=0.5 只在幾乎不可見的範圍內提高 zstd 壓縮率，保留色彩細節、避免色塊/色帶。",
   },
   normal: {
-    args: ["--encode", "uastc", "--uastc_quality", "4", "--zcmp", "19", "--assign_oetf", "linear", "--assign_primaries", "none"],
+    args: ["--encode", "uastc", "--uastc_quality", "4", "--zcmp=19", "--assign_oetf", "linear", "--assign_primaries", "none"],
     rationale: "Normal：線性資料；UASTC 最高品質 4；不使用 RDO（RDO 會引入相關性誤差，影響法線方向）；保留 RGB 三通道（不使用 normal_mode 的 X+Y 重排，Babylon/glTF 直接讀取）。",
   },
   orm: {
-    args: ["--encode", "uastc", "--uastc_quality", "3", "--uastc_rdo_l", "0.25", "--zcmp", "19", "--assign_oetf", "linear", "--assign_primaries", "none"],
+    args: ["--encode", "uastc", "--uastc_quality", "3", "--uastc_rdo_l=0.25", "--zcmp=19", "--assign_oetf", "linear", "--assign_primaries", "none"],
     rationale: "ORM：線性資料（R=AO, G=粗糙度, B=金屬）；UASTC 品質 3；極低 RDO λ=0.25，避免通道間互相干擾並保留粗糙度變化。",
   },
 };
@@ -39,7 +39,8 @@ for (const a of lab.assets.filter((x) => x.kind === "texture")) {
     // lossless staging: decoded JPG pixels → PNG (same pixels the browser decodes)
     execFileSync("python3", ["-c", `from PIL import Image; im=Image.open(${JSON.stringify(src)}); im.convert('RGB').save(${JSON.stringify(png)})`]);
     const out = `${outDir}/${a.polyhavenId}_${f.role}_1k.ktx2`;
-    const args = [...COMMON, ...cfg.args, out, png];
+    // options with optional values use --opt=value; "--" separates options from file names
+    const args = [...COMMON, ...cfg.args, "--", out, png];
     const t0 = Date.now();
     execFileSync("toktx", args, { stdio: "inherit" });
     const buf = readFileSync(out);

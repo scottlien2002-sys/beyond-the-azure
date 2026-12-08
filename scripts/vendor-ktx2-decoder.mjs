@@ -10,9 +10,21 @@ import { createHash } from "node:crypto";
 
 const ver = JSON.parse(readFileSync("node_modules/@babylonjs/core/package.json", "utf8")).version;
 const coreSrc = readFileSync("node_modules/@babylonjs/core/Misc/khronosTextureContainer2.js", "utf8");
-const ci = coreSrc.indexOf("URLConfig");
-const block = coreSrc.slice(ci, coreSrc.indexOf("}", ci) + 1);
-const coreDefaults = Object.fromEntries([...block.matchAll(/(\w+)\s*:\s*"(https:\/\/[^"]+)"/g)].map((m) => [m[1], m[2]]));
+// the static declaration `URLConfig = { ... }` (not the later uses inside methods)
+const decl = /URLConfig\s*=\s*\{/.exec(coreSrc);
+if (!decl) {
+  console.error("URLConfig declaration not found");
+  process.exit(1);
+}
+const block = coreSrc.slice(decl.index, coreSrc.indexOf("}", decl.index) + 1);
+console.log(block);
+const CDN = "https://cdn.babylonjs.com/";
+const coreDefaults = Object.fromEntries(
+  [...block.matchAll(/(\w+)\s*:\s*(?:"([^"]*)"|'([^']*)'|`([^`]*)`)/g)].map((m) => {
+    const v = m[2] ?? m[3] ?? m[4];
+    return [m[1], /^https?:/.test(v) ? v : new URL(v.replace(/^\.?\//, ""), CDN).href];
+  }),
+);
 const keysInConfig = [...block.matchAll(/(\w+)\s*:/g)].map((m) => m[1]);
 console.log(`Babylon ${ver} URLConfig keys: ${keysInConfig.join(", ")}`);
 console.log("non-null defaults:", coreDefaults);
