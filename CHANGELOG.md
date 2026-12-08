@@ -11,6 +11,18 @@
 - `tsconfig.node.json`：Vite 設定、腳本、測試的型別檢查；`npm run typecheck` 同時檢查兩者。
 - ART_DIRECTION 新增參考圖路徑與概念圖分析項目表（圖片未收到，依圖項目 PENDING）。
 
+- Repository `scottlien2002-sys/beyond-the-azure`；備份分支 `backup/stage0`。
+- 依賴鎖定：@babylonjs/core 與 loaders 9.38.1、Vite 7.3.8、TypeScript 6.0.3；package-lock.json 由 CI 產生並提交。
+- 部署：https://scottlien2002-sys.github.io/beyond-the-azure/
+
+### Fixed
+- HUD 展開/收合後立即重繪（原本要等下一個 0.5 秒更新）。
+- CI：延遲/過時的執行不再提交證據；被取消的執行不提交；CI 日誌不再被 .gitignore 排除。
+- 部署不再互相取消（舊推送事件曾取消新部署）。
+
+### Removed
+- 手動建立標籤 workflow（GitHub 不允許 GITHUB_TOKEN 建立指向含 workflow 檔案之 commit 的標籤）。
+
 ### Changed
 - `deploy.yml`：只在 main 執行，必須有 lockfile（`npm ci`），部署前需通過型別、測試、資產驗證、建置與產物啟動測試。
 

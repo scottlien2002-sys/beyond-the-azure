@@ -46,3 +46,9 @@
 ## 5. Context Lost / NaN / 錯誤
 
 任何一次 WebGL Context Lost、NaN/Infinity 或未處理錯誤即該項 FAIL，需附重現步驟。
+
+## 6. 執行注意事項（Stage 0-R1 起）
+
+- FPS 統計視窗為 3600 幀（約 60 秒）並包含首次著色器編譯的卡頓：平均 FPS 與 1% Low 請在頁面開啟約 60 秒後讀取。
+- 此 repository 的推送事件觸發 Actions 可能延遲；Claude 以手動觸發（workflow_dispatch）執行 CI 與部署，並以 run ID 作為證據。
+- 已部署版本以 HUD「版本」列的 commit 短碼核對。
