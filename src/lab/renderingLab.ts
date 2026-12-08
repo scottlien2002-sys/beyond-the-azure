@@ -208,7 +208,8 @@ export class RenderingLab {
         sFoliage: ["S3 植被斑駁：程序生成葉片遮罩（Alpha Cutout）", "右側 8×8 棋盤鏤空板＝50% 覆蓋（非正式森林資產）"],
         sRange: ["S4 遠近走廊：2 / 5 / 10 / 20 / 40 / 80 / 150 m", "150 m 僅為測試尺度"],
       };
-      this.label(z.id, lines[z.id], z.x + (z.id === "sRange" ? 0 : 1.5), z.id === "sRange" ? 4.2 : 4.4, 7, z.id === "sRange" ? RANGE_LABEL_Z : 5.2, "shadow", z.id === "sRange" ? Math.PI : 0);
+      // behind the test objects (beyond where their shadows fall) and inside the zone camera's view
+      this.label(z.id, lines[z.id], z.x + (z.id === "sRange" ? 0 : 1.5), z.id === "sRange" ? 4.2 : 2.9, 6, z.id === "sRange" ? RANGE_LABEL_Z : 7.5, "shadow", z.id === "sRange" ? Math.PI : 0);
     }
     this.shadowLab = built;
     this.setArea("lab");
@@ -466,7 +467,9 @@ export class RenderingLab {
       return p.add(d.scale(t));
     };
     const v = (p: Vector3): [number, number, number] => [p.x, p.y, p.z];
-    const sideOfCube = lab.probes.cubeBase.add(new Vector3(d.x, 0, d.z).normalize().scale(0.53));
+    // ground point 6 cm beside the cube's camera-visible +X face, near its front edge: inside the
+    // cube's contact shadow for suns from the −X half (afternoon / low presets); used by bias tests
+    const sideOfCube = lab.probes.cubeBase.add(new Vector3(0.56, 0, -0.2));
     return {
       cubeBase: v(lab.probes.cubeBase),
       cubeShadowContact: v(sideOfCube),

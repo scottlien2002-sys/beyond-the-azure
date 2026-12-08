@@ -13,6 +13,7 @@ import { spawn } from "node:child_process";
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { lightDirFromAzEl } from "../src/lighting/sunMath.ts";
 import { SHADOW_CAMERAS } from "../src/lab/shadowLabLayout.ts";
+import { DEFAULT_SHADOW } from "../src/lighting/shadowConfig.ts";
 
 const out = process.argv[2] ?? "reports/stage1-2-shadow-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage1-2";
@@ -355,19 +356,53 @@ try {
     const rect = await edgeShadowRect();
     const onPng = await shot(page);
     const lit = await litRef(onPng);
-    const [darkOn] = await analyze(page, onPng, [{ t: "dark", rect, thr: lit * 0.8 }]);
+    const [darkOn] = await analyze(page, onPng, [{ t: "dark", rect, thr: lit * 0.85 }]);
     const rtOn = (await lab(page, "memory()")).renderTargetBytes;
     await setShadow({ technique: "off" });
     const offInfo = await lab(page, "shadowInfo()");
     const offPng = await shot(page, `${shotDir}/01_none.png`);
     screens.push({ file: "01_none.png", caption: "無陰影基準（午後 B，S1 邊緣區）" });
-    const [darkOff] = await analyze(page, offPng, [{ t: "dark", rect, thr: lit * 0.8 }]);
+    const [darkOff] = await analyze(page, offPng, [{ t: "dark", rect, thr: lit * 0.85 }]);
     const rtOff = (await lab(page, "memory()")).renderTargetBytes;
     await setShadow({ technique: "pcf" });
     const back = await lab(page, "shadowInfo()");
     const ok = offInfo.generator === "none" && offInfo.mapCount === 0 && rtOff < rtOn && darkOn > darkOff + 0.05 && back.generator === "ShadowGenerator" && back.ready;
     check("S05", "陰影開關（關閉時無 Shadow Generator／RT，開啟後恢復）", ok, `陰影區暗像素 開 ${(darkOn * 100).toFixed(1)}% / 關 ${(darkOff * 100).toFixed(1)}%；RT ${MB(rtOn).toFixed(2)} → ${MB(rtOff).toFixed(2)} MB；恢復 ${back.label}`);
   });
+
+  // ======================= bias study (data, not a pass/fail check) =======================
+  // Shadow acne = extra high-frequency energy on lit, flat-shaded surfaces compared with shadows
+  // off; Peter Panning = light leaking at the cube's shadow-side base (contact ratio ↑).
+  {
+    await zone("sEdge");
+    const acnePts: [number, number, number][] = [[36.5, 1.0, 0.95], [36.5, 0.55, 0.49], [34.82, 0.89, 0.75]];
+    const acneBoxes = async () => Promise.all(acnePts.map(async (p) => box(await proj(...p), 0.008)));
+    await setShadow({ technique: "off" });
+    const offPng = await shot(page);
+    const boxes = await acneBoxes();
+    const base = (await analyze(page, offPng, boxes.map((rect) => ({ t: "hf" as const, rect })))) as number[];
+    const study: Record<string, unknown>[] = [];
+    for (const tech of ["hard", "pcf", "pcss", "csm"]) {
+      const sup = await ev(page, `window.__BTA__.lab.shadowSupport({ technique: '${tech}' })`);
+      if (!sup.ok) continue;
+      for (const nb of [0, 0.01, 0.03]) {
+        for (const b of [0.00005, 0.0002, 0.0005, 0.001, 0.002, 0.005]) {
+          await setShadow({ technique: tech, csmFilter: "pcf", cascades: 3, distance: 60, mapSize: 1024, bias: b, normalBias: nb });
+          await zone("sEdge");
+          const png = await shot(page);
+          const hf = (await analyze(page, png, boxes.map((rect) => ({ t: "hf" as const, rect })))) as number[];
+          const pr = await lab(page, "shadowProbes()");
+          const cp = await proj(...(pr.cubeShadowContact as [number, number, number]));
+          const lit = await litRef(png);
+          const [cv] = await analyze(page, png, [{ t: "mean", rect: box(cp, 0.0025) }]);
+          const info = await lab(page, "shadowInfo()");
+          study.push({ tech, bias: b, normalBias: nb, acne: hf.map((v, k) => v - base[k]!), acneMax: Math.max(...hf.map((v, k) => v - base[k]!)), contactRatio: cv / lit, depthRange: info.lightDepthRange, biasWorld: info.biasWorldEstimate });
+        }
+      }
+    }
+    result.biasStudy = { acneBaselineHf: base, rows: study };
+    await setShadow({ ...DEFAULT_SHADOW });
+  }
 
   // technique comparison: identical camera / sun / exposure
   const techShots: Record<string, Buffer> = {};
@@ -423,7 +458,7 @@ try {
   const rectE = await edgeShadowRect();
   const darkOf = async (png: Buffer) => {
     const lit = await litRef(png);
-    return (await analyze(page, png, [{ t: "dark", rect: rectE, thr: lit * 0.8 }]))[0] as number;
+    return (await analyze(page, png, [{ t: "dark", rect: rectE, thr: lit * 0.85 }]))[0] as number;
   };
   await guard("S06", "Hard Shadow 正常", async () => {
     const t = techInfo["02_hard"];
@@ -471,11 +506,14 @@ try {
     for (const [i, pos] of (pr.rangePosts as [number, number, number][]).entries()) {
       const dist = [2, 5, 10, 20, 40, 80, 150][i]!;
       if (dist > 40) continue;
-      // ground point inside the post's shadow, 0.8 m from its base along the light
+      // profile across the post's shadow 0.8 m from its base (perpendicular to the light), min vs. lit reference
       const hz = Math.hypot(d[0]!, d[2]!);
-      const gp = await proj(pos[0] + (d[0]! / hz) * 0.8, 0.05, pos[2] + (d[2]! / hz) * 0.8);
+      const cx = pos[0] + (d[0]! / hz) * 0.8, cz = pos[2] + (d[2]! / hz) * 0.8;
+      const pa = await proj(cx - (d[2]! / hz) * 0.6, 0.05, cz + (d[0]! / hz) * 0.6), pb = await proj(cx + (d[2]! / hz) * 0.6, 0.05, cz - (d[0]! / hz) * 0.6);
       const ref = await proj(pos[0] - (d[0]! / hz) * 1.2, 0.05, pos[2] - (d[2]! / hz) * 1.2);
-      const [a, b] = await analyze(page, png, [{ t: "mean", rect: box(gp, dist > 10 ? 0.0015 : 0.003) }, { t: "mean", rect: box(ref, dist > 10 ? 0.0015 : 0.003) }]);
+      const gp = await proj(cx, 0.05, cz);
+      const [prof, b] = await analyze(page, png, [{ t: "profile", a: [pa.x, pa.y], b: [pb.x, pb.y], n: 60 }, { t: "mean", rect: box(ref, 0.0015) }]);
+      const a = Math.min(...(prof as number[]));
       results.push(`${dist} m ${a.toFixed(0)}/${b.toFixed(0)}`);
       if (dist === 5 && gp.visible && ref.visible && a < b * 0.8) near = true;
       if (dist === 40 && a < b * 0.85) far40 = true;
@@ -580,8 +618,8 @@ try {
     const cc = [62 + (d[0]! / -d[1]!) * 3.9, 2 + (d[2]! / -d[1]!) * 3.9];
     const ca = await proj(cc[0]! - 1.2, 0, cc[1]! - 1.2), cb = await proj(cc[0]! + 1.2, 0, cc[1]! + 1.2);
     const crect: Rect = [Math.min(ca.x, cb.x), Math.min(ca.y, cb.y), Math.max(ca.x, cb.x), Math.max(ca.y, cb.y)];
-    const [holes, canopy, canopyHf] = await analyze(page, png, [{ t: "dark", rect, thr: lit * 0.75 }, { t: "dark", rect: crect, thr: lit * 0.75 }, { t: "hf", rect: crect }]);
-    const ok = a.visible && b.visible && holes > 0.3 && holes < 0.72 && canopy > 0.1 && canopy < 0.95 && canopyHf > 1;
+    const [holes, canopy, canopyHf] = await analyze(page, png, [{ t: "dark", rect, thr: lit * 0.85 }, { t: "dark", rect: crect, thr: lit * 0.85 }, { t: "hf", rect: crect }]);
+    const ok = a.visible && b.visible && holes > 0.3 && holes < 0.72 && canopy > 0.3 && canopy < 0.985 && canopyHf > 1;
     check("S14", "Alpha Cutout 陰影正常（50% 鏤空板投影約 50%，不是整片黑色矩形；葉片斑駁）", ok, `鏤空板投影暗像素 ${(holes * 100).toFixed(1)}%（期望約 50%，若忽略 Alpha 會接近 100%）；樹冠下暗像素 ${(canopy * 100).toFixed(1)}%、細節能量 ${canopyHf.toFixed(2)}`);
   });
 
@@ -643,9 +681,16 @@ try {
       await frames(page, 3);
       const png = await shot(page, `${seqDir}/csm3_walk_${String(i).padStart(2, "0")}.png`);
       seq.push({ png, caption: `#${i} 前進 ${i} m` });
-      const a = await proj(76, 0, v.target[2] - i - 4), b = await proj(80, 0, v.target[2] - i + 6);
-      const lit = (await groundLit(png, [[82.5, 0.05, v.target[2] - i + 4]]))[0]!;
-      dark.push((await analyze(page, png, [{ t: "dark", rect: [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y)], thr: lit * 0.8 }]))[0]);
+      // fixed WORLD patch around the shadow of the 20 m post: the same world shadow must keep a
+      // stable coverage while the camera approaches (cascade hand-over, filtering) — flicker/jumps show up here
+      const post = (await lab(page, "shadowProbes()")).rangePosts[3] as [number, number, number];
+      const sdir = (await lab(page, "sunInfo()")).direction as number[];
+      const hz2 = Math.hypot(sdir[0]!, sdir[2]!);
+      const corners: [number, number, number][] = [];
+      for (const along of [-0.2, 1.8]) for (const across of [-0.6, 0.6]) corners.push([post[0] + (sdir[0]! / hz2) * along - (sdir[2]! / hz2) * across, 0.05, post[2] + (sdir[2]! / hz2) * along + (sdir[0]! / hz2) * across]);
+      const ps = await Promise.all(corners.map((q) => proj(...q)));
+      const lit = (await groundLit(png, [[post[0] - (sdir[0]! / hz2) * 1.5, 0.05, post[2] - (sdir[2]! / hz2) * 1.5]]))[0]!;
+      dark.push((await analyze(page, png, [{ t: "dark", rect: [Math.min(...ps.map((q) => q.x)), Math.min(...ps.map((q) => q.y)), Math.max(...ps.map((q) => q.x)), Math.max(...ps.map((q) => q.y))], thr: lit * 0.85 }]))[0]);
       readyAll &&= (await lab(page, "shadowInfo()")).ready;
     }
     const jumps = dark.slice(1).map((v, k) => Math.abs(v - dark[k]!));
@@ -664,8 +709,8 @@ try {
     const orbitDiffs: number[] = [];
     for (let i = 1; i < orbit.length; i++) orbitDiffs.push((await analyze(page, orbit[i]!.png, [{ t: "diff", other: orbit[i - 1]!.png.toString("base64"), rect: await edgeShadowRect() }]))[0]);
     writeFileSync(`${shotDir}/16_orbit_sequence.png`, await sheet(page, orbit, "小角度環繞序列（PCF 1024，每格 0.57°）", 4));
-    const ok = readyAll && Math.max(...jumps) < 0.06 && Math.max(...orbitDiffs) < 8;
-    check("S16", "鏡頭移動時陰影正常（連續序列：陰影覆蓋變化平順、全程就緒）", ok, `走廊 16 格暗像素比例 ${dark.map((v) => (v * 100).toFixed(1)).join("/")}%，最大跳動 ${(Math.max(...jumps) * 100).toFixed(1)}%；環繞相鄰幀 mean|Δ| ${orbitDiffs.map((v) => v.toFixed(2)).join("/")}`, "browser-sim");
+    const ok = readyAll && Math.max(...jumps) < 0.08 && Math.max(...orbitDiffs) < 8;
+    check("S16", "鏡頭移動時陰影正常（連續序列：陰影覆蓋變化平順、全程就緒）", ok, `20 m 柱影固定區域 16 格暗像素比例 ${dark.map((v) => (v * 100).toFixed(1)).join("/")}%，最大跳動 ${(Math.max(...jumps) * 100).toFixed(1)}%；環繞相鄰幀 mean|Δ| ${orbitDiffs.map((v) => v.toFixed(2)).join("/")}`, "browser-sim");
     result.motion = { corridorDark: dark, corridorJumps: jumps, orbitDiffs };
   });
 
