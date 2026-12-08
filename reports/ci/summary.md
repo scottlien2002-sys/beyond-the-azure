@@ -1,7 +1,7 @@
 # CI summary
-- commit: 7b4b5b2721e7e23812e74ec2914c55eb04d990c9
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48114320661
-- date: 2026-12-08T17:42:06Z
+- commit: 1e2568369b9f8e3474e26010158eb6aea81cadce
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48122405678
+- date: 2026-12-08T18:24:06Z
 - lockfile created this run: false
 
 - suites: stress
@@ -18,6 +18,7 @@
 | e2e lab test | skipped |
 | KTX2 decoder vendoring | success |
 | KTX2 encoding | success |
+| Stage 1.4 ground assets | success |
 | e2e KTX2 test | skipped |
 | Babylon shadow API probe | success |
 | e2e shadow test | skipped |
