@@ -13,6 +13,7 @@ import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { GroundKit, GROUND_Y as Y } from "./groundKit.ts";
 import { SHOWCASE, ROCKS, BUSHES, scatterTufts, showcaseMask } from "./showcaseLayout.ts";
+import { makeNoise } from "./groundLayout.ts";
 
 export interface ShowcaseInfo {
   built: boolean;
@@ -56,9 +57,9 @@ export class ShowcaseArea extends GroundKit {
         const x0 = 20 + r() * (size - 40), h = size * (0.45 + r() * 0.5), lean = (r() - 0.5) * 60, w = 3 + r() * 4;
         const gr = g.createLinearGradient(0, size, 0, size - h);
         // darker at the root (self-shadowing), lighter dry tips — natural-looking without lighting tricks
-        gr.addColorStop(0, `rgb(${52 + r() * 14 | 0},${70 + r() * 16 | 0},${24 + r() * 10 | 0})`);
-        gr.addColorStop(0.55, `rgb(${96 + r() * 24 | 0},${128 + r() * 24 | 0},${44 + r() * 16 | 0})`);
-        gr.addColorStop(1, `rgb(${140 + r() * 34 | 0},${158 + r() * 26 | 0},${70 + r() * 22 | 0})`);
+        gr.addColorStop(0, `rgb(${60 + r() * 14 | 0},${82 + r() * 16 | 0},${28 + r() * 10 | 0})`);
+        gr.addColorStop(0.55, `rgb(${108 + r() * 24 | 0},${142 + r() * 24 | 0},${50 + r() * 16 | 0})`);
+        gr.addColorStop(1, `rgb(${150 + r() * 34 | 0},${170 + r() * 26 | 0},${76 + r() * 22 | 0})`);
         g.fillStyle = gr;
         g.beginPath();
         g.moveTo(x0 - w, size);
@@ -131,7 +132,25 @@ export class ShowcaseArea extends GroundKit {
 
     // ground layers (bottom → top): grass, grass variation, dirt (verges, trampled patches, rock rings),
     // path stones, dirt worn into the stones
-    this.add(this.patch("show:grass", cx, cz, GRASS_BASE_SIZE, GRASS_BASE_SIZE, R("grass"))).material = this.mat("grass");
+    // macro variation: low-frequency brightness / hue noise in vertex colours breaks the 2 m texture
+    // period at distance (no extra texture, no extra draw call)
+    const base = this.add(this.patch("show:grass", cx, cz, GRASS_BASE_SIZE, GRASS_BASE_SIZE, R("grass"), { sub: 96 }));
+    {
+      const pos = base.getVerticesData(VertexBuffer.PositionKind)!;
+      const col = new Float32Array((pos.length / 3) * 4);
+      const n1 = makeNoise(41), n2 = makeNoise(43);
+      for (let i = 0, c = 0; i < pos.length; i += 3, c += 4) {
+        const x = pos[i]!, z = pos[i + 2]!;
+        const b = 0.8 + 0.3 * n1(x * 0.045, z * 0.045);
+        const h = n2(x * 0.02 + 5, z * 0.02) - 0.5;
+        col[c] = b * (1 + 0.12 * h);
+        col[c + 1] = b;
+        col[c + 2] = b * (1 - 0.1 * h);
+        col[c + 3] = 1;
+      }
+      base.setVerticesData(VertexBuffer.ColorKind, col);
+    }
+    base.material = this.mat("grass");
     this.add(this.patch("show:grass:variation", cx, cz, S, S, R("grass"), { y: Y + 0.002, rot: 0.61, scale: 1.73 })).material = this.overlay("grass", "show:grass:variation", this.maskFrom("variation", showcaseMask("variation", 256, 5), 256));
     const verge = showcaseMask("verge", 512, 7), rockDirt = showcaseMask("rockDirt", 512, 7);
     for (let i = 0; i < verge.length; i++) verge[i] = Math.max(verge[i]!, rockDirt[i]!);

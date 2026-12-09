@@ -47,3 +47,12 @@ KTX2 / ASTC 貼圖最佳化：CI 估算 GPU 記憶體 80.5 → 44.5 MB，115 項
 ## Stage 1.2（已執行，待 iPhone 驗收）
 
 太陽光模組＋陰影技術比較＋Shadow Lab；CI 全數通過（62 程式邏輯＋22 Boot＋21 Lab＋20 KTX2＋25 Shadow）。正式陰影方案依 iPhone 結果決定；畫質分級留到 Stage 1.5。不進入 Stage 1.3。
+
+## Stage 1.3–1.6（自主模式，工程完成；iPhone 人工驗收待進行）
+
+- 1.3 色彩：暫定 A 自然寫實（`docs/decisions/STAGE1_3_COLOR.md`）
+- 1.4 地表材質：五種 CC0 材質＋測試區（`docs/decisions/STAGE1_4_GROUND.md`）
+- 1.5 畫質分級／資源管理（`docs/decisions/STAGE1_5_QUALITY.md`）
+- 1.6 自然環境展示＋一鍵自測（`docs/decisions/STAGE1_6_SHOWCASE.md`）
+
+下一步：使用者 iPhone 人工驗收 Stage 1.6。通過前不開始 Stage 2（正式森林地圖）。

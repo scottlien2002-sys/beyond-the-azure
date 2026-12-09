@@ -10,7 +10,7 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { Suite, startServer, openLab, lab, ev, settle, shot, regionStats, pixels, sheet, loseAndRestore, hudValues, reportJson, snap, sleep, MB, BASE } from "./lib/e2eKit.ts";
 import { validateLabManifest, type LabManifest } from "../src/assets/labAssets.ts";
-import { SHOWCASE, SHOWCASE_ZONES, PATH_POINTS, ROCKS } from "../src/lab/showcaseLayout.ts";
+import { SHOWCASE, SHOWCASE_ZONES, PATH_POINTS, ROCKS, pathDistance } from "../src/lab/showcaseLayout.ts";
 
 const out = process.argv[2] ?? "reports/stage1-6-stress-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage1-6";
@@ -93,12 +93,20 @@ try {
     await zone("showPath");
     const png = await shot(page);
     const onPath: number[] = [], offPath: number[] = [];
-    for (const [x, z] of PATH_POINTS.slice(1, 4)) {
+    // sample the centre line every metre (the path view frames only part of the path)
+    const line: [number, number][] = [];
+    for (let i = 0; i < PATH_POINTS.length - 1; i++) {
+      const [ax, az] = PATH_POINTS[i]!, [bx, bz] = PATH_POINTS[i + 1]!;
+      const n = Math.ceil(Math.hypot(bx - ax, bz - az));
+      for (let k = 0; k < n; k++) line.push([ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n]);
+    }
+    for (const [x, z] of line) {
+      if (onPath.length >= 8) break;
       const p = await proj(SHOWCASE.x + x, 0.02, SHOWCASE.z + z);
       if (!p.visible || p.x < 0.02 || p.x > 0.98 || p.y < 0.02 || p.y > 0.98) continue;
       onPath.push(greenRatio(await pixels(page, png, [p.x - 0.01, p.y - 0.015, p.x + 0.01, p.y + 0.015], 1)));
       const q = await proj(SHOWCASE.x + x + 4.5, 0.02, SHOWCASE.z + z);
-      if (q.visible && q.x > 0.02 && q.x < 0.98 && q.y > 0.02 && q.y < 0.98) offPath.push(greenRatio(await pixels(page, png, [q.x - 0.01, q.y - 0.015, q.x + 0.01, q.y + 0.015], 1)));
+      if (q.visible && q.x > 0.02 && q.x < 0.98 && q.y > 0.02 && q.y < 0.98 && pathDistance(x + 4.5, z) > 3) offPath.push(greenRatio(await pixels(page, png, [q.x - 0.01, q.y - 0.015, q.x + 0.01, q.y + 0.015], 1)));
     }
     const avg = (a: number[]) => a.reduce((t, v) => t + v, 0) / Math.max(1, a.length);
     const ok = onPath.length >= 2 && offPath.length >= 2 && avg(onPath) < avg(offPath) - 0.01;
