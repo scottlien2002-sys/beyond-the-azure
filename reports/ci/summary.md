@@ -1,10 +1,10 @@
 # CI summary
-- commit: 7f41401b3d78150ff90445ccc9c3f65468174445
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48520633004
-- date: 2026-12-10T10:05:11Z
+- commit: 266ca30562feff35832ddb0d87ec198fd44c581e
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48523316803
+- date: 2026-12-10T10:19:06Z
 - lockfile created this run: false
 
-- suites: forest
+- suites: skyprobe
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -26,4 +26,4 @@
 | Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
 | Stage 1.6 showcase + stress / long run | skipped |
-| Stage 2 Emerald Forest browser tests + renders | failure |
+| Stage 2 Emerald Forest browser tests + renders | skipped |
