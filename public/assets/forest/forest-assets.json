@@ -1,0 +1,368 @@
+{
+  "generatedAt": "2026-12-10T10:50:10Z",
+  "generatedBy": "scripts/fetch-foliage.py (deterministic seed 20261210)",
+  "sources": {
+    "LeafSet024": {
+      "source": "https://ambientcg.com/view?id=LeafSet024",
+      "download": "https://ambientcg.com/get?file=LeafSet024_2K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "5e750c97b02717b94284128704039563acdd40e3b01a2b4a852c08eff61f5621",
+      "zipBytes": 15211530,
+      "maps": [
+        "color",
+        "normalgl",
+        "opacity",
+        "roughness"
+      ]
+    },
+    "LeafSet016": {
+      "source": "https://ambientcg.com/view?id=LeafSet016",
+      "download": "https://ambientcg.com/get?file=LeafSet016_2K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "70993c9ff7a002ec78cab759fe153d37f2918463c3c320c3b963e524cee877b3",
+      "zipBytes": 12792023,
+      "maps": [
+        "color",
+        "normalgl",
+        "opacity",
+        "roughness"
+      ]
+    },
+    "LeafSet019": {
+      "source": "https://ambientcg.com/view?id=LeafSet019",
+      "download": "https://ambientcg.com/get?file=LeafSet019_2K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "3b2b26b9120fa29b495714f6f496ac6c51066cf0bd4bd453dd2bf587987480b5",
+      "zipBytes": 16532794,
+      "maps": [
+        "color",
+        "normalgl",
+        "opacity",
+        "roughness"
+      ]
+    },
+    "Foliage001": {
+      "source": "https://ambientcg.com/view?id=Foliage001",
+      "download": "https://ambientcg.com/get?file=Foliage001_1K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "9d24074827b412adcf963b073943852a07324825df60796e85bb91e5d2aceee7",
+      "zipBytes": 3899839,
+      "maps": [
+        "color",
+        "normalgl",
+        "opacity",
+        "roughness"
+      ]
+    },
+    "Foliage006": {
+      "source": "https://ambientcg.com/view?id=Foliage006",
+      "download": "https://ambientcg.com/get?file=Foliage006_1K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "e842382a2967cb3eb6d425f50066391b98882be490bc4493e8fe3ace77dec51c",
+      "zipBytes": 2279998,
+      "maps": [
+        "color",
+        "normalgl",
+        "opacity",
+        "roughness"
+      ]
+    },
+    "Foliage008": {
+      "source": "https://ambientcg.com/view?id=Foliage008",
+      "download": "https://ambientcg.com/get?file=Foliage008_1K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "3feeee164be2ed6a410a76b52130c0e5a36450fb9d3a66ccd77ce4d29a49c5ad",
+      "zipBytes": 2860409,
+      "maps": [
+        "color",
+        "normalgl",
+        "opacity",
+        "roughness"
+      ]
+    },
+    "Bark014": {
+      "source": "https://ambientcg.com/view?id=Bark014",
+      "download": "https://ambientcg.com/get?file=Bark014_1K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "c73728c32d6f0f3610f9db204448eff7e3acc74da0f8c1878920419772397670",
+      "zipBytes": 8700607,
+      "maps": [
+        "ambientocclusion",
+        "color",
+        "normalgl",
+        "roughness"
+      ]
+    },
+    "Bark012": {
+      "source": "https://ambientcg.com/view?id=Bark012",
+      "download": "https://ambientcg.com/get?file=Bark012_1K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "6e26e4c24fe53cf564909b371afbfc84041d9077f39bf8eb4ae16951df1c4763",
+      "zipBytes": 10336310,
+      "maps": [
+        "ambientocclusion",
+        "color",
+        "normalgl",
+        "roughness"
+      ]
+    },
+    "Bark016": {
+      "source": "https://ambientcg.com/view?id=Bark016",
+      "download": "https://ambientcg.com/get?file=Bark016_1K-JPG.zip",
+      "author": "ambientCG (Lennart Demes)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "commercialUse": true,
+      "modification": true,
+      "attributionRequired": false,
+      "zipSha256": "68dd19eb9308feed22faf2eda041f62b04bc4b0e4de7113978682642f7286301",
+      "zipBytes": 9445720,
+      "maps": [
+        "ambientocclusion",
+        "color",
+        "normalgl",
+        "roughness"
+      ]
+    }
+  },
+  "cards": [
+    {
+      "name": "broadleaf",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaCoverage": 0.3217,
+      "cutoff": 0.45,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/broadleaf/broadleaf_albedo.ktx2",
+          "png": "assets/forest/cards/broadleaf/broadleaf_albedo.png",
+          "ktx2Bytes": 466131,
+          "pngBytes": 764332,
+          "sha256": "385185a0b2c88f6d73471333eb9e0477901166e681826d7fb884744ee3b4e817",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/broadleaf/broadleaf_normal.ktx2",
+          "png": "assets/forest/cards/broadleaf/broadleaf_normal.png",
+          "ktx2Bytes": 426522,
+          "pngBytes": 544578,
+          "sha256": "c31c7a33a5e519b06628df2ac84fea69a6a98c382241b7756a5d7125cca737cb",
+          "levels": 11
+        }
+      }
+    },
+    {
+      "name": "oak",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaCoverage": 0.3193,
+      "cutoff": 0.45,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/oak/oak_albedo.ktx2",
+          "png": "assets/forest/cards/oak/oak_albedo.png",
+          "ktx2Bytes": 466628,
+          "pngBytes": 735173,
+          "sha256": "3e931fdbbd2de2cd21c2d1a6fe6e53684c51321b4dd850c564b65b9089c0af56",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/oak/oak_normal.ktx2",
+          "png": "assets/forest/cards/oak/oak_normal.png",
+          "ktx2Bytes": 427109,
+          "pngBytes": 605518,
+          "sha256": "171c682d0ca54816fa58481a2c8d70c823c9e79b956b1a4e02263a88bec3d20b",
+          "levels": 11
+        }
+      }
+    },
+    {
+      "name": "conifer",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaCoverage": 0.5087,
+      "cutoff": 0.5,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/conifer/conifer_albedo.ktx2",
+          "png": "assets/forest/cards/conifer/conifer_albedo.png",
+          "ktx2Bytes": 797596,
+          "pngBytes": 1676925,
+          "sha256": "ad79ca294dbbce6cfcd6fe3f1e5c734cc12c7ffbc1deebc379d6fc432fb892e0",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/conifer/conifer_normal.ktx2",
+          "png": "assets/forest/cards/conifer/conifer_normal.png",
+          "ktx2Bytes": 747718,
+          "pngBytes": 1307396,
+          "sha256": "472ea2c20b5107a81290d162c0d1181d863c00b9324583be1f2bf4fc3bc7ce3c",
+          "levels": 11
+        }
+      }
+    },
+    {
+      "name": "grass",
+      "size": [
+        1024,
+        512
+      ],
+      "alphaCoverage": 0.3477,
+      "cutoff": 0.4,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/grass/grass_albedo.ktx2",
+          "png": "assets/forest/cards/grass/grass_albedo.png",
+          "ktx2Bytes": 405958,
+          "pngBytes": 625887,
+          "sha256": "e751d3c9f85da6ccd4bb184e5ef9dd6c8867dc793cca31e05f637cd873019046",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/grass/grass_normal.ktx2",
+          "png": "assets/forest/cards/grass/grass_normal.png",
+          "ktx2Bytes": 287609,
+          "pngBytes": 325515,
+          "sha256": "70d456c1cfa1db2c5a468e5bd765514c26d3476a0e6ad0786f80fedb45bc1b34",
+          "levels": 11
+        }
+      }
+    }
+  ],
+  "bark": [
+    {
+      "id": "Bark014",
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/bark/Bark014/Bark014_albedo.ktx2",
+          "jpg": "assets/forest/bark/Bark014/Bark014_albedo.jpg",
+          "ktx2Bytes": 1318071,
+          "jpgBytes": 447602,
+          "sha256": "80c758e0ca474ee97a8d13af6bb852ac1a53a1008b19dbdd1c05436c71039045",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/bark/Bark014/Bark014_normal.ktx2",
+          "jpg": "assets/forest/bark/Bark014/Bark014_normal.jpg",
+          "ktx2Bytes": 1278875,
+          "jpgBytes": 318715,
+          "sha256": "42a7a2db4d2d059e4f75021f4266c8b39c9c61aec2a724e5863c3ed9b13019cd",
+          "levels": 11
+        },
+        "roughness": {
+          "ktx2": "assets/forest/bark/Bark014/Bark014_roughness.ktx2",
+          "jpg": "assets/forest/bark/Bark014/Bark014_roughness.jpg",
+          "ktx2Bytes": 1079472,
+          "jpgBytes": 471554,
+          "sha256": "ab6a1c171f8efec8b2fd9c42ebe79d19852ed1faf4cd4d72ac42d01e6ea11e92",
+          "levels": 11
+        }
+      }
+    },
+    {
+      "id": "Bark012",
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/bark/Bark012/Bark012_albedo.ktx2",
+          "jpg": "assets/forest/bark/Bark012/Bark012_albedo.jpg",
+          "ktx2Bytes": 1312784,
+          "jpgBytes": 548808,
+          "sha256": "f052d46626e15e4a24ca3e10d809c9bbbd6c48588854a41340ea5ffd9aae37c6",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/bark/Bark012/Bark012_normal.ktx2",
+          "jpg": "assets/forest/bark/Bark012/Bark012_normal.jpg",
+          "ktx2Bytes": 1307585,
+          "jpgBytes": 683661,
+          "sha256": "ac80c4d935221efaa15e6267c1e3bf7f3ef870afd304417fc5a6340ff94354f4",
+          "levels": 11
+        },
+        "roughness": {
+          "ktx2": "assets/forest/bark/Bark012/Bark012_roughness.ktx2",
+          "jpg": "assets/forest/bark/Bark012/Bark012_roughness.jpg",
+          "ktx2Bytes": 1052192,
+          "jpgBytes": 382881,
+          "sha256": "c298f2fce9c28b2c9e443c1eb92c7c644021591d5111d2db02bc8fe5e04e396c",
+          "levels": 11
+        }
+      }
+    },
+    {
+      "id": "Bark016",
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/bark/Bark016/Bark016_albedo.ktx2",
+          "jpg": "assets/forest/bark/Bark016/Bark016_albedo.jpg",
+          "ktx2Bytes": 1334524,
+          "jpgBytes": 471338,
+          "sha256": "503dcfa7db9307f0edf298fa2a5f9ea9a6a17620c432897715e0248ab10bdd5b",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/bark/Bark016/Bark016_normal.ktx2",
+          "jpg": "assets/forest/bark/Bark016/Bark016_normal.jpg",
+          "ktx2Bytes": 1310296,
+          "jpgBytes": 395287,
+          "sha256": "e3776bf8f6623b41778d1bac631d2775fdbf0d14ff5414615ea6c5680d1b0826",
+          "levels": 11
+        },
+        "roughness": {
+          "ktx2": "assets/forest/bark/Bark016/Bark016_roughness.ktx2",
+          "jpg": "assets/forest/bark/Bark016/Bark016_roughness.jpg",
+          "ktx2Bytes": 1048069,
+          "jpgBytes": 422695,
+          "sha256": "d78c5e40f9f78164159bb733e605f262700336b7335a87dc0599c35ced7b7d10",
+          "levels": 11
+        }
+      }
+    }
+  ],
+  "notes": "Cards are composed from scanned single leaves / strands (CC0). Mips preserve alpha-test coverage."
+}

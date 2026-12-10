@@ -1,0 +1,78 @@
+{
+  "sky": {
+    "id": "kloofendal_48d_partly_cloudy_puresky",
+    "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+    "authors": {
+      "Greg Zaal": "Original",
+      "Jarod Guest": "Sky edits"
+    },
+    "sourceUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+    "bytes": 5451493,
+    "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "commercialUse": true,
+    "modification": true,
+    "attributionRequired": false,
+    "fetchedAt": "2026-12-10T10:50:11.434Z",
+    "categories": [
+      "outdoor",
+      "skies",
+      "nature",
+      "midday",
+      "partly cloudy",
+      "high contrast",
+      "natural light",
+      "pure skies"
+    ],
+    "tags": [
+      "pure skies"
+    ]
+  },
+  "derived": [
+    {
+      "role": "ibl",
+      "size": 256,
+      "prefiltered": true,
+      "path": "assets/hdri/kloofendal_48d_partly_cloudy_puresky_ibl_256.env",
+      "bytes": 793774,
+      "convertMs": 10258,
+      "sphericalPolynomialXYZ": [
+        0.08861614535521768,
+        0.09778574925068212,
+        0.11821314379785644,
+        0.15132299397919946,
+        0.16200068689652083,
+        0.20123670916253994,
+        0.13371496917797218,
+        0.1507204648895623,
+        0.1890933391513972
+      ],
+      "sha256": "619ea6b7a9a7ba1c4a84e41aa940df5f326982f9595b4d0239ce67e195a43110"
+    },
+    {
+      "role": "bg",
+      "size": 512,
+      "prefiltered": false,
+      "path": "assets/hdri/kloofendal_48d_partly_cloudy_puresky_bg_512.env",
+      "bytes": 2745775,
+      "convertMs": 1626,
+      "sphericalPolynomialXYZ": [
+        0.08732910895378966,
+        0.09596590230094725,
+        0.11614637900195937,
+        0.14944969294371463,
+        0.15918654603485055,
+        0.19813005931570593,
+        0.13195858767888755,
+        0.14824321186605852,
+        0.18636734516472836
+      ],
+      "sha256": "526df3137fe0f434af5878a5c76c1e48c16f7ac31d05874759a17b9058b104a6"
+    }
+  ],
+  "tool": "Babylon.js 9.38.1 HDRCubeTexture → EnvironmentTextureTools.CreateEnvTextureAsync (PNG RGBD)",
+  "convertedAt": "2026-12-10T10:50:33.272Z"
+}

@@ -1,14 +1,14 @@
 PASS  F01 [browser-sim] 世界資料：烘焙檔與固定 Seed 重算一致（hash、尺寸、SHA-256）  — logic
-FAIL  F02 [browser-sim] 進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
+PASS  F02 [browser-sim] 進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤  — 區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 492 ms
 PASS  F03 [browser-sim] 執行期高度查詢與烘焙地形一致（道路中心 50 點）  — 最大差 0.00000 m
-FAIL  F04 [browser-sim] 固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F05 [browser-sim] LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F06 [browser-sim] 預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F07 [browser-sim] 區域駐留：進出正式地圖 5 次後網格、材質、貼圖回到基準  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F08 [browser-sim] Context Lost 恢復 3 次後畫面一致  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F09 [browser-sim] 360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F11 [browser-sim] 植被：樹木與地被載入、依距離分 LOD、視錐外剔除  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F12 [browser-sim] 正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k  — exception: Error: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
-FAIL  F10 [browser-sim] 無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop  — page 0 console 9 js 0 rej 0 nan 0：forest area build failed: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON | forest area build failed: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON | forest area build failed: SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
+PASS  F04 [render-evidence] 固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）  — fOverview mean 104 hf 6.0；fSpawn mean 116 hf 10.2；fRoad mean 113 hf 9.9；fTrail mean 106 hf 9.4；fDense mean 119 hf 10.6；fOpen mean 123 hf 7.9；fClearing mean 131 hf 10.8；fHills mean 126 hf 8.1；fRocks mean 104 hf 11.8；fStream mean 105 hf 9.5
+PASS  F05 [browser-sim] LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除  — 全景 DC 60／三角形 39438；REF 視點 LOD0 5、LOD1 4；回頭 剔除 10／16、DC 92、三角形 77822
+PASS  F06 [browser-sim] 預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算  — DC 60；三角形 39438；GPU（估算）88.5 MB（材質 40.0）
+PASS  F07 [browser-sim] 區域駐留：進出正式地圖 5 次後網格、材質、貼圖回到基準  — 網格 199→199；材質 70→70；貼圖 54→54；快取 31→31
+PASS  F08 [render-evidence] Context Lost 恢復 3 次後畫面一致  — mean|Δ| 0.801/0.505/0.683
+PASS  F09 [render-evidence] 360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）  — 8 方向平均亮度 109/111/132/140/129/121/123/114
+PASS  F11 [browser-sim] 植被：樹木與地被載入、依距離分 LOD、視錐外剔除  — 樹 346（可見 115：LOD0 11／LOD1 35／LOD2 69，剔除 231）；地被 10857（可見 490）；樹三角形 47072、地被 43940；更新 1.3 ms
+PASS  F12 [browser-sim] 正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k  — fDense DC 86／三角形 84130；fRoad DC 101／三角形 98254；fOverview DC 60／三角形 39438；fClearing DC 90／三角形 73484
+PASS  F10 [browser-sim] 無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop  — page 0 console 0 js 0 rej 0 nan 0
 
-2/12 forest checks passed → reports/stage2-forest-e2e.json
+12/12 forest checks passed → reports/stage2-forest-e2e.json

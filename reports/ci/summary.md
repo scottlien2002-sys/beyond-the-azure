@@ -1,10 +1,10 @@
 # CI summary
-- commit: 31508a5367979dc1fcf2e378c5254dad1d642075
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48528198555
-- date: 2026-12-10T10:47:15Z
+- commit: f07297fe4b920c677cdfa35a38dd8ea5c9ba48ab
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48528738971
+- date: 2026-12-10T11:09:14Z
 - lockfile created this run: false
 
-- suites: foliage,forest
+- suites: foliage,sky,forest
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -26,5 +26,6 @@
 | Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
 | Stage 1.6 showcase + stress / long run | skipped |
-| Stage 2 Emerald Forest browser tests + renders | failure |
-| Stage 2.2 foliage / bark assets | failure |
+| Stage 2 Emerald Forest browser tests + renders | success |
+| Stage 2.2 foliage / bark assets | success |
+| Stage 2.4 formal sky assets | success |
