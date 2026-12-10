@@ -44,7 +44,7 @@ export class TerrainPlugin extends MaterialPluginBase {
   extent: [number, number, number] = [-75, -75, 150];
   /** distance (m) over which the large-scale anti-tiling sample takes over */
   farBlend: [number, number] = [14, 55];
-  macroStrength = 0.16;
+  macroStrength = 0.2;
 
   constructor(material: PBRMaterial) {
     super(material, "BTATerrain", 200, new TerrainDefines());
@@ -136,7 +136,11 @@ vec2 btaRot(vec2 p) { return vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
   vec4 a1 = texture2D(btaAlb1, uv1); vec4 a1b = texture2D(btaAlb1, big1);
   vec3 c0 = btaLin(mix(a0.rgb, mix(a0.rgb, a0b.rgb, 0.5), far), btaTint0.w) * btaTint0.rgb;
   vec3 c1 = btaLin(mix(a1.rgb, mix(a1.rgb, a1b.rgb, 0.5), far), btaTint1.w) * btaTint1.rgb;
-  vec3 c2 = btaLin(texture2D(btaAlb2, uv2).rgb, btaTint2.w) * btaTint2.rgb;
+  // rock: tri-planar on steep ground (no smearing down the slopes)
+  vec3 Ng = normalize(vNormalW);
+  vec3 tw = pow(abs(Ng), vec3(4.0)); tw /= (tw.x + tw.y + tw.z);
+  vec2 uvX = vPositionW.zy * btaScales.z, uvZ = vPositionW.xy * btaScales.z;
+  vec3 c2 = btaLin(texture2D(btaAlb2, uv2).rgb * tw.y + texture2D(btaAlb2, uvX).rgb * tw.x + texture2D(btaAlb2, uvZ).rgb * tw.z, btaTint2.w) * btaTint2.rgb;
   vec3 c3 = btaLin(texture2D(btaAlb3, uv3).rgb, btaTint3.w) * btaTint3.rgb;
   // height-aware blend: the brighter (higher) texels of stones / rock win at the transitions
   vec4 hgt = vec4(dot(c0, vec3(0.33)), dot(c1, vec3(0.33)), dot(c2, vec3(0.33)) + 0.1, dot(c3, vec3(0.33)) + 0.15);
@@ -153,7 +157,7 @@ vec2 btaRot(vec2 p) { return vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
   // normals: blend tangent-space normals, apply on a world-aligned frame (terrain uv = world xz)
   vec3 n0 = texture2D(btaNor0, uv0).xyz * 2.0 - 1.0;
   vec3 n1 = texture2D(btaNor1, uv1).xyz * 2.0 - 1.0;
-  vec3 n2 = texture2D(btaNor2, uv2).xyz * 2.0 - 1.0;
+  vec3 n2 = (texture2D(btaNor2, uv2).xyz * tw.y + texture2D(btaNor2, uvX).xyz * tw.x + texture2D(btaNor2, uvZ).xyz * tw.z) * 2.0 - 1.0;
   vec3 n3 = texture2D(btaNor3, uv3).xyz * 2.0 - 1.0;
   vec3 tn = normalize(n0 * wb.x + n1 * wb.y + n2 * wb.z + n3 * wb.w + vec3(0.0, 0.0, 0.001));
   tn.xy *= mix(1.0, 0.55, far);

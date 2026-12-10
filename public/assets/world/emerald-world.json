@@ -5,19 +5,19 @@
   "sizeM": 150,
   "heightRes": 257,
   "cellM": 0.5859375,
-  "terrainHash": "4007d4b9",
+  "terrainHash": "e6cc0ca8",
   "splatRes": 1024,
   "splatChannels": "R grass, G forest dirt, B rock; stone road = 1 − R − G − B",
   "files": {
     "heights": {
       "path": "assets/world/emerald-heights.bin",
       "bytes": 264196,
-      "sha256": "e506abcf95b36f49d19147deeb4010640b304f8bd11e3f98f309eb28b1ecccf5"
+      "sha256": "49f8c572f4a726b1ba3673b2cf7712be17a82b1bf3f5b590b0cce8ac9740aa21"
     },
     "splat": {
       "path": "assets/world/emerald-splat.png",
-      "bytes": 1005205,
-      "sha256": "96ae7ef79d40f291d4c4041cc50bde8f1b30614d5d9a938ebc19f7afa045e527"
+      "bytes": 1002581,
+      "sha256": "2780863306ba8eb98c5ea24a2d632658a870adad573a376e019477a340953b12"
     }
   }
 }

@@ -19,7 +19,7 @@ export interface ForestView {
 }
 
 export const FOREST_VIEWS: readonly ForestView[] = [
-  { id: "fOverview", label: "地圖全景", x: 0, z: -5, eye: 0, bearingDeg: 20, r: 125, beta: 0.95 },
+  { id: "fOverview", label: "地圖全景", x: 0, z: -5, eye: 0, bearingDeg: 20, r: 100, beta: 0.78 },
   { id: "fSpawn", label: "出生區（朝東北）", x: LANDMARKS.spawn.x + 3, z: LANDMARKS.spawn.z + 3, eye: 1.6, bearingDeg: 45, r: 6, beta: 1.42 },
   { id: "fRoad", label: "石板主道路（REF-001 視點）", x: LANDMARKS.refView.x, z: LANDMARKS.refView.z, eye: 1.6, bearingDeg: 30, r: 6, beta: 1.42 },
   { id: "fTrail", label: "泥土支線", x: -51, z: -30, eye: 1.6, bearingDeg: 10, r: 6, beta: 1.42 },

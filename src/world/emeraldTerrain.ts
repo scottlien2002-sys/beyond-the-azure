@@ -21,13 +21,13 @@ export type P2 = readonly [number, number];
 
 /** Main road: ancient stone slabs, spawn → past the mill (west bank) → bridge → east. */
 export const MAIN_ROAD: readonly P2[] = [
-  [-56, -60], [-50, -52], [-41, -46], [-28, -40], [-13, -34], [1, -28], [10, -22], [20, -12], [24.5, -3], [26.5, 4], [33, 7], [48, 9], [62, 11], [78, 12],
+  [-51, -63], [-46, -53], [-40, -46.5], [-28, -40], [-13, -34], [1, -28], [10, -22], [20, -12], [24.5, -3], [26.5, 4], [33, 7], [48, 9], [62, 11], [78, 12],
 ];
 export const MAIN_ROAD_HALF = 1.5; // 3 m wide (spec 2.5–3.5 m)
 
 /** Dirt trails (branches): spawn → giant tree; main road → south-east stream bank. */
 export const TRAILS: readonly (readonly P2[])[] = [
-  [[-50, -52], [-53, -40], [-51, -26], [-45, -12], [-39, 2], [-35, 13], [-31, 20]],
+  [[-46, -53], [-52, -42], [-51, -26], [-45, -12], [-39, 2], [-35, 13], [-31, 20]],
   [[-13, -34], [-4, -44], [6, -51], [12, -54.5], [15, -55.8]],
 ];
 export const TRAIL_HALF = 0.65; // 1.3 m wide (spec 1–1.5 m)
@@ -235,12 +235,12 @@ export function buildTerrain(seed: number = MAP.seed): Terrain {
         const idx = j * res + i;
         // flat road surface + slight crown, embankment ~1:2.5 slope to the natural ground
         const core = 1 - smoothstep(half + 0.3, half + 0.9, d);
-        const emb = 1 - smoothstep(half + 0.9, half + 0.9 + Math.min(9, 1.2 + Math.abs(H[idx]! - target) * 2.5), d);
+        const emb = 1 - smoothstep(half + 0.9, half + 0.9 + Math.min(12, 1.5 + Math.abs(H[idx]! - target) * 4), d);
         const crown = isMain ? -0.03 * (d / half) ** 2 : 0;
         H[idx] = H[idx]! * (1 - Math.max(core, emb * 0.85)) + (target + crown) * Math.max(core, emb * 0.85);
       }
   };
-  grade(MAIN_ROAD, MAIN_ROAD_HALF, 10, 18, true);
+  grade(MAIN_ROAD, MAIN_ROAD_HALF, 10, 10, true);
   for (const t of TRAILS) grade(t, TRAIL_HALF, 12, 10, false);
 
   // --- levelled pads for Stage 3 structures ---
