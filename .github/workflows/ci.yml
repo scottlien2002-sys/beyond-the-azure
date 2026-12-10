@@ -137,6 +137,7 @@ jobs:
           set -o pipefail
           python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
           python3 scripts/probe-polyhaven-models.py 2>&1 | tee reports/ci/polyhaven-models.log
+          node scripts/probe-pbr-shader.mjs 2>&1 | tee reports/ci/pbr-shader.log
 
       - name: Stage 1.4 ground materials (Poly Haven CC0 fetch + KTX2) — only when missing
         id: groundassets
