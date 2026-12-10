@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [Stage 1.6 驗收結案] — 2026-12-10
+- 使用者 iPhone 整合目視驗收 10/10 PASS；一鍵自測數值 PENDING。開始 Stage 2 — Emerald Forest（備份 `backup/stage1-6-visual-accepted` = 09a3bc0）。
+
 ## [Stage 1.3–1.6] — 2026-12-09（自主開發模式，等待 iPhone 人工驗收）
 ### Stage 1.3 色彩／曝光／Tone Mapping
 - 4 組色彩方案（基準、A 自然寫實、B 電影暖陽、C 柔和奇幻），固定鏡頭比較；遊戲區暫定 A（KHR PBR Neutral、無 Bloom、無 Vignette）。決策：`docs/decisions/STAGE1_3_COLOR.md`。
