@@ -12,7 +12,7 @@ import { FOREST_VIEWS } from "../src/world/emeraldViews.ts";
 const out = process.argv[2] ?? "reports/stage2-forest-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage2";
 const shotDir = `${outDir}/screens`;
-const TOTAL = 10;
+const TOTAL = 12;
 const S = new Suite();
 const server = startServer();
 const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，844×390，DPR 1）；非 iPhone、非美術驗收" };
@@ -143,6 +143,30 @@ try {
       ok &&= s.mean > 20 && s.mean < 230 && s.hf > 0.3;
     }
     S.check("F09", "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）", ok && (await snap(page)).totals.nonFinite === 0, `8 方向平均亮度 ${st.join("/")}`, "render-evidence");
+  });
+
+  await S.guard("F11", "植被：樹木與地被載入、依距離分 LOD、視錐外剔除", async () => {
+    await zone("fRoad");
+    await sleep(800);
+    const f = await lab(page, "forestInfo()");
+    const v = f.vegetation;
+    result.vegetation = v;
+    S.check("F11", "植被：樹木與地被載入、依距離分 LOD、視錐外剔除", !!v && v.trees > 250 && v.lod[0] > 0 && v.lod[1] + v.lod[2] > 0 && v.culled > 0 && v.visibleGround > 0, v ? `樹 ${v.trees}（可見 ${v.visibleTrees}：LOD0 ${v.lod[0]}／LOD1 ${v.lod[1]}／LOD2 ${v.lod[2]}，剔除 ${v.culled}）；地被 ${v.ground}（可見 ${v.visibleGround}）；樹三角形 ${v.treeTriangles}、地被 ${v.groundTriangles}；更新 ${v.lastUpdateMs.toFixed(1)} ms` : "無植被資料");
+  });
+
+  await S.guard("F12", "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k", async () => {
+    const st: string[] = [];
+    let ok = true;
+    for (const z of ["fDense", "fRoad", "fOverview", "fClearing"]) {
+      await zone(z);
+      await sleep(600);
+      await settle(page);
+      const c = (await snap(page)).status.counters;
+      const tri = Math.round(c.activeIndices / 3);
+      st.push(`${z} DC ${c.drawCalls}／三角形 ${tri}`);
+      ok &&= c.drawCalls <= 250 && tri <= 300000;
+    }
+    S.check("F12", "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k", ok, st.join("；"));
   });
 
   await S.guard("F10", "無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop", async () => {

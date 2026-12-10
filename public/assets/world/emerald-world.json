@@ -18,6 +18,14 @@
       "path": "assets/world/emerald-splat.png",
       "bytes": 1002581,
       "sha256": "2780863306ba8eb98c5ea24a2d632658a870adad573a376e019477a340953b12"
+    },
+    "plants": {
+      "path": "assets/world/emerald-plants.bin",
+      "bytes": 438288,
+      "sha256": "595a605e328b878ea860bfc6cd31567040ce3aec8a09e5b9a99e2cca52498bd8",
+      "trees": 346,
+      "ground": 17916,
+      "layout": "6 × float32 per plant: kind, x, y, z, rotY, scale + variant × 10"
     }
   }
 }

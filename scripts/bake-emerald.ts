@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { buildTerrain, TerrainQuery, MAP, CELL } from "../src/world/emeraldTerrain.ts";
 import { buildSplat, SPLAT_RES } from "../src/world/emeraldSplat.ts";
+import { scatterTrees, scatterGround, packPlants } from "../src/world/emeraldScatter.ts";
 import { encodePng } from "./lib/png.ts";
 
 const dir = "public/assets/world";
@@ -26,6 +27,11 @@ for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) {
   rgb[j + 2] = rgba[i + 2]!;
 }
 const png = encodePng(SPLAT_RES, SPLAT_RES, rgb, 3);
+const trees = scatterTrees(q);
+const ground = scatterGround(q, trees);
+const plantsArr = packPlants([...trees, ...ground]);
+const plants = Buffer.from(plantsArr.buffer, plantsArr.byteOffset, plantsArr.byteLength);
+writeFileSync(`${dir}/emerald-plants.bin`, plants);
 writeFileSync(`${dir}/emerald-heights.bin`, heights);
 writeFileSync(`${dir}/emerald-splat.png`, png);
 const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
@@ -42,6 +48,7 @@ const meta = {
   files: {
     heights: { path: "assets/world/emerald-heights.bin", bytes: heights.length, sha256: sha(heights) },
     splat: { path: "assets/world/emerald-splat.png", bytes: png.length, sha256: sha(png) },
+    plants: { path: "assets/world/emerald-plants.bin", bytes: plants.length, sha256: sha(plants), trees: trees.length, ground: ground.length, layout: "6 × float32 per plant: kind, x, y, z, rotY, scale + variant × 10" },
   },
 };
 writeFileSync(`${dir}/emerald-world.json`, JSON.stringify(meta, null, 2));

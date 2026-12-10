@@ -102,6 +102,7 @@ export function scatterGround(q: TerrainQuery, trees: Plant[], seed: number = MA
     const c = clearance(x, z);
     const region = regionAt(q, x, z, seed);
     if (region === "reserved") continue;
+    if (polyDistance(x, z, MAIN_ROAD).d < MAIN_ROAD_HALF + 0.4 || polyDistance(x, z, STREAM).d < 3) continue;
     const n = nz(x / 9, z / 9);
     let kind: PlantKind | null = null;
     if (c < 0.3) {

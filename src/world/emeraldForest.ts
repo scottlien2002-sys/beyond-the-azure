@@ -16,6 +16,8 @@ import type { LabManifest } from "../assets/labAssets.ts";
 import { GROUND_SLOT_TINT } from "../lab/groundLayout.ts";
 import { TerrainPlugin, type TerrainLayer } from "./terrainMaterial.ts";
 import { MAP, TerrainQuery, type Terrain } from "./emeraldTerrain.ts";
+import { ForestVegetation, type VegetationInfo } from "./forestVegetation.ts";
+import { unpackPlants } from "./emeraldScatter.ts";
 
 export const TERRAIN_CHUNKS = 4;
 export const TERRAIN_LOD_DISTANCE = 60;
@@ -26,7 +28,7 @@ export interface WorldMeta {
   cellM: number;
   terrainHash: string;
   splatRes: number;
-  files: { heights: { path: string; bytes: number; sha256: string }; splat: { path: string; bytes: number; sha256: string } };
+  files: { heights: { path: string; bytes: number; sha256: string }; splat: { path: string; bytes: number; sha256: string }; plants: { path: string; bytes: number; sha256: string; trees: number; ground: number } };
 }
 
 export interface ForestInfo {
@@ -40,6 +42,7 @@ export interface ForestInfo {
   layers: string[];
   lastBuildMs: number | null;
   error: string | null;
+  vegetation: VegetationInfo | null;
 }
 
 let groundManifest: Promise<LabManifest | null> | null = null;
@@ -58,6 +61,7 @@ export class EmeraldForest {
   private splat: Texture | null = null;
   private readonly acquired: Texture[] = [];
   private layerNames: string[] = [];
+  vegetation: ForestVegetation | null = null;
 
   constructor(
     private readonly scene: Scene,
@@ -185,18 +189,31 @@ export class EmeraldForest {
         this.meshes.push(hi);
         this.lodMeshes.push(lo);
       }
+    // vegetation (baked distribution, thin-instanced, LOD + culling)
+    const pr = await fetch(`${this.baseUrl}${meta.files.plants.path}`);
+    if (!pr.ok) throw new Error(`plants ${pr.status}`);
+    const plants = unpackPlants(new Float32Array(await pr.arrayBuffer()));
+    const trees = plants.filter((p) => p.kind !== "grassTuft" && p.kind !== "fern" && p.kind !== "shrub" && p.kind !== "flowers");
+    this.vegetation = new ForestVegetation(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
+    await this.vegetation.build(trees, plants.filter((p) => !trees.includes(p)));
     this.built = true;
     this.builds++;
     this.lastBuildMs = performance.now() - t0;
   }
 
+  texturesReady(): boolean {
+    return (this.vegetation?.texturesReady() ?? false) && this.acquired.every((t) => this.cache.isReady(t));
+  }
+
   /** every mesh including LOD levels (shader prewarm / release) */
   allMeshes(): Mesh[] {
-    return [...this.meshes, ...this.lodMeshes];
+    return [...this.meshes, ...this.lodMeshes, ...(this.vegetation?.meshes ?? [])];
   }
 
   release(): void {
     if (!this.built && this.meshes.length === 0) return;
+    this.vegetation?.release();
+    this.vegetation = null;
     for (const m of this.allMeshes()) {
       this.unregister(m);
       m.dispose(false, false);
@@ -215,6 +232,6 @@ export class EmeraldForest {
 
   info(): ForestInfo {
     const tris = this.meshes.reduce((t, m) => t + m.getTotalIndices() / 3, 0);
-    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error };
+    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, vegetation: this.vegetation ? { ...this.vegetation.info } : null };
   }
 }

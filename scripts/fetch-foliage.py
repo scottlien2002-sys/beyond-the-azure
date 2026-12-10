@@ -131,7 +131,7 @@ def coverage_mips(rgba, cutoff=0.45):
     a0 = np.asarray(rgba.split()[3], dtype=np.float32) / 255.0
     cov0 = float((a0 > cutoff).mean())
     cur = rgba
-    while min(cur.size) > 1:
+    while max(cur.size) > 1:
         nxt = cur.resize((max(1, cur.size[0] // 2), max(1, cur.size[1] // 2)), Image.BOX)
         a = np.asarray(nxt.split()[3], dtype=np.float32) / 255.0
         lo, hi = 0.25, 8.0
@@ -196,7 +196,7 @@ def write_card(name, card, cutoff=0.45):
     col.save(f"{d}/{name}_albedo.png")
     card.nor.save(f"{d}/{name}_normal.png")
     nl = [card.nor]
-    while min(nl[-1].size) > 1:
+    while max(nl[-1].size) > 1:
         nl.append(nl[-1].resize((max(1, nl[-1].size[0] // 2), max(1, nl[-1].size[1] // 2)), Image.BOX))
     npaths = []
     for i, lv in enumerate(nl):
