@@ -76,12 +76,13 @@ test("V-06 rocks: clear of roads / trails / stream / pads, grounded on the lowes
   assert.ok(ms < 4000, `scatter ${ms.toFixed(0)} ms`);
 });
 
-test("V-07 quality tiers: vegetation detail is monotonic, medium = baseline, nothing removed from the map", async () => {
+test("V-07 quality tiers: vegetation detail low ≤ medium ≤ high, medium = baseline, nothing removed from the map", async () => {
   const { QUALITY_TIERS } = await import("../src/lighting/qualityTiers.ts");
   const v = (t: "low" | "medium" | "high") => QUALITY_TIERS[t].vegetation;
   assert.deepEqual(v("medium"), { lodScale: 1, groundRadiusScale: 1 });
   assert.ok(v("low").lodScale < 1 && v("low").groundRadiusScale < 1 && v("low").groundRadiusScale >= 0.6);
-  assert.ok(v("high").lodScale > 1 && v("high").groundRadiusScale > 1);
+  // high = medium vegetation (a larger radius pushed high over the 300k visible-triangle budget, F17)
+  assert.ok(v("high").lodScale >= 1 && v("high").groundRadiusScale >= 1);
 });
 
 test("V-08 fixed art viewpoints: no tree within 5.5 m, no bush / fern within 1.6 m of the sight line", async () => {

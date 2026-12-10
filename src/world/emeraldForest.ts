@@ -354,7 +354,7 @@ export class EmeraldForest {
       labSkybox?.setEnabled(false);
       this.scene.environmentTexture = this.skyIbl;
       this.scene.fogMode = SceneClass.FOGMODE_EXP2;
-      this.scene.fogDensity = 0.00045;
+      this.scene.fogDensity = 0.00028;
       this.scene.fogColor = new Color3(0.56, 0.66, 0.78);
     } else {
       this.scene.fogMode = SceneClass.FOGMODE_NONE;

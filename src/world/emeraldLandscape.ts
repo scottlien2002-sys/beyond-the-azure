@@ -34,10 +34,13 @@ export function landscapeHeight(x: number, z: number, seed: number = MAP.seed, e
   // mountain ranges: ridged noise, rising beyond ~900 m
   const ridge = (v: number) => 1 - Math.abs(2 * v - 1);
   const m = ridge(n1(x / 700 + 11, z / 700 + 11)) * 0.65 + ridge(n2(x / 320 + 5, z / 320 + 5)) * 0.35;
-  const range = smoothstep(800, 1800, r) * (380 + 520 * m + 140 * n3(x / 120, z / 120));
+  // ranges sit low on the horizon (≈ 3–9° from the forest floor): 1.2–3 km away, 100–330 m tall,
+  // the north-east massif up to ≈ 480 m with snow; the first version (600–1200 m at 1.5 km) rose
+  // 30° and read as a grey wall in the renders
+  const range = smoothstep(1100, 2400, r) * (95 + 190 * m + 45 * n3(x / 120, z / 120));
   // north-east is the higher massif (behind the future castle); keep a saddle at the castle bearing
   const ne = Math.cos(((bearing - LANDMARKS.castleBearingDeg) * Math.PI) / 180);
-  const massif = 1 + 0.45 * Math.max(0, ne);
+  const massif = 1 + 0.75 * Math.max(0, ne) ** 2;
   const saddle = 1 - 0.35 * Math.exp(-(((bearing - LANDMARKS.castleBearingDeg) / 7) ** 2)) * smoothstep(900, 1600, r) * (1 - smoothstep(2200, 3000, r));
   let h = hills + range * massif * saddle;
   // blend into the map rim so there is no seam at the edge (runtime passes the true edge height)
@@ -57,11 +60,11 @@ export function landscapeColor(x: number, z: number, h: number, slopeDeg: number
   const meadow: [number, number, number] = [0.09, 0.12, 0.05];
   const rock: [number, number, number] = [0.16, 0.15, 0.14];
   const snow: [number, number, number] = [0.82, 0.84, 0.88];
-  const treeLine = 520 + 80 * n;
-  const snowLine = 760 + 120 * n;
+  const treeLine = 230 + 40 * n;
+  const snowLine = 330 + 50 * n;
   let c = forest;
   const mix = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  c = mix(c, meadow, smoothstep(0.62, 0.8, n) * (1 - smoothstep(300, 500, h)));
+  c = mix(c, meadow, smoothstep(0.62, 0.8, n) * (1 - smoothstep(150, 230, h)));
   c = mix(c, rock, Math.max(smoothstep(treeLine - 60, treeLine + 60, h), smoothstep(32, 45, slopeDeg)));
   c = mix(c, snow, smoothstep(snowLine - 40, snowLine + 60, h) * (1 - smoothstep(48, 62, slopeDeg)));
   return c;
