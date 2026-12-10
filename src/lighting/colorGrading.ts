@@ -72,7 +72,7 @@ export const COLOR_GRADES: readonly ColorGrade[] = [
 /**
  * Grade used by the game-facing areas (S5 colour zone, ground area, Stage 1.6 showcase). Neutral lab
  * areas use "baseline". Provisional default = A 自然寫實: on the three natural showcase views it is
- * the closest to the concept-art statistics (mean L 98.4 vs 100.2) with no clipping / crushed
+ * the closest to the concept-art statistics (mean L 96.9 vs 100.2) with no clipping / crushed
  * blacks, no post-process pipeline cost and no vignette (docs/decisions/STAGE1_3_COLOR.md).
  */
 export const DEFAULT_GAME_GRADE = "natural";
