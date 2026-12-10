@@ -1,7 +1,7 @@
 # CI summary
-- commit: 6076f1d820cfe3c977e2c43c55df294690abd220
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48591385329
-- date: 2026-12-10T18:40:10Z
+- commit: 745fec5a1b2307ed35b0b81af39d823d6a81d400
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48619824234
+- date: 2026-12-10T20:07:59Z
 - lockfile created this run: false
 
 - suites: rocks,forest
@@ -26,7 +26,7 @@
 | Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
 | Stage 1.6 showcase + stress / long run | skipped |
-| Stage 2 Emerald Forest browser tests + renders | failure |
+| Stage 2 Emerald Forest browser tests + renders | success |
 | Stage 2.2 foliage / bark assets | success |
-| Stage 2.3 rock assets | failure |
+| Stage 2.3 rock assets | success |
 | Stage 2.4 formal sky assets | success |
