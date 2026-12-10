@@ -1,17 +1,17 @@
 # CI summary
-- commit: 130b9a6a396382668046d768ced0860c52147f07
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48519306203
-- date: 2026-12-10T09:55:07Z
+- commit: 7f41401b3d78150ff90445ccc9c3f65468174445
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48520633004
+- date: 2026-12-10T10:05:11Z
 - lockfile created this run: false
 
-- suites: models
+- suites: forest
 | step | outcome |
 |---|---|
 | npm ci | success |
-| typecheck | failure |
+| typecheck | success |
 | unit tests | success |
 | asset validation | success |
-| build | failure |
+| build | success |
 | chromium install | success |
 | lab assets | success |
 | e2e boot test | skipped |
@@ -26,3 +26,4 @@
 | Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
 | Stage 1.6 showcase + stress / long run | skipped |
+| Stage 2 Emerald Forest browser tests + renders | failure |

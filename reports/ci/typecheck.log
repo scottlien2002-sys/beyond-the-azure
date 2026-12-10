@@ -2,4 +2,3 @@
 > beyond-the-azure@0.1.1-stage1-1 typecheck
 > tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit
 
-tests/terrain.test.ts(29,32): error TS2345: Argument of type 'number' is not assignable to parameter of type '20261210'.
