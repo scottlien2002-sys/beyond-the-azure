@@ -889,6 +889,11 @@ if (!report.pass) {
               return shown ? (active.has(m) ? (m.getLOD(b.scene.activeCamera!) ?? m).name : shown.name) : "culled";
             });
           },
+          forestVegDebug: () =>
+            (b.lab.forest.vegetation?.meshes ?? []).filter((m) => m.thinInstanceCount > 0).map((m) => {
+              const st = (m as unknown as { _thinInstanceDataStorage: { instancesCount: number; matrixData: Float32Array | null; matrixBufferSize: number } })._thinInstanceDataStorage;
+              return { name: m.name, count: m.thinInstanceCount, stored: st.instancesCount, data: st.matrixData?.length ?? 0, bufSize: st.matrixBufferSize, first: st.matrixData ? [st.matrixData[12], st.matrixData[13], st.matrixData[14]] : null, visible: m.isVisible, enabled: m.isEnabled() };
+            }),
           forestHeight: (x: number, z: number) => b.lab.forest.query?.heightAt(x, z) ?? null,
           showcaseInfo: () => ({ ...b.lab.showcase.info(), state: b.lab.residency.state("showcase"), active: b.lab.activeArea === "showcase", error: b.lab.areaErrors.showcase ?? null, ready: b.lab.showcase.built && b.lab.showcase.texturesReady() }),
           selfTest: (mode: "quick" | "full" | "long") => runSelfTest(mode),

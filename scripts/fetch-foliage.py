@@ -224,7 +224,8 @@ def main():
     cards = []
 
     # ---- broadleaf branchlet (LeafSet024) — 1024², twig from bottom centre ----
-    for name, sid, nleaves, scale in (("broadleaf", "LeafSet024", 46, 0.34), ("oak", "LeafSet016", 40, 0.36)):
+    # real leaf size on a ~2.2 m card: 8–12 cm ≈ 40–55 px → many small leaves, not a few big ones
+    for name, sid, nleaves, scale in (("broadleaf", "LeafSet024", 190, 0.115), ("oak", "LeafSet016", 170, 0.13)):
         sp = sprites(src[sid])
         c = Card(1024, 1024)
         main = [(512 + rnd.uniform(-20, 20) * (i / 10) ** 1.5, 1010 - i * 95) for i in range(11)]
@@ -245,7 +246,7 @@ def main():
             br = tips[i % len(tips)]
             p = br[rnd.randint(1, len(br) - 1)]
             shade = rnd.uniform(0.72, 1.08) * (0.88 if i < nleaves // 3 else 1.0)
-            c.paste(sp[rnd.randint(0, max(0, min(len(sp), 9) - 1))], p[0] + rnd.uniform(-40, 40), p[1] + rnd.uniform(-40, 40), rnd.uniform(-160, 160), scale * rnd.uniform(0.75, 1.15), shade)
+            c.paste(sp[rnd.randint(0, max(0, min(len(sp), 9) - 1))], p[0] + rnd.uniform(-55, 55), p[1] + rnd.uniform(-55, 55), rnd.uniform(-160, 160), scale * rnd.uniform(0.75, 1.2), shade)
         cards.append(write_card(name, c))
 
     # ---- conifer spray (LeafSet019 sprigs) — 1024², fan from the bottom ----

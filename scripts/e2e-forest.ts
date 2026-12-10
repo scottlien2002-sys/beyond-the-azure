@@ -151,6 +151,7 @@ try {
     const f = await lab(page, "forestInfo()");
     const v = f.vegetation;
     result.vegetation = v;
+    result.vegDebug = await lab(page, "forestVegDebug()");
     S.check("F11", "植被：樹木與地被載入、依距離分 LOD、視錐外剔除", !!v && v.trees > 250 && v.lod[0] > 0 && v.lod[1] + v.lod[2] > 0 && v.culled > 0 && v.visibleGround > 0, v ? `樹 ${v.trees}（可見 ${v.visibleTrees}：LOD0 ${v.lod[0]}／LOD1 ${v.lod[1]}／LOD2 ${v.lod[2]}，剔除 ${v.culled}）；地被 ${v.ground}（可見 ${v.visibleGround}）；樹三角形 ${v.treeTriangles}、地被 ${v.groundTriangles}；更新 ${v.lastUpdateMs.toFixed(1)} ms` : "無植被資料");
   });
 

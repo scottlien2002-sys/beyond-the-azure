@@ -17,6 +17,12 @@ import { GROUND_SLOT_TINT } from "../lab/groundLayout.ts";
 import { TerrainPlugin, type TerrainLayer } from "./terrainMaterial.ts";
 import { MAP, TerrainQuery, type Terrain } from "./emeraldTerrain.ts";
 import { ForestVegetation, type VegetationInfo } from "./forestVegetation.ts";
+import { LANDSCAPE, ringPoint, landscapeHeight, landscapeColor } from "./emeraldLandscape.ts";
+import { CubeTexture } from "@babylonjs/core/Materials/Textures/cubeTexture";
+import { BackgroundMaterial } from "@babylonjs/core/Materials/Background/backgroundMaterial";
+import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
+import { Color3 } from "@babylonjs/core/Maths/math.color";
+import { Scene as SceneClass } from "@babylonjs/core/scene";
 import { unpackPlants } from "./emeraldScatter.ts";
 
 export const TERRAIN_CHUNKS = 4;
@@ -42,6 +48,8 @@ export interface ForestInfo {
   layers: string[];
   lastBuildMs: number | null;
   error: string | null;
+  skyActive: boolean;
+  landscapeTriangles: number;
   vegetation: VegetationInfo | null;
 }
 
@@ -62,6 +70,13 @@ export class EmeraldForest {
   private readonly acquired: Texture[] = [];
   private layerNames: string[] = [];
   vegetation: ForestVegetation | null = null;
+  /** Stage 2.4 formal sky (pure-sky HDRI: IBL + background) and distant landscape */
+  private skyIbl: CubeTexture | null = null;
+  private skyBg: CubeTexture | null = null;
+  private skybox: Mesh | null = null;
+  private landscape: Mesh | null = null;
+  skyActive = false;
+  landscapeTriangles = 0;
 
   constructor(
     private readonly scene: Scene,
@@ -189,6 +204,8 @@ export class EmeraldForest {
         this.meshes.push(hi);
         this.lodMeshes.push(lo);
       }
+    await this.buildSky();
+    this.buildLandscape();
     // vegetation (baked distribution, thin-instanced, LOD + culling)
     const pr = await fetch(`${this.baseUrl}${meta.files.plants.path}`);
     if (!pr.ok) throw new Error(`plants ${pr.status}`);
@@ -199,6 +216,106 @@ export class EmeraldForest {
     this.built = true;
     this.builds++;
     this.lastBuildMs = performance.now() - t0;
+  }
+
+  private async buildSky(): Promise<void> {
+    const r = await fetch(`${this.baseUrl}assets/sky/sky-assets.json`);
+    if (!r.ok) throw new Error("sky-assets.json 無法載入");
+    const m = (await r.json()) as { derived: { role: string; path: string }[] };
+    const ibl = m.derived.find((d) => d.role === "ibl")!, bg = m.derived.find((d) => d.role === "bg")!;
+    this.skyIbl = CubeTexture.CreateFromPrefilteredData(`${this.baseUrl}${ibl.path}`, this.scene);
+    this.skyIbl.name = "forest:sky:ibl";
+    this.skyBg = CubeTexture.CreateFromPrefilteredData(`${this.baseUrl}${bg.path}`, this.scene);
+    this.skyBg.name = "forest:sky:bg";
+    this.skyBg.coordinatesMode = Texture.SKYBOX_MODE;
+    const sky = MeshBuilder.CreateBox("forest:skybox", { size: 1000, sideOrientation: 1 }, this.scene);
+    const mat = new BackgroundMaterial("forest:skyMat", this.scene);
+    mat.backFaceCulling = false;
+    mat.reflectionTexture = this.skyBg;
+    mat.reflectionBlur = 0;
+    mat.useRGBColor = false;
+    mat.primaryColor = Color3.White();
+    sky.material = mat;
+    sky.infiniteDistance = true;
+    sky.isPickable = false;
+    sky.applyFog = false;
+    sky.setEnabled(false);
+    this.skybox = sky;
+    await new Promise<void>((res) => {
+      let n = 0;
+      const done = () => ++n === 2 && res();
+      if (this.skyIbl!.isReady()) done();
+      else this.skyIbl!.onLoadObservable.addOnce(done);
+      if (this.skyBg!.isReady()) done();
+      else this.skyBg!.onLoadObservable.addOnce(done);
+    });
+  }
+
+  private buildLandscape(): void {
+    const q = this.query!;
+    const S = LANDSCAPE.segments, K = LANDSCAPE.rings;
+    const pos: number[] = [], col: number[] = [], idx: number[] = [];
+    for (let k = 0; k <= K; k++)
+      for (let i = 0; i <= S; i++) {
+        const th = (i / S) * Math.PI * 2;
+        const [x, z] = ringPoint(k, th);
+        // ring 0 = the true map edge height (no seam); a few centimetres under it to avoid z-fighting
+        const h = k === 0 ? q.heightAt(x, z) - 0.05 : landscapeHeight(x, z, MAP.seed, (ex, ez) => q.heightAt(ex, ez));
+        pos.push(x, h, z);
+      }
+    for (let k = 0; k < K; k++)
+      for (let i = 0; i < S; i++) {
+        const a = k * (S + 1) + i, b = a + 1, c = a + S + 1, d = c + 1;
+        idx.push(a, c, b, b, c, d);
+      }
+    const nor: number[] = [];
+    VertexData.ComputeNormals(pos, idx, nor);
+    // keep normals up-facing (winding independent)
+    for (let v = 0; v < nor.length; v += 3) if (nor[v + 1]! < 0) {
+      nor[v] = -nor[v]!;
+      nor[v + 1] = -nor[v + 1]!;
+      nor[v + 2] = -nor[v + 2]!;
+    }
+    for (let v = 0; v < pos.length; v += 3) {
+      const slope = (Math.acos(Math.min(1, nor[v + 1]!)) * 180) / Math.PI;
+      const c = landscapeColor(pos[v]!, pos[v + 2]!, pos[v + 1]!, slope);
+      col.push(c[0], c[1], c[2], 1);
+    }
+    const m = new Mesh("forest:landscape", this.scene);
+    const vd = new VertexData();
+    vd.positions = pos;
+    vd.indices = idx;
+    vd.normals = nor;
+    vd.colors = col;
+    vd.applyToMesh(m, false);
+    const mat = new PBRMaterial("forest:landscapeMat", this.scene);
+    mat.metallic = 0;
+    mat.roughness = 1;
+    mat.albedoColor.set(1, 1, 1);
+    mat.backFaceCulling = false;
+    m.material = mat;
+    m.isPickable = false;
+    m.freezeWorldMatrix();
+    this.landscape = m;
+    this.landscapeTriangles = idx.length / 3;
+    this.register(m, false);
+  }
+
+  /** Formal sky + aerial perspective while the forest is shown (restoreLab re-applies the test HDRI). */
+  activateSky(on: boolean, restoreLab: () => void, labSkybox: Mesh | null): void {
+    if (!this.skyIbl || !this.skybox) return;
+    this.skyActive = on;
+    this.skybox.setEnabled(on);
+    if (on) {
+      labSkybox?.setEnabled(false);
+      this.scene.environmentTexture = this.skyIbl;
+      this.scene.fogMode = SceneClass.FOGMODE_EXP2;
+      this.scene.fogDensity = 0.00045;
+      this.scene.fogColor = new Color3(0.56, 0.66, 0.78);
+    } else {
+      this.scene.fogMode = SceneClass.FOGMODE_NONE;
+      restoreLab();
+    }
   }
 
   texturesReady(): boolean {
@@ -214,6 +331,20 @@ export class EmeraldForest {
     if (!this.built && this.meshes.length === 0) return;
     this.vegetation?.release();
     this.vegetation = null;
+    if (this.skyActive) this.scene.fogMode = SceneClass.FOGMODE_NONE;
+    this.skyActive = false;
+    this.skybox?.material?.dispose();
+    this.skybox?.dispose();
+    this.skybox = null;
+    this.skyIbl?.dispose();
+    this.skyBg?.dispose();
+    this.skyIbl = this.skyBg = null;
+    if (this.landscape) {
+      this.unregister(this.landscape);
+      this.landscape.material?.dispose();
+      this.landscape.dispose();
+      this.landscape = null;
+    }
     for (const m of this.allMeshes()) {
       this.unregister(m);
       m.dispose(false, false);
@@ -232,6 +363,6 @@ export class EmeraldForest {
 
   info(): ForestInfo {
     const tris = this.meshes.reduce((t, m) => t + m.getTotalIndices() / 3, 0);
-    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, vegetation: this.vegetation ? { ...this.vegetation.info } : null };
+    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, skyActive: this.skyActive, landscapeTriangles: this.landscapeTriangles, vegetation: this.vegetation ? { ...this.vegetation.info } : null };
   }
 }

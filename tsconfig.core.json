@@ -32,6 +32,7 @@
     "src/world/emeraldViews.ts",
     "src/world/emeraldScatter.ts",
     "src/world/treeGen.ts",
+    "src/world/emeraldLandscape.ts",
     "src/assets/ktx2Header.ts",
     "src/assets/labAssets.ts",
     "src/rendering/gpuMemory.ts"

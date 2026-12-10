@@ -320,6 +320,13 @@ export class RenderingLab {
     this.scene.getMeshByName("lab:ground")?.setEnabled(area !== "showcase" && area !== "forest");
     // the 150 m map needs a wider orbit than the test areas
     this.camera.upperRadiusLimit = area === "forest" ? 140 : 60;
+    // the distant mountains reach 3 km
+    this.camera.maxZ = area === "forest" ? 3500 : 2000;
+    // Stage 2.4: the forest shows its formal sky (pure-sky HDRI + aerial perspective)
+    if (area === "forest" || prev === "forest") {
+      const labSky = this.scene.getMeshByName("env:skybox") as Mesh | null;
+      this.forest.activateSky(area === "forest", () => this.env?.apply(), labSky);
+    }
     if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
   }
