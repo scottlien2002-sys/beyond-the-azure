@@ -12,7 +12,7 @@ import { FOREST_VIEWS } from "../src/world/emeraldViews.ts";
 const out = process.argv[2] ?? "reports/stage2-forest-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage2";
 const shotDir = `${outDir}/screens`;
-const TOTAL = 12;
+const TOTAL = 16;
 const S = new Suite();
 const server = startServer();
 const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，844×390，DPR 1）；非 iPhone、非美術驗收" };
@@ -97,7 +97,9 @@ try {
     await zone("fOverview");
     const c = (await snap(page)).status.counters;
     const mem = await lab(page, "memory()");
-    S.check("F06", "預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算", c.drawCalls <= 250 && c.activeIndices / 3 <= 300000, `DC ${c.drawCalls}；三角形 ${Math.round(c.activeIndices / 3)}；GPU（估算）${MB(mem.totalBytes).toFixed(1)} MB（材質 ${MB(mem.materialTextureBytes).toFixed(1)}）`);
+    const audit = await lab(page, "memoryAudit()");
+    result.memoryAudit = audit;
+    S.check("F06", "預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算", c.drawCalls <= 250 && c.activeIndices / 3 <= 300000, `DC ${c.drawCalls}；三角形 ${Math.round(c.activeIndices / 3)}；GPU（估算）${MB(mem.totalBytes).toFixed(1)} MB（材質 ${MB(mem.materialTextureBytes).toFixed(1)}）；分類：${audit.lines.map((l: any) => `${l.category} ${MB(l.bytes).toFixed(1)}${l.status === "Unavailable" ? "(N/A)" : ""}`).join("、")}；重複計算 ${audit.duplicates.length}`);
   });
 
   await S.guard("F07", "區域駐留：進出正式地圖 5 次後網格、材質、貼圖回到基準", async () => {
@@ -151,8 +153,11 @@ try {
     const f = await lab(page, "forestInfo()");
     const v = f.vegetation;
     result.vegetation = v;
-    result.vegDebug = await lab(page, "forestVegDebug()");
-    S.check("F11", "植被：樹木與地被載入、依距離分 LOD、視錐外剔除", !!v && v.trees > 250 && v.lod[0] > 0 && v.lod[1] + v.lod[2] > 0 && v.culled > 0 && v.visibleGround > 0, v ? `樹 ${v.trees}（可見 ${v.visibleTrees}：LOD0 ${v.lod[0]}／LOD1 ${v.lod[1]}／LOD2 ${v.lod[2]}，剔除 ${v.culled}）；地被 ${v.ground}（可見 ${v.visibleGround}）；樹三角形 ${v.treeTriangles}、地被 ${v.groundTriangles}；更新 ${v.lastUpdateMs.toFixed(1)} ms` : "無植被資料");
+    const dbg: any[] = await lab(page, "forestVegDebug()");
+    result.vegDebug = dbg;
+    // regression guard: every drawn mesh must really own its thin-instance matrices (Babylon 9 side-effect module)
+    const inert = dbg.filter((d) => d.stored !== d.count || d.data < d.count * 16);
+    S.check("F11", "植被：樹木與地被載入、依距離分 LOD、視錐外剔除", inert.length === 0 && !!v && v.trees > 250 && v.lod[0] > 0 && v.lod[1] + v.lod[2] > 0 && v.culled > 0 && v.visibleGround > 0, v ? `樹 ${v.trees}（可見 ${v.visibleTrees}：LOD0 ${v.lod[0]}／LOD1 ${v.lod[1]}／LOD2 ${v.lod[2]}，剔除 ${v.culled}）；地被 ${v.ground}（可見 ${v.visibleGround}）；樹三角形 ${v.treeTriangles}、地被 ${v.groundTriangles}；更新 ${v.lastUpdateMs.toFixed(1)} ms；thin instance 未生效網格 ${inert.length}/${dbg.length}` : "無植被資料");
   });
 
   await S.guard("F12", "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k", async () => {
@@ -168,6 +173,79 @@ try {
       ok &&= c.drawCalls <= 250 && tri <= 300000;
     }
     S.check("F12", "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k", ok, st.join("；"));
+  });
+
+  await S.guard("F16", "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）", async () => {
+    await zone("fRocks");
+    await sleep(800);
+    const f = await lab(page, "forestInfo()");
+    const r = f.rocks;
+    result.rocks = { info: r, status: f.rocksStatus };
+    const png = await shot(page, `${shotDir}/forest_rocks_close.png`);
+    const st = await regionStats(page, png, [0, 0.4, 1, 1]);
+    S.check("F16", "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）", !!r && r.placements >= 100 && r.pieces >= 4 && r.visible > 0 && r.lod[0] > 0 && r.culled > 0 && st.mean > 15, r ? `擺放 ${r.placements}；掃描件 ${r.pieces}；可見 ${r.visible}（LOD ${r.lod.join("/")}），剔除 ${r.culled}；三角形 ${r.triangles}；接地由單元測試 V-06 驗證` : `未建立：${f.rocksStatus}`, "render-evidence");
+  });
+
+  await S.guard("F13", "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示", async () => {
+    await zone("fRoad");
+    const pts: [number, number][] = [[-40, -20], [-15, 40], [45, -40], [5, 35], [-36, -11], [60, 50]];
+    let minC = Infinity, moved = 0;
+    for (const [x, z] of pts) {
+      if (await lab(page, `forestGoto(${x}, ${z})`)) moved++;
+      await sleep(400);
+      for (let k = 0; k < 8; k++) {
+        await lab(page, `rotateCamera(${Math.PI / 4})`);
+        await ev(page, "new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))");
+        minC = Math.min(minC, (await lab(page, "cameraClearance()")) ?? -1);
+      }
+    }
+    const vis = await lab(page, "minimapVisible()");
+    await lab(page, "zone('overview')");
+    await settle(page);
+    await sleep(400); // the minimap toggles on a 250 ms interval
+    const hiddenNow = !(await lab(page, "minimapVisible()"));
+    S.check("F13", "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示", moved === pts.length && minC > 0.3 && vis && hiddenNow, `移動 ${moved}/${pts.length}；最小離地 ${minC.toFixed(2)} m；森林中小地圖 ${vis ? "顯示" : "未顯示"}、離開後 ${hiddenNow ? "隱藏" : "仍顯示"}`);
+  });
+
+  await S.guard("F14", "主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）", async () => {
+    const st: string[] = [];
+    let ok = true;
+    for (const id of ["fDense", "fOpen", "fClearing", "fHills", "fRocks", "fTrail"]) {
+      await zone(id);
+      const dirs: { png: Buffer; caption: string }[] = [];
+      for (let k = 0; k < 8; k++) {
+        if (k) await lab(page, `rotateCamera(${Math.PI / 4})`);
+        await settle(page);
+        const png = await shot(page);
+        const s = await regionStats(page, png, [0, 0, 1, 1]);
+        ok &&= s.mean > 15 && s.mean < 235 && s.hf > 0.3;
+        dirs.push({ png, caption: `${id} ${k * 45}°（亮度 ${s.mean.toFixed(0)}）` });
+      }
+      writeFileSync(`${shotDir}/dirs_${id}.png`, await sheet(page, dirs, `Stage 2 ${FOREST_VIEWS.find((v) => v.id === id)?.label} 8 方向（SwiftShader）`, 4));
+      st.push(`${id} ✓`);
+    }
+    S.check("F14", "主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）", ok, st.join("、"), "render-evidence");
+  });
+
+  await S.guard("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", async () => {
+    // same code path as on iPhone; smaller viewport for SwiftShader throughput
+    await page.setViewportSize({ width: 480, height: 222 });
+    await settle(page);
+    const t0 = Date.now();
+    await ev(page, "(window.__BTA__.lab.selfTest('forest'), true)");
+    let r: any = null;
+    for (let i = 0; i < 60 * 60 * 2; i++) {
+      await sleep(500);
+      const p: string = await lab(page, "selfTestProgress()");
+      if (i % 60 === 0) console.log(`  forest self-test: ${p}`);
+      r = await lab(page, "selfTestLast()");
+      if (r && Date.parse(r.startedAt) >= t0 - 5000 && p.startsWith("自測完成")) break;
+    }
+    await page.setViewportSize({ width: 844, height: 390 });
+    result.forestSelfTest = r;
+    const route = (r?.samples ?? []).filter((x: any) => x.label.startsWith("route:"));
+    const failed: string[] = r?.verdict?.failed ?? ["no result"];
+    S.check("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", !!r && route.length === 9 && failed.length === 0, r ? `路線 ${route.length} 區：${route.map((x: any) => `${x.label.slice(6)} ${x.avgFps.toFixed(1)}FPS ${x.drawCalls}DC ${Math.round((x.triangles ?? 0) / 1000)}k`).join("、")}；未通過 ${failed.join(",") || "無"}（SwiftShader 模擬，FPS 不代表 iPhone）` : "無結果");
   });
 
   await S.guard("F10", "無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop", async () => {

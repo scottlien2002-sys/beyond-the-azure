@@ -53,3 +53,25 @@ test("V-05 tree geometry: finite, LOD triangle counts decrease, real structure (
     assert.ok(g[0]!.height >= lo && g[0]!.height <= hi);
   }
 });
+
+test("V-06 rocks: clear of roads / trails / stream / pads, grounded on the lowest footprint point, reproducible", async () => {
+  const { buildTerrain, TerrainQuery } = await import("../src/world/emeraldTerrain.ts");
+  const { scatterTrees, scatterRocks, clearance, footprintMin, ROCK_SINK } = await import("../src/world/emeraldScatter.ts");
+  const q = new TerrainQuery(buildTerrain());
+  const trees = scatterTrees(q);
+  const t0 = performance.now();
+  const rocks = scatterRocks(q, trees);
+  const ms = performance.now() - t0;
+  const by = (c: string) => rocks.filter((r) => r.cls === c).length;
+  assert.ok(by("rockL") >= 10 && by("rockM") >= 40 && by("rockS") >= 80 && by("stump") >= 5, `counts L${by("rockL")} M${by("rockM")} S${by("rockS")} stump${by("stump")}`);
+  for (const r of rocks) {
+    assert.ok(Number.isFinite(r.x + r.y + r.z + r.size + r.rot));
+    assert.ok(clearance(r.x, r.z) >= r.size * 0.5 + 0.6 - 1e-9, `rock on a path / reserve at ${r.x},${r.z}`);
+    // base never above the lowest terrain point under the footprint → no floating edge
+    assert.ok(r.y <= footprintMin(q, r.x, r.z, r.size * 0.5) - ROCK_SINK * Math.min(1.5, r.size) + 1e-6);
+    assert.ok(q.heightAt(r.x, r.z) - r.y < r.size * 0.6 + 0.6, "rock sunk too deep");
+  }
+  const again = scatterRocks(q, trees);
+  assert.deepEqual(again, rocks);
+  assert.ok(ms < 4000, `scatter ${ms.toFixed(0)} ms`);
+});

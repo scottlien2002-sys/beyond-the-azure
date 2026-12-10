@@ -11,6 +11,9 @@
  */
 import type { Scene } from "@babylonjs/core/scene";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
+// Babylon 9 ships thin instances as a side-effect module: without it Mesh.thinInstance* are
+// inert and every instance draws once at the mesh origin (Stage 2.2 "one tree" bug)
+import "@babylonjs/core/Meshes/thinInstanceMesh";
 import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
 import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
 import { Matrix, Quaternion, Vector3 } from "@babylonjs/core/Maths/math.vector";

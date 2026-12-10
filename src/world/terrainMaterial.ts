@@ -140,7 +140,9 @@ vec2 btaRot(vec2 p) { return vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
   vec3 Ng = normalize(vNormalW);
   vec3 tw = pow(abs(Ng), vec3(4.0)); tw /= (tw.x + tw.y + tw.z);
   vec2 uvX = vPositionW.zy * btaScales.z, uvZ = vPositionW.xy * btaScales.z;
-  vec3 c2 = btaLin(texture2D(btaAlb2, uv2).rgb * tw.y + texture2D(btaAlb2, uvX).rgb * tw.x + texture2D(btaAlb2, uvZ).rgb * tw.z, btaTint2.w) * btaTint2.rgb;
+  // top projection also gets the rotated large-scale sample (rock was the most visible grid from afar)
+  vec3 r2 = mix(texture2D(btaAlb2, uv2).rgb, texture2D(btaAlb2, btaRot(wp) * btaScales.z * 0.31).rgb, 0.5 * far);
+  vec3 c2 = btaLin(r2 * tw.y + texture2D(btaAlb2, uvX).rgb * tw.x + texture2D(btaAlb2, uvZ).rgb * tw.z, btaTint2.w) * btaTint2.rgb;
   vec3 c3 = btaLin(texture2D(btaAlb3, uv3).rgb, btaTint3.w) * btaTint3.rgb;
   // height-aware blend: the brighter (higher) texels of stones / rock win at the transitions
   vec4 hgt = vec4(dot(c0, vec3(0.33)), dot(c1, vec3(0.33)), dot(c2, vec3(0.33)) + 0.1, dot(c3, vec3(0.33)) + 0.15);
@@ -152,7 +154,10 @@ vec2 btaRot(vec2 p) { return vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
   float m1 = btaNoise(wp * 0.031) * 0.65 + btaNoise(wp * 0.11) * 0.35;
   float m2 = btaNoise(wp * 0.017 + 17.0);
   alb *= 1.0 + (m1 - 0.5) * 2.0 * btaFar.z;
-  alb = mix(alb, alb * vec3(1.06, 0.98, 0.9), (m2 - 0.5) * 2.0 * btaFar.z * 2.0 * wb.x);
+  // grass: dry olive patches and darker damp patches break the uniform "lawn" read
+  float dry = smoothstep(0.45, 0.8, m2), lush = smoothstep(0.5, 0.15, m2);
+  vec3 gAdj = mix(vec3(1.0), vec3(1.16, 1.0, 0.7), dry) * mix(vec3(1.0), vec3(0.8, 0.88, 0.84), lush);
+  alb = mix(alb, alb * gAdj, clamp(wb.x * btaFar.z * 4.0, 0.0, 1.0));
   surfaceAlbedo = alb;
   // normals: blend tangent-space normals, apply on a world-aligned frame (terrain uv = world xz)
   vec3 n0 = texture2D(btaNor0, uv0).xyz * 2.0 - 1.0;

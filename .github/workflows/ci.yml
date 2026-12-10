@@ -188,6 +188,24 @@ jobs:
             } 2>&1 | tee reports/ci/foliage-assets.log
           fi
 
+      - name: Stage 2.3 rocks / stumps (Poly Haven CC0 scans → decimated LODs + KTX2) — when missing or requested
+        id: rockassets
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if [ -f public/assets/forest/rocks.json ] && ! ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'rocks') }}; then
+            echo "rock assets already present" | tee reports/ci/rock-assets.log
+          else
+            {
+              { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
+              python3 -m pip install --user -q pillow numpy scipy trimesh pymeshlab &&
+              python3 scripts/fetch-rocks.py;
+            } 2>&1 | tee reports/ci/rock-assets.log
+          fi
+
       - name: Stage 2.4 formal sky (Poly Haven pure sky HDR → .env) — when missing or requested
         id: skyassets
         continue-on-error: true
@@ -339,6 +357,7 @@ jobs:
             echo "| Stage 1.6 showcase + stress / long run | ${{ steps.e2estress.outcome }} |"
             echo "| Stage 2 Emerald Forest browser tests + renders | ${{ steps.e2eforest.outcome }} |"
             echo "| Stage 2.2 foliage / bark assets | ${{ steps.foliageassets.outcome }} |"
+            echo "| Stage 2.3 rock assets | ${{ steps.rockassets.outcome }} |"
             echo "| Stage 2.4 formal sky assets | ${{ steps.skyassets.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -372,7 +391,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}" "${{ steps.foliageassets.outcome }}" "${{ steps.skyassets.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}" "${{ steps.foliageassets.outcome }}" "${{ steps.rockassets.outcome }}" "${{ steps.skyassets.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done

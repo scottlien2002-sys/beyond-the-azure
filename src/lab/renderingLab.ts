@@ -41,6 +41,7 @@ import { MaterialFactory, describePbr, type MaterialDescription } from "./materi
 import { EnvironmentLighting, type EnvInfo } from "./environmentLighting.ts";
 import { HDRI_PRESETS, NORMAL_LEVELS, BASELINE, SWATCHES, ZONES, matrixValues, hexToLinear, type HdriPresetId, type ZoneId } from "./labPresets.ts";
 import type { LabManifest, LabAsset } from "../assets/labAssets.ts";
+import { auditMemory, type MemoryAudit } from "../rendering/memoryAudit.ts";
 import { identifyFormat, estimateBytes, mipLevelsFull, expectedUastcTarget } from "../rendering/textureFormats.ts";
 import { configureKtx2, setForceRGBA, type Ktx2SetupInfo } from "./ktx2Setup.ts";
 import type { TextureRecord } from "./textureCache.ts";
@@ -178,6 +179,18 @@ export class RenderingLab {
     this.ground = new GroundLab(scene, this.factory, baseUrl, ...areaHooks("ground"));
     this.showcase = new ShowcaseArea(scene, this.factory, baseUrl, ...areaHooks("showcase"), "show:");
     this.forest = new EmeraldForest(scene, this.cache, baseUrl, ...areaHooks("forest"));
+    // Stage 2.6: keep the orbit camera above the forest terrain (touch rotate / pinch / minimap)
+    scene.onBeforeCameraRenderObservable.add(() => {
+      if (this.activeArea !== "forest" || !this.forest.query) return;
+      const c = this.camera;
+      for (let i = 0; i < 6; i++) {
+        const p = c.position;
+        const g = this.forest.query.heightAt(Math.max(-74.9, Math.min(74.9, p.x)), Math.max(-74.9, Math.min(74.9, p.z)));
+        if (!(p.y < g + 0.6) || c.beta <= 0.15) break;
+        c.beta = Math.max(0.15, c.beta - 0.04);
+        c.getViewMatrix(true); // recompute position for the next test
+      }
+    });
     this.quality = new QualityManager(scene, shadows, this.color, this.cache);
     // shader prewarm: compile each mesh's material (incl. shadow-receiving defines) before it is shown
     this.residency = new AreaResidency(async (m) => {
@@ -334,6 +347,20 @@ export class RenderingLab {
   /** busy while an area or texture set is being (re)built — tests wait on this */
   busy(): boolean {
     return this.switching || this.groundBuilding || this.residency.loading();
+  }
+
+  /**
+   * Stage 2.6 free exploration: move the camera target to a map point (minimap tap), keeping the
+   * current viewing direction and a walking-height orbit. Coordinates are clamped to the map.
+   */
+  forestGoto(x: number, z: number): boolean {
+    if (this.activeArea !== "forest" || !this.forest.query) return false;
+    const cx = Math.max(-72, Math.min(72, x)), cz = Math.max(-72, Math.min(72, z));
+    const h = this.forest.query.heightAt(cx, cz);
+    if (!Number.isFinite(h)) return false;
+    const c = this.camera;
+    this.placeCamera({ target: [cx, h + 1.6, cz], r: Math.min(Math.max(c.radius, 6), 30), alpha: c.alpha, beta: Math.min(c.beta, 1.45) });
+    return true;
   }
 
   private placeCamera(v: { target: [number, number, number]; r: number; alpha: number; beta: number }): void {
@@ -681,6 +708,31 @@ export class RenderingLab {
   }
 
   /** Exact-as-possible GPU memory estimate by category, from formats actually in use. */
+  /** Stage 2 §10 — categorised GPU memory audit (Estimated values; see memoryAudit.ts). */
+  memoryAudit(): MemoryAudit {
+    const mem = this.memory();
+    const engine = this.scene.getEngine();
+    let geo = 0;
+    for (const g of this.scene.geometries) {
+      const nv = g.getTotalVertices();
+      for (const k of g.getVerticesDataKinds()) geo += nv * (g.getVertexBuffer(k)?.getSize() ?? 0) * 4;
+      geo += g.getTotalIndices() * 4;
+    }
+    for (const m of this.scene.meshes) {
+      const st = (m as unknown as { _thinInstanceDataStorage?: { matrixData?: Float32Array | null } })._thinInstanceDataStorage;
+      if (st?.matrixData) geo += st.matrixData.byteLength;
+    }
+    const gl = (engine as unknown as { _gl?: WebGLRenderingContext })._gl;
+    const attrs = gl?.getContextAttributes?.() ?? null;
+    // WebGL does not expose the default framebuffer's sample count; browsers use 4× when antialias is on
+    const samples = attrs?.antialias ? 4 : 1;
+    return auditMemory(mem.breakdown, {
+      framebuffer: { width: engine.getRenderWidth(), height: engine.getRenderHeight(), samples, depth: attrs?.depth !== false },
+      geometryBytes: geo,
+      cpuBytes: mem.cpuDecodeTempEstimateBytes,
+    });
+  }
+
   memory(): MemoryBreakdown {
     const records = this.cache.records();
     const cacheIts = this.cache.internalTextures();

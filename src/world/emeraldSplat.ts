@@ -6,7 +6,7 @@
  * a sticker; trails get a ragged grass verge.
  */
 import { makeNoise, smoothstep } from "../lab/groundLayout.ts";
-import { MAP, MAIN_ROAD, MAIN_ROAD_HALF, TRAILS, TRAIL_HALF, STREAM, polyDistance, regionAt, type TerrainQuery } from "./emeraldTerrain.ts";
+import { MAP, MAIN_ROAD, MAIN_ROAD_HALF, TRAILS, TRAIL_HALF, STREAM, polyDistance, type TerrainQuery } from "./emeraldTerrain.ts";
 
 export const SPLAT_RES = 1024; // 14.6 cm per texel over 150 m
 
@@ -16,27 +16,38 @@ export function splatWeights(q: TerrainQuery, x: number, z: number, seed: number
   const trail = Math.min(...TRAILS.map((t) => polyDistance(x, z, t).d));
   const stream = polyDistance(x, z, STREAM).d;
   const slope = q.slopeDeg(x, z);
-  const region = regionAt(q, x, z, seed);
   const jag = (n1(x * 0.9, z * 0.9) - 0.5) * 0.7;
+  // continuous versions of the regionAt() fields (the discrete regions gave hard-edged lime
+  // "camouflage" blobs where dense forest met open forest / clearings)
+  const nf = makeNoise(seed + 21)(x / 26, z / 26);
+  const rimD = (Math.abs(x) ** 6 + Math.abs(z) ** 6) ** (1 / 6) - (56 + 9 * makeNoise(seed + 23)(x / 14, z / 14));
+  const rimW = smoothstep(-4, 3, rimD);
+  const clearW = Math.max(1 - smoothstep(9, 15, Math.hypot(x + 30, z - 24)), 1 - smoothstep(0.28, 0.38, nf)) * (1 - rimW);
+  const denseW = Math.max(smoothstep(0.5, 0.64, nf) * (1 - clearW), rimW);
+  const openW = (1 - denseW) * (1 - clearW);
+  const knollW = 1 - smoothstep(-2, 2, Math.hypot(x + 45, z + 5) - (7 + 5 * makeNoise(seed + 22)(x / 6, z / 6)));
+  const nearPath = 1 - smoothstep(MAIN_ROAD_HALF + 2.5, MAIN_ROAD_HALF + 5, road);
 
   // stone road: worn edges, dirt creeping into the outer slabs
   const a = 1 - smoothstep(MAIN_ROAD_HALF - 0.25, MAIN_ROAD_HALF + 0.35, road + jag);
-  // dirt: trails, road shoulders, stream banks, forest floor, noise patches
+  // dirt: trails, road shoulders, stream banks, forest floor (soft density field), noise patches
+  const floor = n2(x / 6, z / 6);
   let g = Math.max(
     1 - smoothstep(TRAIL_HALF - 0.1, TRAIL_HALF + 0.6, trail + jag * 0.8),
     (1 - smoothstep(MAIN_ROAD_HALF + 0.2, MAIN_ROAD_HALF + 1.4, road + jag)) * 0.85,
     (1 - smoothstep(3.5, 7.5, stream + jag * 3)) * 0.8,
-    region === "denseForest" ? 0.55 + 0.35 * smoothstep(0.4, 0.7, n2(x / 6, z / 6)) : 0,
-    region === "openForest" ? 0.35 * smoothstep(0.55, 0.8, n2(x / 7, z / 7)) : 0,
+    denseW * (1 - nearPath) * (0.5 + 0.4 * smoothstep(0.3, 0.7, floor)),
+    openW * (1 - nearPath) * 0.4 * smoothstep(0.5, 0.85, n2(x / 7, z / 7)),
   );
   // rock: steep slopes, the rocky knoll, the stream bed
-  let b = Math.max(smoothstep(26, 38, slope + jag * 6), region === "rocky" ? 0.55 + 0.3 * n1(x / 3, z / 3) : 0, 1 - smoothstep(1.8, 3.2, stream + jag));
+  // steep-slope rock comes in noisy outcrops (a uniform band read as a frame around the map)
+  let b = Math.max(smoothstep(28, 40, slope + jag * 6 + (n1(x / 5 + 3, z / 5) - 0.5) * 16), knollW * (0.45 + 0.35 * n1(x / 3, z / 3)), 1 - smoothstep(1.8, 3.2, stream + jag));
   b = Math.min(1, b);
   g = Math.min(1, g) * (1 - a);
   b *= 1 - a;
   // grass fills the rest; on dirt / rock it survives as patches (noise)
   let r = Math.max(0, 1 - a - Math.max(g, b));
-  r += (1 - a) * 0.15 * smoothstep(0.55, 0.75, n2(x / 3 + 7, z / 3)) * Math.max(g, b);
+  r += (1 - a) * 0.25 * smoothstep(0.5, 0.8, n2(x / 3 + 7, z / 3)) * Math.max(g, b);
   const s = r + g + b + a;
   return [r / s, g / s, b / s, a / s];
 }

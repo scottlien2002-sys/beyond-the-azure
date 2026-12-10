@@ -137,3 +137,99 @@ export function unpackPlants(a: Float32Array): Plant[] {
   }
   return out;
 }
+
+/**
+ * Stage 2.3 — rocks and stumps. A placement gives the target horizontal size (metres); the runtime
+ * scales the chosen scanned piece to it. Grounding: the piece's base (pivot = lowest point) is set
+ * to the LOWEST terrain height under its footprint minus a sink, so no edge floats on a slope.
+ */
+export type RockClass = "rockL" | "rockM" | "rockS" | "stump";
+export interface RockPlacement {
+  cls: RockClass;
+  x: number;
+  y: number;
+  z: number;
+  rot: number;
+  /** target largest horizontal extent (m) */
+  size: number;
+  /** picks a piece among the scanned pieces of that class */
+  variant: number;
+}
+export const ROCK_SINK = 0.12;
+
+/** lowest terrain height under a footprint of radius rad (centre + 2 rings of 8 samples) */
+export function footprintMin(q: TerrainQuery, x: number, z: number, rad: number): number {
+  let m = q.heightAt(x, z);
+  for (const f of [0.5, 1])
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2;
+      m = Math.min(m, q.heightAt(x + Math.cos(a) * rad * f, z + Math.sin(a) * rad * f));
+    }
+  return m;
+}
+
+export function scatterRocks(q: TerrainQuery, trees: Plant[], seed: number = MAP.seed): RockPlacement[] {
+  const r = rng(seed + 303);
+  const out: RockPlacement[] = [];
+  const free = (x: number, z: number, rad: number) => {
+    if (Math.abs(x) > MAP.half - rad - 1 || Math.abs(z) > MAP.half - rad - 1) return false;
+    // paths, stream reserve, Stage 3 pads and the giant-tree site stay clear (+ the rock radius)
+    if (clearance(x, z) < rad + 0.6) return false;
+    for (const t of trees) if (Math.abs(t.x - x) < rad + 1.2 && Math.abs(t.z - z) < rad + 1.2 && Math.hypot(t.x - x, t.z - z) < rad + 0.9) return false;
+    for (const o of out) if (Math.hypot(o.x - x, o.z - z) < (o.size + rad * 2) * 0.5 + 0.15) return false;
+    return true;
+  };
+  const place = (cls: RockClass, x: number, z: number, size: number) => {
+    const rad = size * 0.5;
+    if (!free(x, z, rad)) return false;
+    const s = q.slopeDeg(x, z);
+    if (s > (cls === "rockL" ? 38 : 32)) return false;
+    const fm = footprintMin(q, x, z, rad);
+    // too much fall across the footprint → the rock would bury its uphill side
+    if (q.heightAt(x, z) - fm > size * 0.35 + 0.1) return false;
+    out.push({ cls, x, y: fm - ROCK_SINK * Math.min(1.5, size), z, rot: r() * Math.PI * 2, size, variant: Math.floor(r() * 64) });
+    return true;
+  };
+  const nz = makeNoise(seed + 47);
+  // 1) rock outcrops: clusters of one large rock with mediums and smalls around it
+  for (let k = 0; k < 4000 && out.filter((o) => o.cls === "rockL").length < 26; k++) {
+    const x = (r() * 2 - 1) * (MAP.half - 4), z = (r() * 2 - 1) * (MAP.half - 4);
+    const region = regionAt(q, x, z, seed);
+    const want = region === "rocky" ? 0.5 : region === "denseForest" ? 0.05 : region === "openForest" ? 0.04 : 0;
+    if (r() > want) continue;
+    const big = 2.6 + r() * 2.2;
+    if (!place("rockL", x, z, big)) continue;
+    const n = 2 + Math.floor(r() * 3);
+    for (let j = 0; j < n; j++) {
+      const a = r() * Math.PI * 2, d = big * 0.55 + 0.6 + r() * 1.8;
+      place("rockM", x + Math.cos(a) * d, z + Math.sin(a) * d, 0.8 + r() * 0.9);
+    }
+    for (let j = 0; j < 5; j++) {
+      const a = r() * Math.PI * 2, d = big * 0.6 + r() * 3.5;
+      place("rockS", x + Math.cos(a) * d, z + Math.sin(a) * d, 0.25 + r() * 0.35);
+    }
+  }
+  // 2) scattered mossy rocks, small stones and stumps through the forest
+  for (let k = 0; k < 9000; k++) {
+    const x = (r() * 2 - 1) * (MAP.half - 2), z = (r() * 2 - 1) * (MAP.half - 2);
+    const region = regionAt(q, x, z, seed);
+    const n = nz(x / 14, z / 14);
+    const u = r();
+    if (region === "denseForest") {
+      if (u < 0.012) place("stump", x, z, 0.7 + r() * 0.5);
+      else if (u < 0.045 && n > 0.45) place("rockM", x, z, 0.7 + r() * 1.1);
+      else if (u < 0.09) place("rockS", x, z, 0.2 + r() * 0.35);
+    } else if (region === "openForest") {
+      if (u < 0.008) place("stump", x, z, 0.7 + r() * 0.5);
+      else if (u < 0.03 && n > 0.5) place("rockM", x, z, 0.7 + r() * 0.9);
+      else if (u < 0.06) place("rockS", x, z, 0.2 + r() * 0.3);
+    } else if (region === "rocky") {
+      if (u < 0.12) place("rockM", x, z, 0.7 + r() * 1.2);
+      else if (u < 0.3) place("rockS", x, z, 0.25 + r() * 0.4);
+    } else if (region === "roadside" || region === "clearing") {
+      if (u < 0.025) place("rockS", x, z, 0.2 + r() * 0.3);
+      else if (u < 0.03) place("rockM", x, z, 0.6 + r() * 0.6);
+    }
+  }
+  return out;
+}

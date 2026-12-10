@@ -23,7 +23,9 @@ import { BackgroundMaterial } from "@babylonjs/core/Materials/Background/backgro
 import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { Scene as SceneClass } from "@babylonjs/core/scene";
-import { unpackPlants } from "./emeraldScatter.ts";
+import { unpackPlants, scatterRocks } from "./emeraldScatter.ts";
+import { ForestRocks, type RockInfo } from "./forestRocks.ts";
+import type { Observer } from "@babylonjs/core/Misc/observable";
 
 export const TERRAIN_CHUNKS = 4;
 export const TERRAIN_LOD_DISTANCE = 60;
@@ -51,7 +53,12 @@ export interface ForestInfo {
   skyActive: boolean;
   landscapeTriangles: number;
   vegetation: VegetationInfo | null;
+  rocks: RockInfo | null;
+  rocksStatus: string;
 }
+
+/** natural forest-floor grass (Stage 1.4 showcase keeps its own tint [0.55, 1, 0.4]) */
+export const FOREST_GRASS_TINT: [number, number, number] = [0.66, 0.88, 0.5];
 
 let groundManifest: Promise<LabManifest | null> | null = null;
 
@@ -70,6 +77,9 @@ export class EmeraldForest {
   private readonly acquired: Texture[] = [];
   private layerNames: string[] = [];
   vegetation: ForestVegetation | null = null;
+  rocks: ForestRocks | null = null;
+  private rocksStatus = "未建立";
+  private rockObs: Observer<Scene> | null = null;
   /** Stage 2.4 formal sky (pure-sky HDRI: IBL + background) and distant landscape */
   private skyIbl: CubeTexture | null = null;
   private skyBg: CubeTexture | null = null;
@@ -84,7 +94,10 @@ export class EmeraldForest {
     private readonly baseUrl: string,
     private readonly register: (m: Mesh, cast: boolean) => void,
     private readonly unregister: (m: Mesh) => void,
-  ) {}
+  ) {
+    // TextureCache may swap a failed KTX2 for its fallback image (one listener for the area's life)
+    cache.onReplaced((o, n) => this.rocks?.replaceTexture(o, n));
+  }
 
   private async loadWorld(): Promise<{ meta: WorldMeta; heights: Float32Array }> {
     const meta = (await (await fetch(`${this.baseUrl}assets/world/emerald-world.json`)).json()) as WorldMeta;
@@ -118,7 +131,8 @@ export class EmeraldForest {
       const normal = this.cache.acquire(req("normal", "normal"));
       this.acquired.push(albedo, normal);
       const size = (a as { realSizeM?: [number, number] }).realSizeM?.[0] ?? 2;
-      return { albedo, normal, sizeM: size, tint: GROUND_SLOT_TINT[slot] };
+      // Stage 2.3: the forest grass is less saturated than the Stage 1.4 showcase lawn tint
+      return { albedo, normal, sizeM: size, tint: slot === "grass" ? FOREST_GRASS_TINT : GROUND_SLOT_TINT[slot] };
     });
   }
 
@@ -213,6 +227,20 @@ export class EmeraldForest {
     const trees = plants.filter((p) => p.kind !== "grassTuft" && p.kind !== "fern" && p.kind !== "shrub" && p.kind !== "flowers");
     this.vegetation = new ForestVegetation(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
     await this.vegetation.build(trees, plants.filter((p) => !trees.includes(p)));
+    // Stage 2.3 rocks / stumps (deterministic placement at runtime, scanned CC0 pieces)
+    const rk = await fetch(`${this.baseUrl}assets/forest/rocks.json`, { method: "HEAD" }).catch(() => null);
+    if (rk?.ok) {
+      this.rocks = new ForestRocks(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
+      await this.rocks.build(scatterRocks(this.query!, trees));
+      this.rockObs = this.scene.onBeforeRenderObservable.add(() => {
+        const cam = this.scene.activeCamera;
+        if (cam && this.rocks) this.rocks.maybeUpdate(cam, performance.now());
+      });
+      this.rocksStatus = "已建立";
+    } else {
+      this.rocksStatus = "缺少 rocks.json（資產尚未產生）";
+      console.warn("[forest] rocks.json missing — rocks not built");
+    }
     this.built = true;
     this.builds++;
     this.lastBuildMs = performance.now() - t0;
@@ -319,18 +347,22 @@ export class EmeraldForest {
   }
 
   texturesReady(): boolean {
-    return (this.vegetation?.texturesReady() ?? false) && this.acquired.every((t) => this.cache.isReady(t));
+    return (this.vegetation?.texturesReady() ?? false) && (this.rocks?.texturesReady() ?? true) && this.acquired.every((t) => this.cache.isReady(t));
   }
 
   /** every mesh including LOD levels (shader prewarm / release) */
   allMeshes(): Mesh[] {
-    return [...this.meshes, ...this.lodMeshes, ...(this.vegetation?.meshes ?? [])];
+    return [...this.meshes, ...this.lodMeshes, ...(this.vegetation?.meshes ?? []), ...(this.rocks?.meshes ?? [])];
   }
 
   release(): void {
     if (!this.built && this.meshes.length === 0) return;
     this.vegetation?.release();
     this.vegetation = null;
+    if (this.rockObs) this.scene.onBeforeRenderObservable.remove(this.rockObs);
+    this.rockObs = null;
+    this.rocks?.release();
+    this.rocks = null;
     if (this.skyActive) this.scene.fogMode = SceneClass.FOGMODE_NONE;
     this.skyActive = false;
     this.skybox?.material?.dispose();
@@ -363,6 +395,6 @@ export class EmeraldForest {
 
   info(): ForestInfo {
     const tris = this.meshes.reduce((t, m) => t + m.getTotalIndices() / 3, 0);
-    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, skyActive: this.skyActive, landscapeTriangles: this.landscapeTriangles, vegetation: this.vegetation ? { ...this.vegetation.info } : null };
+    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, skyActive: this.skyActive, landscapeTriangles: this.landscapeTriangles, vegetation: this.vegetation ? { ...this.vegetation.info } : null, rocks: this.rocks ? { ...this.rocks.info } : null, rocksStatus: this.rocksStatus };
   }
 }

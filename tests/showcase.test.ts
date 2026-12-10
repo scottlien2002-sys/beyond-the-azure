@@ -60,10 +60,12 @@ test("ST-L01 self-test plan: full mode covers the Stage 1.6 stress counts; text 
   assert.equal(SELF_TEST_PLAN.full.switches, 20);
   assert.equal(SELF_TEST_PLAN.full.contextLoss, 10);
   assert.ok(SELF_TEST_PLAN.long.longMin >= 10);
+  // Stage 2: forest route modes (~5 min quick, ~15 min long)
+  assert.ok(SELF_TEST_PLAN.forest.longMin === 0 && SELF_TEST_PLAN.forestLong.longMin >= 10);
   const r: SelfTestResult = {
     version: "v", mode: "full", startedAt: new Date(0).toISOString(), durationSec: 1,
     device: { userAgent: "ua", dpr: 3, screen: "844×390", gpu: "Apple GPU" },
-    samples: [{ label: "tier:medium", seconds: 12, frames: 700, avgFps: 58.3, onePercentLowFps: 41.2, maxFrameMs: 40, drawCalls: 60, activeMeshes: 30, gpuMB: 50, renderSize: "1688×780" }],
+    samples: [{ label: "tier:medium", seconds: 12, frames: 700, avgFps: 58.3, onePercentLowFps: 41.2, maxFrameMs: 40, drawCalls: 60, activeMeshes: 30, gpuMB: 50, renderSize: "1688×780" }, { label: "route:fDense", seconds: 6, frames: 300, avgFps: 50, onePercentLowFps: 33, maxFrameMs: 40, drawCalls: 90, activeMeshes: 40, triangles: 84000, gpuMB: 88, renderSize: "1688×780", extra: "ASTC／樹 115（LOD 11/35/69）" }],
     steps: [{ id: "ctx", label: "Context Lost", ok: true, detail: "10/10", ms: 1 }],
     totals: { jsErrors: 0, rejections: 0, nonFinite: 0, naturalLost: 0, testLost: 10, testRecovered: 10, unrecovered: 0 },
     lifecycle: { engineInits: 1, sceneInits: 1, renderLoops: 1 },
@@ -72,5 +74,5 @@ test("ST-L01 self-test plan: full mode covers the Stage 1.6 stress counts; text 
     performance: [{ tier: "tier:medium", avgFps: 58.3, onePercentLowFps: 41.2, ok: true }],
   };
   const t = selfTestText(r);
-  for (const s of ["58.3 FPS", "1% Low 41.2", "Context Lost", "Engine 1", "工程結果：PASS", "tier:medium 達標"]) assert.ok(t.includes(s), s);
+  for (const s of ["58.3 FPS", "1% Low 41.2", "Context Lost", "Engine 1", "工程結果：PASS", "tier:medium 達標", "route:fDense: 50.0 FPS", "84k tris", "LOD 11/35/69"]) assert.ok(t.includes(s), s);
 });

@@ -12,7 +12,8 @@ import { HDRI_PRESETS, BASELINE, type HdriPresetId, type ZoneId } from "./lab/la
 import { DEFAULT_SHADOW, DISTANCES, BIAS_STEPS, NORMAL_BIAS_STEPS, LIGHT_SIZE_STEPS, clampShadow, shadowModeKey, type ShadowConfig } from "./lighting/shadowConfig.ts";
 import type { SunPresetId } from "./lighting/sunMath.ts";
 import { QUALITY_TIERS, parseTier } from "./lighting/qualityTiers.ts";
-import { SelfTest, selfTestText, type SelfTestResult } from "./lab/selfTest.ts";
+import { SelfTest, selfTestText, type SelfTestResult, type SelfTestMode } from "./lab/selfTest.ts";
+import { FOREST_VIEWS } from "./world/emeraldViews.ts";
 import { tourAt } from "./lab/showcaseLayout.ts";
 import { mb } from "./rendering/gpuMemory.ts";
 
@@ -373,8 +374,51 @@ if (!report.pass) {
     }
     return { title: "Rendering Lab（Stage 1.1）", rows };
   };
+  // ---------- Stage 2.6 forest free exploration: minimap tap-to-move + return to default ----------
+  const mini = document.createElement("div");
+  mini.id = "forestMinimap";
+  mini.style.cssText = "position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:40;display:none;font:11px -apple-system,system-ui,sans-serif;color:#e8eef5";
+  const miniBox = document.createElement("div");
+  miniBox.style.cssText = `position:relative;width:132px;height:132px;border:1px solid #3a5068;border-radius:6px;overflow:hidden;background:#1a2a1a url(${import.meta.env.BASE_URL}assets/world/emerald-map.jpg) center/cover;touch-action:none`;
+  const miniDot = document.createElement("div");
+  miniDot.style.cssText = "position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ffd24a;border:1px solid #000;pointer-events:none";
+  const miniDir = document.createElement("div");
+  miniDir.style.cssText = "position:absolute;width:2px;height:12px;margin:-12px 0 0 -1px;background:#ffd24a;transform-origin:50% 100%;pointer-events:none";
+  miniBox.append(miniDir, miniDot);
+  const miniHome = document.createElement("button");
+  miniHome.textContent = "回到預設視角";
+  miniHome.style.cssText = "display:block;width:134px;margin-top:4px;padding:5px 0;border-radius:6px;border:1px solid #4d6a88;background:rgba(22,39,58,.9);color:#e8eef5;font-size:11px";
+  const miniHint = document.createElement("div");
+  miniHint.textContent = "點地圖移動；單指旋轉、雙指縮放";
+  miniHint.style.cssText = "margin-top:3px;width:134px;text-align:center;opacity:.8;text-shadow:0 1px 2px #000";
+  mini.append(miniBox, miniHome, miniHint);
+  document.body.appendChild(mini);
+  miniBox.addEventListener("pointerup", (e) => {
+    if (!boot) return;
+    const r = miniBox.getBoundingClientRect();
+    const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+    if (boot.lab.forestGoto(-75 + u * 150, 75 - v * 150)) overlay.toast(`移動到 (${(-75 + u * 150).toFixed(0)}, ${(75 - v * 150).toFixed(0)})`);
+  });
+  miniHome.onclick = () => boot?.lab.setZone("fRoad" as never);
+  setInterval(() => {
+    const on = !!boot && boot.lab.activeArea === "forest";
+    mini.style.display = on ? "block" : "none";
+    if (!on || !boot) return;
+    const cam = boot.scene.activeCamera as unknown as { target?: { x: number; z: number }; alpha: number } | null;
+    if (!cam?.target) return;
+    const u = (cam.target.x + 75) / 150, v = (75 - cam.target.z) / 150;
+    for (const el of [miniDot, miniDir]) {
+      el.style.left = `${Math.max(0, Math.min(1, u)) * 100}%`;
+      el.style.top = `${Math.max(0, Math.min(1, v)) * 100}%`;
+    }
+    // ArcRotate looks from (cos α, sin α) towards the target → viewing direction = −(cos α, sin α) in (x, z)
+    const dx = -Math.cos(cam.alpha), dz = -Math.sin(cam.alpha);
+    miniDir.style.transform = `rotate(${Math.atan2(dx, dz) * (180 / Math.PI)}deg)`;
+  }, 250);
+
   // ---------- Stage 1.6 one-click self-test ----------
   let selfTest: SelfTest | null = null;
+  let stArea: "showcase" | "forest" = "showcase";
   const stPanel = document.createElement("div");
   stPanel.id = "selfTestPanel";
   stPanel.style.cssText = "position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;max-width:min(92vw,720px);max-height:86vh;overflow:auto;background:rgba(8,14,22,.92);color:#e8eef5;font:12px/1.45 -apple-system,system-ui,sans-serif;border:1px solid #3a5068;border-radius:8px;padding:8px 10px;display:none;-webkit-user-select:text;user-select:text";
@@ -433,8 +477,9 @@ if (!report.pass) {
       return null;
     }
   };
-  async function runSelfTest(mode: "quick" | "full" | "long"): Promise<SelfTestResult | null> {
+  async function runSelfTest(mode: SelfTestMode): Promise<SelfTestResult | null> {
     if (!boot || !selfTest || selfTest.running) return null;
+    stArea = mode === "forest" || mode === "forestLong" ? "forest" : "showcase";
     showSelfTest(null, "準備中");
     try {
       const r = await selfTest.run(mode, (p) => showSelfTest(null, p));
@@ -543,7 +588,7 @@ if (!report.pass) {
       }
       case "selftest":
         if (arg === "show") showSelfTest(lastSelfTest());
-        else void runSelfTest(arg as "quick" | "full" | "long");
+        else void runSelfTest(arg as SelfTestMode);
         break;
       case "tierSave":
         overlay.toast(lab.quality.save() ? `已保存畫質：${QUALITY_TIERS[lab.quality.tier].label}` : "無法保存（瀏覽器儲存不可用）");
@@ -680,6 +725,8 @@ if (!report.pass) {
     return [
       { k: "fo.state", label: "翡翠森林", value: err ? `錯誤：${err}` : st === "loading" ? "載入中…" : f.built ? `已載入（地形 ${f.chunks} 區塊＋${f.lodMeshes} LOD、${Math.round(f.terrainTriangles / 1000)}k 三角形、建立 ${f.lastBuildMs?.toFixed(0) ?? "—"} ms）` : `未載入（建立 ${f.builds}／釋放 ${f.releases}）` },
       { k: "fo.terrain", label: "地形資料", value: f.terrainHash ? `Seed 固定、hash ${f.terrainHash}；材質 ${f.layers.join("／")}` : "—" },
+      { k: "fo.veg", label: "植被", value: f.vegetation ? `樹 ${f.vegetation.visibleTrees}/${f.vegetation.trees}（LOD ${f.vegetation.lod.join("/")}）、地被 ${f.vegetation.visibleGround}、${Math.round((f.vegetation.treeTriangles + f.vegetation.groundTriangles) / 1000)}k 三角形` : "—" },
+      { k: "fo.rocks", label: "岩石", value: f.rocks ? `${f.rocks.visible}/${f.rocks.placements}（LOD ${f.rocks.lod.join("/")}）、${Math.round(f.rocks.triangles / 1000)}k 三角形` : f.rocksStatus, warn: !f.rocks && f.built },
     ];
   }
 
@@ -797,7 +844,23 @@ if (!report.pass) {
         version: `${BUILD.stage} ${BUILD.commit}`,
         gpu: () => { const st = b.status(); return `${st.caps.glRenderer ?? "?"}（WebGL${st.caps.webGLVersion}）`; },
         zone: (id) => b.lab.setZone(id as never),
-        areaReady: () => b.lab.residency.state("showcase") === "resident" && b.lab.activeArea === "showcase",
+        areaPlan: (mode) => {
+          if (mode !== "forest" && mode !== "forestLong") return { homeZone: "showcase" };
+          stArea = "forest";
+          const ids = ["fRoad", "fDense", "fOpen", "fClearing", "fHills", "fRocks", "fStream", "fTrail", "fOverview"];
+          return {
+            homeZone: "fRoad",
+            route: ids.map((id) => ({ id, label: FOREST_VIEWS.find((v) => v.id === id)?.label ?? id })),
+            // 360° orbit around the map centre, pulling in and out over the forest
+            tourAt: (t) => ({ alpha: t * Math.PI * 2, beta: 1.05 + 0.25 * Math.sin(t * Math.PI * 2), radius: 70 - 35 * Math.sin(t * Math.PI), target: [0, b.lab.forest.query?.heightAt(0, -5) ?? 0, -5] }),
+          };
+        },
+        areaReady: () => (stArea === "forest" ? b.lab.residency.state("forest") === "resident" && b.lab.activeArea === "forest" && b.lab.forest.texturesReady() : b.lab.residency.state("showcase") === "resident" && b.lab.activeArea === "showcase"),
+        extra: () => {
+          if (b.lab.activeArea !== "forest") return "";
+          const v = b.lab.forest.info().vegetation;
+          return `${texFormatSummary(b)}${v ? `／樹 ${v.visibleTrees}（LOD ${v.lod.join("/")}）／地被 ${v.visibleGround}` : ""}`;
+        },
         busy: () => b.lab.busy() || b.lab.quality.isBusy() || b.lab.shadows.info().ready === false,
         setTier: (t) => b.lab.quality.apply(t),
         tier: () => b.lab.quality.tier,
@@ -811,7 +874,7 @@ if (!report.pass) {
         lifecycle: () => ({ engineInits: tel.lifecycle.engineInits, sceneInits: tel.lifecycle.sceneInits, renderLoops: b.status().activeRenderLoops }),
         gpuBytes: () => b.lab.memory().totalBytes,
         textureEntries: () => b.lab.metrics().cache.entries,
-        counters: () => { const c = b.status().counters; return { drawCalls: c.drawCalls, activeMeshes: c.activeMeshes }; },
+        counters: () => { const c = b.status().counters; return { drawCalls: c.drawCalls, activeMeshes: c.activeMeshes, triangles: Math.round(c.activeIndices / 3) }; },
         renderSize: () => { const st = b.status(); return `${st.renderWidth}×${st.renderHeight}`; },
         camera: (p) => {
           const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number };
@@ -849,6 +912,7 @@ if (!report.pass) {
           switching: () => b.lab.switching,
           setTextureMode: (mode: "ktx2" | "original") => b.lab.setTextureMode(mode),
           memory: () => b.lab.memory(),
+          memoryAudit: () => b.lab.memoryAudit(),
           ktxRecords: () => b.lab.metrics().textures2,
           ktx2Setup: () => b.lab.ktx2Setup,
           reloadWithCaps: (hide: ("astc" | "bptc" | "etc2" | "s3tc" | "etc1")[], forceRGBA = false) => b.lab.reloadWithCaps(hide, forceRGBA),
@@ -896,7 +960,7 @@ if (!report.pass) {
             }),
           forestHeight: (x: number, z: number) => b.lab.forest.query?.heightAt(x, z) ?? null,
           showcaseInfo: () => ({ ...b.lab.showcase.info(), state: b.lab.residency.state("showcase"), active: b.lab.activeArea === "showcase", error: b.lab.areaErrors.showcase ?? null, ready: b.lab.showcase.built && b.lab.showcase.texturesReady() }),
-          selfTest: (mode: "quick" | "full" | "long") => runSelfTest(mode),
+          selfTest: (mode: SelfTestMode) => runSelfTest(mode),
           selfTestLast: () => lastSelfTest(),
           selfTestProgress: () => selfTest?.progress ?? "",
           setTier: (t: "low" | "medium" | "high") => b.lab.quality.apply(t),
@@ -907,6 +971,14 @@ if (!report.pass) {
           perPreset: () => perPreset.snapshot(),
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
           activeMeshNames: () => b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length).map((m) => m.name),
+          forestGoto: (x: number, z: number) => b.lab.forestGoto(x, z),
+          minimapVisible: () => mini.style.display !== "none",
+          cameraClearance: () => {
+            const c = b.scene.activeCamera!;
+            const p = c.globalPosition;
+            const q = b.lab.forest.query;
+            return q ? p.y - q.heightAt(Math.max(-74.9, Math.min(74.9, p.x)), Math.max(-74.9, Math.min(74.9, p.z))) : null;
+          },
           rotateCamera: (dAlpha: number) => {
             const c = b.scene.activeCamera as unknown as { alpha: number };
             c.alpha += dAlpha;

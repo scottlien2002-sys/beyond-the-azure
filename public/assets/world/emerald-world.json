@@ -16,8 +16,8 @@
     },
     "splat": {
       "path": "assets/world/emerald-splat.png",
-      "bytes": 1002581,
-      "sha256": "2780863306ba8eb98c5ea24a2d632658a870adad573a376e019477a340953b12"
+      "bytes": 1241511,
+      "sha256": "34765b81d72fadc3c986be93733ea9fdbdd42f6235a17307dece43bde5db8153"
     },
     "plants": {
       "path": "assets/world/emerald-plants.bin",
