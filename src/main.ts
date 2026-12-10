@@ -880,6 +880,15 @@ if (!report.pass) {
           colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
           qualityInfo: () => b.lab.quality.info(),
           forestInfo: () => ({ ...b.lab.forest.info(), state: b.lab.residency.state("forest"), active: b.lab.activeArea === "forest", error: b.lab.areaErrors.forest ?? null }),
+          // per terrain chunk: the LOD mesh rendered this frame, or "culled"
+          forestLods: () => {
+            const active = new Set(b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length));
+            return b.lab.forest.meshes.map((m) => {
+              const levels = m.getLODLevels().map((l) => l.mesh).filter((x): x is NonNullable<typeof x> => !!x);
+              const shown = [m, ...levels].find((x) => active.has(x));
+              return shown ? (active.has(m) ? (m.getLOD(b.scene.activeCamera!) ?? m).name : shown.name) : "culled";
+            });
+          },
           forestHeight: (x: number, z: number) => b.lab.forest.query?.heightAt(x, z) ?? null,
           showcaseInfo: () => ({ ...b.lab.showcase.info(), state: b.lab.residency.state("showcase"), active: b.lab.activeArea === "showcase", error: b.lab.areaErrors.showcase ?? null, ready: b.lab.showcase.built && b.lab.showcase.texturesReady() }),
           selfTest: (mode: "quick" | "full" | "long") => runSelfTest(mode),

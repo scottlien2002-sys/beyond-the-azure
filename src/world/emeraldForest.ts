@@ -115,7 +115,8 @@ export class EmeraldForest {
     for (let j = 0; j < verts - 1; j++)
       for (let i = 0; i < verts - 1; i++) {
         const a = j * verts + i, b = a + 1, c = a + verts, d = c + 1;
-        idx.push(a, c, b, b, c, d);
+        // Babylon's front-face winding (left-handed): (p1 − p2) × (p3 − p2) must point up
+        idx.push(a, b, c, b, d, c);
       }
     // normals from the full-resolution field (consistent across chunk borders and LODs)
     const nor: number[] = [];

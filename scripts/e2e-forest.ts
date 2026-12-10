@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { Suite, startServer, openLab, lab, ev, settle, shot, regionStats, sheet, loseAndRestore, snap, sleep, MB, BASE } from "./lib/e2eKit.ts";
-import { buildTerrain, MAP, MAIN_ROAD, resample } from "../src/world/emeraldTerrain.ts";
+import { buildTerrain, TerrainQuery, MAP, MAIN_ROAD, resample } from "../src/world/emeraldTerrain.ts";
 import { FOREST_VIEWS } from "../src/world/emeraldViews.ts";
 
 const out = process.argv[2] ?? "reports/stage2-forest-e2e.json";
@@ -54,17 +54,11 @@ try {
   });
 
   await S.guard("F03", "執行期高度查詢與烘焙地形一致（道路中心 50 點）", async () => {
-    const T = buildTerrain();
+    const q = new TerrainQuery(buildTerrain());
     const pts = resample(MAIN_ROAD, 3).filter(([x, z]) => Math.abs(x) < 74 && Math.abs(z) < 74).slice(0, 50);
     let maxD = 0;
-    for (const [x, z] of pts) {
-      const h = await lab(page, `forestHeight(${x}, ${z})`);
-      const fi = (x + MAP.half) / (MAP.size / (MAP.res - 1)), fj = (z + MAP.half) / (MAP.size / (MAP.res - 1));
-      const i0 = Math.floor(fi), j0 = Math.floor(fj);
-      const ref = T.heights[j0 * MAP.res + i0]!;
-      maxD = Math.max(maxD, Math.abs(h - ref) - 0.6 * Math.tan((12 * Math.PI) / 180));
-    }
-    S.check("F03", "執行期高度查詢與烘焙地形一致（道路中心 50 點）", maxD < 0.05, `最大差（扣除格內坡度）${maxD.toFixed(3)} m`);
+    for (const [x, z] of pts) maxD = Math.max(maxD, Math.abs((await lab(page, `forestHeight(${x}, ${z})`)) - q.heightAt(x, z)));
+    S.check("F03", "執行期高度查詢與烘焙地形一致（道路中心 50 點）", maxD < 0.001, `最大差 ${maxD.toFixed(5)} m`);
   });
 
   const shots: { png: Buffer; caption: string }[] = [];
@@ -83,14 +77,20 @@ try {
     S.check("F04", "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）", ok, st.join("；"), "render-evidence");
   });
 
-  await S.guard("F05", "LOD 與剔除：全景使用遠距 LOD、地面視點只繪製部分區塊", async () => {
+  await S.guard("F05", "LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除", async () => {
     await zone("fOverview");
     const a = (await snap(page)).status.counters;
-    await zone("fSpawn");
+    await zone("fRoad");
+    const lods: string[] = await lab(page, "forestLods()");
+    const near = lods.filter((n) => !n.includes(":lod1") && n !== "culled").length, far = lods.filter((n) => n.includes(":lod1")).length;
+    // look back towards the south-west corner: the north-east chunks leave the frustum
+    await lab(page, `rotateCamera(${Math.PI})`);
+    await settle(page);
+    const back: string[] = await lab(page, "forestLods()");
+    const culled = back.filter((n) => n === "culled").length;
     const b = (await snap(page)).status.counters;
-    const lodActive = ((await lab(page, "activeMeshNames()")) as string[]).filter((n) => n.includes(":lod1")).length;
-    S.check("F05", "LOD 與剔除：全景使用遠距 LOD、地面視點只繪製部分區塊", a.activeMeshes >= 1 && b.activeMeshes < 16 + 1 && lodActive !== 0, `全景 active ${a.activeMeshes}／DC ${a.drawCalls}／三角形 ${Math.round(a.activeIndices / 3)}；出生區 active ${b.activeMeshes}／DC ${b.drawCalls}／三角形 ${Math.round(b.activeIndices / 3)}；出生區 LOD1 使用 ${lodActive}`);
-    result.budget = { overview: a, spawn: b };
+    S.check("F05", "LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除", near >= 1 && far >= 1 && culled >= 4, `全景 DC ${a.drawCalls}／三角形 ${Math.round(a.activeIndices / 3)}；REF 視點 LOD0 ${near}、LOD1 ${far}；回頭 剔除 ${culled}／16、DC ${b.drawCalls}、三角形 ${Math.round(b.activeIndices / 3)}`);
+    result.budget = { overview: a, back: b };
   });
 
   await S.guard("F06", "預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算", async () => {
