@@ -1,24 +1,22 @@
-PASS  X01 [browser-sim] 展示區載入：共用地表 KTX2（不重複下載／不重複建立 GPU 貼圖）、Shader 預熱  — 網格 23、材質 9、遮罩 4、草叢 1400；快取 24→24；地表 KTX2 請求 15→15；建立 2295 ms、預熱 1472 ms
+PASS  X01 [browser-sim] 展示區載入：共用地表 KTX2（不重複下載／不重複建立 GPU 貼圖）、Shader 預熱  — 網格 23、材質 9、遮罩 4、草叢 1400；快取 24→24；地表 KTX2 請求 15→15；建立 3291 ms、預熱 1740 ms
 PASS  X02 [render-evidence] 展示區四個鏡頭實際渲染（無全黑／全白、草地為主色、天空與地面同時可見）  — showcase: 下半 mean 100 hf 12.43 綠 0.433；showPath: 下半 mean 96 hf 15.06 綠 0.403；showRocks: 下半 mean 93 hf 14.57 綠 0.438；showLow: 下半 mean 102 hf 15.68 綠 0.441
-FAIL  X03 [render-evidence] 石板路與岩石在畫面上的位置與佈局一致（遮罩方向正確）  — 路面綠色比 0.333/0.332/0.332/0.331/0.332/0.330/0.330/0.328（平均 0.331）；路旁 4.5 m 0.441（平均 0.441）
+PASS  X03 [render-evidence] 石板路與岩石在畫面上的位置與佈局一致（遮罩方向正確）  — 路面綠色比 0.333/0.332/0.332/0.331/0.332/0.330/0.330/0.328（平均 0.331）；路旁 4.5 m（12 點）0.448/0.469/0.443/0.448/0.458/0.455/0.463/0.453/0.478/0.441/0.425/0.430（平均 0.451）
 PASS  X04 [browser-sim] 展示區預算：Draw Calls ≤ 250（含陰影 pass）、GPU 記憶體估算  — Draw Calls 33（陰影 9）／active meshes 24／三角形 32448／GPU（估算）84.2 MB（材質 32.0、RT 12.0）
 PASS  X05 [render-evidence] 自然陰影：岩石投射陰影（同一畫面開／關陰影，陰影區明顯變暗）  — 投射物 9；岩石陰影處 開 69.0 / 關 92.3（-25%）
 PASS  X10 [browser-sim] 區域切換無重複載入（地表↔展示：同一貼圖只請求一次；清單只請求一次）  — ground-assets.json ×1；地表 KTX2 15 個 URL，重複 0
   self-test: 進入展示區並預熱…
-  self-test: 畫質切換 19/20
-  self-test: 陰影切換 17/20
-  self-test: 材質切換（KTX2↔原始 JPG） 20/20
-  self-test: 背景／前景切換 16/20
-  self-test: 長時間執行 330 / 600 秒
-  self-test: 自測完成：全部通過
-PASS  X06 [browser-sim] 遊戲內一鍵自測（long）完成且工程判定通過  — 901 秒；未通過：無；✓prep ✓fps-medium-0 ✓fps-low-1 ✓fps-high-2 ✓fps-medium-3 ✓tour ✓sw-quality ✓sw-shadow ✓sw-material ✓sw-background ✓sw-resize ✓ctx ✓long ✓restore
-PASS  X07 [browser-sim] 切換壓力：畫質／陰影／材質／背景／Resize 各 20 次無錯誤  — 畫質切換 ×20：最長 4819 ms／平均 2031 ms；新增錯誤 0；陰影切換 ×20：最長 4962 ms／平均 1655 ms；新增錯誤 0；材質切換（KTX2↔原始 JPG） ×20：最長 14834 ms／平均 3762 ms；新增錯誤 0；背景／前景切換 ×20：最長 305 ms／平均 303 ms；新增錯誤 0；Resize 事件（模擬旋轉路徑） ×20：最長 124 ms／平均 122 ms；新增錯誤 0
+  self-test: 陰影切換 1/20
+  self-test: 材質切換（KTX2↔原始 JPG） 12/20
+  self-test: 背景／前景切換 12/20
+  self-test: 長時間執行 480 / 600 秒
+PASS  X06 [browser-sim] 遊戲內一鍵自測（long）完成且工程判定通過  — 917 秒；未通過：無；✓prep ✓fps-medium-0 ✓fps-low-1 ✓fps-high-2 ✓fps-medium-3 ✓tour ✓sw-quality ✓sw-shadow ✓sw-material ✓sw-background ✓sw-resize ✓ctx ✓long ✓restore
+PASS  X07 [browser-sim] 切換壓力：畫質／陰影／材質／背景／Resize 各 20 次無錯誤  — 畫質切換 ×20：最長 3775 ms／平均 1976 ms；新增錯誤 0；陰影切換 ×20：最長 4020 ms／平均 1916 ms；新增錯誤 0；材質切換（KTX2↔原始 JPG） ×20：最長 12676 ms／平均 4408 ms；新增錯誤 0；背景／前景切換 ×20：最長 305 ms／平均 302 ms；新增錯誤 0；Resize 事件（模擬旋轉路徑） ×20：最長 124 ms／平均 121 ms；新增錯誤 0
 PASS  X08 [browser-sim] Context Lost 恢復 10 次（自測內）＋自然 Context Lost 0  — 恢復 10/10；未恢復 0；自然遺失 0
 PASS  X09 [browser-sim] 長時間執行與資源：GPU 記憶體與貼圖數回到起點、無增長  — GPU 84.2 → 84.2 MB；貼圖 24 → 24；首段 1.8 FPS → 末段 1.1 FPS；GPU 84.2 → 84.2 MB；峰值 96.2 MB
-PASS  X11 [browser-sim] GitHub Pages 子路徑：所有資源在 /beyond-the-azure/ 下且無 4xx／5xx  — 請求 504；子路徑外 0；錯誤 0
+PASS  X11 [browser-sim] GitHub Pages 子路徑：所有資源在 /beyond-the-azure/ 下且無 4xx／5xx  — 請求 528；子路徑外 0；錯誤 0
 PASS  X12 [browser-sim] 授權驗證：Lab 與地表資產清單完整（來源、作者、CC0、可商用、可修改），ASSET_LICENSES.md 收錄全部  — logic
 PASS  X13 [render-evidence] 展示區 Context Lost 恢復 3 次後畫面一致  — mean|Δ| 0.000/0.000/0.000
-PASS  X14 [browser-sim] HUD 與診斷報告一致（展示區與自測欄位）  — HUD sc.state「已載入（23 網格、9 材質、4 遮罩、草叢 1400，建立 2295 ms）」；報告 showcase.built true、selfTest.mode long
+PASS  X14 [browser-sim] HUD 與診斷報告一致（展示區與自測欄位）  — HUD sc.state「已載入（23 網格、9 材質、4 遮罩、草叢 1400，建立 3291 ms）」；報告 showcase.built true、selfTest.mode long
 PASS  X15 [browser-sim] 無 JS Error、Promise Rejection、NaN、Infinity；單一 Engine／Scene／Render Loop  — page 0 console 0 js 0 rej 0 nan 0；engine 1 scene 1 loops 1
 
-14/15 stress checks passed → reports/stage1-6-stress-e2e.json
+15/15 stress checks passed → reports/stage1-6-stress-e2e.json
