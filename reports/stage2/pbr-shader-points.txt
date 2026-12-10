@@ -1,0 +1,571 @@
+===== pbr.fragment.js (663 lines)
+75: #define CUSTOM_FRAGMENT_EXTENSION
+82: #define CUSTOM_FRAGMENT_BEGIN
+87: #include<prePassDeclaration>[SCENE_MRT_COUNT]
+90: #include<oitDeclaration>
+94: #include<__decl__pbrFragment>
+95: #include<pbrFragmentExtraDeclaration>
+96: #include<__decl__lightFragment>[0..maxSimultaneousLights]
+97: #include<pbrFragmentSamplersDeclaration>
+98: #include<imageProcessingDeclaration>
+99: #include<clipPlaneFragmentDeclaration>
+100: #include<logDepthDeclaration>
+101: #include<fogFragmentDeclaration>
+102: #include<textureRepetitionFunctions>
+103: #include<helperFunctions>
+104: #include<subSurfaceScatteringFunctions>
+105: #include<importanceSampling>
+106: #include<pbrHelperFunctions>
+107: #include<imageProcessingFunctions>
+108: #include<shadowsFragmentFunctions>
+109: #include<harmonicsFunctions>
+110: #include<pbrDirectLightingSetupFunctions>
+111: #include<pbrDirectLightingFalloffFunctions>
+112: #include<pbrBRDFFunctions>
+113: #include<hdrFilteringFunctions>
+114: #include<pbrDirectLightingFunctions>
+115: #include<pbrIBLFunctions>
+116: #include<bumpFragmentMainFunctions>
+117: #include<bumpFragmentFunctions>
+119: #include<reflectionFunction>
+121: #define CUSTOM_FRAGMENT_DEFINITIONS
+122: #include<pbrBlockAlbedoOpacity>
+123: #include<pbrBlockReflectivity>
+124: #include<pbrBlockAmbientOcclusion>
+125: #include<pbrBlockAlphaFresnel>
+126: #include<pbrBlockAnisotropic>
+127: #include<pbrBlockReflection>
+128: #include<pbrBlockSheen>
+129: #include<pbrBlockClearcoat>
+130: #include<pbrBlockIridescence>
+131: #include<pbrBlockSubSurface>
+132: #include<pbrClusteredLightingFunctions>
+134: #define CUSTOM_FRAGMENT_MAIN_BEGIN
+135: #include<clipPlaneFragment>
+136: #include<pbrBlockNormalGeometric>
+140: #include<bumpFragment>
+145: vec2 bentNormalUV=gl_FrontFacing ? vBentNormalUV : -vBentNormalUV;mat3 bentNormalTBN=cotangent_frame(bentNormalBaseW,vPositionW,bentNormalUV,vTangentSpaceParams);
+149: #include<pbrBlockNormalFinal>
+186: );vec3 surfaceAlbedo=albedoOpacityOut.surfaceAlbedo;float alpha=albedoOpacityOut.alpha;
+187: #define CUSTOM_FRAGMENT_UPDATE_ALPHA
+188: #include<depthPrePass>
+189: #define CUSTOM_FRAGMENT_BEFORE_LIGHTS
+190: ambientOcclusionOutParams aoOut;
+192: vec3 ambientOcclusionColorMap=TEXRD(ambientSampler,vAmbientUV+uvOffset).rgb;
+194: aoOut=ambientOcclusionBlock(
+196: ambientOcclusionColorMap,
+200: #include<pbrBlockLightmapInit>
+204: vec3 baseColor=surfaceAlbedo;reflectivityOutParams reflectivityOut;
+218: vec4 metallicReflectanceFactors=vMetallicReflectanceFactors;
+224: metallicReflectanceFactors.rgb*=reflectanceFactorsMap.rgb;
+227: vec4 metallicReflectanceFactorsMap=TEXRD(metallicReflectanceSampler,vMetallicReflectanceUV+uvOffset);
+229: metallicReflectanceFactorsMap=toLinearSpace(metallicReflectanceFactorsMap);
+232: metallicReflectanceFactors.rgb*=metallicReflectanceFactorsMap.rgb;
+234: metallicReflectanceFactors.a*=metallicReflectanceFactorsMap.a;
+240: reflectivityOut=reflectivityBlock(
+244: ,metallicReflectanceFactors
+256: ,aoOut.ambientOcclusionColor
+265: );float microSurface=reflectivityOut.microSurface;float roughness=reflectivityOut.roughness;float diffuseRoughness=reflectivityOut.diffuseRoughness;
+267: surfaceAlbedo=reflectivityOut.surfaceAlbedo;
+270: aoOut.ambientOcclusionColor=reflectivityOut.ambientOcclusionColor;
+279: );alpha=alphaFresnelOut.alpha;
+282: #include<pbrBlockGeometryInfo>
+301: #ifndef USE_CUSTOM_REFLECTION
+303: vPositionW
+346: #define CUSTOM_REFLECTION
+349: #include<pbrBlockReflectance0>
+405: surfaceAlbedo=sheenOut.surfaceAlbedo;
+452: vPositionW
+508: #include<pbrBlockReflectance>
+572: ,vPositionW
+617: surfaceAlbedo=subSurfaceOut.surfaceAlbedo;
+619: alpha=subSurfaceOut.alpha;
+625: #include<pbrBlockDirectLighting>
+626: #include<lightFragment>[0..maxSimultaneousLights]
+627: #include<pbrBlockFinalLitComponents>
+629: #include<pbrBlockFinalUnlitComponents>
+630: #define CUSTOM_FRAGMENT_BEFORE_FINALCOLORCOMPOSITION
+631: #include<pbrBlockFinalColorComposition>
+632: #include<logDepthFragment>
+633: #include<fogFragment>(color,finalColor)
+634: #include<pbrBlockImageProcessing>
+635: #define CUSTOM_FRAGMENT_BEFORE_FRAGCOLOR
+637: #include<pbrBlockPrePass>
+642: #include<oitFragment>
+646: #include<pbrDebug>
+647: #define CUSTOM_FRAGMENT_MAIN_END
+===== pbr.vertex.js (293 lines)
+41: #define CUSTOM_VERTEX_EXTENSION
+43: #include<__decl__pbrVertex>
+44: #define CUSTOM_VERTEX_BEGIN
+55: #include<uvAttributeDeclaration>[2..7]
+56: #include<mainUVVaryingDeclaration>[1..7]
+60: #include<helperFunctions>
+61: #include<pbrBRDFFunctions>
+62: #include<bonesDeclaration>
+63: #include<bakedVertexAnimationDeclaration>
+64: #include<instancesDeclaration>
+65: #include<prePassVertexDeclaration>
+66: #include<samplerVertexDeclaration>(_DEFINENAME_,ALBEDO,_VARYINGNAME_,Albedo)
+67: #include<samplerVertexDeclaration>(_DEFINENAME_,BASE_WEIGHT,_VARYINGNAME_,BaseWeight)
+68: #include<samplerVertexDeclaration>(_DEFINENAME_,BASE_DIFFUSE_ROUGHNESS,_VARYINGNAME_,BaseDiffuseRoughness)
+69: #include<samplerVertexDeclaration>(_DEFINENAME_,DETAIL,_VARYINGNAME_,Detail)
+70: #include<samplerVertexDeclaration>(_DEFINENAME_,AMBIENT,_VARYINGNAME_,Ambient)
+71: #include<samplerVertexDeclaration>(_DEFINENAME_,BENTNORMAL,_VARYINGNAME_,BentNormal)
+72: #include<samplerVertexDeclaration>(_DEFINENAME_,OPACITY,_VARYINGNAME_,Opacity)
+73: #include<samplerVertexDeclaration>(_DEFINENAME_,EMISSIVE,_VARYINGNAME_,Emissive)
+74: #include<samplerVertexDeclaration>(_DEFINENAME_,LIGHTMAP,_VARYINGNAME_,Lightmap)
+75: #include<samplerVertexDeclaration>(_DEFINENAME_,REFLECTIVITY,_VARYINGNAME_,Reflectivity)
+76: #include<samplerVertexDeclaration>(_DEFINENAME_,MICROSURFACEMAP,_VARYINGNAME_,MicroSurfaceSampler)
+77: #include<samplerVertexDeclaration>(_DEFINENAME_,METALLIC_REFLECTANCE,_VARYINGNAME_,MetallicReflectance)
+78: #include<samplerVertexDeclaration>(_DEFINENAME_,REFLECTANCE,_VARYINGNAME_,Reflectance)
+79: #include<samplerVertexDeclaration>(_DEFINENAME_,BUMP,_VARYINGNAME_,Bump)
+80: #include<samplerVertexDeclaration>(_DEFINENAME_,DECAL,_VARYINGNAME_,Decal)
+82: #include<samplerVertexDeclaration>(_DEFINENAME_,CLEARCOAT_TEXTURE,_VARYINGNAME_,ClearCoat)
+83: #include<samplerVertexDeclaration>(_DEFINENAME_,CLEARCOAT_TEXTURE_ROUGHNESS,_VARYINGNAME_,ClearCoatRoughness)
+84: #include<samplerVertexDeclaration>(_DEFINENAME_,CLEARCOAT_BUMP,_VARYINGNAME_,ClearCoatBump)
+85: #include<samplerVertexDeclaration>(_DEFINENAME_,CLEARCOAT_TINT_TEXTURE,_VARYINGNAME_,ClearCoatTint)
+88: #include<samplerVertexDeclaration>(_DEFINENAME_,IRIDESCENCE_TEXTURE,_VARYINGNAME_,Iridescence)
+89: #include<samplerVertexDeclaration>(_DEFINENAME_,IRIDESCENCE_THICKNESS_TEXTURE,_VARYINGNAME_,IridescenceThickness)
+92: #include<samplerVertexDeclaration>(_DEFINENAME_,SHEEN_TEXTURE,_VARYINGNAME_,Sheen)
+93: #include<samplerVertexDeclaration>(_DEFINENAME_,SHEEN_TEXTURE_ROUGHNESS,_VARYINGNAME_,SheenRoughness)
+96: #include<samplerVertexDeclaration>(_DEFINENAME_,ANISOTROPIC_TEXTURE,_VARYINGNAME_,Anisotropy)
+99: #include<samplerVertexDeclaration>(_DEFINENAME_,SS_THICKNESSANDMASK_TEXTURE,_VARYINGNAME_,Thickness)
+100: #include<samplerVertexDeclaration>(_DEFINENAME_,SS_REFRACTIONINTENSITY_TEXTURE,_VARYINGNAME_,RefractionIntensity)
+101: #include<samplerVertexDeclaration>(_DEFINENAME_,SS_TRANSLUCENCYINTENSITY_TEXTURE,_VARYINGNAME_,TranslucencyIntensity)
+102: #include<samplerVertexDeclaration>(_DEFINENAME_,SS_TRANSLUCENCYCOLOR_TEXTURE,_VARYINGNAME_,TranslucencyColor)
+104: varying vec3 vPositionW;
+112: varying vec3 vNormalW;
+115: #include<harmonicsFunctions>
+121: #include<bumpVertexDeclaration>
+122: #include<clipPlaneVertexDeclaration>
+123: #include<fogVertexDeclaration>
+124: #include<__decl__lightVxFragment>[0..maxSimultaneousLights]
+125: #include<morphTargetsVertexGlobalDeclaration>
+126: #include<morphTargetsVertexDeclaration>[0..maxSimultaneousMorphTargets]
+136: #include<logDepthDeclaration>
+137: #define CUSTOM_VERTEX_DEFINITIONS
+139: #define CUSTOM_VERTEX_MAIN_BEGIN
+156: #include<morphTargetsVertexGlobal>
+157: #include<morphTargetsVertex>[0..maxSimultaneousMorphTargets]
+161: #define CUSTOM_VERTEX_UPDATE_POSITION
+162: #define CUSTOM_VERTEX_UPDATE_NORMAL
+163: #include<instancesVertex>
+167: #include<bonesVertex>
+168: #include<bakedVertexAnimation>
+169: vec4 worldPos=finalWorld*vec4(positionUpdated,1.0);vPositionW=vec3(worldPos);
+171: #include<prePassVertex>
+176: vNormalW=normalUpdated/vec3(dot(normalWorld[0],normalWorld[0]),dot(normalWorld[1],normalWorld[1]),dot(normalWorld[2],normalWorld[2]));vNormalW=normalize(normalWorld*vNormalW);
+181: vNormalW=normalize(normalWorld*normalUpdated);
+185: vec3 viewDirectionW=normalize(vEyePosition.xyz-vPositionW);float NdotV=max(dot(vNormalW,viewDirectionW),0.0);vec3 roughNormal=mix(vNormalW,viewDirectionW,(0.5*(1.0-NdotV))*baseDiffuseRoughness);vec3 r
+187: vec3 reflectionVector=vec3(reflectionMatrix*vec4(vNormalW,0)).xyz;
+195: #define CUSTOM_VERTEX_UPDATE_WORLDPOS
+224: vMainUV1=uvUpdated;
+229: #include<uvVariableDeclaration>[3..7]
+230: #include<samplerVertexImplementation>(_DEFINENAME_,ALBEDO,_VARYINGNAME_,Albedo,_MATRIXNAME_,albedo,_INFONAME_,AlbedoInfos.x)
+231: #include<samplerVertexImplementation>(_DEFINENAME_,BASE_WEIGHT,_VARYINGNAME_,BaseWeight,_MATRIXNAME_,baseWeight,_INFONAME_,BaseWeightInfos.x)
+232: #include<samplerVertexImplementation>(_DEFINENAME_,BASE_DIFFUSE_ROUGHNESS,_VARYINGNAME_,BaseDiffuseRoughness,_MATRIXNAME_,baseDiffuseRoughness,_INFONAME_,BaseDiffuseRoughnessInfos.x)
+233: #include<samplerVertexImplementation>(_DEFINENAME_,DETAIL,_VARYINGNAME_,Detail,_MATRIXNAME_,detail,_INFONAME_,DetailInfos.x)
+234: #include<samplerVertexImplementation>(_DEFINENAME_,AMBIENT,_VARYINGNAME_,Ambient,_MATRIXNAME_,ambient,_INFONAME_,AmbientInfos.x)
+235: #include<samplerVertexImplementation>(_DEFINENAME_,BENTNORMAL,_VARYINGNAME_,BentNormal,_MATRIXNAME_,bentNormal,_INFONAME_,BentNormalInfos.x)
+236: #include<samplerVertexImplementation>(_DEFINENAME_,OPACITY,_VARYINGNAME_,Opacity,_MATRIXNAME_,opacity,_INFONAME_,OpacityInfos.x)
+237: #include<samplerVertexImplementation>(_DEFINENAME_,EMISSIVE,_VARYINGNAME_,Emissive,_MATRIXNAME_,emissive,_INFONAME_,EmissiveInfos.x)
+238: #include<samplerVertexImplementation>(_DEFINENAME_,LIGHTMAP,_VARYINGNAME_,Lightmap,_MATRIXNAME_,lightmap,_INFONAME_,LightmapInfos.x)
+239: #include<samplerVertexImplementation>(_DEFINENAME_,REFLECTIVITY,_VARYINGNAME_,Reflectivity,_MATRIXNAME_,reflectivity,_INFONAME_,ReflectivityInfos.x)
+240: #include<samplerVertexImplementation>(_DEFINENAME_,MICROSURFACEMAP,_VARYINGNAME_,MicroSurfaceSampler,_MATRIXNAME_,microSurfaceSampler,_INFONAME_,MicroSurfaceSamplerInfos.x)
+241: #include<samplerVertexImplementation>(_DEFINENAME_,METALLIC_REFLECTANCE,_VARYINGNAME_,MetallicReflectance,_MATRIXNAME_,metallicReflectance,_INFONAME_,MetallicReflectanceInfos.x)
+242: #include<samplerVertexImplementation>(_DEFINENAME_,REFLECTANCE,_VARYINGNAME_,Reflectance,_MATRIXNAME_,reflectance,_INFONAME_,ReflectanceInfos.x)
+243: #include<samplerVertexImplementation>(_DEFINENAME_,BUMP,_VARYINGNAME_,Bump,_MATRIXNAME_,bump,_INFONAME_,BumpInfos.x)
+244: #include<samplerVertexImplementation>(_DEFINENAME_,DECAL,_VARYINGNAME_,Decal,_MATRIXNAME_,decal,_INFONAME_,DecalInfos.x)
+246: #include<samplerVertexImplementation>(_DEFINENAME_,CLEARCOAT_TEXTURE,_VARYINGNAME_,ClearCoat,_MATRIXNAME_,clearCoat,_INFONAME_,ClearCoatInfos.x)
+247: #include<samplerVertexImplementation>(_DEFINENAME_,CLEARCOAT_TEXTURE_ROUGHNESS,_VARYINGNAME_,ClearCoatRoughness,_MATRIXNAME_,clearCoatRoughness,_INFONAME_,ClearCoatInfos.z)
+248: #include<samplerVertexImplementation>(_DEFINENAME_,CLEARCOAT_BUMP,_VARYINGNAME_,ClearCoatBump,_MATRIXNAME_,clearCoatBump,_INFONAME_,ClearCoatBumpInfos.x)
+249: #include<samplerVertexImplementation>(_DEFINENAME_,CLEARCOAT_TINT_TEXTURE,_VARYINGNAME_,ClearCoatTint,_MATRIXNAME_,clearCoatTint,_INFONAME_,ClearCoatTintInfos.x)
+252: #include<samplerVertexImplementation>(_DEFINENAME_,IRIDESCENCE_TEXTURE,_VARYINGNAME_,Iridescence,_MATRIXNAME_,iridescence,_INFONAME_,IridescenceInfos.x)
+253: #include<samplerVertexImplementation>(_DEFINENAME_,IRIDESCENCE_THICKNESS_TEXTURE,_VARYINGNAME_,IridescenceThickness,_MATRIXNAME_,iridescenceThickness,_INFONAME_,IridescenceInfos.z)
+256: #include<samplerVertexImplementation>(_DEFINENAME_,SHEEN_TEXTURE,_VARYINGNAME_,Sheen,_MATRIXNAME_,sheen,_INFONAME_,SheenInfos.x)
+257: #include<samplerVertexImplementation>(_DEFINENAME_,SHEEN_TEXTURE_ROUGHNESS,_VARYINGNAME_,SheenRoughness,_MATRIXNAME_,sheenRoughness,_INFONAME_,SheenInfos.z)
+260: #include<samplerVertexImplementation>(_DEFINENAME_,ANISOTROPIC_TEXTURE,_VARYINGNAME_,Anisotropy,_MATRIXNAME_,anisotropy,_INFONAME_,AnisotropyInfos.x)
+263: #include<samplerVertexImplementation>(_DEFINENAME_,SS_THICKNESSANDMASK_TEXTURE,_VARYINGNAME_,Thickness,_MATRIXNAME_,thickness,_INFONAME_,ThicknessInfos.x)
+264: #include<samplerVertexImplementation>(_DEFINENAME_,SS_REFRACTIONINTENSITY_TEXTURE,_VARYINGNAME_,RefractionIntensity,_MATRIXNAME_,refractionIntensity,_INFONAME_,RefractionIntensityInfos.x)
+265: #include<samplerVertexImplementation>(_DEFINENAME_,SS_TRANSLUCENCYINTENSITY_TEXTURE,_VARYINGNAME_,TranslucencyIntensity,_MATRIXNAME_,translucencyIntensity,_INFONAME_,TranslucencyIntensityInfos.x)
+266: #include<samplerVertexImplementation>(_DEFINENAME_,SS_TRANSLUCENCYCOLOR_TEXTURE,_VARYINGNAME_,TranslucencyColor,_MATRIXNAME_,translucencyColor,_INFONAME_,TranslucencyColorInfos.x)
+268: #include<bumpVertex>
+269: #include<clipPlaneVertex>
+270: #include<fogVertex>
+271: #include<shadowsVertex>[0..maxSimultaneousLights]
+272: #include<vertexColorMixing>
+276: #include<logDepthVertex>
+277: #define CUSTOM_VERTEX_MAIN_END
+===== pbrBlockAlbedoOpacity.js
+// Do not edit.
+import { ShaderStore } from "../../Engines/shaderStore.js";
+import "./decalFragment.js";
+const name = "pbrBlockAlbedoOpacity";
+const shader = `struct albedoOpacityOutParams
+{vec3 surfaceAlbedo;float alpha;};
+#define pbr_inline
+albedoOpacityOutParams albedoOpacityBlock(
+in vec4 vAlbedoColor
+#ifdef ALBEDO
+,in vec4 albedoTexture
+,in vec2 albedoInfos
+#endif
+,in float baseWeight
+#ifdef BASE_WEIGHT
+,in vec4 baseWeightTexture
+,in vec2 vBaseWeightInfos
+#endif
+#ifdef OPACITY
+,in vec4 opacityMap
+,in vec2 vOpacityInfos
+#endif
+#ifdef DETAIL
+,in vec4 detailColor
+,in vec4 vDetailInfos
+#endif
+#ifdef DECAL
+,in vec4 decalColor
+,in vec4 vDecalInfos
+#endif
+)
+{albedoOpacityOutParams outParams;vec3 surfaceAlbedo=vAlbedoColor.rgb;float alpha=vAlbedoColor.a;
+#ifdef ALBEDO
+#if defined(ALPHAFROMALBEDO) || defined(ALPHATEST)
+alpha*=albedoTexture.a;
+#endif
+#ifdef GAMMAALBEDO
+surfaceAlbedo*=toLinearSpace(albedoTexture.rgb);
+#else
+surfaceAlbedo*=albedoTexture.rgb;
+#endif
+surfaceAlbedo*=albedoInfos.y;
+#endif
+#ifndef DECAL_AFTER_DETAIL
+#include<decalFragment>
+#endif
+#if defined(VERTEXCOLOR) || defined(INSTANCESCOLOR) && defined(INSTANCES)
+surfaceAlbedo*=vColor.rgb;
+#endif
+#ifdef DETAIL
+float detailAlbedo=2.0*mix(0.5,detailColor.r,vDetailInfos.y);surfaceAlbedo.rgb=surfaceAlbedo.rgb*detailAlbedo*detailAlbedo; 
+#endif
+#ifdef DECAL_AFTER_DETAIL
+#include<decalFragment>
+#endif
+#define CUSTOM_FRAGMENT_UPDATE_ALBEDO
+surfaceAlbedo*=baseWeight;
+#ifdef BASE_WEIGHT
+surfaceAlbedo*=baseWeightTexture.r;
+#endif
+#ifdef OPACITY
+#ifdef OPACITYRGB
+alpha=getLuminance(opacityMap.rgb);
+#else
+alpha*=opacityMap.a;
+#endif
+alpha*=vOpacityInfos.y;
+#endif
+#if defined(VERTEXALPHA) || defined(INSTANCESCOLOR) && defined(INSTANCES)
+alpha*=vColor.a;
+#endif
+#if !defined(SS_LINKREFRACTIONTOTRANSPARENCY) && !defined(ALPHAFRESNEL)
+#ifdef ALPHATEST
+#if DEBUGMODE != 88
+if (alpha<ALPHATESTVALUE)
+discard;
+#endif
+#ifndef ALPHABLEND
+alpha=1.0;
+#endif
+#endif
+#endif
+outParams.surfaceAlbedo=surfaceAlbedo;outParams.alpha=alpha;return outParams;}
+`;
+// Sideeffect
+if (!ShaderStore.IncludesShadersStore[name]) {
+    ShaderStore.IncludesShadersStore[name] = shader;
+}
+/** @internal */
+export const pbrBlockAlbedoOpacity = { name, shader };
+//# sourceMappingURL=pbrBlockAlbedoOpacity.js.map
+===== pbrBlockReflectivity.js
+// Do not edit.
+import { ShaderStore } from "../../Engines/shaderStore.js";
+const name = "pbrBlockReflectivity";
+const shader = `struct reflectivityOutParams
+{float microSurface;float roughness;float diffuseRoughness;float reflectanceF0;vec3 reflectanceF90;vec3 colorReflectanceF0;vec3 colorReflectanceF90;
+#ifdef METALLICWORKFLOW
+vec3 surfaceAlbedo;float metallic;float specularWeight;vec3 dielectricColorF0;
+#endif
+#if defined(METALLICWORKFLOW) && defined(REFLECTIVITY) && defined(AOSTOREINMETALMAPRED)
+vec3 ambientOcclusionColor;
+#endif
+#if DEBUGMODE>0
+#ifdef METALLICWORKFLOW
+#ifdef REFLECTIVITY
+vec4 surfaceMetallicColorMap;
+#endif
+vec3 metallicF0;
+#else
+#ifdef REFLECTIVITY
+vec4 surfaceReflectivityColorMap;
+#endif
+#endif
+#endif
+};
+#define pbr_inline
+reflectivityOutParams reflectivityBlock(
+in vec4 reflectivityColor
+#ifdef METALLICWORKFLOW
+,in vec3 surfaceAlbedo
+,in vec4 metallicReflectanceFactors
+#endif
+,in float baseDiffuseRoughness
+#ifdef BASE_DIFFUSE_ROUGHNESS
+,in float baseDiffuseRoughnessTexture
+,in vec2 baseDiffuseRoughnessInfos
+#endif
+#ifdef REFLECTIVITY
+,in vec3 reflectivityInfos
+,in vec4 surfaceMetallicOrReflectivityColorMap
+#endif
+#if defined(METALLICWORKFLOW) && defined(REFLECTIVITY) && defined(AOSTOREINMETALMAPRED)
+,in vec3 ambientOcclusionColorIn
+#endif
+#ifdef MICROSURFACEMAP
+,in vec4 microSurfaceTexel
+#endif
+#ifdef DETAIL
+,in vec4 detailColor
+,in vec4 vDetailInfos
+#endif
+)
+{reflectivityOutParams outParams;float microSurface=reflectivityColor.a;vec3 surfaceReflectivityColor=reflectivityColor.rgb;
+#ifdef METALLICWORKFLOW
+vec2 metallicRoughness=surfaceReflectivityColor.rg;float ior=surfaceReflectivityColor.b;
+#ifdef REFLECTIVITY
+#if DEBUGMODE>0
+outParams.surfaceMetallicColorMap=surfaceMetallicOrReflectivityColorMap;
+#endif
+#ifdef AOSTOREINMETALMAPRED
+vec3 aoStoreInMetalMap=vec3(surfaceMetallicOrReflectivityColorMap.r,surfaceMetallicOrReflectivityColorMap.r,surfaceMetallicOrReflectivityColorMap.r);outParams.ambientOcclusionColor=mix(ambientOcclusionColorIn,aoStoreInMetalMap,reflectivityInfos.z);
+#endif
+#ifdef METALLNESSSTOREINMETALMAPBLUE
+metallicRoughness.r*=surfaceMetallicOrReflectivityColorMap.b;
+#else
+metallicRoughness.r*=surfaceMetallicOrReflectivityColorMap.r;
+#endif
+#ifdef ROUGHNESSSTOREINMETALMAPALPHA
+metallicRoughness.g*=surfaceMetallicOrReflectivityColorMap.a;
+#else
+#ifdef ROUGHNESSSTOREINMETALMAPGREEN
+metallicRoughness.g*=surfaceMetallicOrReflectivityColorMap.g;
+#endif
+#endif
+#endif
+#ifdef DETAIL
+float detailRoughness=mix(0.5,detailColor.b,vDetailInfos.w);float loLerp=mix(0.,metallicRoughness.g,detailRoughness*2.);float hiLerp=mix(metallicRoughness.g,1.,(detailRoughness-0.5)*2.);metallicRoughness.g=mix(loLerp,hiLerp,step(detailRoughness,0.5));
+#endif
+#ifdef MICROSURFACEMAP
+metallicRoughness.g*=microSurfaceTexel.r;
+#endif
+#define CUSTOM_FRAGMENT_UPDATE_METALLICROUGHNESS
+microSurface=1.0-metallicRoughness.g;vec3 baseColor=surfaceAlbedo;outParams.metallic=metallicRoughness.r;outParams.specularWeight=metallicReflectanceFactors.a;float dielectricF0=reflectivityColor.a*outParams.specularWeight;surfaceReflectivityColor=metallicReflectanceFactors.rgb;
+#if DEBUGMODE>0
+outParams.metallicF0=vec3(dielectricF0)*surfaceReflectivityColor;
+#endif
+#ifdef LEGACY_SPECULAR_ENERGY_CONSERVATION
+outParams.surfaceAlbedo=baseColor.rgb*(vec3(1.0)-vec3(dielectricF0)*surfaceReflectivityColor)*(1.0-outParams.metallic);
+#else
+outParams.surfaceAlbedo=baseColor.rgb;
+#endif
+#ifdef LEGACY_SPECULAR_ENERGY_CONSERVATION
+{vec3 reflectivityColor=mix(dielectricF0*surfaceReflectivityColor,baseColor.rgb,outParams.metallic);outParams.reflectanceF0=max(reflectivityColor.r,max(reflectivityColor.g,reflectivityColor.b));}
+#else
+#if DIELECTRIC_SPECULAR_MODEL==DIELECTRIC_SPECULAR_MODEL_GLTF
+float maxF0=max(surfaceReflectivityColor.r,max(surfaceReflectivityColor.g,surfaceReflectivityColor.b));outParams.reflectanceF0=mix(dielectricF0*maxF0,1.0,outParams.metallic);
+#else
+outParams.reflectanceF0=mix(dielectricF0,1.0,outParams.metallic);
+#endif
+#endif
+#ifdef LEGACY_SPECULAR_ENERGY_CONSERVATION
+outParams.reflectanceF90=vec3(outParams.specularWeight);float f90Scale=1.0;
+#else
+float f90Scale=clamp(2.0*(ior-1.0),0.0,1.0);outParams.reflectanceF90=vec3(mix(outParams.specularWeight*f90Scale,1.0,outParams.metallic));
+#endif
+outParams.dielectricColorF0=vec3(dielectricF0*surfaceReflectivityColor);vec3 metallicColorF0=baseColor.rgb;outParams.colorReflectanceF0=mix(outParams.dielectricColorF0,metallicColorF0,outParams.metallic);
+#if (DIELECTRIC_SPECULAR_MODEL==DIELECTRIC_SPECULAR_MODEL_OPENPBR)
+vec3 dielectricColorF90=surfaceReflectivityColor*vec3(outParams.specularWeight)*vec3(f90Scale);
+#else
+vec3 dielectricColorF90=vec3(outParams.specularWeight*f90Scale);
+#endif
+#if (CONDUCTOR_SPECULAR_MODEL==CONDUCTOR_SPECULAR_MODEL_OPENPBR)
+vec3 conductorColorF90=surfaceReflectivityColor;
+#else
+#ifdef LEGACY_SPECULAR_ENERGY_CONSERVATION
+vec3 conductorColorF90=outParams.reflectanceF90;
+#else
+vec3 conductorColorF90=vec3(1.0);
+#endif
+#endif
+outParams.colorReflectanceF90=mix(dielectricColorF90,conductorColorF90,outParams.metallic);
+#else
+#ifdef REFLECTIVITY
+surfaceReflectivityColor*=surfaceMetallicOrReflectivityColorMap.rgb;
+#if DEBUGMODE>0
+outParams.surfaceReflectivityColorMap=surfaceMetallicOrReflectivityColorMap;
+#endif
+#ifdef MICROSURFACEFROMREFLECTIVITYMAP
+microSurface*=surfaceMetallicOrReflectivityColorMap.a;microSurface*=reflectivityInfos.z;
+#else
+#ifdef MICROSURFACEAUTOMATIC
+microSurface*=computeDefaultMicroSurface(microSurface,surfaceReflectivityColor);
+#endif
+#ifdef MICROSURFACEMAP
+microSurface*=microSurfaceTexel.r;
+#endif
+#define CUSTOM_FRAGMENT_UPDATE_MICROSURFACE
+#endif
+#endif
+outParams.colorReflectanceF0=surfaceReflectivityColor;outParams.reflectanceF0=max(surfaceReflectivityColor.r,max(surfaceReflectivityColor.g,surfaceReflectivityColor.b));outParams.reflectanceF90=vec3(1.0);
+#if (DIELECTRIC_SPECULAR_MODEL==DIELECTRIC_SPECULAR_MODEL_OPENPBR)
+outParams.colorReflectanceF90=surfaceReflectivityColor;
+#else
+outParams.colorReflectanceF90=vec
+===== pbrBlockAmbientOcclusion.js
+// Do not edit.
+import { ShaderStore } from "../../Engines/shaderStore.js";
+const name = "pbrBlockAmbientOcclusion";
+const shader = `struct ambientOcclusionOutParams
+{vec3 ambientOcclusionColor;
+#if DEBUGMODE>0 && defined(AMBIENT)
+vec3 ambientOcclusionColorMap;
+#endif
+};ambientOcclusionOutParams ambientOcclusionBlock(
+#ifdef AMBIENT
+in vec3 ambientOcclusionColorMap_,
+in vec4 vAmbientInfos
+#endif
+)
+{ambientOcclusionOutParams outParams;vec3 ambientOcclusionColor=vec3(1.,1.,1.);
+#ifdef AMBIENT
+vec3 ambientOcclusionColorMap=ambientOcclusionColorMap_*vAmbientInfos.y;
+#ifdef AMBIENTINGRAYSCALE
+ambientOcclusionColorMap=vec3(ambientOcclusionColorMap.r,ambientOcclusionColorMap.r,ambientOcclusionColorMap.r);
+#endif
+ambientOcclusionColor=mix(ambientOcclusionColor,ambientOcclusionColorMap,vAmbientInfos.z);
+#if DEBUGMODE>0
+outParams.ambientOcclusionColorMap=ambientOcclusionColorMap;
+#endif
+#endif
+outParams.ambientOcclusionColor=ambientOcclusionColor;return outParams;}
+`;
+// Sideeffect
+if (!ShaderStore.IncludesShadersStore[name]) {
+    ShaderStore.IncludesShadersStore[name] = shader;
+}
+/** @internal */
+export const pbrBlockAmbientOcclusion = { name, shader };
+//# sourceMappingURL=pbrBlockAmbientOcclusion.js.map
+===== bumpFragment.js
+// Do not edit.
+import { ShaderStore } from "../../Engines/shaderStore.js";
+const name = "bumpFragment";
+const shader = `vec2 uvOffset=vec2(0.0,0.0);
+#if defined(BUMP) || defined(PARALLAX) || defined(DETAIL)
+#ifdef NORMALXYSCALE
+float normalScale=1.0;
+#elif defined(BUMP)
+float normalScale=vBumpInfos.y;
+#else
+float normalScale=1.0;
+#endif
+#if defined(TANGENT) && defined(NORMAL)
+mat3 TBN=vTBN;
+#elif defined(BUMP)
+vec2 TBNUV=gl_FrontFacing ? vBumpUV : -vBumpUV;mat3 TBN=cotangent_frame(normalW*normalScale,vPositionW,TBNUV,vTangentSpaceParams);
+#else
+vec2 TBNUV=gl_FrontFacing ? vDetailUV : -vDetailUV;mat3 TBN=cotangent_frame(normalW*normalScale,vPositionW,TBNUV,vec2(1.,1.));
+#endif
+#elif defined(ANISOTROPIC)
+#if defined(TANGENT) && defined(NORMAL)
+mat3 TBN=vTBN;
+#else
+vec2 TBNUV=gl_FrontFacing ? vMainUV1 : -vMainUV1;mat3 TBN=cotangent_frame(normalW,vPositionW,TBNUV,vec2(1.,1.));
+#endif
+#endif
+#ifdef PARALLAX
+mat3 invTBN=transposeMat3(TBN);
+#ifdef PARALLAXOCCLUSION
+uvOffset=parallaxOcclusion(invTBN*-viewDirectionW,invTBN*normalW,vBumpUV,vBumpInfos.z);
+#else
+uvOffset=parallaxOffset(invTBN*viewDirectionW,vBumpInfos.z);
+#endif
+#endif
+#ifdef DETAIL
+vec4 detailColor=texture2D(detailSampler,vDetailUV+uvOffset);vec2 detailNormalRG=detailColor.wy*2.0-1.0;float detailNormalB=sqrt(1.-saturate(dot(detailNormalRG,detailNormalRG)));vec3 detailNormal=vec3(detailNormalRG,detailNormalB);
+#endif
+#ifdef BUMP
+#ifdef OBJECTSPACE_NORMALMAP
+#define CUSTOM_FRAGMENT_BUMP_FRAGMENT
+normalW=normalize(TEXRD(bumpSampler,vBumpUV).xyz *2.0-1.0);normalW=normalize(mat3(normalMatrix)*normalW);
+#elif !defined(DETAIL)
+normalW=perturbNormal(TBN,TEXRD(bumpSampler,vBumpUV+uvOffset).xyz,vBumpInfos.y);
+#else
+vec3 bumpNormal=TEXRD(bumpSampler,vBumpUV+uvOffset).xyz*2.0-1.0;
+#if DETAIL_NORMALBLENDMETHOD==0 
+detailNormal.xy*=vDetailInfos.z;vec3 blendedNormal=normalize(vec3(bumpNormal.xy+detailNormal.xy,bumpNormal.z*detailNormal.z));
+#elif DETAIL_NORMALBLENDMETHOD==1 
+detailNormal.xy*=vDetailInfos.z;bumpNormal+=vec3(0.0,0.0,1.0);detailNormal*=vec3(-1.0,-1.0,1.0);vec3 blendedNormal=bumpNormal*dot(bumpNormal,detailNormal)/bumpNormal.z-detailNormal;
+#endif
+normalW=perturbNormalBase(TBN,blendedNormal,vBumpInfos.y);
+#endif
+#elif defined(DETAIL)
+detailNormal.xy*=vDetailInfos.z;normalW=perturbNormalBase(TBN,detailNormal,vDetailInfos.z);
+#endif
+`;
+// Sideeffect
+if (!ShaderStore.IncludesShadersStore[name]) {
+    ShaderStore.IncludesShadersStore[name] = shader;
+}
+/** @internal */
+export const bumpFragment = { name, shader };
+//# sourceMappingURL=bumpFragment.js.map
+===== pbrBlockNormalFinal.js
+// Do not edit.
+import { ShaderStore } from "../../Engines/shaderStore.js";
+const name = "pbrBlockNormalFinal";
+const shader = `#if defined(FORCENORMALFORWARD) && defined(NORMAL)
+vec3 faceNormal=normalize(cross(dFdx(vPositionW),dFdy(vPositionW)))*vEyePosition.w;
+#if defined(TWOSIDEDLIGHTING)
+faceNormal=gl_FrontFacing ? faceNormal : -faceNormal;
+#endif
+#ifdef BENTNORMAL
+bentNormalW*=sign(dot(normalW,faceNormal));
+#endif
+normalW*=sign(dot(normalW,faceNormal));
+#endif
+#if defined(TWOSIDEDLIGHTING) && defined(NORMAL)
+#if defined(MIRRORED)
+normalW=gl_FrontFacing ? -normalW : normalW;
+#ifdef BENTNORMAL
+bentNormalW=gl_FrontFacing ? -bentNormalW : bentNormalW;
+#endif
+#else
+normalW=gl_FrontFacing ? normalW : -normalW;
+#ifdef BENTNORMAL
+bentNormalW=gl_FrontFacing ? bentNormalW : -bentNormalW;
+#endif
+#endif
+#endif
+`;
+// Sideeffect
+if (!ShaderStore.IncludesShadersStore[name]) {
+    ShaderStore.IncludesShadersStore[name] = shader;
+}
+/** @internal */
+export const pbrBlockNormalFinal = { name, shader };
+//# sourceMappingURL=pbrBlockNormalFinal.js.map
+===== ShadersInclude listing (pbr*)
+pbrBRDFFunctions.d.ts pbrBRDFFunctions.js pbrBRDFFunctions.js.map pbrBlockAlbedoOpacity.d.ts pbrBlockAlbedoOpacity.js pbrBlockAlbedoOpacity.js.map pbrBlockAlphaFresnel.d.ts pbrBlockAlphaFresnel.js pbrBlockAlphaFresnel.js.map pbrBlockAmbientOcclusion.d.ts pbrBlockAmbientOcclusion.js pbrBlockAmbientOcclusion.js.map pbrBlockAnisotropic.d.ts pbrBlockAnisotropic.js pbrBlockAnisotropic.js.map pbrBlockClearcoat.d.ts pbrBlockClearcoat.js pbrBlockClearcoat.js.map pbrBlockDirectLighting.d.ts pbrBlockDirectLighting.js pbrBlockDirectLighting.js.map pbrBlockFinalColorComposition.d.ts pbrBlockFinalColorComposition.js pbrBlockFinalColorComposition.js.map pbrBlockFinalLitComponents.d.ts pbrBlockFinalLitComponents.js pbrBlockFinalLitComponents.js.map pbrBlockFinalUnlitComponents.d.ts pbrBlockFinalUnlitComponents.js pbrBlockFinalUnlitComponents.js.map pbrBlockGeometryInfo.d.ts pbrBlockGeometryInfo.js pbrBlockGeometryInfo.js.map pbrBlockImageProcessing.d.ts pbrBlockImageProcessing.js pbrBlockImageProcessing.js.map pbrBlockIridescence.d.ts pbrBlockIridescence.js pbrBlockIridescence.js.map pbrBlockLightmapInit.d.ts pbrBlockLightmapInit.js pbrBlockLightmapInit.js.map pbrBlockNormalFinal.d.ts pbrBlockNormalFinal.js pbrBlockNormalFinal.js.map pbrBlockNormalGeometric.d.ts pbrBlockNormalGeometric.js pbrBlockNormalGeometric.js.map pbrBlockPrePass.d.ts pbrBlockPrePass.js pbrBlockPrePass.js.map pbrBlockReflectance.d.ts pbrBlockReflectance.js pbrBlockReflectance.js.map pbrBlockReflectance0.d.ts pbrBlockReflectance0.js pbrBlockReflectance0.js.map pbrBlockReflection.d.ts pbrBlockReflection.js pbrBlockReflection.js.map pbrBlockReflectivity.d.ts pbrBlockReflectivity.js pbrBlockReflectivity.js.map pbrBlockSheen.d.ts pbrBlockSheen.js pbrBlockSheen.js.map pbrBlockSubSurface.d.ts pbrBlockSubSurface.js pbrBlockSubSurface.js.map pbrClusteredLightingFunctions.d.ts pbrClusteredLightingFunctions.js pbrClusteredLightingFunctions.js.map pbrDebug.d.ts pbrDebug.js pbrDebug.js.map pbrDirectLightingFalloffFunctions.d.ts pbrDirectLightingFalloffFunctions.js pbrDirectLightingFalloffFunctions.js.map pbrDirectLightingFunctions.d.ts pbrDirectLightingFunctions.js pbrDirectLightingFunctions.js.map pbrDirectLightingSetupFunctions.d.ts pbrDirectLightingSetupFunctions.js pbrDirectLightingSetupFunctions.js.map pbrFragmentDeclaration.d.ts pbrFragmentDeclaration.js pbrFragmentDeclaration.js.map pbrFragmentExtraDeclaration.d.ts pbrFragmentExtraDeclaration.js pbrFragmentExtraDeclaration.js.map pbrFragmentReflectionDeclaration.d.ts pbrFragmentReflectionDeclaration.js pbrFragmentReflectionDeclaration.js.map pbrFragmentSamplersDeclaration.d.ts pbrFragmentSamplersDeclaration.js pbrFragmentSamplersDeclaration.js.map pbrHelperFunctions.d.ts pbrHelperFunctions.js pbrHelperFunctions.js.map pbrIBLFunctions.d.ts pbrIBLFunctions.js pbrIBLFunctions.js.map pbrUboDeclaration.d.ts pbrUboDeclaration.js pbrUboDeclaration.js.map pbrVertexDeclaration.d.ts pbrVertexDeclaration.js pbrVertexDeclaration.js.map

@@ -1,17 +1,17 @@
 # CI summary
-- commit: ec21d9a045eb59128ff639470e00dd85504c3f73
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48518303935
-- date: 2026-12-10T09:50:11Z
+- commit: 130b9a6a396382668046d768ced0860c52147f07
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48519306203
+- date: 2026-12-10T09:55:07Z
 - lockfile created this run: false
 
 - suites: models
 | step | outcome |
 |---|---|
 | npm ci | success |
-| typecheck | success |
+| typecheck | failure |
 | unit tests | success |
 | asset validation | success |
-| build | success |
+| build | failure |
 | chromium install | success |
 | lab assets | success |
 | e2e boot test | skipped |
