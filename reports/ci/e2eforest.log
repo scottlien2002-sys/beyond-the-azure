@@ -1,12 +1,12 @@
 PASS  F01 [browser-sim] 世界資料：烘焙檔與固定 Seed 重算一致（hash、尺寸、SHA-256）  — logic
-PASS  F02 [browser-sim] 進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤  — 區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 294 ms
-FAIL  F03 [browser-sim] 執行期高度查詢與烘焙地形一致（道路中心 50 點）  — 最大差（扣除格內坡度）0.527 m
-PASS  F04 [render-evidence] 固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）  — fOverview mean 100 hf 10.5；fSpawn mean 97 hf 7.5；fRoad mean 100 hf 8.4；fTrail mean 99 hf 7.9；fDense mean 59 hf 5.4；fOpen mean 73 hf 7.9；fClearing mean 82 hf 8.4；fHills mean 101 hf 9.0；fRocks mean 72 hf 7.7；fStream mean 101 hf 8.9
-FAIL  F05 [browser-sim] LOD 與剔除：全景使用遠距 LOD、地面視點只繪製部分區塊  — 全景 active 17／DC 17／三角形 32780；出生區 active 17／DC 17／三角形 57356；出生區 LOD1 使用 0
+PASS  F02 [browser-sim] 進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤  — 區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 399 ms
+PASS  F03 [browser-sim] 執行期高度查詢與烘焙地形一致（道路中心 50 點）  — 最大差 0.00000 m
+PASS  F04 [render-evidence] 固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）  — fOverview mean 104 hf 6.4；fSpawn mean 112 hf 10.4；fRoad mean 113 hf 10.1；fTrail mean 106 hf 9.4；fDense mean 119 hf 10.6；fOpen mean 123 hf 7.9；fClearing mean 130 hf 10.8；fHills mean 126 hf 8.1；fRocks mean 103 hf 11.7；fStream mean 106 hf 9.8
+PASS  F05 [browser-sim] LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除  — 全景 DC 17／三角形 32780；REF 視點 LOD0 5、LOD1 4；回頭 剔除 10／16、DC 7、三角形 36876
 PASS  F06 [browser-sim] 預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算  — DC 17；三角形 32780；GPU（估算）71.2 MB（材質 22.7）
 PASS  F07 [browser-sim] 區域駐留：進出正式地圖 5 次後網格、材質、貼圖回到基準  — 網格 137→137；材質 63→63；貼圖 40→40；快取 17→17
 PASS  F08 [render-evidence] Context Lost 恢復 3 次後畫面一致  — mean|Δ| 0.000/0.000/0.000
-PASS  F09 [render-evidence] 360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）  — 8 方向平均亮度 105/96/100/109/100/93/100/106
+PASS  F09 [render-evidence] 360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）  — 8 方向平均亮度 114/118/132/140/129/121/123/119
 PASS  F10 [browser-sim] 無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop  — page 0 console 0 js 0 rej 0 nan 0
 
-8/10 forest checks passed → reports/stage2-forest-e2e.json
+10/10 forest checks passed → reports/stage2-forest-e2e.json
