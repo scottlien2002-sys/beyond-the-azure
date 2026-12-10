@@ -36,9 +36,9 @@ os.makedirs("reports/stage2", exist_ok=True)
 
 # id → (texture resolution, kind, LOD0 triangle target per piece by size class)
 ASSETS = {
-    "rock_moss_set_01": ("2k", "mossRock"),
-    "rock_moss_set_02": ("2k", "mossRock"),
-    "boulder_01": ("2k", "boulder"),
+    "rock_moss_set_01": ("1k", "mossRock"),
+    "rock_moss_set_02": ("1k", "mossRock"),
+    "boulder_01": ("1k", "boulder"),
     "tree_stump_01": ("1k", "stump"),
     "fern_02": ("1k", "fern"),
 }
@@ -270,7 +270,9 @@ def main():
             "textures": {},
         }
         gmat = json.load(open(main_path, encoding="utf-8"))["materials"][0]
-        alpha = gmat.get("alphaMode") == "MASK" or kind == "fern"
+        # fern_02 is modelled frond geometry (opaque textures, double-sided) — alpha only when the glTF says MASK
+        alpha = gmat.get("alphaMode") == "MASK"
+        entry["doubleSided"] = bool(gmat.get("doubleSided", kind == "fern"))
         if alpha:
             entry["alphaCutoff"] = float(gmat.get("alphaCutoff", 0.5))
         for key, p in tex.items():

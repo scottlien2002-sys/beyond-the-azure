@@ -28,6 +28,7 @@ export interface RockManifest {
     id: string;
     kind: "mossRock" | "boulder" | "stump" | "fern";
     alphaCutoff?: number;
+    doubleSided?: boolean;
     textures: Record<"albedo" | "normal" | "orm", TexFile>;
     pieces: { file: string; size: [number, number, number]; lods: { vertices: number; indices: number; triangles: number; offset: number }[] }[];
   }[];
@@ -96,10 +97,12 @@ export class ForestRocks {
       mat.useMetallnessFromMetallicTextureBlue = true;
       mat.metallic = 1; // scaled by the texture's blue channel (0 for rock)
       mat.roughness = 1;
-      if (a.kind === "fern") {
+      if (a.alphaCutoff !== undefined) {
         mat.useAlphaFromAlbedoTexture = true;
         mat.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATEST;
-        mat.alphaCutOff = a.alphaCutoff ?? 0.5;
+        mat.alphaCutOff = a.alphaCutoff;
+      }
+      if (a.kind === "fern" || a.doubleSided) {
         mat.backFaceCulling = false;
         mat.twoSidedLighting = true;
       }

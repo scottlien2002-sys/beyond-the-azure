@@ -114,11 +114,11 @@ export function generateTree(species: Species, seed: number, lod: 0 | 1 | 2): Tr
   const cardSize = (conifer ? 1.35 : 2.2) * (species === "sapling" ? 0.55 : 1) * (lod === 2 ? 2.4 : lod === 1 ? 1.45 : 1);
   if (conifer) {
     // whorls: branch length follows the conical envelope, drooping lower branches
-    const whorls = lod === 2 ? 5 : lod === 1 ? 9 : Math.round(H * 0.9);
+    const whorls = lod === 2 ? 7 : lod === 1 ? 9 : Math.round(H * 0.9);
     for (let w = 0; w < whorls; w++) {
       const t = 0.18 + 0.78 * (w / whorls) + (r() - 0.5) * 0.02;
       const envelope = (1 - t) * H * 0.3 + 0.35;
-      const n = lod === 2 ? 3 : lod === 1 ? 4 : 5 + Math.floor(r() * 2);
+      const n = lod === 2 ? 4 : lod === 1 ? 4 : 5 + Math.floor(r() * 2);
       for (let k = 0; k < n; k++) {
         const a = (k / n) * Math.PI * 2 + w * 2.39 + r() * 0.5;
         const dir: V3 = [Math.cos(a), 0.15 - 0.35 * (1 - t), Math.sin(a)];

@@ -57,6 +57,9 @@ export interface ForestInfo {
   rocksStatus: string;
 }
 
+/** sky dome radius (m): > landscape outer radius (3000), < forest camera far plane (3500) */
+export const SKY_DOME_RADIUS = 3250;
+
 /** natural forest-floor grass (Stage 1.4 showcase keeps its own tint [0.55, 1, 0.4]) */
 export const FOREST_GRASS_TINT: [number, number, number] = [0.6, 0.86, 0.48];
 
@@ -267,7 +270,9 @@ export class EmeraldForest {
     this.skyBg = CubeTexture.CreateFromPrefilteredData(`${this.baseUrl}${bg.path}`, this.scene);
     this.skyBg.name = "forest:sky:bg";
     this.skyBg.coordinatesMode = Texture.SKYBOX_MODE;
-    const sky = MeshBuilder.CreateBox("forest:skybox", { size: 1000, sideOrientation: 1 }, this.scene);
+    // sky dome beyond the 3 km landscape ring and inside the 3.5 km far plane (a 1000 m skybox wrote
+    // depth at 500 m and hid every mountain behind it)
+    const sky = MeshBuilder.CreateSphere("forest:skybox", { diameter: SKY_DOME_RADIUS * 2, segments: 24, sideOrientation: 1 }, this.scene);
     const mat = new BackgroundMaterial("forest:skyMat", this.scene);
     mat.backFaceCulling = false;
     mat.reflectionTexture = this.skyBg;

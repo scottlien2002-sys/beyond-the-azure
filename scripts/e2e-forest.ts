@@ -192,7 +192,7 @@ try {
     result.rocks = { info: r, status: f.rocksStatus };
     const png = await shot(page, `${shotDir}/forest_rocks_close.png`);
     const st = await regionStats(page, png, [0, 0.4, 1, 1]);
-    S.check("F16", "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）", !!r && r.placements >= 100 && r.pieces >= 4 && r.visible > 0 && r.lod[0] > 0 && r.culled > 0 && st.mean > 15, r ? `擺放 ${r.placements}；掃描件 ${r.pieces}；可見 ${r.visible}（LOD ${r.lod.join("/")}），剔除 ${r.culled}；三角形 ${r.triangles}；接地由單元測試 V-06 驗證` : `未建立：${f.rocksStatus}`, "render-evidence");
+    S.check("F16", "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）", !!r && r.placements >= 100 && r.pieces >= 4 && r.visible > 0 && r.lod[0] > 0 && r.culled > 0 && st.mean > 15, r ? `擺放 ${r.placements}；掃描件 ${r.pieces}；可見 ${r.visible}（LOD ${r.lod.join("/")}），剔除 ${r.culled}；三角形 ${r.triangles}；蕨類 ${r.ferns ?? 0}（可見 ${r.visibleFerns ?? 0}）；接地由單元測試 V-06 驗證` : `未建立：${f.rocksStatus}`, "render-evidence");
   });
 
   await S.guard("F17", "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）", async () => {

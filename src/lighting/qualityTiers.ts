@@ -62,7 +62,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityProfile> = {
     aa: { nativeMsaa: true, fxaa: false, pipelineSamples: 4 },
     bloom: true,
     textures: "ktx2",
-    vegetation: { lodScale: 1.12, groundRadiusScale: 1.1 },
+    vegetation: { lodScale: 1.05, groundRadiusScale: 1.05 },
     notes: "2×DPR、CSM 2 層 PCF 1024 60 m、各向異性 8、HDR 管線（Bloom＋4× MSAA RT）",
   },
 };
