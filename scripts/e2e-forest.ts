@@ -7,12 +7,13 @@ import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { Suite, startServer, openLab, lab, ev, settle, shot, regionStats, sheet, loseAndRestore, snap, sleep, MB, BASE } from "./lib/e2eKit.ts";
 import { buildTerrain, TerrainQuery, MAP, MAIN_ROAD, resample } from "../src/world/emeraldTerrain.ts";
-import { FOREST_VIEWS } from "../src/world/emeraldViews.ts";
+import { FOREST_VIEWS, alphaForBearing } from "../src/world/emeraldViews.ts";
+import { unpackPlants, clearance } from "../src/world/emeraldScatter.ts";
 
 const out = process.argv[2] ?? "reports/stage2-forest-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage2";
 const shotDir = `${outDir}/screens`;
-const TOTAL = 16;
+const TOTAL = 17;
 const S = new Suite();
 const server = startServer();
 const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，844×390，DPR 1）；非 iPhone、非美術驗收" };
@@ -184,6 +185,45 @@ try {
     const png = await shot(page, `${shotDir}/forest_rocks_close.png`);
     const st = await regionStats(page, png, [0, 0.4, 1, 1]);
     S.check("F16", "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）", !!r && r.placements >= 100 && r.pieces >= 4 && r.visible > 0 && r.lod[0] > 0 && r.culled > 0 && st.mean > 15, r ? `擺放 ${r.placements}；掃描件 ${r.pieces}；可見 ${r.visible}（LOD ${r.lod.join("/")}），剔除 ${r.culled}；三角形 ${r.triangles}；接地由單元測試 V-06 驗證` : `未建立：${f.rocksStatus}`, "render-evidence");
+  });
+
+  await S.guard("F17", "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）", async () => {
+    const plants = unpackPlants(new Float32Array(readFileSync("public/assets/world/emerald-plants.bin").buffer.slice(0)));
+    const pick = (kind: string, minC: number) => plants.filter((p) => p.kind === kind && clearance(p.x, p.z) > minC).sort((a, b) => Math.hypot(a.x - 40, a.z + 35) - Math.hypot(b.x - 40, b.z + 35))[0];
+    const tree = pick("tallBroadleaf", 4) ?? pick("midBroadleaf", 3);
+    const shrub = pick("shrub", 2) ?? pick("fern", 2);
+    const art: { png: Buffer; caption: string }[] = [];
+    const take = async (name: string, caption: string, pose: [number, number, number, number, number, number]) => {
+      await zone("fOpen");
+      await lab(page, `cameraSet(${pose.join(", ")})`);
+      await sleep(500);
+      await settle(page);
+      const png = await shot(page, `${shotDir}/art_${name}.png`);
+      const st = await regionStats(page, png, [0, 0, 1, 1]);
+      art.push({ png, caption: `${caption}（亮度 ${st.mean.toFixed(0)}）` });
+      return st;
+    };
+    const st: number[] = [];
+    st.push((await take("grass", "草地特寫", [-24, 0.5, 16, alphaForBearing(200), 1.2, 2.5])).mean);
+    if (shrub) st.push((await take("shrub", "灌木／蕨類特寫", [shrub.x, 0.5, shrub.z, alphaForBearing(30), 1.25, 3])).mean);
+    if (tree) st.push((await take("bark", "樹幹與樹皮特寫", [tree.x, 1.6, tree.z, alphaForBearing(60), 1.5, 3.2])).mean);
+    if (tree) st.push((await take("canopy", "樹冠仰視（光斑）", [tree.x, 2, tree.z, alphaForBearing(60), 2.2, 6])).mean);
+    st.push((await take("sky", "天空與雲層", [-30, 25, 24, alphaForBearing(150), 1.85, 30])).mean);
+    st.push((await take("mountains", "遠山與雪頂（東北）", [40, 3, 40, alphaForBearing(45), 1.52, 8])).mean);
+    writeFileSync(`${shotDir}/cmp_forest_art.png`, await sheet(page, art, "Stage 2 美術特寫（SwiftShader 實際渲染，非 iPhone）", 3));
+    const tiers: { png: Buffer; caption: string }[] = [];
+    for (const t of ["low", "medium", "high"]) {
+      await lab(page, `setTier('${t}')`);
+      await zone("fRoad");
+      await sleep(600);
+      await settle(page);
+      const c = (await snap(page)).status.counters;
+      const f = await lab(page, "forestInfo()");
+      tiers.push({ png: await shot(page, `${shotDir}/tier_${t}_fRoad.png`), caption: `${t}：DC ${c.drawCalls}／${Math.round(c.activeIndices / 3000)}k tris／樹 LOD ${f.vegetation?.lod.join("/")}／地被 ${f.vegetation?.visibleGround}` });
+    }
+    await lab(page, "setTier('medium')");
+    writeFileSync(`${shotDir}/cmp_forest_tiers.png`, await sheet(page, tiers, "Stage 2 低／中／高畫質（石板路視點，SwiftShader）", 3));
+    S.check("F17", "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）", st.length === 6 && st.every((m) => m > 15 && m < 240) && tiers.length === 3, `特寫 ${st.length}：亮度 ${st.map((m) => m.toFixed(0)).join("/")}；畫質：${tiers.map((t) => t.caption).join("；")}`, "render-evidence");
   });
 
   await S.guard("F13", "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示", async () => {

@@ -75,3 +75,11 @@ test("V-06 rocks: clear of roads / trails / stream / pads, grounded on the lowes
   assert.deepEqual(again, rocks);
   assert.ok(ms < 4000, `scatter ${ms.toFixed(0)} ms`);
 });
+
+test("V-07 quality tiers: vegetation detail is monotonic, medium = baseline, nothing removed from the map", async () => {
+  const { QUALITY_TIERS } = await import("../src/lighting/qualityTiers.ts");
+  const v = (t: "low" | "medium" | "high") => QUALITY_TIERS[t].vegetation;
+  assert.deepEqual(v("medium"), { lodScale: 1, groundRadiusScale: 1 });
+  assert.ok(v("low").lodScale < 1 && v("low").groundRadiusScale < 1 && v("low").groundRadiusScale >= 0.6);
+  assert.ok(v("high").lodScale > 1 && v("high").groundRadiusScale > 1);
+});

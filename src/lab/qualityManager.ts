@@ -37,6 +37,8 @@ export class QualityManager {
   private busy = false;
   /** set by the engine boot: applies the render-resolution cap (and keeps it across resize / rotation) */
   setDprCap: (cap: number) => void = () => {};
+  /** set by the lab: Stage 2 forest vegetation detail (LOD distances, ground-cover radius) */
+  setVegetationDetail: (d: { lodScale: number; groundRadiusScale: number }) => void = () => {};
 
   constructor(
     private readonly scene: Scene,
@@ -63,6 +65,7 @@ export class QualityManager {
       this.tier = tier;
       this.setDprCap(p.dprCap);
       this.cache.setAnisotropy(p.anisotropy);
+      this.setVegetationDetail(p.vegetation);
       this.color.setPost({ fxaa: p.aa.fxaa, bloomAllowed: p.bloom, samples: p.aa.pipelineSamples });
       await this.shadows.apply({ ...p.shadow });
       const ms = performance.now() - t0;

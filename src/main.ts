@@ -972,6 +972,17 @@ if (!report.pass) {
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
           activeMeshNames: () => b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length).map((m) => m.name),
           forestGoto: (x: number, z: number) => b.lab.forestGoto(x, z),
+          /** art screenshots: absolute ArcRotate pose (target y relative to the terrain when rel=true) */
+          cameraSet: (x: number, y: number, z: number, alpha: number, beta: number, radius: number, rel = true) => {
+            const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number; inertialAlphaOffset: number; inertialBetaOffset: number; inertialRadiusOffset: number };
+            const gy = rel ? (b.lab.forest.query?.heightAt(x, z) ?? 0) : 0;
+            c.inertialAlphaOffset = c.inertialBetaOffset = c.inertialRadiusOffset = 0;
+            c.setTarget(new (b.lab.constructor as unknown as { V: new (x: number, y: number, z: number) => unknown }).V(x, gy + y, z));
+            c.alpha = alpha;
+            c.beta = beta;
+            c.radius = radius;
+            return gy + y;
+          },
           minimapVisible: () => mini.style.display !== "none",
           cameraClearance: () => {
             const c = b.scene.activeCamera!;

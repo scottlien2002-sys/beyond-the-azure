@@ -73,6 +73,8 @@ export class ForestVegetation {
   private lastCam = new Vector3(1e9, 0, 0);
   private lastDir = new Vector3(0, 0, 0);
   private lastTime = 0;
+  /** quality-tier detail (set by the lab from QUALITY_TIERS[tier].vegetation) */
+  detail = { lodScale: 1, groundRadiusScale: 1 };
   info: VegetationInfo = { trees: 0, ground: 0, meshes: 0, visibleTrees: 0, lod: [0, 0, 0], culled: 0, visibleGround: 0, treeTriangles: 0, groundTriangles: 0, updates: 0, lastUpdateMs: 0 };
 
   constructor(
@@ -197,6 +199,12 @@ export class ForestVegetation {
     });
   }
 
+  /** force a re-bucket on the next frame (quality change) */
+  invalidate(): void {
+    this.lastTime = -1e9;
+    this.lastCam.set(1e9, 0, 0);
+  }
+
   texturesReady(): boolean {
     return this.acquired.every((t) => this.cache.isReady(t));
   }
@@ -241,7 +249,8 @@ export class ForestVegetation {
         continue;
       }
       const dist = Vector3.Distance(p, c) - radius * 0.3;
-      const lod: 0 | 1 | 2 = dist < LOD_DIST.lod0 ? 0 : dist < LOD_DIST.lod1 ? 1 : 2;
+      const ls = this.detail.lodScale;
+      const lod: 0 | 1 | 2 = dist < LOD_DIST.lod0 * ls ? 0 : dist < LOD_DIST.lod1 * ls ? 1 : 2;
       const b = bucketOf.get(`${sp}:${tr.variant}:${lod}`)!;
       if ((b.count + 1) * 16 > b.matrices.length) {
         const n = new Float32Array(b.matrices.length * 2);
@@ -269,7 +278,7 @@ export class ForestVegetation {
     for (const g of this.ground) g.count = 0;
     for (const gp of this.groundPlants) {
       const g = this.ground.find((x) => x.kind === gp.kind)!;
-      const rad = GROUND_RADIUS[g.kind];
+      const rad = GROUND_RADIUS[g.kind] * this.detail.groundRadiusScale;
       const dist = Math.hypot(gp.x - p.x, gp.z - p.z);
       if (dist > rad) continue;
       c.set(gp.x, gp.y + 0.4, gp.z);

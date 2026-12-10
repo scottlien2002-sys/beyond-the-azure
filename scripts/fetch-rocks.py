@@ -82,15 +82,22 @@ def lod0_target(extent):
     return 500
 
 
-def decimate(V, F, UV, target):
+def decimate(V, F, W, target):
+    """V/F: position-welded mesh; W: per-corner (wedge) UVs (F*3, 2) so seams are not boundaries."""
     import pymeshlab
 
     ms = pymeshlab.MeshSet()
-    ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=UV.astype(np.float64)))
-    ms.compute_texcoord_transfer_vertex_to_wedge()
+    try:
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), w_tex_coords_matrix=W.astype(np.float64)))
+    except TypeError:
+        # older pymeshlab: per-vertex UVs (seams stay split → treated as boundaries)
+        uvv = np.zeros((len(V), 2))
+        uvv[F.reshape(-1)] = W
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=uvv))
+        ms.compute_texcoord_transfer_vertex_to_wedge()
     if len(F) > target:
         ms.meshing_decimation_quadric_edge_collapse_with_texture(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
-    ms.compute_normal_per_vertex(weightmode="Angle weighted")
+    ms.compute_normal_per_vertex()
     m = ms.current_mesh()
     v, f, n = m.vertex_matrix(), m.face_matrix(), m.vertex_normal_matrix()
     wt = m.wedge_tex_coord_matrix().reshape(-1, 3, 2)
@@ -165,6 +172,34 @@ def find_tex(d, suffixes):
     raise FileNotFoundError(f"{d}: {suffixes}")
 
 
+def gltf_textures(main_path, d):
+    """Texture files from the glTF material (base colour, normal, ORM). Poly Haven usually packs
+    AO / roughness / metal into one "arm" map; if AO is separate it is merged into R here."""
+    g = json.load(open(main_path, encoding="utf-8"))
+    mat = g["materials"][0]
+    def path(ti):
+        img = g["images"][g["textures"][ti]["source"]]
+        return os.path.join(os.path.dirname(main_path), img["uri"])
+    pbr = mat.get("pbrMetallicRoughness", {})
+    out = {"albedo": path(pbr["baseColorTexture"]["index"]), "normal": path(mat["normalTexture"]["index"])}
+    mr = pbr.get("metallicRoughnessTexture")
+    occ = mat.get("occlusionTexture")
+    if mr and occ and mr["index"] == occ["index"]:
+        out["orm"] = path(mr["index"])
+    else:
+        base = Image.open(path(mr["index"])).convert("RGB") if mr else None
+        ao = Image.open(path(occ["index"])).convert("L") if occ else None
+        size = (base or ao or Image.open(out["albedo"])).size
+        r = ao.resize(size) if ao else Image.new("L", size, 255)
+        gch = base.split()[1] if base else Image.new("L", size, 230)
+        bch = base.split()[2] if base else Image.new("L", size, 0)
+        p = os.path.join(d, "merged_orm.png")
+        Image.merge("RGB", (r, gch, bch)).save(p)
+        out["orm"] = p
+    print(f"  textures: { {k: os.path.basename(v) for k, v in out.items()} }")
+    return out
+
+
 def main():
     import trimesh
 
@@ -186,11 +221,7 @@ def main():
         parts = pieces(lod0)
         parts.sort(key=lambda m: -float(np.max(m.extents)))
         parts = parts[:8]
-        tex = {
-            "albedo": find_tex(d, ("_diff_" + res + ".jpg", "_diff_" + res + ".png", "_diffuse.jpg")),
-            "normal": find_tex(d, ("_nor_gl_" + res + ".jpg", "_nor_gl_" + res + ".png")),
-            "orm": find_tex(d, ("_arm_" + res + ".jpg", "_arm_" + res + ".png")),
-        }
+        tex = gltf_textures(main_path, d)
         entry = {
             "id": aid,
             "kind": kind,
@@ -215,11 +246,14 @@ def main():
             fb = f"{base}.png" if key != "albedo" else f"{base}.jpg"
             entry["textures"][key] = {"ktx2": f"assets/forest/rocks/{base}.ktx2", "fallback": f"assets/forest/rocks/{fb}", "width": img.size[0], "height": img.size[1], "sha256": sha(f"{OUT}/{base}.ktx2"), "bytes": os.path.getsize(f"{OUT}/{base}.ktx2")}
         for pi, m in enumerate(parts):
-            V = np.asarray(m.vertices, np.float64)
-            F = np.asarray(m.faces, np.int64)
             uv = getattr(m.visual, "uv", None)
-            if uv is None or len(uv) != len(V):
+            if uv is None or len(uv) != len(m.vertices):
                 raise RuntimeError(f"{aid} piece {pi}: missing UVs")
+            Wd = np.asarray(uv, np.float64)[np.asarray(m.faces)].reshape(-1, 2)
+            w = m.copy()
+            w.merge_vertices(merge_tex=True, merge_norm=True)
+            V = np.asarray(w.vertices, np.float64)
+            F = np.asarray(w.faces, np.int64)
             # pivot: centre of the footprint, y = lowest point
             c = np.array([(V[:, 0].min() + V[:, 0].max()) / 2, V[:, 1].min(), (V[:, 2].min() + V[:, 2].max()) / 2])
             V = V - c
@@ -229,7 +263,7 @@ def main():
             blob = bytearray()
             for li, r in enumerate(LOD_RATIO):
                 tgt = max(60, int(t0n * r))
-                P, N, UV, I = decimate(V, F, np.asarray(uv, np.float64), tgt)
+                P, N, UV, I = decimate(V, F, Wd, tgt)
                 # glTF is right-handed; Babylon is left-handed: mirror z (keeps the index order valid)
                 P[:, 2] *= -1
                 N[:, 2] *= -1

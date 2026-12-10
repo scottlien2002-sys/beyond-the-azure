@@ -63,6 +63,7 @@ export class ForestRocks {
   private lastCam = new Vector3(1e9, 0, 0);
   private lastDir = new Vector3();
   private lastTime = 0;
+  detail = { lodScale: 1, groundRadiusScale: 1 };
   info: RockInfo = { placements: 0, pieces: 0, visible: 0, lod: [0, 0, 0], culled: 0, triangles: 0 };
 
   constructor(
@@ -79,10 +80,7 @@ export class ForestRocks {
     return t;
   }
 
-  async build(placements: RockPlacement[]): Promise<void> {
-    const r = await fetch(`${this.baseUrl}assets/forest/rocks.json`);
-    if (!r.ok) throw new Error("rocks.json 無法載入");
-    const M = (await r.json()) as RockManifest;
+  async build(M: RockManifest, placements: RockPlacement[]): Promise<void> {
     for (const a of M.assets) {
       const mat = new PBRMaterial(`forest:rock:${a.id}`, this.scene);
       mat.albedoTexture = this.tex(a.textures.albedo, "color");
@@ -146,6 +144,12 @@ export class ForestRocks {
     this.info = { ...this.info, placements: this.placements.length, pieces: this.pieces.length };
   }
 
+  /** force a re-bucket on the next frame (quality change) */
+  invalidate(): void {
+    this.lastTime = -1e9;
+    this.lastCam.set(1e9, 0, 0);
+  }
+
   texturesReady(): boolean {
     return this.acquired.every((t) => this.cache.isReady(t));
   }
@@ -192,7 +196,8 @@ export class ForestRocks {
       }
       // larger rocks keep detail further away
       const dist = Vector3.Distance(cp, c) / Math.max(0.6, Math.min(2.5, p.size));
-      const li = dist < ROCK_LOD_DIST.lod0 ? 0 : dist < ROCK_LOD_DIST.lod1 ? 1 : 2;
+      const ls = this.detail.lodScale;
+      const li = dist < ROCK_LOD_DIST.lod0 * ls ? 0 : dist < ROCK_LOD_DIST.lod1 * ls ? 1 : 2;
       const L = piece.lods[Math.min(li, piece.lods.length - 1)]!;
       if ((L.count + 1) * 16 > L.matrices.length) {
         const n = new Float32Array(L.matrices.length * 2);

@@ -24,7 +24,7 @@ import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { Scene as SceneClass } from "@babylonjs/core/scene";
 import { unpackPlants, scatterRocks } from "./emeraldScatter.ts";
-import { ForestRocks, type RockInfo } from "./forestRocks.ts";
+import { ForestRocks, type RockInfo, type RockManifest } from "./forestRocks.ts";
 import type { Observer } from "@babylonjs/core/Misc/observable";
 
 export const TERRAIN_CHUNKS = 4;
@@ -226,12 +226,23 @@ export class EmeraldForest {
     const plants = unpackPlants(new Float32Array(await pr.arrayBuffer()));
     const trees = plants.filter((p) => p.kind !== "grassTuft" && p.kind !== "fern" && p.kind !== "shrub" && p.kind !== "flowers");
     this.vegetation = new ForestVegetation(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
+    this.vegetation.detail = { ...this.detail };
     await this.vegetation.build(trees, plants.filter((p) => !trees.includes(p)));
     // Stage 2.3 rocks / stumps (deterministic placement at runtime, scanned CC0 pieces)
-    const rk = await fetch(`${this.baseUrl}assets/forest/rocks.json`, { method: "HEAD" }).catch(() => null);
+    // (a static host may answer a missing file with its HTML fallback page → parse, don't trust 200)
+    const rk = await fetch(`${this.baseUrl}assets/forest/rocks.json`).catch(() => null);
+    let rockManifest: RockManifest | null = null;
     if (rk?.ok) {
+      try {
+        rockManifest = JSON.parse(await rk.text()) as RockManifest;
+      } catch {
+        rockManifest = null;
+      }
+    }
+    if (rockManifest) {
       this.rocks = new ForestRocks(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
-      await this.rocks.build(scatterRocks(this.query!, trees));
+      this.rocks.detail = { ...this.detail };
+      await this.rocks.build(rockManifest, scatterRocks(this.query!, trees));
       this.rockObs = this.scene.onBeforeRenderObservable.add(() => {
         const cam = this.scene.activeCamera;
         if (cam && this.rocks) this.rocks.maybeUpdate(cam, performance.now());
@@ -391,6 +402,20 @@ export class EmeraldForest {
     this.acquired.length = 0;
     this.built = false;
     this.releases++;
+  }
+
+  /** quality-tier vegetation detail; forces a re-bucket on the next frame */
+  private detail = { lodScale: 1, groundRadiusScale: 1 };
+  setDetail(d: { lodScale: number; groundRadiusScale: number }): void {
+    this.detail = { ...d };
+    if (this.vegetation) {
+      this.vegetation.detail = { ...d };
+      this.vegetation.invalidate();
+    }
+    if (this.rocks) {
+      this.rocks.detail = { ...d };
+      this.rocks.invalidate();
+    }
   }
 
   info(): ForestInfo {
