@@ -1,10 +1,10 @@
 # CI summary
-- commit: 32ff76604dca776e4120da0692a9703417fef0d4
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48446792754
-- date: 2026-12-10T02:10:45Z
+- commit: ec21d9a045eb59128ff639470e00dd85504c3f73
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48518303935
+- date: 2026-12-10T09:50:11Z
 - lockfile created this run: false
 
-- suites: stress
+- suites: models
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -25,4 +25,4 @@
 | Stage 1.3 colour / tone mapping browser tests + renders | skipped |
 | Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
-| Stage 1.6 showcase + stress / long run | success |
+| Stage 1.6 showcase + stress / long run | skipped |

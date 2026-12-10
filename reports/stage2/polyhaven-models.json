@@ -1,0 +1,6789 @@
+{
+ "fetchedAt": "2026-12-10T09:48:51Z",
+ "modelCatalogueSize": 522,
+ "candidates": [
+  {
+   "id": "Camera_01",
+   "name": "Camera 01",
+   "categories": [
+    "props",
+    "electronics"
+   ],
+   "tags": [
+    "vintage",
+    "camera",
+    "antique",
+    "ornate",
+    "photography",
+    "photography",
+    "retro",
+    "lens",
+    "classic",
+    "classic",
+    "analog"
+   ],
+   "downloads": 115379,
+   "authors": {
+    "Rajil Jose Macatangay": "All"
+   },
+   "polycount": 26987,
+   "dimensions": [
+    213.90153467655182,
+    262.82382383942604,
+    77.84665003418922
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1585605600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2439882,
+   "gltf_1k_files": 11,
+   "gltf_2k_bytes": 6187969,
+   "gltf_2k_files": 11
+  },
+  {
+   "id": "Rockingchair_01",
+   "name": "Rockingchair 01",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "tags": [
+    "chair",
+    "vintage",
+    "prop",
+    "wood",
+    "furniture",
+    "rocking chair",
+    "rocking",
+    "decorative",
+    "curved legs",
+    "traditional",
+    "solid wood",
+    "armrest",
+    "slatted backrest",
+    "antique style"
+   ],
+   "downloads": 32175,
+   "authors": {
+    "Jorge Camacho": "All"
+   },
+   "polycount": 11866,
+   "dimensions": [
+    708.1280946731567,
+    833.482027053833,
+    994.9284568428993
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1588208147,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 804765,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1810230,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "anthurium_botany_01",
+   "name": "Anthurium Botany 01",
+   "categories": [
+    "plants",
+    "nature",
+    "collection: the_shed",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "nature",
+    "bush",
+    "leaf",
+    "shrub",
+    "leaves",
+    "forest",
+    "plant",
+    "green",
+    "jungle",
+    "outdoor",
+    "botany"
+   ],
+   "downloads": 43977,
+   "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 4134,
+   "dimensions": [
+    2806.4264059066772,
+    1800.9886145591736,
+    506.7181019112468
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1651017600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3240341,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7054480,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "bananas",
+   "name": "Bananas",
+   "categories": [
+    "food",
+    "collection: project_lighthouse",
+    "nature"
+   ],
+   "tags": [
+    "banana bunch",
+    "yellow",
+    "single banana",
+    "ripe",
+    "fruit"
+   ],
+   "downloads": 4116,
+   "authors": {
+    "Alexander Shulha": "All"
+   },
+   "polycount": 46868,
+   "dimensions": [
+    600.0183820724487,
+    244.05436217784882,
+    178.7654608488083
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1781827200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2479500,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5568978,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "bark_debris_01",
+   "name": "Bark Debris 01",
+   "categories": [
+    "nature",
+    "ground cover",
+    "plants",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "desert",
+    "dry",
+    "dead tree",
+    "stick"
+   ],
+   "downloads": 7332,
+   "authors": {
+    "Greg Zaal": "photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 362632,
+   "dimensions": [
+    1209.9905610084534,
+    674.5080053806305,
+    112.16003447771072
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 8067781,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 16671102,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "boulder_01",
+   "name": "Boulder 01",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rocks",
+    "boulder",
+    "lichen",
+    "landscape",
+    "rock",
+    "geology",
+    "formation",
+    "weathered",
+    "rock face",
+    "cliff"
+   ],
+   "downloads": 50931,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 123976,
+   "dimensions": [
+    1272.6830840110779,
+    1830.7338953018188,
+    1003.8918256759644
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 5771986,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 13536339,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "calathea_orbifolia_01",
+   "name": "Calathea Orbifolia 01",
+   "categories": [
+    "plants",
+    "nature",
+    "ground cover",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "nature",
+    "bush",
+    "leaf",
+    "shrub",
+    "green",
+    "leaves",
+    "forest",
+    "plant",
+    "jungle",
+    "outdoor",
+    "botany",
+    "decorative"
+   ],
+   "downloads": 25346,
+   "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 16688,
+   "dimensions": [
+    2491.507411003113,
+    1193.592220544815,
+    424.2942640557885
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1651795200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1876209,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5747629,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "cassette_player",
+   "name": "Cassette Player",
+   "categories": [
+    "props",
+    "electronics"
+   ],
+   "tags": [
+    "walkman",
+    "vintage",
+    "device",
+    "audio",
+    "retro",
+    "music",
+    "gadget",
+    "nostalgia",
+    "portable",
+    "cassette tape",
+    "analog",
+    "old school",
+    "classic"
+   ],
+   "downloads": 30808,
+   "authors": {
+    "Oday Abuzaeed": "All"
+   },
+   "polycount": 4830,
+   "dimensions": [
+    129.46044653654099,
+    48.87990656585117,
+    236.81782186031342
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1597846001,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 944682,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 2596341,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "celandine_01",
+   "name": "Celandine 01",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "flowers"
+   ],
+   "tags": [
+    "field",
+    "nature",
+    "green",
+    "shrub",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "meadow",
+    "floral",
+    "flower",
+    "small",
+    "natural",
+    "celandine"
+   ],
+   "downloads": 82555,
+   "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 1746764,
+   "dimensions": [
+    3492.500424385071,
+    933.4844052791595,
+    934.6956610679626
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1665100800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1525568,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4149353,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "cheiridopsis_succulent",
+   "name": "Cheiridopsis Succulent",
+   "categories": [
+    "collection: namaqualand",
+    "nature",
+    "plants",
+    "ground cover"
+   ],
+   "tags": [
+    "karoo",
+    "desert",
+    "south africa",
+    "succulent",
+    "quartz",
+    "tiny",
+    "aloe",
+    "cactus",
+    "flower"
+   ],
+   "downloads": 8705,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+   },
+   "polycount": 198888,
+   "dimensions": [
+    2161.4569425582886,
+    958.6485624313354,
+    270.7609534263611
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728388884,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4261470,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8857064,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_land_rocks_02",
+   "name": "Coast Land Rocks 02",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "rocks",
+    "coastal",
+    "landscape",
+    "formation",
+    "seaside",
+    "shore",
+    "geology",
+    "pebbles",
+    "weathered",
+    "stones",
+    "rock",
+    "sand",
+    "beach",
+    "shoreline"
+   ],
+   "downloads": 12040,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 2420895,
+   "dimensions": [
+    10454.175472259521,
+    4888.633012771606,
+    1397.6540118455887
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1693612800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 39612026,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 47537705,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_land_rocks_03",
+   "name": "Coast Land Rocks 03",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "rocks",
+    "formation",
+    "coastal",
+    "landscape",
+    "seaside",
+    "shore",
+    "geology",
+    "pebbles",
+    "weathered",
+    "beach",
+    "stones",
+    "rock",
+    "shoreline"
+   ],
+   "downloads": 16422,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 2056223,
+   "dimensions": [
+    8975.385189056396,
+    5630.90705871582,
+    1529.4181853532791
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1695427200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 33995970,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 41623188,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_land_rocks_04",
+   "name": "Coast Land Rocks 04",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "landscape",
+    "rocks",
+    "shore",
+    "coastal",
+    "geology",
+    "shoreline",
+    "rock",
+    "stones",
+    "pebbles",
+    "weathered",
+    "beach",
+    "sand",
+    "rock face",
+    "seaside",
+    "cove"
+   ],
+   "downloads": 26279,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 2037497,
+   "dimensions": [
+    9963.15860748291,
+    11501.500129699707,
+    848.6063703894615
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1696636800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 33617573,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 41401939,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_line_01",
+   "name": "Coast Line 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "coast",
+    "shoreline",
+    "coastline",
+    "seaside",
+    "shore",
+    "coastal",
+    "geology",
+    "rock",
+    "rocks",
+    "stones",
+    "formation",
+    "weathered",
+    "landscape",
+    "ocean",
+    "cove",
+    "beach"
+   ],
+   "downloads": 10052,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 1011543,
+   "dimensions": [
+    54614.71366882324,
+    42964.41078186035,
+    2633.778691291809
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1691193600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 17734351,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 25079398,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_line_02",
+   "name": "Coast Line 02",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "landscape",
+    "rocks",
+    "coastal",
+    "rock",
+    "shoreline",
+    "shore",
+    "geology",
+    "stones",
+    "formation",
+    "weathered",
+    "pebbles",
+    "beach",
+    "sand",
+    "cove",
+    "coastal formations",
+    "coastline",
+    "seaside"
+   ],
+   "downloads": 7695,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 1419259,
+   "dimensions": [
+    45643.741607666016,
+    23281.19659423828,
+    2305.538594722748
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1691798400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 23922527,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 31056120,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_rocks_01",
+   "name": "Coast Rocks 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "rocks",
+    "seaside",
+    "shore",
+    "coastal",
+    "stones",
+    "rock",
+    "landscape",
+    "geology",
+    "shoreline",
+    "pebbles",
+    "formation",
+    "weathered"
+   ],
+   "downloads": 7446,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 1274876,
+   "dimensions": [
+    59507.67707824707,
+    42520.090103149414,
+    3290.156841278076
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1693008000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 21684204,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 28607398,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_rocks_02",
+   "name": "Coast Rocks 02",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "seaside",
+    "rocks",
+    "formation",
+    "landscape",
+    "shore",
+    "geology",
+    "coastal",
+    "shoreline",
+    "stones",
+    "rock",
+    "weathered"
+   ],
+   "downloads": 6700,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 2363290,
+   "dimensions": [
+    45965.73257446289,
+    49465.6343460083,
+    3178.405284881592
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1694217600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 38457066,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 46131873,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_rocks_03",
+   "name": "Coast Rocks 03",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "rocks",
+    "seaside",
+    "stones",
+    "formation",
+    "landscape",
+    "shore",
+    "rock",
+    "shoreline",
+    "coastal",
+    "pebbles",
+    "weathered",
+    "beach",
+    "sand"
+   ],
+   "downloads": 15637,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 1525242,
+   "dimensions": [
+    21122.72834777832,
+    28273.78749847412,
+    3197.738289833069
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1696032000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 25643007,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 32901460,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coast_rocks_05",
+   "name": "Coast Rocks 05",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rocks",
+    "coastal",
+    "maritime",
+    "ocean",
+    "stone",
+    "reef",
+    "formation",
+    "landscape",
+    "seaside",
+    "shore",
+    "geology",
+    "pebbles",
+    "seaweed",
+    "weathered"
+   ],
+   "downloads": 21949,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 1446981,
+   "dimensions": [
+    3036.3906621932983,
+    2817.328929901123,
+    1000.5000680685043
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1690156800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 25281108,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 33576450,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coastal_cliff_01",
+   "name": "Coastal Cliff 01",
+   "categories": [
+    "nature",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "cliff",
+    "ocean",
+    "rocks",
+    "maritime",
+    "cove",
+    "formation",
+    "rock face",
+    "seaside",
+    "landscape",
+    "geology",
+    "shore",
+    "shoreline",
+    "coastal",
+    "stones",
+    "rock",
+    "coastal formations"
+   ],
+   "downloads": 6487,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 865917,
+   "dimensions": [
+    91979.95376586914,
+    10966.708660125732,
+    10329.669952392578
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1692403200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 15376631,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 20884923,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coastal_cliff_02",
+   "name": "Coastal Cliff 02",
+   "categories": [
+    "nature",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "cliff",
+    "ocean",
+    "rocks",
+    "maritime",
+    "cove",
+    "formation",
+    "rock face",
+    "seaside",
+    "landscape"
+   ],
+   "downloads": 18566,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 1768655,
+   "dimensions": [
+    40929.92401123047,
+    8652.921199798584,
+    10055.558755993843
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1689724800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 29157838,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 35788354,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "coastal_cliff_04",
+   "name": "Coastal Cliff 04",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "cliff",
+    "landscape",
+    "seaside",
+    "formation",
+    "geology",
+    "shoreline",
+    "coastal",
+    "rock",
+    "weathered",
+    "rock face",
+    "coastal formations",
+    "shore"
+   ],
+   "downloads": 27885,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 2883111,
+   "dimensions": [
+    86773.23913574219,
+    24247.532844543457,
+    10999.708712100983
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1694822400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 46482337,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 54095351,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "compost_bags",
+   "name": "Compost Bags",
+   "categories": [
+    "props",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "garden",
+    "shed",
+    "planting",
+    "gardening",
+    "landscaping",
+    "fertilizer",
+    "compost",
+    "greenhouse",
+    "farm",
+    "farmhouse"
+   ],
+   "downloads": 10431,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 18708,
+   "dimensions": [
+    1847.2610712051392,
+    946.3564157485962,
+    767.9970413446426
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1668729600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2601336,
+   "gltf_1k_files": 6,
+   "gltf_2k_bytes": 7909306,
+   "gltf_2k_files": 6
+  },
+  {
+   "id": "crystalline_iceplant",
+   "name": "Crystalline Iceplant",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "leaf",
+    "small",
+    "succulent",
+    "foliage",
+    "leaves",
+    "karoo",
+    "botanical",
+    "south africa"
+   ],
+   "downloads": 5461,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+   },
+   "polycount": 23487,
+   "dimensions": [
+    1693.7321424484253,
+    738.1078898906708,
+    82.77220348827541
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2612984,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8398588,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dandelion_01",
+   "name": "Dandelion 01",
+   "categories": [
+    "plants",
+    "flowers",
+    "nature",
+    "ground cover"
+   ],
+   "tags": [
+    "plant",
+    "nature",
+    "green",
+    "shrub",
+    "outdoor",
+    "leaf",
+    "bush",
+    "botany",
+    "field",
+    "flower",
+    "meadow",
+    "foliage",
+    "small",
+    "floral"
+   ],
+   "downloads": 65136,
+   "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "Modeling"
+   },
+   "polycount": 64099,
+   "dimensions": [
+    4214.337892830372,
+    257.75373727083206,
+    170.49064673483372
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1659484800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3099944,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6335863,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dead_quiver_branch_01",
+   "name": "Dead Quiver Branch 01",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "botanical",
+    "dried",
+    "stick",
+    "debris"
+   ],
+   "downloads": 1336,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 14834,
+   "dimensions": [
+    254.90505248308182,
+    226.9682064652443,
+    438.69500752771273
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2705203,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8879399,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dead_quiver_branch_02",
+   "name": "Dead Quiver Branch 02",
+   "categories": [
+    "nature",
+    "collection: namaqualand",
+    "plants",
+    "ground cover"
+   ],
+   "tags": [
+    "south africa",
+    "karoo",
+    "dry",
+    "debris",
+    "log",
+    "decayed",
+    "dried",
+    "stick",
+    "desert"
+   ],
+   "downloads": 792,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 14386,
+   "dimensions": [
+    287.3373329639435,
+    201.03156566619873,
+    526.3840978732333
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2209401,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6449323,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dead_quiver_trunk",
+   "name": "Dead Quiver Trunk",
+   "categories": [
+    "collection: namaqualand",
+    "nature",
+    "trees"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "dry",
+    "dried",
+    "dead",
+    "decayed",
+    "debris",
+    "log",
+    "stump",
+    "dead tree"
+   ],
+   "downloads": 2379,
+   "authors": {
+    "James Ray Cock": "Photography",
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 33706,
+   "dimensions": [
+    307.8220337629318,
+    268.08640360832214,
+    1995.5217698588967
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2270389,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7300469,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dead_tree_trunk",
+   "name": "Dead Tree Trunk",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: pine_forest",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "log",
+    "dead tree",
+    "tree",
+    "trunk",
+    "bark",
+    "natural",
+    "foliage",
+    "nature",
+    "forest",
+    "plant",
+    "dead",
+    "dry",
+    "woodland",
+    "decayed",
+    "rough texture",
+    "forest floor"
+   ],
+   "downloads": 19302,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 101802,
+   "dimensions": [
+    3051.015019416809,
+    277.52751111984253,
+    290.43155536055565
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1685664000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4787539,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11290354,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dead_tree_trunk_02",
+   "name": "Dead Tree Trunk 02",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "trunk",
+    "log",
+    "tree trunk",
+    "dead",
+    "decayed",
+    "dry",
+    "rough texture",
+    "forest floor",
+    "stump",
+    "bark",
+    "woodland",
+    "debris",
+    "environment",
+    "ground cover"
+   ],
+   "downloads": 43480,
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Rico Cilliers": "processing"
+   },
+   "polycount": 155864,
+   "dimensions": [
+    4053.7197589874268,
+    1056.6102862358093,
+    1055.4723739624023
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4906925,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 13351323,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "didelta_spinosa",
+   "name": "Didelta Spinosa",
+   "categories": [
+    "plants",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "green",
+    "dessert",
+    "shrub",
+    "leaves",
+    "nature",
+    "botany",
+    "natural",
+    "bush",
+    "foliage",
+    "leaf",
+    "flower"
+   ],
+   "downloads": 14919,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 694671,
+   "dimensions": [
+    2129.9427151679993,
+    4584.163546562195,
+    2088.827207684517
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1732838400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 14772565,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 16986899,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dry_branches_medium_01",
+   "name": "Dry Branches Medium 01",
+   "categories": [
+    "props",
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: pine_forest",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "branches",
+    "dead",
+    "dry",
+    "plants",
+    "nature",
+    "natural",
+    "plant",
+    "outdoor",
+    "foliage",
+    "forest",
+    "jungle",
+    "shrub",
+    "medium",
+    "stick",
+    "twig",
+    "botany",
+    "wood"
+   ],
+   "downloads": 52473,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 16803,
+   "dimensions": [
+    1059.486210346222,
+    1299.152910709381,
+    340.9853130578995
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1667952000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3251642,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10805523,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "dry_quiver_leaf",
+   "name": "Dry Quiver Leaf",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "desert",
+    "south africa",
+    "dry",
+    "dried",
+    "dead",
+    "debris"
+   ],
+   "downloads": 1000,
+   "authors": {
+    "Greg Zaal": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 147596,
+   "dimensions": [
+    396.80904150009155,
+    192.06499308347702,
+    425.0438064336777
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4488942,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11325146,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "fern_02",
+   "name": "Fern 02",
+   "categories": [
+    "plants",
+    "nature",
+    "collection: smugglers_cove",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "plant",
+    "fern",
+    "foliage",
+    "jungle",
+    "shrub",
+    "bush",
+    "leaf",
+    "leaves",
+    "green",
+    "nature",
+    "forest",
+    "outdoor"
+   ],
+   "downloads": 87425,
+   "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 6232,
+   "dimensions": [
+    1972.5302457809448,
+    1724.0281701087952,
+    427.6947118341923
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1653609600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1146361,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 3393249,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "fir_sapling",
+   "name": "Fir Sapling",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "fir",
+    "sapling",
+    "small",
+    "tree",
+    "needles",
+    "woodland",
+    "branches",
+    "natural",
+    "green",
+    "environment",
+    "coniferous"
+   ],
+   "downloads": 11757,
+   "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 433021,
+   "dimensions": [
+    2742.7279949188232,
+    826.4130651950836,
+    1300.737977027893
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1686096000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 25423602,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 34561282,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "fir_sapling_medium",
+   "name": "Fir Sapling Medium",
+   "categories": [
+    "plants",
+    "nature",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "fir",
+    "sapling",
+    "medium",
+    "needles",
+    "woodland",
+    "branches",
+    "environment",
+    "coniferous",
+    "tree",
+    "plants",
+    "foliage",
+    "geometry nodes"
+   ],
+   "downloads": 55755,
+   "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 2308249,
+   "dimensions": [
+    26091.576099395752,
+    5434.919834136963,
+    9163.89086842537
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1686268800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 78056936,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 87511667,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "fir_tree_01",
+   "name": "Fir Tree 01",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "fir",
+    "tree",
+    "geometry nodes",
+    "woodland",
+    "needles",
+    "branches",
+    "environment",
+    "coniferous",
+    "plants",
+    "forest",
+    "tall",
+    "trunk",
+    "bark",
+    "foliage",
+    "twig"
+   ],
+   "downloads": 80701,
+   "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 7853731,
+   "dimensions": [
+    26732.96093940735,
+    6541.954040527344,
+    19267.957717180252
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1686873600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 487358833,
+   "gltf_1k_files": 14,
+   "gltf_2k_bytes": 510242724,
+   "gltf_2k_files": 14
+  },
+  {
+   "id": "fire_hydrant",
+   "name": "Fire Hydrant",
+   "categories": [
+    "industrial",
+    "structures",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "city",
+    "urban",
+    "street",
+    "road",
+    "emergency",
+    "valve",
+    "extinguisher",
+    "utility",
+    "municipal",
+    "infrastructure"
+   ],
+   "downloads": 12274,
+   "authors": {
+    "Gonçalo Felício": "All"
+   },
+   "polycount": 86316,
+   "dimensions": [
+    874.623566865921,
+    317.74356961250305,
+    799.4560238003032
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1698364800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 5521480,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 14689571,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "flower_empodium",
+   "name": "Flower Empodium",
+   "categories": [
+    "nature",
+    "plants",
+    "flowers",
+    "ground cover",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "field",
+    "yellow",
+    "floral",
+    "wildflower",
+    "south africa"
+   ],
+   "downloads": 15886,
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 5820,
+   "dimensions": [
+    1322.8426575660706,
+    284.0941548347473,
+    268.3515117969364
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 898227,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 2454005,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "flower_gazania",
+   "name": "Flower Gazania",
+   "categories": [
+    "nature",
+    "plants",
+    "flowers",
+    "ground cover",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "outdoor",
+    "field",
+    "orange",
+    "botanical",
+    "floral",
+    "african",
+    "wildflower",
+    "daisy",
+    "south africa"
+   ],
+   "downloads": 12847,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+   },
+   "polycount": 25819,
+   "dimensions": [
+    1578.87464761734,
+    810.1679384708405,
+    400.5459398031235
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2848844,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7476610,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "flower_heliophila",
+   "name": "Flower Heliophila",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "grass",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "plant",
+    "natural",
+    "botany",
+    "tiny",
+    "small",
+    "karoo",
+    "desert",
+    "south africa",
+    "white",
+    "wildflower",
+    "floral"
+   ],
+   "downloads": 22372,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 324914,
+   "dimensions": [
+    2754.0570497512817,
+    1417.3968434333801,
+    399.2791064083576
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3849137,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6725695,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "flower_stinkkruid",
+   "name": "Flower Stinkkruid",
+   "categories": [
+    "nature",
+    "plants",
+    "flowers",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "field",
+    "yellow",
+    "botanical",
+    "botany",
+    "floral",
+    "south africa",
+    "wildflower"
+   ],
+   "downloads": 5353,
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 103778,
+   "dimensions": [
+    1705.3872346878052,
+    300.4951626062393,
+    178.21717727929354
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 4781035,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7934339,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "flower_ursinia",
+   "name": "Flower Ursinia",
+   "categories": [
+    "nature",
+    "plants",
+    "flowers",
+    "collection: namaqualand",
+    "ground cover"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "wildflower",
+    "botanical",
+    "orange"
+   ],
+   "downloads": 9078,
+   "authors": {
+    "Jenelle van Heerden": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 44360,
+   "dimensions": [
+    2193.754494190216,
+    343.3113098144531,
+    171.80400155484676
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 2095182,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5008290,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_apple_01",
+   "name": "Food Apple 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "food",
+    "fruit",
+    "apple",
+    "fruitbowl",
+    "red",
+    "ripe",
+    "fresh",
+    "organic",
+    "stem",
+    "ripe apple"
+   ],
+   "downloads": 59807,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 7012,
+   "dimensions": [
+    97.56118059158325,
+    95.90170904994011,
+    85.38994403897959
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 473812,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1199655,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_avocado_01",
+   "name": "Food Avocado 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "fruit",
+    "food",
+    "fruitbowl",
+    "avo",
+    "dark",
+    "ripe"
+   ],
+   "downloads": 11622,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 7743,
+   "dimensions": [
+    95.18590942025185,
+    94.56679597496986,
+    143.23448191862553
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 585169,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1594021,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_ginger_01",
+   "name": "Food Ginger 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "food",
+    "cooking",
+    "ginger",
+    "chef",
+    "resturant",
+    "organic",
+    "root",
+    "herbal",
+    "botanical",
+    "rhizome"
+   ],
+   "downloads": 6239,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 7205,
+   "dimensions": [
+    239.93631452322006,
+    147.37514406442642,
+    574.5899783214554
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 586792,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1635244,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_kiwi_01",
+   "name": "Food Kiwi 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "food",
+    "fruitbowl",
+    "fruit",
+    "kiwi",
+    "exotic",
+    "tropical"
+   ],
+   "downloads": 10855,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 7748,
+   "dimensions": [
+    69.51959803700447,
+    68.62715631723404,
+    90.06310164477327
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 794646,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 2525763,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_lime_01",
+   "name": "Food Lime 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "fruit",
+    "fruitbowl",
+    "food",
+    "lemon",
+    "lime",
+    "citrus",
+    "green",
+    "fresh"
+   ],
+   "downloads": 21345,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 8100,
+   "dimensions": [
+    60.0700993090868,
+    61.33793853223324,
+    75.4411633242853
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 579302,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1697441,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_lychee_01",
+   "name": "Food Lychee 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "fruitbowl",
+    "fruit",
+    "food",
+    "lychee",
+    "fresh",
+    "lychee skin ",
+    "spikey",
+    "tropical",
+    "organic"
+   ],
+   "downloads": 11448,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 6783,
+   "dimensions": [
+    40.87286256253719,
+    41.9513713568449,
+    50.59902649372816
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 771793,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 2345894,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_pears_asian_01",
+   "name": "Pears Asian 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "fruit",
+    "fruitbowl",
+    "tropical",
+    "food",
+    "pears",
+    "organic",
+    "asian pears",
+    "produce",
+    "fresh fruit",
+    "greenhouse",
+    "ripe",
+    "stem",
+    "raw"
+   ],
+   "downloads": 18641,
+   "authors": {
+    "Amal Kumar": "All"
+   },
+   "polycount": 12572,
+   "dimensions": [
+    155.81603348255157,
+    177.93630063533783,
+    109.60551351308823
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1666569600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1724117,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5228539,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "food_pomegranate_01",
+   "name": "Food Pomegranate 01",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "fruit",
+    "fruitbowl",
+    "food",
+    "red",
+    "pomegranite",
+    "produce",
+    "fresh fruit",
+    "ripe",
+    "calyx",
+    "raw"
+   ],
+   "downloads": 19087,
+   "authors": {
+    "Oliver Harries": "All"
+   },
+   "polycount": 8142,
+   "dimensions": [
+    114.2711341381073,
+    115.35424366593361,
+    114.9565652012825
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625619600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 610846,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1667548,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "garden_hose_wall_mounted_01",
+   "name": "Garden Hose Wall Mounted 01",
+   "categories": [
+    "wall decoration",
+    "plants",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "garden",
+    "gardening",
+    "landscaping",
+    "pipes",
+    "cable",
+    "valve",
+    "hose",
+    "water",
+    "tap",
+    "outdoor",
+    "green",
+    "shed",
+    "irrigation",
+    "greenhouse",
+    "farm",
+    "farmhouse"
+   ],
+   "downloads": 12489,
+   "authors": {
+    "Kuutti Siitonen": "All"
+   },
+   "polycount": 11684,
+   "dimensions": [
+    466.7283743619919,
+    250.3091422840953,
+    557.001918554306
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1670803200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2584957,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 9582465,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "grass_bermuda_01",
+   "name": "Grass Bermuda 01",
+   "categories": [
+    "grass",
+    "nature",
+    "ground cover",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "plant",
+    "grass",
+    "nature",
+    "shrub",
+    "field",
+    "foliage",
+    "natural",
+    "outdoor",
+    "botany",
+    "small",
+    "green",
+    "bermuda"
+   ],
+   "downloads": 108915,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 223596,
+   "dimensions": [
+    3135.906159877777,
+    1073.481559753418,
+    1059.9278211593628
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1649980800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1450530,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4772987,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "grass_medium_01",
+   "name": "Grass Medium 01",
+   "categories": [
+    "grass",
+    "nature",
+    "ground cover",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "plant",
+    "grass",
+    "nature",
+    "green",
+    "shrub",
+    "outdoor",
+    "field",
+    "meadow",
+    "natural",
+    "foliage",
+    "small",
+    "botany"
+   ],
+   "downloads": 260414,
+   "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "Modeling"
+   },
+   "polycount": 1606633,
+   "dimensions": [
+    7266.327619552612,
+    1259.2098712921143,
+    1177.0583391189575
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1659052800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3065099,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7987018,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "grass_medium_02",
+   "name": "Grass Medium 02",
+   "categories": [
+    "nature",
+    "ground cover",
+    "grass",
+    "plants",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "meadow",
+    "shrub",
+    "small",
+    "green",
+    "nature",
+    "plant",
+    "foliage",
+    "natural",
+    "geometry nodes",
+    "ground cover",
+    "vegetation",
+    "undergrowth",
+    "ground",
+    "lawn",
+    "environment",
+    "pasture"
+   ],
+   "downloads": 52996,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 1043926,
+   "dimensions": [
+    3579.970385879278,
+    1406.527042388916,
+    1448.2848644256592
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 801474,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 1789378,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "island_tree_01",
+   "name": "Island Tree 01",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "tree",
+    "natural",
+    "nature",
+    "green",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "forest",
+    "bush",
+    "jungle",
+    "foliage",
+    "island",
+    "coastal",
+    "geometry nodes",
+    "trunk",
+    "bark"
+   ],
+   "downloads": 76430,
+   "authors": {
+    "Rob Tuytel": "scanning, processing",
+    "Rico Cilliers": "cleanup, processing"
+   },
+   "polycount": 3729692,
+   "dimensions": [
+    12464.419603347778,
+    4818.506717681885,
+    5027.44660153985
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1666310400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 66337268,
+   "gltf_1k_files": 11,
+   "gltf_2k_bytes": 79783969,
+   "gltf_2k_files": 11
+  },
+  {
+   "id": "island_tree_02",
+   "name": "Island Tree 02",
+   "categories": [
+    "nature",
+    "plants",
+    "trees"
+   ],
+   "tags": [
+    "tree",
+    "natural",
+    "nature",
+    "green",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "forest",
+    "bush",
+    "jungle",
+    "foliage",
+    "small",
+    "geometry nodes",
+    "trunk",
+    "bark",
+    "island",
+    "coastal"
+   ],
+   "downloads": 94219,
+   "authors": {
+    "Rob Tuytel": "scanning, processing",
+    "Rico Cilliers": "cleanup, processing"
+   },
+   "polycount": 1762064,
+   "dimensions": [
+    8485.51321029663,
+    4078.6155462265015,
+    3408.9039135724306
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1666742400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 46172406,
+   "gltf_1k_files": 11,
+   "gltf_2k_bytes": 59188881,
+   "gltf_2k_files": 11
+  },
+  {
+   "id": "island_tree_03",
+   "name": "Island Tree 03",
+   "categories": [
+    "nature",
+    "plants",
+    "trees"
+   ],
+   "tags": [
+    "tree",
+    "natural",
+    "nature",
+    "green",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "forest",
+    "bush",
+    "jungle",
+    "foliage",
+    "small",
+    "geometry nodes",
+    "trunk",
+    "bark",
+    "island",
+    "coastal"
+   ],
+   "downloads": 25150,
+   "authors": {
+    "Rob Tuytel": "scanning, processing",
+    "Rico Cilliers": "cleanup, processing"
+   },
+   "polycount": 4760490,
+   "dimensions": [
+    8489.88127708435,
+    2913.232445716858,
+    2615.518140606582
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1667520000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 84885466,
+   "gltf_1k_files": 11,
+   "gltf_2k_bytes": 97598257,
+   "gltf_2k_files": 11
+  },
+  {
+   "id": "jacaranda_tree",
+   "name": "Jacaranda Tree",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "tree",
+    "natural",
+    "nature",
+    "green",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "forest",
+    "jungle",
+    "foliage",
+    "geometry nodes",
+    "bark",
+    "trunk",
+    "jacaranda"
+   ],
+   "downloads": 156288,
+   "authors": {
+    "Rob Tuytel": "guidance",
+    "Rico Cilliers": "All"
+   },
+   "polycount": 312356,
+   "dimensions": [
+    24169.849395751953,
+    18028.766632080078,
+    19829.095542430878
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1665532800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 214609299,
+   "gltf_1k_files": 11,
+   "gltf_2k_bytes": 229608704,
+   "gltf_2k_files": 11
+  },
+  {
+   "id": "lambis_shell",
+   "name": "Lambis Shell",
+   "categories": [
+    "decorative",
+    "nature"
+   ],
+   "tags": [
+    "shell",
+    "beach",
+    "shore",
+    "shoreline",
+    "underwater",
+    "coral",
+    "reef",
+    "ocean",
+    "sea",
+    "marine life",
+    "mollusk"
+   ],
+   "downloads": 7445,
+   "authors": {
+    "Kuutti Siitonen": "All"
+   },
+   "polycount": 12498,
+   "dimensions": [
+    139.482282102108,
+    74.54298064112663,
+    46.51167347037699
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1720742400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2248652,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6144247,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "leipoldtia_schultzei",
+   "name": "Leipoldtia Schultzei",
+   "categories": [
+    "plants",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "succulent",
+    "wildflower",
+    "flower",
+    "floral",
+    "african",
+    "purple",
+    "plant",
+    "flora",
+    "nature"
+   ],
+   "downloads": 10300,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 654080,
+   "dimensions": [
+    2311.8621706962585,
+    813.1060898303986,
+    317.10067950189114
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1732665600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 13101968,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 14739149,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "metal_detector",
+   "name": "Metal Detector",
+   "categories": [
+    "props",
+    "electronics"
+   ],
+   "tags": [
+    "detector",
+    "exploration",
+    "adventure",
+    "treasure",
+    "equipment",
+    "archaeology",
+    "technology"
+   ],
+   "downloads": 1032,
+   "authors": {
+    "Kuutti Siitonen": "All"
+   },
+   "polycount": 15518,
+   "dimensions": [
+    289.13262486457825,
+    1189.8686289787292,
+    1121.921420097351
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1747180800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 2051387,
+   "gltf_1k_files": 6,
+   "gltf_2k_bytes": 5936514,
+   "gltf_2k_files": 6
+  },
+  {
+   "id": "modular_electricity_poles",
+   "name": "Modular Electricity Poles",
+   "categories": [
+    "industrial",
+    "structures",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "urban",
+    "infrastructure",
+    "city",
+    "road",
+    "utility",
+    "street",
+    "electrical",
+    "power",
+    "circuit",
+    "transformer",
+    "junction box",
+    "cables"
+   ],
+   "downloads": 25553,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 200610,
+   "dimensions": [
+    13119.13776397705,
+    1957.2706818580627,
+    7000.0002812594175
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1701043200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 12423631,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 25919087,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "modular_street_seating",
+   "name": "Modular Street Seating",
+   "categories": [
+    "furniture",
+    "seating",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "chair",
+    "outdoor",
+    "urban",
+    "cityscape",
+    "contemporary",
+    "bench",
+    "city",
+    "infrastructure"
+   ],
+   "downloads": 8005,
+   "authors": {
+    "Stuart Attenborrow": "All"
+   },
+   "polycount": 25156,
+   "dimensions": [
+    4339.9999141693115,
+    770.3700959682465,
+    950.000050743509
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1694131200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 7617972,
+   "gltf_1k_files": 14,
+   "gltf_2k_bytes": 26425643,
+   "gltf_2k_files": 14
+  },
+  {
+   "id": "modular_wooden_pier",
+   "name": "Modular Wooden Pier",
+   "categories": [
+    "structures",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "old",
+    "wooden",
+    "wood",
+    "pier",
+    "ship",
+    "maritime",
+    "sea",
+    "water",
+    "ocean",
+    "worn",
+    "structure",
+    "scaffolding",
+    "dock",
+    "jetty",
+    "landing",
+    "wharf",
+    "mossy",
+    "modular"
+   ],
+   "downloads": 29744,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 84780,
+   "dimensions": [
+    3101.5628576278687,
+    19026.371479034424,
+    7515.67667722702
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1654646400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 7841928,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 23058504,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "moon_rock_01",
+   "name": "Moon Rock 01",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "space",
+    "extraterrestrial"
+   ],
+   "downloads": 8585,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "Photography",
+    "Jenelle van Heerden": "Processing",
+    "Dario Barresi": "Processing"
+   },
+   "polycount": 18668,
+   "dimensions": [
+    212.27321028709412,
+    111.70050874352455,
+    75.25125704705715
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1707719,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4715147,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moon_rock_02",
+   "name": "Moon Rock 02",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "extraterrestrial",
+    "space"
+   ],
+   "downloads": 2866,
+   "authors": {
+    "Rico Cilliers": "Photography",
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "Processing"
+   },
+   "polycount": 6194,
+   "dimensions": [
+    247.19828367233276,
+    251.9308477640152,
+    202.34621362760663
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1517574,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5153110,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moon_rock_03",
+   "name": "Moon Rock 03",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "space",
+    "extraterrestrial"
+   ],
+   "downloads": 7031,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "Photography",
+    "Jenelle van Heerden": "Processing"
+   },
+   "polycount": 10492,
+   "dimensions": [
+    112.28010803461075,
+    86.23043820261955,
+    58.39346128050238
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1468326,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4889682,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moon_rock_04",
+   "name": "Moon Rock 04",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "extraterrestrial",
+    "space"
+   ],
+   "downloads": 4074,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "Photography",
+    "Jenelle van Heerden": "Processing"
+   },
+   "polycount": 14316,
+   "dimensions": [
+    119.77694556117058,
+    173.899844288826,
+    53.921069484204054
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1532282,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5002834,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moon_rock_05",
+   "name": "Moon Rock 05",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "extraterrestrial",
+    "space"
+   ],
+   "downloads": 2111,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "Photography",
+    "Jenelle van Heerden": "Processing"
+   },
+   "polycount": 18466,
+   "dimensions": [
+    71.70041278004646,
+    81.24681562185287,
+    73.56124802026898
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1530685,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4788828,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moon_rock_06",
+   "name": "Moon Rock 06",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "extraterrestrial",
+    "space"
+   ],
+   "downloads": 4523,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "Processing",
+    "Rico Cilliers": "Photography"
+   },
+   "polycount": 12974,
+   "dimensions": [
+    85.80135554075241,
+    91.83185920119286,
+    55.31582306139171
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1480813,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4797587,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moon_rock_07",
+   "name": "Moon Rock 07",
+   "categories": [
+    "rocks",
+    "collection: moon",
+    "nature"
+   ],
+   "tags": [
+    "rough texture",
+    "lunar",
+    "dirty",
+    "regolith",
+    "dusted",
+    "extraterrestrial",
+    "space"
+   ],
+   "downloads": 1438,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "Photography",
+    "Jenelle van Heerden": "Processing"
+   },
+   "polycount": 12786,
+   "dimensions": [
+    96.8347117304802,
+    73.83224368095398,
+    60.427604243159294
+   ],
+   "lods": true,
+   "max_resolution": [
+    16384,
+    16384
+   ],
+   "date_published": 1750336463,
+   "gltfResolutions": [
+    "16k",
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1382524,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4464743,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "moss_01",
+   "name": "Moss 01",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "moss",
+    "ground cover",
+    "forest",
+    "woodland",
+    "foliage",
+    "nature",
+    "plant",
+    "natural",
+    "botany",
+    "small",
+    "geometry nodes",
+    "outdoor",
+    "undergrowth",
+    "vegetation",
+    "shrubs"
+   ],
+   "downloads": 44308,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 246170,
+   "dimensions": [
+    838.9523178339005,
+    300.28730630874634,
+    298.94982278347015
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1687305600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 921103,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 3265970,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "mountainside",
+   "name": "Mountainside",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "cliff",
+    "rock face",
+    "formation",
+    "landscape",
+    "geology",
+    "rock",
+    "weathered",
+    "lichen",
+    "rocky surface",
+    "boulder",
+    "terrain",
+    "mountain"
+   ],
+   "downloads": 15924,
+   "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "processing"
+   },
+   "polycount": 287755,
+   "dimensions": [
+    10214.37692642212,
+    5254.634857177734,
+    10526.674702763557
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 7385372,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 15367256,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_boulder_02",
+   "name": "Namaqualand Boulder 02",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "desert",
+    "south africa",
+    "boulders",
+    "rocks",
+    "geological",
+    "rock",
+    "landscaping"
+   ],
+   "downloads": 48085,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 183681,
+   "dimensions": [
+    2533.2456827163696,
+    1234.761118888855,
+    883.3709806203842
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 5139304,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 13002615,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_boulder_03",
+   "name": "Namaqualand Boulder 03",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "boulder",
+    "rock",
+    "rough",
+    "brown",
+    "geological",
+    "landscaping",
+    "stone"
+   ],
+   "downloads": 24145,
+   "authors": {
+    "Jenelle van Heerden": "modeling",
+    "Dario Barresi": "Photography"
+   },
+   "polycount": 121546,
+   "dimensions": [
+    2407.663106918335,
+    3065.406084060669,
+    1473.654329776764
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3778955,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10155787,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_boulder_04",
+   "name": "Namaqualand Boulder 04",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "boulder",
+    "rock",
+    "brown",
+    "geological",
+    "landscaping"
+   ],
+   "downloads": 10911,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 110746,
+   "dimensions": [
+    2523.1549739837646,
+    2500.7030963897705,
+    1904.316272586584
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3715812,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10125690,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_boulder_05",
+   "name": "Namaqualand Boulder 05",
+   "categories": [
+    "collection: namaqualand",
+    "nature",
+    "rocks"
+   ],
+   "tags": [
+    "karoo",
+    "desert",
+    "dry",
+    "south africa",
+    "rock",
+    "rocks",
+    "formation",
+    "geological",
+    "boulder"
+   ],
+   "downloads": 13430,
+   "authors": {
+    "Jenelle van Heerden": "modeling",
+    "Dario Barresi": "Photography"
+   },
+   "polycount": 117622,
+   "dimensions": [
+    1364.0307188034058,
+    748.7391829490662,
+    538.3217036724091
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4699992,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11937657,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_boulder_06",
+   "name": "Namaqualand Boulder 06",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "boulder",
+    "rock",
+    "brown",
+    "geological",
+    "landscaping",
+    "rough"
+   ],
+   "downloads": 7076,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 204584,
+   "dimensions": [
+    675.0632524490356,
+    1213.3429050445557,
+    651.8799550831318
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 5252430,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 13241597,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_boulders_01",
+   "name": "Namaqualand Boulders 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "south africa",
+    "karoo",
+    "desert",
+    "boulder",
+    "rock",
+    "brown",
+    "geological",
+    "landscaping",
+    "rough"
+   ],
+   "downloads": 5555,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 76590,
+   "dimensions": [
+    1059.0761452913284,
+    586.6308808326721,
+    252.1759569644928
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3640608,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10510510,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_cliff_01",
+   "name": "Namaqualand Cliff 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "south africa",
+    "karoo",
+    "desert",
+    "boulders",
+    "rock",
+    "rock formation",
+    "cliff side",
+    "cliff",
+    "eroded cliffs",
+    "nature scene",
+    "rock face",
+    "rock wall"
+   ],
+   "downloads": 9579,
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 176938,
+   "dimensions": [
+    8279.043674468994,
+    4390.161573886871,
+    4961.063176393509
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4544360,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11196794,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_cliff_02",
+   "name": "Namaqualand Cliff 02",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "boulders",
+    "rock face",
+    "rock",
+    "cliff side",
+    "cliff",
+    "eroded cliff",
+    "rock wall",
+    "weathered rock",
+    "rock outcrop",
+    "rock formation",
+    "boulder",
+    "boulder formation"
+   ],
+   "downloads": 25595,
+   "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 363896,
+   "dimensions": [
+    20229.52938079834,
+    6593.420505523682,
+    7187.2673481702805
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 8378923,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 15517993,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_rocks_01",
+   "name": "Namaqualand Rocks 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "quartz",
+    "desert",
+    "geological",
+    "stones",
+    "rocks"
+   ],
+   "downloads": 4457,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 160716,
+   "dimensions": [
+    1448.4741687774658,
+    217.12086349725723,
+    152.61786431074142
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4802955,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 12109242,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "namaqualand_stones_01",
+   "name": "Namaqualand Stones 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "quartz",
+    "desert",
+    "geological",
+    "mineral",
+    "stones",
+    "rocks"
+   ],
+   "downloads": 7717,
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jenelle van Heerden": "modeling"
+   },
+   "polycount": 106602,
+   "dimensions": [
+    1022.2714990377426,
+    112.1760904788971,
+    84.22087505459785
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4154858,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10704833,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "nettle_plant",
+   "name": "Nettle Plant",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "nettle",
+    "plant",
+    "green",
+    "nature",
+    "shrub",
+    "outdoor",
+    "leaf",
+    "bush",
+    "botany",
+    "leaves",
+    "forest",
+    "jungle",
+    "foliage",
+    "field",
+    "meadow",
+    "natural",
+    "floral"
+   ],
+   "downloads": 34694,
+   "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 46195,
+   "dimensions": [
+    1084.1034203767776,
+    94.6834422647953,
+    218.78226287662983
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1664323200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2477565,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6087825,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "othonna_cerarioides",
+   "name": "Othonna Cerarioides",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "succulent",
+    "bush",
+    "shrub",
+    "botany",
+    "green",
+    "leaf"
+   ],
+   "downloads": 22821,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+   },
+   "polycount": 651641,
+   "dimensions": [
+    3970.029592514038,
+    1798.905849456787,
+    1969.5868343114853
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 7879771,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 14083490,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "outdoor_table_chair_set_01",
+   "name": "Outdoor Table Chair Set 01",
+   "categories": [
+    "furniture",
+    "seating"
+   ],
+   "tags": [
+    "outdoor",
+    "foldable",
+    "folding",
+    "seating",
+    "coffee",
+    "diner",
+    "street",
+    "urban",
+    "deli",
+    "wood",
+    "city",
+    "cafe"
+   ],
+   "downloads": 44195,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 9828,
+   "dimensions": [
+    776.0046124458313,
+    1831.0473561286926,
+    858.5816156119108
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1634083200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1242380,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 3201451,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "pachira_aquatica_01",
+   "name": "Pachira Aquatica 01",
+   "categories": [
+    "plants",
+    "nature",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "nature",
+    "plant",
+    "shrub",
+    "leaves",
+    "forest",
+    "jungle",
+    "outdoor",
+    "bush",
+    "green",
+    "leaf",
+    "botany"
+   ],
+   "downloads": 19300,
+   "authors": {
+    "Rob Tuytel": "scanning",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 76914,
+   "dimensions": [
+    6869.021415710449,
+    997.0420598983765,
+    1904.0735084563494
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1653004800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 5138831,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 12373619,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "periwinkle_plant",
+   "name": "Periwinkle Plant",
+   "categories": [
+    "nature",
+    "ground cover",
+    "plants",
+    "flowers"
+   ],
+   "tags": [
+    "small flowers",
+    "shrub",
+    "bush",
+    "spring",
+    "botanical",
+    "garden plant",
+    "foliage",
+    "leaf",
+    "leaves",
+    "meadow",
+    "wildflower"
+   ],
+   "downloads": 15523,
+   "authors": {
+    "Amal Kumar": "All"
+   },
+   "polycount": 67388,
+   "dimensions": [
+    1248.7584352493286,
+    334.93997156620026,
+    410.85796465631574
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1754438400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 2924921,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5145529,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "pine_roots",
+   "name": "Pine Roots",
+   "categories": [
+    "plants",
+    "nature",
+    "ground cover",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "pine",
+    "roots",
+    "tree",
+    "forest",
+    "needles",
+    "leaf",
+    "nature",
+    "natural",
+    "plant",
+    "jungle",
+    "foliage",
+    "outdoor",
+    "branches",
+    "dry",
+    "dead",
+    "ground",
+    "dirt",
+    "woodland"
+   ],
+   "downloads": 17939,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 162693,
+   "dimensions": [
+    1772.075891494751,
+    1893.0891752243042,
+    154.80004251003265
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1686528000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 9702901,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 26720681,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "pine_sapling_medium",
+   "name": "Pine Sapling Medium",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "woodland",
+    "needles",
+    "pine",
+    "tree",
+    "sapling",
+    "branches",
+    "environment",
+    "coniferous",
+    "plants",
+    "trunk",
+    "bark",
+    "geometry nodes",
+    "foliage",
+    "natural",
+    "evergreen",
+    "twig",
+    "forest",
+    "vegetation",
+    "forest floor"
+   ],
+   "downloads": 24287,
+   "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 9784670,
+   "dimensions": [
+    22793.24197769165,
+    5462.29362487793,
+    11513.279110193253
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1687737600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 267824443,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 278584917,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "pine_sapling_small",
+   "name": "Pine Sapling Small",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "needles",
+    "tree",
+    "pine",
+    "woodland",
+    "branches",
+    "environment",
+    "coniferous",
+    "plants",
+    "sapling",
+    "trunk",
+    "bark",
+    "foliage",
+    "natural",
+    "forest",
+    "vegetation",
+    "evergreen",
+    "forest floor"
+   ],
+   "downloads": 17280,
+   "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 398144,
+   "dimensions": [
+    2642.0599818229675,
+    770.349532365799,
+    1298.9574084058404
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1688083200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 21891339,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 32151039,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "pine_tree_01",
+   "name": "Pine Tree 01",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "pine",
+    "tree",
+    "needles",
+    "branches",
+    "woodland",
+    "coniferous",
+    "plants",
+    "geometry nodes",
+    "foliage",
+    "natural",
+    "trunk",
+    "bark",
+    "environment",
+    "vegetation",
+    "evergreen",
+    "forest"
+   ],
+   "downloads": 44432,
+   "authors": {
+    "Rob Tuytel": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 17427094,
+   "dimensions": [
+    26719.930171966553,
+    1300.55171251297,
+    17577.758572995663
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1687478400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 958118530,
+   "gltf_1k_files": 14,
+   "gltf_2k_bytes": 982149009,
+   "gltf_2k_files": 14
+  },
+  {
+   "id": "planter_box_01",
+   "name": "Planter Box 01",
+   "categories": [
+    "decorative",
+    "containers",
+    "potted plants",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "old",
+    "wooden",
+    "wood",
+    "farmhouse",
+    "shed",
+    "outdoor",
+    "gardening",
+    "greenhouse",
+    "landscaping",
+    "garden",
+    "farm",
+    "planter",
+    "flower box",
+    "planters"
+   ],
+   "downloads": 9404,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 8094,
+   "dimensions": [
+    912.6113951206207,
+    413.6679768562317,
+    424.96823612600565
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1683244800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2339417,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7990513,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "planter_box_02",
+   "name": "Planter Box 02",
+   "categories": [
+    "containers",
+    "decorative",
+    "potted plants",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "old",
+    "wooden",
+    "wood",
+    "worn",
+    "shed",
+    "outdoor",
+    "gardening",
+    "farm",
+    "greenhouse",
+    "landscaping",
+    "farmhouse",
+    "garden",
+    "flower box",
+    "planters"
+   ],
+   "downloads": 7265,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 10944,
+   "dimensions": [
+    1251.5764236450195,
+    467.18619763851166,
+    453.37272534379736
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1683676800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2468360,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8050671,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "planter_box_03",
+   "name": "Planter Box 03",
+   "categories": [
+    "containers",
+    "decorative",
+    "potted plants",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "old",
+    "wooden",
+    "wood",
+    "shed",
+    "farm",
+    "gardening",
+    "landscaping",
+    "garden",
+    "greenhouse",
+    "planters",
+    "farmhouse",
+    "outdoor",
+    "flower box"
+   ],
+   "downloads": 5251,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 13112,
+   "dimensions": [
+    914.3069684505463,
+    655.5436849594116,
+    855.1032352806942
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1683849600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2558372,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8196010,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "planter_pot_clay",
+   "name": "Planter Pot Clay",
+   "categories": [
+    "containers",
+    "vases",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "outdoor",
+    "mossy",
+    "dirty",
+    "used",
+    "worn",
+    "shed",
+    "garden",
+    "gardening",
+    "farmhouse",
+    "greenhouse",
+    "landscaping"
+   ],
+   "downloads": 8699,
+   "authors": {
+    "Amal Kumar": "All"
+   },
+   "polycount": 3080,
+   "dimensions": [
+    265.9967243671417,
+    263.4630501270294,
+    221.87034250237048
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1675641600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1797158,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5958575,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "portable_cassette_player",
+   "name": "Portable Cassette Player",
+   "categories": [
+    "collection: project_lighthouse",
+    "props",
+    "electronics"
+   ],
+   "tags": [
+    "old",
+    "vintage",
+    "cassette tape",
+    "tape",
+    "retro",
+    "analog",
+    "walkman"
+   ],
+   "downloads": 2890,
+   "authors": {
+    "Mateusz Sadek": "All"
+   },
+   "polycount": 13307,
+   "dimensions": [
+    172.25529998540878,
+    39.671553298830986,
+    130.30561804771423
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1774015552,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 2554975,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7845757,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "pot_enamel_01",
+   "name": "Pot Enamel 01",
+   "categories": [
+    "props",
+    "decorative",
+    "dishes"
+   ],
+   "tags": [
+    "pot",
+    "container",
+    "cooking",
+    "cookware",
+    "kitchen",
+    "enamel",
+    "crockery",
+    "cuisine"
+   ],
+   "downloads": 5375,
+   "authors": {
+    "Kuutti Siitonen": "All"
+   },
+   "polycount": 11416,
+   "dimensions": [
+    262.93012499809265,
+    180.4744154214859,
+    178.26278507709503
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1662681600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1744727,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5903314,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "potted_plant_01",
+   "name": "Potted Plant 01",
+   "categories": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "nature"
+   ],
+   "tags": [
+    "potplant",
+    "plant",
+    "terracotta",
+    "pot",
+    "vase",
+    "medium",
+    "leaf",
+    "green"
+   ],
+   "downloads": 65350,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 96030,
+   "dimensions": [
+    588.9185070991516,
+    636.6117596626282,
+    1350.7787585258484
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1626872095,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 6325139,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 9049704,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "potted_plant_02",
+   "name": "Potted Plant 02",
+   "categories": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "nature"
+   ],
+   "tags": [
+    "potplant",
+    "plant",
+    "pot",
+    "vase",
+    "medium",
+    "leaf",
+    "green",
+    "terracotta"
+   ],
+   "downloads": 112820,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 69806,
+   "dimensions": [
+    701.1570334434509,
+    657.3865860700607,
+    841.1787391305552
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1628208000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2634698,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 4876997,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "potted_plant_04",
+   "name": "Potted Plant 04",
+   "categories": [
+    "decorative",
+    "plants",
+    "potted plants",
+    "succulent",
+    "nature"
+   ],
+   "tags": [
+    "cactus",
+    "aloe",
+    "succulent",
+    "potplant",
+    "small",
+    "pot",
+    "plant",
+    "decor"
+   ],
+   "downloads": 89750,
+   "authors": {
+    "James Ray Cock": "All"
+   },
+   "polycount": 6097,
+   "dimensions": [
+    170.27407884597778,
+    185.9453096985817,
+    267.5964875961654
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1623767629,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2122625,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6257478,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "quiver_tree_01",
+   "name": "Quiver Tree 01",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "succulent",
+    "aloe"
+   ],
+   "downloads": 4442,
+   "authors": {
+    "James Ray Cock": "Photography",
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 269522,
+   "dimensions": [
+    1181.235671043396,
+    968.5054421424866,
+    2715.5103981494904
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 8880481,
+   "gltf_1k_files": 8,
+   "gltf_2k_bytes": 21560536,
+   "gltf_2k_files": 8
+  },
+  {
+   "id": "quiver_tree_02",
+   "name": "Quiver Tree 02",
+   "categories": [
+    "nature",
+    "trees",
+    "plants",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "south africa",
+    "karoo",
+    "succulent",
+    "aloe"
+   ],
+   "downloads": 12136,
+   "authors": {
+    "Dario Barresi": "photography",
+    "Rico Cilliers": "modeling"
+   },
+   "polycount": 153887,
+   "dimensions": [
+    872.0614314079285,
+    880.8198273181915,
+    1468.88018399477
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4547871,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11099232,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "retro_multimeter",
+   "name": "Retro Multimeter",
+   "categories": [
+    "collection: project_lighthouse",
+    "electronics",
+    "industrial",
+    "tools",
+    "instrument",
+    "props"
+   ],
+   "tags": [
+    "old",
+    "vintage",
+    "antique",
+    "analog",
+    "engineering",
+    "voltmeter",
+    "ammeter"
+   ],
+   "downloads": 857,
+   "authors": {
+    "elli moeller": "All"
+   },
+   "polycount": 13356,
+   "dimensions": [
+    215.97424149513245,
+    202.6422657072544,
+    278.6375405266881
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1783036800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1393330,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4246131,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "rock_07",
+   "name": "Rock 07",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rock",
+    "stones",
+    "landscape",
+    "geology",
+    "formation",
+    "weathered",
+    "boulder"
+   ],
+   "downloads": 6970,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 27830,
+   "dimensions": [
+    169.10234838724136,
+    320.554181933403,
+    143.77418451476842
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2184088,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6310908,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "rock_09",
+   "name": "Rock 09",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rock",
+    "landscape",
+    "geology",
+    "formation",
+    "weathered",
+    "stone",
+    "dirt",
+    "boulder",
+    "terrain"
+   ],
+   "downloads": 17257,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 23280,
+   "dimensions": [
+    74.13503155112267,
+    144.81624960899353,
+    32.94885210925713
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1964421,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5820522,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "rock_face_01",
+   "name": "Rock Face 01",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "cliff",
+    "landscape",
+    "rock face",
+    "rock",
+    "formation",
+    "geology",
+    "weathered",
+    "lichen",
+    "rugged",
+    "outdoors",
+    "rocky surface",
+    "environment",
+    "natural"
+   ],
+   "downloads": 7913,
+   "authors": {
+    "Dario Barresi": "All"
+   },
+   "polycount": 20174,
+   "dimensions": [
+    7108.232021331787,
+    5624.304533004761,
+    4980.4371148347855
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3049988,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10209699,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "rock_face_02",
+   "name": "Rock Face 02",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "cliff",
+    "landscape",
+    "rock face",
+    "rock",
+    "formation",
+    "geology",
+    "rocks",
+    "weathered",
+    "lichen",
+    "rugged",
+    "outdoors",
+    "natural",
+    "environment",
+    "rocky surface"
+   ],
+   "downloads": 8845,
+   "authors": {
+    "Dario Barresi": "All",
+    "Rico Cilliers": "processing"
+   },
+   "polycount": 29566,
+   "dimensions": [
+    4870.411515235901,
+    3472.859501838684,
+    4734.235167503357
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3528386,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11101897,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "rock_moss_set_01",
+   "name": "Rock Moss Set 01",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "rocks",
+    "outdoor",
+    "stones",
+    "pebbles",
+    "rock",
+    "dirt"
+   ],
+   "downloads": 89059,
+   "authors": {
+    "Kless Gyzen": "All"
+   },
+   "polycount": 63127,
+   "dimensions": [
+    8004.603862762451,
+    6948.764801025391,
+    1768.319845199585
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625069057,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1937065,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 3260566,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "rock_moss_set_02",
+   "name": "Rock Moss Set 02",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "rocks",
+    "outdoor",
+    "stones",
+    "pebbles",
+    "rock",
+    "dirt"
+   ],
+   "downloads": 103593,
+   "authors": {
+    "Kless Gyzen": "All"
+   },
+   "polycount": 57647,
+   "dimensions": [
+    8278.153419494629,
+    3410.416603088379,
+    1368.368238210678
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1625215907,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1942240,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 3581402,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "root_cluster_01",
+   "name": "Root Cluster 01",
+   "categories": [
+    "nature",
+    "collection: verdant_trail",
+    "plants",
+    "ground cover"
+   ],
+   "tags": [
+    "root",
+    "tree",
+    "forest",
+    "foliage",
+    "bark",
+    "nature",
+    "plant",
+    "leaves",
+    "environment"
+   ],
+   "downloads": 5443,
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Rico Cilliers": "photography, processing"
+   },
+   "polycount": 225261,
+   "dimensions": [
+    4122.708559036255,
+    2682.776689529419,
+    1509.2801377177238
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 9453108,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 18198016,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "root_cluster_02",
+   "name": "Root Cluster 02",
+   "categories": [
+    "collection: verdant_trail",
+    "nature",
+    "ground cover"
+   ],
+   "tags": [
+    "roots",
+    "dead tree",
+    "forest",
+    "nature",
+    "natural",
+    "plant",
+    "ground",
+    "forest floor"
+   ],
+   "downloads": 4457,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 339641,
+   "dimensions": [
+    2382.428765296936,
+    2705.4203748703003,
+    198.60657304525375
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 13958147,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 20086028,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "sand_rocks_small_01",
+   "name": "Sand Rocks Small 01",
+   "categories": [
+    "nature",
+    "rocks",
+    "collection: smugglers_cove",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "sand",
+    "rocks",
+    "seaside",
+    "shore",
+    "stones",
+    "pebbles",
+    "shoreline",
+    "coastal",
+    "beach",
+    "landscape",
+    "geology",
+    "rock"
+   ],
+   "downloads": 23608,
+   "authors": {
+    "Rob Tuytel": "Photography, processing",
+    "Rico Cilliers": "cleanup"
+   },
+   "polycount": 1386500,
+   "dimensions": [
+    4626.639604568481,
+    3884.438395500183,
+    536.2379923462868
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1697241600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 23811283,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 30956212,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "searsia_burchellii",
+   "name": "Searsia Burchellii",
+   "categories": [
+    "nature",
+    "trees",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "bush",
+    "shrub",
+    "large",
+    "dry",
+    "south africa"
+   ],
+   "downloads": 19739,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "photography"
+   },
+   "polycount": 1427042,
+   "dimensions": [
+    8356.36568069458,
+    5062.767505645752,
+    3246.9784803688526
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 34610829,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 38360286,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "searsia_lucida",
+   "name": "Searsia Lucida",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "bush",
+    "shrub",
+    "dry",
+    "stick",
+    "botany",
+    "south africa"
+   ],
+   "downloads": 36477,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "Photography"
+   },
+   "polycount": 841648,
+   "dimensions": [
+    4782.970905303955,
+    2844.3095684051514,
+    2339.1980212181807
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 19816833,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 24769783,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "seeding_tray_01",
+   "name": "Seedling Tray 01",
+   "categories": [
+    "containers",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "outdoor",
+    "nature",
+    "plant",
+    "shed",
+    "greenhouse",
+    "gardening",
+    "landscaping",
+    "garden",
+    "farm"
+   ],
+   "downloads": 2371,
+   "authors": {
+    "Satyaki Mandal": "All"
+   },
+   "polycount": 8334,
+   "dimensions": [
+    220.20762413740158,
+    220.20763158798218,
+    60.76497957110405
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1675209600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2031057,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6627843,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "shrub_01",
+   "name": "Shrub 01",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "flowers",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "plant",
+    "foliage",
+    "nature",
+    "forest",
+    "leaf",
+    "botany",
+    "green",
+    "leaves",
+    "bush",
+    "shrub",
+    "small",
+    "meadow",
+    "flower",
+    "floral",
+    "ground cover",
+    "garden",
+    "environment",
+    "ageratina adenophora"
+   ],
+   "downloads": 24532,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 282224,
+   "dimensions": [
+    2586.938261985779,
+    218.97432953119278,
+    395.9742886945605
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 6877527,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10755503,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "shrub_02",
+   "name": "Shrub 02",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "sapling",
+    "vegetation",
+    "environment",
+    "ground cover",
+    "foliage",
+    "forest",
+    "leaves",
+    "bush",
+    "jungle",
+    "nature",
+    "leaf",
+    "plant",
+    "green"
+   ],
+   "downloads": 10094,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 52317,
+   "dimensions": [
+    5340.904712677002,
+    2060.703456401825,
+    2070.5229938030243
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1966425,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4793614,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "shrub_03",
+   "name": "Shrub 03",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "meadow",
+    "field",
+    "shrub",
+    "botany",
+    "green",
+    "nature",
+    "plant",
+    "leaf",
+    "bush",
+    "foliage",
+    "small",
+    "ground cover",
+    "undergrowth",
+    "garden",
+    "flora",
+    "environment",
+    "vegetation"
+   ],
+   "downloads": 9369,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 16955,
+   "dimensions": [
+    1366.9319450855255,
+    151.20302885770798,
+    402.78380597010255
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1628793,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4497722,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "shrub_04",
+   "name": "Shrub 04",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "plant",
+    "shrub",
+    "bush",
+    "nature",
+    "green",
+    "leaf",
+    "foliage",
+    "ground cover",
+    "vegetation",
+    "undergrowth"
+   ],
+   "downloads": 20229,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 47813,
+   "dimensions": [
+    746.7864416539669,
+    186.9201734662056,
+    280.6698549538851
+   ],
+   "lods": true,
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1907514,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 4388549,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "shrub_sorrel_01",
+   "name": "Shrub Sorrel 01",
+   "categories": [
+    "plants",
+    "flowers",
+    "nature",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "nature",
+    "sorrel",
+    "potplant",
+    "bush",
+    "shrub",
+    "leaf",
+    "leaves",
+    "green",
+    "small",
+    "forest",
+    "field",
+    "floral",
+    "flower"
+   ],
+   "downloads": 48249,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 3319,
+   "dimensions": [
+    352.09934413433075,
+    146.4103851467371,
+    58.00368043128401
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1649376000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1186333,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 3702135,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "single_root",
+   "name": "Single Root",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "roots",
+    "tree",
+    "forest",
+    "natural",
+    "nature",
+    "leaf",
+    "plant",
+    "foliage",
+    "bark",
+    "forest floor",
+    "environment",
+    "woodland"
+   ],
+   "downloads": 4546,
+   "authors": {
+    "Jenelle van Heerden": "All"
+   },
+   "polycount": 114424,
+   "dimensions": [
+    555.1624298095703,
+    1835.9535336494446,
+    178.15251648426056
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3845336,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 9263275,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "spray_paint_bottles_02",
+   "name": "Spray Paint Bottles 02",
+   "categories": [
+    "industrial",
+    "props",
+    "tools",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "graffiti",
+    "street art",
+    "spray paint",
+    "paint",
+    "urban art"
+   ],
+   "downloads": 12557,
+   "authors": {
+    "Riley Queen": "All"
+   },
+   "polycount": 6576,
+   "dimensions": [
+    195.52983343601227,
+    77.2877000272274,
+    218.91105466056615
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1702080000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 2231013,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8041627,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "stone_01",
+   "name": "Stone 01",
+   "categories": [
+    "rocks",
+    "nature",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "rock",
+    "stone",
+    "pebbles",
+    "dirt",
+    "terrain",
+    "gravel",
+    "quartz"
+   ],
+   "downloads": 4990,
+   "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "photography, processing"
+   },
+   "polycount": 71916,
+   "dimensions": [
+    147.15217798948288,
+    89.41811323165894,
+    71.89157977700233
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1707177600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3724420,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 10133633,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "street_lamp_01",
+   "name": "Street Lamp 01",
+   "categories": [
+    "lighting",
+    "industrial",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "street",
+    "road",
+    "light",
+    "lamppost",
+    "outdoor",
+    "pole",
+    "sidewalk",
+    "night",
+    " urban",
+    "city"
+   ],
+   "downloads": 34470,
+   "authors": {
+    "Josh Dean": "All"
+   },
+   "polycount": 30610,
+   "dimensions": [
+    704.3362259864807,
+    386.49316132068634,
+    3870.5554008483887
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1697760000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2166163,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5909238,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "street_lamp_02",
+   "name": "Street Lamp 02",
+   "categories": [
+    "lighting",
+    "industrial",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "street",
+    "road",
+    "light",
+    "lamppost",
+    "outdoor",
+    "pole",
+    "sidewalk",
+    "night",
+    "urban",
+    "city"
+   ],
+   "downloads": 19315,
+   "authors": {
+    "Josh Dean": "All"
+   },
+   "polycount": 20338,
+   "dimensions": [
+    386.49316132068634,
+    806.7893021069672,
+    1675.0419437885284
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1698192000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1870246,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5124433,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "street_rat",
+   "name": "Street Rat",
+   "categories": [
+    "nature",
+    "creature",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "rat",
+    "mouse",
+    "animal",
+    "vermin",
+    "rodent",
+    "alleyway",
+    "pest",
+    "feral"
+   ],
+   "downloads": 51141,
+   "authors": {
+    "Sean Buckley": "All"
+   },
+   "polycount": 14286,
+   "dimensions": [
+    32.26977214217186,
+    148.4108306467533,
+    34.03247334063053
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1693785600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3610113,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 9685007,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "sweet_potato",
+   "name": "Sweet Potato",
+   "categories": [
+    "food",
+    "nature"
+   ],
+   "tags": [
+    "potato",
+    "root",
+    "vegetable",
+    "dirty",
+    "raw",
+    "organic",
+    "oblong",
+    "sweet potato",
+    "roots",
+    "tuberous"
+   ],
+   "downloads": 2299,
+   "authors": {
+    "Jan Martens": "All"
+   },
+   "polycount": 2042,
+   "dimensions": [
+    58.12427029013634,
+    60.989297926425934,
+    100.46296194195747
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1703203200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1769475,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6690106,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "trashbag",
+   "name": "Trashbag",
+   "categories": [
+    "collection: project_lighthouse",
+    "props"
+   ],
+   "tags": [
+    "garbage bag",
+    "refuse",
+    "street waste",
+    "trash",
+    "street",
+    "scrapyard",
+    "junkyard",
+    "garbage",
+    "bin",
+    "dumpster",
+    "disposal",
+    "litter",
+    "rubbish"
+   ],
+   "downloads": 3921,
+   "authors": {
+    "Benny Weimer": "All"
+   },
+   "polycount": 4482,
+   "dimensions": [
+    528.0700623989105,
+    462.893009185791,
+    574.9993845820427
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1780963200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1699464,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5273483,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "tree_small_02",
+   "name": "Tree Small 02",
+   "categories": [
+    "nature",
+    "plants",
+    "trees",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "tree",
+    "natural",
+    "nature",
+    "plant",
+    "outdoor",
+    "green",
+    "botany",
+    "leaf",
+    "leaves",
+    "forest",
+    "jungle",
+    "foliage",
+    "geometry nodes",
+    "trunk",
+    "bark",
+    "medium",
+    "garden",
+    "branches",
+    "burkea africana",
+    "wild syringa",
+    "small"
+   ],
+   "downloads": 174532,
+   "authors": {
+    "Rico Cilliers": "All"
+   },
+   "polycount": 4652585,
+   "dimensions": [
+    2921.434998512268,
+    4292.873501777649,
+    4649.933725595474
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1682640000,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 100974143,
+   "gltf_1k_files": 11,
+   "gltf_2k_bytes": 115328490,
+   "gltf_2k_files": 11
+  },
+  {
+   "id": "tree_stump_01",
+   "name": "Tree Stump 01",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "tree",
+    "trunk",
+    "stump",
+    "dead tree",
+    "bark",
+    "forest",
+    "natural",
+    "nature",
+    "woodland",
+    "foliage",
+    "environment",
+    "forest floor",
+    "leaf",
+    "dead",
+    "roots",
+    "decayed",
+    "log",
+    "dry",
+    "mossy",
+    "debris",
+    "ground cover",
+    "moss",
+    "rough texture"
+   ],
+   "downloads": 23928,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 41046,
+   "dimensions": [
+    1425.5504608154297,
+    1590.3143286705017,
+    572.6675391197205
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1688515200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3939674,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 11375163,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "tree_stump_02",
+   "name": "Tree Stump 02",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "trees",
+    "collection: pine_forest"
+   ],
+   "tags": [
+    "woodland",
+    "tree",
+    "stump",
+    "dead",
+    "environment",
+    "trunk",
+    "bark",
+    "forest",
+    "natural",
+    "forest floor",
+    "dry",
+    "dead tree",
+    "decayed",
+    "mossy",
+    "moss",
+    "rough texture",
+    "roots",
+    "leaf",
+    "leaves"
+   ],
+   "downloads": 9391,
+   "authors": {
+    "Rob Tuytel": "All"
+   },
+   "polycount": 62345,
+   "dimensions": [
+    1521.6976404190063,
+    1392.5331234931946,
+    522.0921486616135
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1691366400,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 4469340,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 13029280,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "trowel_01",
+   "name": "Trowel 01",
+   "categories": [
+    "props",
+    "tools",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "outdoor",
+    "plant",
+    "garden",
+    "gardening",
+    "landscaping",
+    "shed",
+    "digging",
+    "hand",
+    "spade",
+    "greenhouse",
+    "farm"
+   ],
+   "downloads": 6469,
+   "authors": {
+    "Satyaki Mandal": "All"
+   },
+   "polycount": 5242,
+   "dimensions": [
+    99.12503510713577,
+    346.8870371580124,
+    102.62799635529518
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1672012800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1973386,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6944193,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "vintage_microwave",
+   "name": "Vintage Microwave",
+   "categories": [
+    "collection: project_lighthouse",
+    "appliances",
+    "electronics"
+   ],
+   "tags": [
+    "vintage",
+    "retro",
+    "wooden",
+    "70s",
+    "oven",
+    "analog"
+   ],
+   "downloads": 1547,
+   "authors": {
+    "Adam Nekola": "All"
+   },
+   "polycount": 8120,
+   "dimensions": [
+    1073.7111568450928,
+    745.5552816390991,
+    525.8261561393738
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1783036800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 1632959,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5126376,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "vintage_spacecraft_instrument",
+   "name": "Vintage Spacecraft Instrument",
+   "categories": [
+    "collection: project_lighthouse",
+    "instrument",
+    "electronics",
+    "industrial"
+   ],
+   "tags": [
+    "vintage",
+    "analog",
+    "retro",
+    "weathered",
+    "russian labels",
+    "cyrillic",
+    "classic",
+    "rocket",
+    "space"
+   ],
+   "downloads": 1048,
+   "authors": {
+    "Michał Wiśniewski": "All"
+   },
+   "polycount": 13279,
+   "dimensions": [
+    410.28693318367004,
+    204.4019252061844,
+    269.28550004959106
+   ],
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1783036800,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 3665564,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 8231337,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "wall_clock",
+   "name": "Wall Clock",
+   "categories": [
+    "collection: project_lighthouse",
+    "decorative",
+    "appliances"
+   ],
+   "tags": [
+    "time",
+    "timepiece",
+    "watch",
+    "watchface",
+    "wall clock",
+    "analog",
+    "modern",
+    "office decor",
+    "home interior",
+    "admin",
+    "office",
+    "90s"
+   ],
+   "downloads": 7172,
+   "authors": {
+    "PierreB3D": "All"
+   },
+   "polycount": 3658,
+   "dimensions": [
+    320.4909861087799,
+    47.2230945505423,
+    320.4909861087799
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1780963200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 1564880,
+   "gltf_1k_files": 6,
+   "gltf_2k_bytes": 4904970,
+   "gltf_2k_files": 6
+  },
+  {
+   "id": "water_manhole_cover",
+   "name": "Water Manhole Cover",
+   "categories": [
+    "industrial",
+    "structures",
+    "collection: hidden_alley"
+   ],
+   "tags": [
+    "infrastructure",
+    "drainage",
+    "utility",
+    "manhole",
+    "underground",
+    "maintenance",
+    "access cover",
+    "sewer",
+    "city",
+    "drain",
+    "road",
+    "street"
+   ],
+   "downloads": 9765,
+   "authors": {
+    "Raunox": "All"
+   },
+   "polycount": 6301,
+   "dimensions": [
+    690.7604932785034,
+    690.7604932785034,
+    67.61780008673668
+   ],
+   "max_resolution": [
+    4096,
+    4096
+   ],
+   "date_published": 1699401600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k"
+   ],
+   "gltf_1k_bytes": 2333492,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 7955948,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "weed_plant_02",
+   "name": "Weed Plant 02",
+   "categories": [
+    "nature",
+    "plants",
+    "ground cover",
+    "collection: the_shed"
+   ],
+   "tags": [
+    "nature",
+    "natural",
+    "bush",
+    "shrub",
+    "green",
+    "plant",
+    "outdoor",
+    "leaf",
+    "botany",
+    "leaves",
+    "forest",
+    "jungle",
+    "foliage",
+    "small",
+    "field",
+    "meadow"
+   ],
+   "downloads": 27041,
+   "authors": {
+    "Rob Tuytel": "Photography",
+    "Rico Cilliers": "Modeling"
+   },
+   "polycount": 17062,
+   "dimensions": [
+    2125.253051519394,
+    290.9194082021713,
+    75.0729264691472
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1663891200,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2048459,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 6517751,
+   "gltf_2k_files": 5
+  },
+  {
+   "id": "wild_rooibos_bush",
+   "name": "Wild Rooibos Bush",
+   "categories": [
+    "nature",
+    "plants",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "karoo",
+    "south africa",
+    "desert",
+    "dried",
+    "dry",
+    "shrub"
+   ],
+   "downloads": 8774,
+   "authors": {
+    "James Ray Cock": "modeling",
+    "Jenelle van Heerden": "photography"
+   },
+   "polycount": 76521,
+   "dimensions": [
+    2285.276174545288,
+    854.104071855545,
+    543.936595087871
+   ],
+   "lods": true,
+   "max_resolution": [
+    8192,
+    8192
+   ],
+   "date_published": 1728345600,
+   "gltfResolutions": [
+    "1k",
+    "2k",
+    "4k",
+    "8k"
+   ],
+   "gltf_1k_bytes": 2464496,
+   "gltf_1k_files": 5,
+   "gltf_2k_bytes": 5974556,
+   "gltf_2k_files": 5
+  }
+ ]
+}
