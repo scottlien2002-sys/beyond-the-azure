@@ -1,383 +1,1329 @@
 {
-  "generatedAt": "2026-12-10T11:43:54.931Z",
+  "generatedAt": "2026-12-10T12:05:36.101Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，844×390，DPR 1）；非 iPhone、非美術驗收",
   "world": {
     "hash": "e6cc0ca8",
     "heightsBytes": 264196,
     "splatBytes": 1241511
   },
+  "forest": {
+    "built": true,
+    "builds": 1,
+    "releases": 0,
+    "chunks": 16,
+    "lodMeshes": 16,
+    "terrainTriangles": 131072,
+    "terrainHash": "e6cc0ca8",
+    "layers": [
+      "leafy_grass",
+      "forest_ground_04",
+      "rock_face_03",
+      "grey_stone_path"
+    ],
+    "lastBuildMs": 3289.899999999994,
+    "error": null,
+    "skyActive": true,
+    "landscapeTriangles": 17920,
+    "vegetation": {
+      "trees": 346,
+      "ground": 10857,
+      "meshes": 62,
+      "visibleTrees": 292,
+      "lod": [
+        0,
+        10,
+        282
+      ],
+      "culled": 54,
+      "visibleGround": 521,
+      "treeTriangles": 20562,
+      "groundTriangles": 63876,
+      "updates": 4,
+      "lastUpdateMs": 7.899999999994179
+    },
+    "rocks": null,
+    "rocksStatus": "缺少 rocks.json（資產尚未產生）",
+    "state": "resident",
+    "active": true
+  },
+  "budget": {
+    "overview": {
+      "drawCalls": 61,
+      "activeMeshes": 50,
+      "activeIndices": 611262,
+      "textures": 56,
+      "materials": 72
+    },
+    "back": {
+      "drawCalls": 91,
+      "activeMeshes": 60,
+      "activeIndices": 943362,
+      "textures": 56,
+      "materials": 72
+    }
+  },
+  "memoryAudit": {
+    "lines": [
+      {
+        "category": "compressedTextures",
+        "bytes": 41943888,
+        "entries": 31,
+        "status": "Estimated",
+        "note": "KTX2 轉碼後的實際格式（上傳後回報）"
+      },
+      {
+        "category": "uncompressedTextures",
+        "bytes": 16777212,
+        "entries": 12,
+        "status": "Estimated",
+        "note": "未壓縮 RGBA8／RGB8（以 4 B/texel 計）"
+      },
+      {
+        "category": "environment",
+        "bytes": 42467264,
+        "entries": 5,
+        "status": "Estimated",
+        "note": "HDRI／IBL 立方體貼圖、天空背景、BRDF LUT"
+      },
+      {
+        "category": "shadowTargets",
+        "bytes": 12582912,
+        "entries": 2,
+        "status": "Estimated",
+        "note": "陰影貼圖 RT 與深度貼圖"
+      },
+      {
+        "category": "postTargets",
+        "bytes": 0,
+        "entries": 0,
+        "status": "Estimated",
+        "note": "後製與管線 RT"
+      },
+      {
+        "category": "framebuffer",
+        "bytes": 11849760,
+        "entries": 1,
+        "status": "Estimated",
+        "note": "預設 framebuffer 844×390，MSAA 4×（含 resolve）"
+      },
+      {
+        "category": "geometry",
+        "bytes": 20965904,
+        "entries": 1,
+        "status": "Estimated",
+        "note": "頂點＋索引＋實例矩陣緩衝"
+      },
+      {
+        "category": "cpu",
+        "bytes": 115277964,
+        "entries": 1,
+        "status": "Estimated",
+        "note": "CPU 解碼暫存（非 GPU）"
+      },
+      {
+        "category": "other",
+        "bytes": 0,
+        "entries": 0,
+        "status": "Estimated",
+        "note": "其他（1×1 預設貼圖等）"
+      }
+    ],
+    "gpuTotalBytes": 146586940,
+    "textureAndTargetBytes": 113771276,
+    "duplicates": [
+      {
+        "name": "rock_face_03_albedo_1k.ktx2",
+        "count": 2,
+        "bytes": 2796256
+      },
+      {
+        "name": "rock_face_03_normal_1k.ktx2",
+        "count": 2,
+        "bytes": 2796256
+      }
+    ],
+    "noDoubleCount": false,
+    "disclaimer": "全部為依 WebGL 可見尺寸推算的 Estimated 值；Apple GPU 實際記憶體用量無法由網頁取得（Unavailable）。"
+  },
+  "vegetation": {
+    "trees": 346,
+    "ground": 10857,
+    "meshes": 62,
+    "visibleTrees": 115,
+    "lod": [
+      11,
+      35,
+      69
+    ],
+    "culled": 231,
+    "visibleGround": 490,
+    "treeTriangles": 47072,
+    "groundTriangles": 43940,
+    "updates": 351,
+    "lastUpdateMs": 5.900000000372529
+  },
+  "vegDebug": [
+    {
+      "name": "forest:tree:tallConifer:0:lod0:bark",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        17.064495086669922,
+        3.9472544193267822,
+        2.263207197189331
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod0:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        17.064495086669922,
+        3.9472544193267822,
+        2.263207197189331
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod1:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        63.942291259765625,
+        3.587813138961792,
+        -9.341170310974121
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod1:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        63.942291259765625,
+        3.587813138961792,
+        -9.341170310974121
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod2:bark",
+      "count": 10,
+      "stored": 10,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        68.4119644165039,
+        6.489933013916016,
+        30.9542236328125
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod2:leaves",
+      "count": 10,
+      "stored": 10,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        68.4119644165039,
+        6.489933013916016,
+        30.9542236328125
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod0:bark",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -1.3031413555145264,
+        4.965607166290283,
+        2.1421167850494385
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod0:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -1.3031413555145264,
+        4.965607166290283,
+        2.1421167850494385
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod1:bark",
+      "count": 8,
+      "stored": 8,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        12.762838363647461,
+        4.059646129608154,
+        6.598331928253174
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod1:leaves",
+      "count": 8,
+      "stored": 8,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        12.762838363647461,
+        4.059646129608154,
+        6.598331928253174
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod2:bark",
+      "count": 18,
+      "stored": 18,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        71.03565979003906,
+        13.7598876953125,
+        57.49933624267578
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod2:leaves",
+      "count": 18,
+      "stored": 18,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        71.03565979003906,
+        13.7598876953125,
+        57.49933624267578
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:0:lod1:bark",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        46.49105453491211,
+        4.398298263549805,
+        30.224992752075195
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:0:lod1:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        46.49105453491211,
+        4.398298263549805,
+        30.224992752075195
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:0:lod2:bark",
+      "count": 9,
+      "stored": 9,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        60.45488739013672,
+        4.5113301277160645,
+        21.85787582397461
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:0:lod2:leaves",
+      "count": 9,
+      "stored": 9,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        60.45488739013672,
+        4.5113301277160645,
+        21.85787582397461
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:1:lod0:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        15.326963424682617,
+        4.2064127922058105,
+        -26.935752868652344
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:1:lod0:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        15.326963424682617,
+        4.2064127922058105,
+        -26.935752868652344
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:1:lod1:bark",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        5.204606056213379,
+        4.879493713378906,
+        35.41606521606445
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:1:lod1:leaves",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        5.204606056213379,
+        4.879493713378906,
+        35.41606521606445
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:1:lod2:bark",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -9.072502136230469,
+        5.8770365715026855,
+        47.943992614746094
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midConifer:1:lod2:leaves",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -9.072502136230469,
+        5.8770365715026855,
+        47.943992614746094
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod0:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        35.190792083740234,
+        3.126008987426758,
+        -22.831417083740234
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod0:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        35.190792083740234,
+        3.126008987426758,
+        -22.831417083740234
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod1:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -4.9061279296875,
+        5.1770100593566895,
+        15.418730735778809
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod1:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -4.9061279296875,
+        5.1770100593566895,
+        15.418730735778809
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod2:bark",
+      "count": 6,
+      "stored": 6,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        45.611549377441406,
+        4.4934163093566895,
+        37.53689956665039
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod2:leaves",
+      "count": 6,
+      "stored": 6,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        45.611549377441406,
+        4.4934163093566895,
+        37.53689956665039
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod0:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        4.746256351470947,
+        4.751676559448242,
+        -9.805537223815918
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod0:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        4.746256351470947,
+        4.751676559448242,
+        -9.805537223815918
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod1:bark",
+      "count": 7,
+      "stored": 7,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -8.545937538146973,
+        4.703112602233887,
+        35.49680709838867
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod1:leaves",
+      "count": 7,
+      "stored": 7,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -8.545937538146973,
+        4.703112602233887,
+        35.49680709838867
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod2:bark",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -22.688413619995117,
+        11.112527847290039,
+        66.42597198486328
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod2:leaves",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -22.688413619995117,
+        11.112527847290039,
+        66.42597198486328
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:0:lod0:bark",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        20.792800903320312,
+        3.650101900100708,
+        -18.72207260131836
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:0:lod0:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        20.792800903320312,
+        3.650101900100708,
+        -18.72207260131836
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:0:lod1:bark",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        59.70587921142578,
+        4.488400936126709,
+        15.319931030273438
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:0:lod1:leaves",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        59.70587921142578,
+        4.488400936126709,
+        15.319931030273438
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:0:lod2:bark",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        1.498732566833496,
+        9.08135986328125,
+        58.848411560058594
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:0:lod2:leaves",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        1.498732566833496,
+        9.08135986328125,
+        58.848411560058594
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:1:lod1:bark",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        38.42082214355469,
+        3.6077818870544434,
+        14.38119888305664
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:1:lod1:leaves",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        38.42082214355469,
+        3.6077818870544434,
+        14.38119888305664
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:1:lod2:bark",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        47.908966064453125,
+        9.25997257232666,
+        60.57931900024414
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:midBroadleaf:1:lod2:leaves",
+      "count": 4,
+      "stored": 4,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        47.908966064453125,
+        9.25997257232666,
+        60.57931900024414
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:0:lod0:bark",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        9.542794227600098,
+        4.770457744598389,
+        -15.565903663635254
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:0:lod0:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        9.542794227600098,
+        4.770457744598389,
+        -15.565903663635254
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:0:lod1:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        66.45311737060547,
+        4.075878143310547,
+        0.24308191239833832
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:0:lod1:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        66.45311737060547,
+        4.075878143310547,
+        0.24308191239833832
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:0:lod2:bark",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        1.7371257543563843,
+        13.767650604248047,
+        70.81883239746094
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:0:lod2:leaves",
+      "count": 5,
+      "stored": 5,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        1.7371257543563843,
+        13.767650604248047,
+        70.81883239746094
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:1:lod0:bark",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        6.4855146408081055,
+        4.576995849609375,
+        2.0030739307403564
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:1:lod0:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        6.4855146408081055,
+        4.576995849609375,
+        2.0030739307403564
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:1:lod2:bark",
+      "count": 3,
+      "stored": 3,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        12.701308250427246,
+        8.03225040435791,
+        56.736236572265625
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:sapling:1:lod2:leaves",
+      "count": 3,
+      "stored": 3,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        12.701308250427246,
+        8.03225040435791,
+        56.736236572265625
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:grassTuft",
+      "count": 326,
+      "stored": 326,
+      "data": 16384,
+      "bufSize": 16384,
+      "first": [
+        -0.12204886227846146,
+        4.9168171882629395,
+        0.8655118346214294
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:shrub",
+      "count": 164,
+      "stored": 164,
+      "data": 16384,
+      "bufSize": 16384,
+      "first": [
+        4.332054615020752,
+        4.612983703613281,
+        -6.982952117919922
+      ],
+      "visible": true,
+      "enabled": true
+    }
+  ],
+  "rocks": {
+    "info": null,
+    "status": "缺少 rocks.json（資產尚未產生）"
+  },
   "forestSelfTest": {
-    "version": "Stage 1.6 4effd2a52515550cde8c2eed09805b34f5a47399",
+    "version": "Stage 1.6 30a387c83f9c0d0b8ce9fe73de28e00802be00fb",
     "mode": "forest",
-    "startedAt": "2026-12-10T11:44:18.312Z",
-    "durationSec": 1002.0939000000002,
+    "startedAt": "2026-12-10T13:51:29.139Z",
+    "durationSec": 922.3387000000001,
     "device": {
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
       "dpr": 1,
-      "screen": "480×222",
+      "screen": "844×390",
       "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)（WebGL2）"
     },
     "samples": [
       {
         "label": "route:fRoad",
-        "seconds": 5.971400000000023,
-        "frames": 149,
-        "avgFps": 24.95227249891138,
-        "onePercentLowFps": 12.43781094527003,
-        "maxFrameMs": 83.5,
-        "drawCalls": 23,
-        "activeMeshes": 14,
-        "triangles": 70132,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 102,
+        "activeMeshes": 67,
+        "triangles": 243676,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 115（LOD 11/35/69）／地被 490"
       },
       {
         "label": "route:fDense",
-        "seconds": 5.884599999999977,
-        "frames": 56,
-        "avgFps": 9.516364748666048,
-        "onePercentLowFps": 4.568296025581972,
-        "maxFrameMs": 218.90000000002328,
-        "drawCalls": 42,
-        "activeMeshes": 42,
-        "triangles": 175662,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 100,
+        "activeMeshes": 67,
+        "triangles": 404106,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 173（LOD 15/66/92）／地被 844"
       },
       {
         "label": "route:fOpen",
-        "seconds": 5.894800000000046,
-        "frames": 47,
-        "avgFps": 7.973128859333587,
-        "onePercentLowFps": 3.844675124952286,
-        "maxFrameMs": 260.0999999999767,
-        "drawCalls": 50,
-        "activeMeshes": 50,
-        "triangles": 185736,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 104,
+        "activeMeshes": 77,
+        "triangles": 359258,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 239（LOD 23/40/176）／地被 651"
       },
       {
         "label": "route:fClearing",
-        "seconds": 5.9835,
-        "frames": 359,
-        "avgFps": 59.99832873736108,
-        "onePercentLowFps": 56.17977528111933,
-        "maxFrameMs": 21.800000000046566,
-        "drawCalls": 11,
-        "activeMeshes": 2,
-        "triangles": 30056,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 0,
+        "activeMeshes": 0,
+        "triangles": 0,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 239（LOD 23/40/176）／地被 651"
       },
       {
         "label": "route:fHills",
-        "seconds": 5.99979999999993,
-        "frames": 360,
-        "avgFps": 60.00200006666959,
-        "onePercentLowFps": 48.543689320443214,
-        "maxFrameMs": 22.5,
-        "drawCalls": 2,
-        "activeMeshes": 2,
-        "triangles": 14,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 80,
+        "activeMeshes": 47,
+        "triangles": 299880,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 52（LOD 13/35/4）／地被 949"
       },
       {
         "label": "route:fRocks",
-        "seconds": 5.98320000000007,
-        "frames": 359,
-        "avgFps": 60.00133707714865,
-        "onePercentLowFps": 55.55555555555556,
-        "maxFrameMs": 19.79999999993015,
-        "drawCalls": 5,
-        "activeMeshes": 2,
-        "triangles": 10028,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 0,
+        "activeMeshes": 0,
+        "triangles": 0,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 75（LOD 26/38/11）／地被 749"
       },
       {
         "label": "route:fStream",
-        "seconds": 5.983099999999976,
-        "frames": 359,
-        "avgFps": 60.00233992411984,
-        "onePercentLowFps": 56.179775280751905,
-        "maxFrameMs": 18.599999999976717,
-        "drawCalls": 15,
-        "activeMeshes": 9,
-        "triangles": 20116,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 0,
+        "activeMeshes": 0,
+        "triangles": 0,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 94（LOD 8/41/45）／地被 579"
       },
       {
         "label": "route:fTrail",
-        "seconds": 5.918800000000046,
-        "frames": 76,
-        "avgFps": 12.840440629857303,
-        "onePercentLowFps": 6.514657980456026,
-        "maxFrameMs": 153.5,
-        "drawCalls": 37,
-        "activeMeshes": 37,
-        "triangles": 135660,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 0,
+        "activeMeshes": 0,
+        "triangles": 0,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 187（LOD 27/55/105）／地被 837"
       },
       {
         "label": "route:fOverview",
-        "seconds": 5.988300000000047,
-        "frames": 48,
-        "avgFps": 8.015630479434837,
-        "onePercentLowFps": 3.3500837520938025,
-        "maxFrameMs": 298.5,
-        "drawCalls": 59,
+        "seconds": 0.08220000000018626,
+        "frames": 1,
+        "avgFps": 12.165450121626934,
+        "onePercentLowFps": 12.165450121626934,
+        "maxFrameMs": 82.20000000018626,
+        "drawCalls": 61,
         "activeMeshes": 50,
-        "triangles": 215778,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "triangles": 203754,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 292（LOD 0/10/282）／地被 521"
       },
       {
         "label": "tier:medium",
-        "seconds": 9.69559999999986,
-        "frames": 245,
-        "avgFps": 25.26919427369152,
-        "onePercentLowFps": 8.496176720479147,
-        "maxFrameMs": 140.29999999981374,
-        "drawCalls": 23,
-        "activeMeshes": 14,
-        "triangles": 70132,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 100,
+        "activeMeshes": 67,
+        "triangles": 242332,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 115（LOD 11/35/69）／地被 490"
       },
       {
         "label": "tier:low",
-        "seconds": 9.943899999999907,
-        "frames": 253,
-        "avgFps": 25.44273373626066,
-        "onePercentLowFps": 12.987012987012987,
-        "maxFrameMs": 77.89999999990687,
-        "drawCalls": 23,
-        "activeMeshes": 14,
-        "triangles": 70132,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 90,
+        "activeMeshes": 61,
+        "triangles": 160844,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 115（LOD 7/19/89）／地被 253"
       },
       {
         "label": "tier:high",
-        "seconds": 9.869099999999861,
-        "frames": 213,
-        "avgFps": 21.582515122959848,
-        "onePercentLowFps": 10.869565217391305,
-        "maxFrameMs": 102.39999999990687,
-        "drawCalls": 32,
-        "activeMeshes": 14,
-        "triangles": 100174,
-        "gpuMB": 67.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0.19270000000018628,
+        "frames": 1,
+        "avgFps": 5.189413596258606,
+        "onePercentLowFps": 5.189413596258606,
+        "maxFrameMs": 192.70000000018626,
+        "drawCalls": 147,
+        "activeMeshes": 69,
+        "triangles": 562016,
+        "gpuMB": 120.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 115（LOD 18/68/29）／地被 968"
       },
       {
         "label": "tier:medium",
-        "seconds": 9.977899999999908,
-        "frames": 250,
-        "avgFps": 25.05537237294444,
-        "onePercentLowFps": 11.312217194582054,
-        "maxFrameMs": 101.19999999995343,
-        "drawCalls": 23,
-        "activeMeshes": 14,
-        "triangles": 70132,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 102,
+        "activeMeshes": 67,
+        "triangles": 243676,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 115（LOD 11/35/69）／地被 490"
       },
       {
         "label": "tour:medium",
-        "seconds": 19.837200000000188,
-        "frames": 182,
-        "avgFps": 9.174681910753447,
-        "onePercentLowFps": 3.6310820624527698,
-        "maxFrameMs": 279,
-        "drawCalls": 59,
-        "activeMeshes": 50,
-        "triangles": 215778,
-        "gpuMB": 55.16686248779297,
-        "renderSize": "480×222",
-        "extra": ""
+        "seconds": 0,
+        "frames": 0,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "maxFrameMs": 0,
+        "drawCalls": 102,
+        "activeMeshes": 67,
+        "triangles": 243676,
+        "gpuMB": 108.5007438659668,
+        "renderSize": "844×390",
+        "extra": "ASTC 4×4 RGBA×31／樹 115（LOD 11/35/69）／地被 490"
       }
     ],
     "steps": [
       {
         "id": "prep",
         "label": "進入正式地圖並預熱",
-        "ok": false,
-        "detail": "GPU（估算）55.2 MB；貼圖 9",
-        "ms": 122045.39999999997
+        "ok": true,
+        "detail": "GPU（估算）108.5 MB；貼圖 31",
+        "ms": 2001.4000000003725
       },
       {
         "id": "route-fRoad",
         "label": "區域 FPS：石板主道路（REF-001 視點）",
-        "ok": true,
-        "detail": "25.0 FPS／1% Low 12.4／23 DC／70k 三角形",
-        "ms": 68029.69999999995
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／102 DC／244k 三角形／ASTC 4×4 RGBA×31／樹 115（LOD 11/35/69）／地被 490",
+        "ms": 8004.100000000559
       },
       {
         "id": "route-fDense",
         "label": "區域 FPS：密林",
-        "ok": true,
-        "detail": "9.5 FPS／1% Low 4.6／42 DC／176k 三角形",
-        "ms": 68017
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／100 DC／404k 三角形／ASTC 4×4 RGBA×31／樹 173（LOD 15/66/92）／地被 844",
+        "ms": 8001.199999999255
       },
       {
         "id": "route-fOpen",
         "label": "區域 FPS：疏林",
-        "ok": true,
-        "detail": "8.0 FPS／1% Low 3.8／50 DC／186k 三角形",
-        "ms": 68040.90000000002
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／104 DC／359k 三角形／ASTC 4×4 RGBA×31／樹 239（LOD 23/40/176）／地被 651",
+        "ms": 8001.5999999996275
       },
       {
         "id": "route-fClearing",
         "label": "區域 FPS：巨樹丘空地",
-        "ok": true,
-        "detail": "60.0 FPS／1% Low 56.2／11 DC／30k 三角形",
-        "ms": 68017.69999999995
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／0 DC／0k 三角形／ASTC 4×4 RGBA×31／樹 239（LOD 23/40/176）／地被 651",
+        "ms": 8001.699999999255
       },
       {
         "id": "route-fHills",
         "label": "區域 FPS：北側丘陵與崖壁",
-        "ok": true,
-        "detail": "60.0 FPS／1% Low 48.5／2 DC／0k 三角形",
-        "ms": 68032.69999999995
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／80 DC／300k 三角形／ASTC 4×4 RGBA×31／樹 52（LOD 13/35/4）／地被 949",
+        "ms": 8001.299999999814
       },
       {
         "id": "route-fRocks",
         "label": "區域 FPS：岩石區",
-        "ok": true,
-        "detail": "60.0 FPS／1% Low 55.6／5 DC／10k 三角形",
-        "ms": 68026.70000000007
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／0 DC／0k 三角形／ASTC 4×4 RGBA×31／樹 75（LOD 26/38/11）／地被 749",
+        "ms": 8002.5
       },
       {
         "id": "route-fStream",
         "label": "區域 FPS：溪流河床預留（石橋位置）",
-        "ok": true,
-        "detail": "60.0 FPS／1% Low 56.2／15 DC／20k 三角形",
-        "ms": 68022.90000000002
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／0 DC／0k 三角形／ASTC 4×4 RGBA×31／樹 94（LOD 8/41/45）／地被 579",
+        "ms": 8002.700000000186
       },
       {
         "id": "route-fTrail",
         "label": "區域 FPS：泥土支線",
-        "ok": true,
-        "detail": "12.8 FPS／1% Low 6.5／37 DC／136k 三角形",
-        "ms": 68012.90000000002
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／0 DC／0k 三角形／ASTC 4×4 RGBA×31／樹 187（LOD 27/55/105）／地被 837",
+        "ms": 8007.799999999814
       },
       {
         "id": "route-fOverview",
         "label": "區域 FPS：地圖全景",
-        "ok": true,
-        "detail": "8.0 FPS／1% Low 3.4／59 DC／216k 三角形",
-        "ms": 68005.09999999986
+        "ok": false,
+        "detail": "12.2 FPS／1% Low 12.2／61 DC／204k 三角形／ASTC 4×4 RGBA×31／樹 292（LOD 0/10/282）／地被 521",
+        "ms": 8001.899999999441
       },
       {
         "id": "fps-medium-9",
         "label": "FPS 取樣（medium）",
-        "ok": true,
-        "detail": "25.3 FPS／1% Low 8.5／最長 140 ms／23 draw calls／480×222／GPU 55.2 MB",
-        "ms": 13958.600000000093
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／最長 0 ms／100 draw calls／844×390／GPU 108.5 MB",
+        "ms": 13656.900000000373
       },
       {
         "id": "fps-low-10",
         "label": "FPS 取樣（low）",
-        "ok": true,
-        "detail": "25.4 FPS／1% Low 13.0／最長 78 ms／23 draw calls／480×222／GPU 55.2 MB",
-        "ms": 12259.5
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／最長 0 ms／90 draw calls／844×390／GPU 108.5 MB",
+        "ms": 27517.199999999255
       },
       {
         "id": "fps-high-11",
         "label": "FPS 取樣（high）",
-        "ok": true,
-        "detail": "21.6 FPS／1% Low 10.9／最長 102 ms／32 draw calls／480×222／GPU 67.2 MB",
-        "ms": 12384.899999999907
+        "ok": false,
+        "detail": "5.2 FPS／1% Low 5.2／最長 193 ms／147 draw calls／844×390／GPU 120.5 MB",
+        "ms": 26301.89999999944
       },
       {
         "id": "fps-medium-12",
         "label": "FPS 取樣（medium）",
-        "ok": true,
-        "detail": "25.1 FPS／1% Low 11.3／最長 101 ms／23 draw calls／480×222／GPU 55.2 MB",
-        "ms": 12148.399999999907
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／最長 0 ms／102 draw calls／844×390／GPU 108.5 MB",
+        "ms": 19457.599999999627
       },
       {
         "id": "tour",
         "label": "鏡頭巡航（森林 360° 環繞＋推拉）",
-        "ok": true,
-        "detail": "9.2 FPS／1% Low 3.6／最長 279 ms",
-        "ms": 20001.5
+        "ok": false,
+        "detail": "0.0 FPS／1% Low 0.0／最長 0 ms",
+        "ms": 20002
       },
       {
         "id": "sw-quality",
         "label": "畫質切換 ×6",
         "ok": true,
-        "detail": "最長 1330 ms／平均 431 ms；新增錯誤 0",
-        "ms": 2584.100000000093
+        "detail": "最長 29544 ms／平均 10025 ms；新增錯誤 0",
+        "ms": 60149.199999999255
       },
       {
         "id": "sw-shadow",
         "label": "陰影切換 ×6",
         "ok": true,
-        "detail": "最長 562 ms／平均 201 ms；新增錯誤 0",
-        "ms": 1203.8000000000466
+        "detail": "最長 16476 ms／平均 8988 ms；新增錯誤 0",
+        "ms": 53927.90000000037
       },
       {
         "id": "sw-material",
         "label": "材質切換（KTX2↔原始 JPG） ×6",
         "ok": true,
-        "detail": "最長 733 ms／平均 327 ms；新增錯誤 0",
-        "ms": 1961.6999999999534
+        "detail": "最長 76036 ms／平均 32967 ms；新增錯誤 0",
+        "ms": 197802.2999999998
       },
       {
         "id": "sw-background",
         "label": "背景／前景切換 ×6",
         "ok": true,
-        "detail": "最長 301 ms／平均 301 ms；新增錯誤 0",
-        "ms": 1804
+        "detail": "最長 304 ms／平均 302 ms；新增錯誤 0",
+        "ms": 1815.5
       },
       {
         "id": "sw-resize",
         "label": "Resize 事件（模擬旋轉路徑） ×6",
         "ok": true,
-        "detail": "最長 121 ms／平均 121 ms；新增錯誤 0",
-        "ms": 725
+        "detail": "最長 124 ms／平均 122 ms；新增錯誤 0",
+        "ms": 730.3999999994412
       },
       {
         "id": "ctx",
         "label": "Context Lost 恢復 ×3",
-        "ok": true,
-        "detail": "恢復 3/3；未恢復 0",
-        "ms": 186115
+        "ok": false,
+        "detail": "恢復 0/3；未恢復 0",
+        "ms": 415603.69999999925
       },
       {
         "id": "restore",
         "label": "恢復初始設定並檢查資源",
         "ok": true,
-        "detail": "GPU 55.2 → 55.2 MB；貼圖 9 → 9",
-        "ms": 2692.399999999907
+        "detail": "GPU 108.5 → 108.5 MB；貼圖 31 → 31",
+        "ms": 11344.5
       }
     ],
     "totals": {
       "jsErrors": 0,
       "rejections": 0,
       "nonFinite": 0,
-      "naturalLost": 0,
-      "testLost": 3,
-      "testRecovered": 3,
+      "naturalLost": 4,
+      "testLost": 2,
+      "testRecovered": 2,
       "unrecovered": 0
     },
     "lifecycle": {
@@ -386,102 +1332,117 @@
       "renderLoops": 1
     },
     "memory": {
-      "startMB": 55.16686248779297,
-      "endMB": 55.16686248779297,
-      "peakMB": 67.16686248779297,
-      "textureEntriesStart": 9,
-      "textureEntriesEnd": 9
+      "startMB": 108.5007438659668,
+      "endMB": 108.5007438659668,
+      "peakMB": 120.5007438659668,
+      "textureEntriesStart": 31,
+      "textureEntriesEnd": 31
     },
     "verdict": {
       "ok": false,
       "failed": [
-        "prep"
+        "route-fRoad",
+        "route-fDense",
+        "route-fOpen",
+        "route-fClearing",
+        "route-fHills",
+        "route-fRocks",
+        "route-fStream",
+        "route-fTrail",
+        "route-fOverview",
+        "fps-medium-9",
+        "fps-low-10",
+        "fps-high-11",
+        "fps-medium-12",
+        "tour",
+        "ctx",
+        "naturalContextLost"
       ],
       "note": "工程自測（裝置上實測 FPS 與穩定性）；美術品質仍需人工目視驗收"
     },
     "performance": [
       {
         "tier": "route:fRoad",
-        "avgFps": 24.95227249891138,
-        "onePercentLowFps": 12.43781094527003,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "route:fDense",
-        "avgFps": 9.516364748666048,
-        "onePercentLowFps": 4.568296025581972,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "route:fOpen",
-        "avgFps": 7.973128859333587,
-        "onePercentLowFps": 3.844675124952286,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "route:fClearing",
-        "avgFps": 59.99832873736108,
-        "onePercentLowFps": 56.17977528111933,
-        "ok": true
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "ok": false
       },
       {
         "tier": "route:fHills",
-        "avgFps": 60.00200006666959,
-        "onePercentLowFps": 48.543689320443214,
-        "ok": true
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "ok": false
       },
       {
         "tier": "route:fRocks",
-        "avgFps": 60.00133707714865,
-        "onePercentLowFps": 55.55555555555556,
-        "ok": true
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "ok": false
       },
       {
         "tier": "route:fStream",
-        "avgFps": 60.00233992411984,
-        "onePercentLowFps": 56.179775280751905,
-        "ok": true
+        "avgFps": 0,
+        "onePercentLowFps": 0,
+        "ok": false
       },
       {
         "tier": "route:fTrail",
-        "avgFps": 12.840440629857303,
-        "onePercentLowFps": 6.514657980456026,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "route:fOverview",
-        "avgFps": 8.015630479434837,
-        "onePercentLowFps": 3.3500837520938025,
+        "avgFps": 12.165450121626934,
+        "onePercentLowFps": 12.165450121626934,
         "ok": false
       },
       {
         "tier": "tier:medium",
-        "avgFps": 25.26919427369152,
-        "onePercentLowFps": 8.496176720479147,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "tier:low",
-        "avgFps": 25.44273373626066,
-        "onePercentLowFps": 12.987012987012987,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "tier:high",
-        "avgFps": 21.582515122959848,
-        "onePercentLowFps": 10.869565217391305,
+        "avgFps": 5.189413596258606,
+        "onePercentLowFps": 5.189413596258606,
         "ok": false
       },
       {
         "tier": "tier:medium",
-        "avgFps": 25.05537237294444,
-        "onePercentLowFps": 11.312217194582054,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       },
       {
         "tier": "tour:medium",
-        "avgFps": 9.174681910753447,
-        "onePercentLowFps": 3.6310820624527698,
+        "avgFps": 0,
+        "onePercentLowFps": 0,
         "ok": false
       }
     ]
@@ -498,8 +1459,8 @@
       "id": "F02",
       "name": "進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3290 ms"
     },
     {
       "id": "F03",
@@ -513,94 +1474,101 @@
       "name": "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）",
       "kind": "browser-sim",
       "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "detail": "exception: TimeoutError: page.screenshot: Timeout 180000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
     },
     {
       "id": "F05",
       "name": "LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "全景 DC 61／三角形 203754；REF 視點 LOD0 5、LOD1 4；回頭 剔除 10／16、DC 91、三角形 314454"
     },
     {
       "id": "F06",
       "name": "預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "DC 61；三角形 203754；GPU（估算）108.5 MB（材質 40.0）；分類：compressedTextures 40.0、uncompressedTextures 16.0、environment 40.5、shadowTargets 12.0、postTargets 0.0、framebuffer 11.3、geometry 20.0、cpu 109.9、other 0.0；重複計算 2"
     },
     {
       "id": "F07",
       "name": "區域駐留：進出正式地圖 5 次後網格、材質、貼圖回到基準",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "網格 201→201；材質 72→72；貼圖 56→56；快取 31→31"
     },
     {
       "id": "F08",
       "name": "Context Lost 恢復 3 次後畫面一致",
-      "kind": "browser-sim",
+      "kind": "render-evidence",
       "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "detail": "mean|Δ| 5.059/5.093/5.524"
     },
     {
       "id": "F09",
       "name": "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）",
-      "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "8 方向平均亮度 94/71/103/98/91/92/96/102"
     },
     {
       "id": "F11",
       "name": "植被：樹木與地被載入、依距離分 LOD、視錐外剔除",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "樹 346（可見 115：LOD0 11／LOD1 35／LOD2 69，剔除 231）；地被 10857（可見 490）；樹三角形 47072、地被 43940；更新 5.9 ms；thin instance 未生效網格 0/56"
     },
     {
       "id": "F12",
       "name": "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k",
       "kind": "browser-sim",
       "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "detail": "fDense DC 86／三角形 380794；fRoad DC 96／三角形 233916；fOverview DC 61／三角形 203754；fClearing DC 89／三角形 398764"
     },
     {
       "id": "F16",
       "name": "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）",
       "kind": "browser-sim",
       "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "detail": "exception: TimeoutError: page.screenshot: Timeout 180000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+    },
+    {
+      "id": "F17",
+      "name": "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）",
+      "kind": "browser-sim",
+      "pass": false,
+      "detail": "exception: TimeoutError: page.screenshot: Timeout 180000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
     },
     {
       "id": "F13",
       "name": "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "移動 6/6；最小離地 0.80 m；森林中小地圖 顯示、離開後 隱藏"
     },
     {
       "id": "F14",
       "name": "主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）",
       "kind": "browser-sim",
       "pass": false,
-      "detail": "exception: Error: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "detail": "exception: TimeoutError: page.screenshot: Timeout 180000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
     },
     {
       "id": "F15",
       "name": "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準",
       "kind": "browser-sim",
       "pass": false,
-      "detail": "路線 9 區：fRoad 25.0FPS 23DC 70k、fDense 9.5FPS 42DC 176k、fOpen 8.0FPS 50DC 186k、fClearing 60.0FPS 11DC 30k、fHills 60.0FPS 2DC 0k、fRocks 60.0FPS 5DC 10k、fStream 60.0FPS 15DC 20k、fTrail 12.8FPS 37DC 136k、fOverview 8.0FPS 59DC 216k；未通過 prep（SwiftShader 模擬，FPS 不代表 iPhone）"
+      "detail": "路線 9 區：fRoad 0.0FPS 102DC 244k、fDense 0.0FPS 100DC 404k、fOpen 0.0FPS 104DC 359k、fClearing 0.0FPS 0DC 0k、fHills 0.0FPS 80DC 300k、fRocks 0.0FPS 0DC 0k、fStream 0.0FPS 0DC 0k、fTrail 0.0FPS 0DC 0k、fOverview 12.2FPS 61DC 204k；未通過 route-fRoad,route-fDense,route-fOpen,route-fClearing,route-fHills,route-fRocks,route-fStream,route-fTrail,route-fOverview,fps-medium-9,fps-low-10,fps-high-11,fps-medium-12,tour,ctx,naturalContextLost（SwiftShader 模擬，FPS 不代表 iPhone）"
     },
     {
       "id": "F10",
       "name": "無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "page 0 console 25 js 0 rej 0 nan 0：forest area build failed: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON | forest area build failed: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON | forest area build failed: SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      "pass": true,
+      "detail": "page 0 console 0 js 0 rej 0 nan 0"
     }
   ],
-  "passed": 2,
-  "total": 16,
+  "passed": 10,
+  "total": 17,
   "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
 }
