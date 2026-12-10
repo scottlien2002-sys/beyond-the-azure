@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T23:33:59.738Z",
+  "generatedAt": "2026-12-10T10:23:46.791Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader）；非 iPhone、非美術驗收",
   "groundEnter": {
-    "ms": 8630,
+    "ms": 4254,
     "deltaBytes": 20971920,
     "totalBytes": 88605268
   },
@@ -57,7 +57,7 @@
       "name": "進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "15 張，格式 ASTC 4×4 RGBA；材質貼圖 +20.00 MB（15 × 1.333 MB）；進入耗時 8630 ms"
+      "detail": "15 張，格式 ASTC 4×4 RGBA；材質貼圖 +20.00 MB（15 × 1.333 MB）；進入耗時 4254 ms"
     },
     {
       "id": "G04",

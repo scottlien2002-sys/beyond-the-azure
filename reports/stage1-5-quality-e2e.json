@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:19:31.886Z",
+  "generatedAt": "2026-12-10T10:40:38.196Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，DPR 2，640×296 橫向）；非 iPhone、非美術驗收；FPS 僅供各等級相對比較",
   "perTier": {
     "low": {
@@ -14,8 +14,8 @@
       "samples": 0,
       "bloom": null,
       "fbMB": 13.0078125,
-      "switchMs": 587.9000000003725,
-      "fps": 0.9987016878058524,
+      "switchMs": 146.60000000009313,
+      "fps": 5.99101347978033,
       "drawCalls": 8,
       "activeMeshes": 8
     },
@@ -31,8 +31,8 @@
       "samples": 0,
       "bloom": null,
       "fbMB": 23.125,
-      "switchMs": 867,
-      "fps": 2.197802197802198,
+      "switchMs": 198.20000000018626,
+      "fps": 3.9940089865202197,
       "drawCalls": 8,
       "activeMeshes": 8
     },
@@ -48,8 +48,8 @@
       "samples": 0,
       "bloom": null,
       "fbMB": 59.2578125,
-      "switchMs": 1881.9000000003725,
-      "fps": 1.597922700489364,
+      "switchMs": 1490.5,
+      "fps": 2.6954177897574123,
       "drawCalls": 16,
       "activeMeshes": 8
     }
@@ -68,21 +68,21 @@
       "name": "低畫質：解析度、陰影、貼圖濾波、後處理全部生效",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "960×444（scaling 0.667）／PCF ×1 30 m／aniso 1／管線 關／切換 588 ms／SwiftShader 1.00 FPS（非 iPhone）、8 draw calls"
+      "detail": "960×444（scaling 0.667）／PCF ×1 30 m／aniso 1／管線 關／切換 147 ms／SwiftShader 5.99 FPS（非 iPhone）、8 draw calls"
     },
     {
       "id": "Q03",
       "name": "中畫質（預設）：解析度、陰影、貼圖濾波、後處理全部生效",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "1280×592（scaling 0.500）／PCF ×1 30 m／aniso 4／管線 關／切換 867 ms／SwiftShader 2.20 FPS（非 iPhone）、8 draw calls"
+      "detail": "1280×592（scaling 0.500）／PCF ×1 30 m／aniso 4／管線 關／切換 198 ms／SwiftShader 3.99 FPS（非 iPhone）、8 draw calls"
     },
     {
       "id": "Q04",
       "name": "高畫質（待 iPhone 驗證）：解析度、陰影、貼圖濾波、後處理全部生效",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "1280×592（scaling 0.500）／CSM 2 層 + PCF ×2 60 m／aniso 8／管線 關／切換 1882 ms／SwiftShader 1.60 FPS（非 iPhone）、16 draw calls"
+      "detail": "1280×592（scaling 0.500）／CSM 2 層 + PCF ×2 60 m／aniso 8／管線 關／切換 1491 ms／SwiftShader 2.70 FPS（非 iPhone）、16 draw calls"
     },
     {
       "id": "Q05",
@@ -96,7 +96,7 @@
       "name": "畫質切換 20 次：無錯誤、無資源增長（RT／管線／Shadow Generator 成對釋放）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "GPU 84.50→84.50 MB；scene tex 66→66；mat 75→75；管線 建立 0／釋放 0；切換最長 2814 ms 平均 1419 ms"
+      "detail": "GPU 84.50→84.50 MB；scene tex 66→66；mat 75→75；管線 建立 0／釋放 0；切換最長 1351 ms 平均 763 ms"
     },
     {
       "id": "Q07",
@@ -117,7 +117,7 @@
       "name": "Shader 預熱：區域顯示後的前 60 幀沒有新的 Shader 編譯",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "預熱 8 ms；顯示後新編譯 0 次；預熱逾時 0"
+      "detail": "預熱 7 ms；顯示後新編譯 0 次；預熱逾時 0"
     },
     {
       "id": "Q10",

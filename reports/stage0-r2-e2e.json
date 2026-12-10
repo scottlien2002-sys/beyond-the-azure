@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:23:54.440Z",
+  "generatedAt": "2026-12-10T09:48:36.248Z",
   "environment": "headless Chromium, SwiftShader software GPU — SIMULATION, NOT iPhone",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "browserVersion": "153.0.8010.12",
@@ -9,13 +9,13 @@
     "diff": 0
   },
   "hud": {
-    "version": "Stage 1.6 · 03fe288",
+    "version": "Stage 1.6 · 09a3bc0",
     "babylon": "9.38.1",
     "webgl2": "正常",
     "perfState": "恢復預熱",
-    "fpsNow": "9.3",
+    "fpsNow": "19.1",
     "fpsAvg": "0.0  1%L 0.0",
-    "frame": "122.40 ms (穩定 avg 0.00, max 0.0)",
+    "frame": "61.10 ms (穩定 avg 0.00, max 0.0)",
     "drawCalls": "45",
     "triangles": "145,724",
     "ctxLost": "自然 1 / 測試 11",
@@ -29,27 +29,27 @@
     "stable.max": "0.0 ms",
     "stable.sec": "0.0 s",
     "stable.frames": "0",
-    "session.current": "9.3",
-    "session.avgFps": "9.3",
-    "session.low1": "8.2",
-    "session.avgMs": "107.60 ms",
-    "session.p95": "122.4 ms",
-    "session.p99": "122.4 ms",
-    "session.max": "122.4 ms",
-    "session.sec": "0.2 s",
+    "session.current": "19.1",
+    "session.avgFps": "19.1",
+    "session.low1": "16.4",
+    "session.avgMs": "52.35 ms",
+    "session.p95": "61.1 ms",
+    "session.p99": "61.1 ms",
+    "session.max": "61.1 ms",
+    "session.sec": "0.1 s",
     "session.frames": "2",
     "recovery.windows": "12",
     "recovery.frames": "2",
-    "recovery.avgFps": "9.3",
-    "recovery.max": "122.4 ms",
+    "recovery.avgFps": "19.1",
+    "recovery.max": "61.1 ms",
     "perf.resets": "1 次",
     "ctx.naturalLost": "1",
     "ctx.testLost": "11",
     "ctx.naturalRestored": "1",
     "ctx.testRestored": "11",
     "ctx.unrecovered": "0",
-    "ctx.lastRecovery": "460 ms",
-    "ctx.maxRecovery": "1562 ms",
+    "ctx.lastRecovery": "436 ms",
+    "ctx.maxRecovery": "1543 ms",
     "ctx.dupes": "遺失 0 / 恢復 0",
     "life.engineInits": "1",
     "life.sceneInits": "1",
@@ -66,9 +66,9 @@
     "lab.materials": "62",
     "lab.textures": "35",
     "lab.texGpu": "71.2 MB",
-    "lab.shader": "372 ms / 100 次",
-    "lab.load": "貼圖 9 張 最慢 1389 ms；環境 1530 ms",
-    "lab.switch": "最近 1240 ms（HDRI C 中強度）／最長 1240 ms",
+    "lab.shader": "263 ms / 97 次",
+    "lab.load": "貼圖 9 張 最慢 770 ms；環境 879 ms",
+    "lab.switch": "最近 1586 ms（HDRI C 中強度）／最長 1586 ms",
     "lab.cache": "9 項 / 引用 13 / 命中 4",
     "ktx.mode": "KTX2（Basis UASTC）",
     "ktx.decoder": "自架 Babylon 9.38.1（10 個 URL）",
@@ -80,9 +80,9 @@
     "ktx.gpu": "總 71.2 MB＝材質 12.0＋環境 20.0＋標籤 9.0＋其他 18.2＋RT 12.0",
     "ktx.modes": "KTX2 71.2 MB／原始 107.2 MB／切換峰值 119.2 MB（Estimated）",
     "ktx.cpu": "33.5 MB（Estimated）",
-    "ktx.decode": "最長 1369 ms／合計 8946 ms（Estimated＝載入−網路）",
+    "ktx.decode": "最長 753 ms／合計 4366 ms（Estimated＝載入−網路）",
     "ktx.upload": "Unavailable（WebGL 無法單獨量測）",
-    "ktx.load": "最長 1389 ms；網路最長 24 ms",
+    "ktx.load": "最長 770 ms；網路最長 19 ms",
     "ktx.fail": "0 / 0",
     "ktx.switch": "—",
     "sh.tech": "PCF",
@@ -140,31 +140,31 @@
     "cap.maxTex": "8192",
     "cap.msaa": "4",
     "assets": "manifest OK (31)",
-    "uptime": "162.7 s · 392 frames",
-    "build": "2026-12-09T22:23:04.435Z",
-    "recent.0": "contextrestored: #12 natural restored in 404 ms",
+    "uptime": "99.6 s · 468 frames",
+    "build": "2026-12-10T09:48:02.513Z",
+    "recent.0": "contextrestored: #12 natural restored in 406 ms",
     "recent.1": "contextlost: #12 natural cause=Unknown",
     "recent.2": "info: foreground (pageshow)",
     "recent.3": "info: background (pagehide)",
     "recent.4": "info: foreground (pageshow)",
     "note": "測試頁非正式美術；空場景 FPS ≠ 正式遊戲效能"
   },
-  "reportSample": "BTA-DIAG v1 — 蒼穹之境 Beyond the Azure Stage 1.6 03fe288\n時間 2026-12-09T22:26:39.810Z  執行 163 s\nContext Lost 自然 1 / 測試 11；恢復 自然 1 / 測試 11；未恢復 0；最近恢復 460 ms；最長 1562 ms\nJS Error 0  Rejection 0  NaN/Infinity 0\nEngine 初始化 1  Scene 初始化 1  Render Loop 啟動 24 / 停止 23\n背景 23 / 前景 23  旋轉 20  Resize 63\n\n---JSON---\n{\n  \"header\": \"BTA-DIAG v1\",\n  \"build\": {\n    \"commit\": \"03fe28819e9e0b4c82b37d4640fe58825a9154c8\",\n    \"stage\": \"Stage 1.6\",\n    \"builtAt\": \"2026-12-09T22:23:04.435Z\"\n  },\n  \"generatedAt\": \"2026-12-09T22:26:39.810Z\",\n  \"uptimeSec\": 163,\n  \"userAgent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\n  \"device\": {\n    \"dpr\": 3,\n    \"cssViewport\": \"844x390\",\n    \"renderResolution\": \"1688x780\",\n    \"hardwareScaling\": 0.5,\n    \"visibilityState\": \"visible\",\n    \"orientation\": \"landscape\",\n    \"activeRenderLoops\": 1,\n    \"renderCounters\": {\n      \"drawCalls\": 55,\n      \"activeMeshes\": 50,\n      \"activeIndices\": 617256,\n      \"textures\": 31,\n      \"materials\": 62\n    },\n    \"assetsManifest\": 31\n  },\n  \"caps\": {\n    \"babylonVersion\": \"9.38.1\",\n    \"webGLVersion\": 2,\n    \"glVendor\": \"Google Inc. (Google)\",\n    \"glRenderer\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n    \"glVersion\": \"WebGL 2.0 (OpenGL ES 3.0 Chromium)\",\n    \"astc\": true,\n    \"etc2\": true,\n    \"s3tc\": true,\n    \"bptc\": true,\n    \"webAssembly\": true,\n    \"ktx2Target\": \"ASTC\",\n    \"floatRender\": true,\n    \"halfFloatRender\": true,\n    \"maxTextureSize\": 8192,\n    \"maxMSAASamples\": 4\n  },\n  \"totals\": {\n    \"jsErrors\": 0,\n    \"rejections\": 0,\n    \"nonFinite\": 0,\n    \"naturalLost\": 1,\n    \"testLost\": 11,\n    \"naturalRestored\": 1,\n    \"testRestored\": 11,\n    \"naturalRecovered\": 1,\n    \"testRecovered\": 11,\n    \"unrecovered\": 0,\n    \"lastRecoveryMs\": 459.80000000004657,\n    \"maxRecoveryMs\": 1562.2999999999884,\n    \"duplicateLostCallbacks\": 0,\n    \"orphanRestoreCallbacks\": 0,\n    \"engineLostWithoutDom\": 0,\n    \"expiredTestRequests\": 0\n  },\n  \"lifecycle\": {\n    \"engineInits\": 1,\n    \"engineDisposals\": 0,\n    \"duplicateBootAttempts\": 1,\n    \"sceneInits\": 1,\n    \"sceneDisposals\": 0,\n    \"renderLoopStarts\": 24,\n    \"renderLoopStops\": 23,\n    \"backgroundPauses\": 23,\n    \"foregroundResumes\": 23,\n    \"redundantVisibilityEvents\": 0,\n    \"pageHides\": 3,\n    \"pageShows\": 3,\n    \"pageShowsFromCache\": 3,\n    \"resizes\": 63,\n    \"rotations\": 20\n  },\n  \"listeners\": {\n    \"window:error\": 1,\n    \"window:unhandledrejection\": 1,\n    \"canvas:webglcontextlost\": 1,\n    \"canvas:webglcontextrestored\": 1,\n    \"document:visibilitychange\": 1,\n    \"window:pagehide\": 1,\n    \"window:pageshow\": 1,\n    \"window:resize\": 1,\n    \"screen.orientation:change\": 1\n  },\n  \"perf\": {\n    \"state\": \"recovery\",\n    \"currentFps\": 11.34001134001184,\n    \"lastFrameMs\": 148.79999999993015,\n    \"totalFrames\": 396,\n    \"session\": {\n      \"frames\": 6,\n      \"sampleSec\": 0.5290999999999767,\n      \"avgFps\": 11.34001134001184,\n      \"onePerc",
+  "reportSample": "BTA-DIAG v1 — 蒼穹之境 Beyond the Azure Stage 1.6 09a3bc0\n時間 2026-12-10T09:50:16.876Z  執行 100 s\nContext Lost 自然 1 / 測試 11；恢復 自然 1 / 測試 11；未恢復 0；最近恢復 436 ms；最長 1543 ms\nJS Error 0  Rejection 0  NaN/Infinity 0\nEngine 初始化 1  Scene 初始化 1  Render Loop 啟動 24 / 停止 23\n背景 23 / 前景 23  旋轉 20  Resize 63\n\n---JSON---\n{\n  \"header\": \"BTA-DIAG v1\",\n  \"build\": {\n    \"commit\": \"09a3bc0e72ef6bcce225603da78b077cf36f915b\",\n    \"stage\": \"Stage 1.6\",\n    \"builtAt\": \"2026-12-10T09:48:02.513Z\"\n  },\n  \"generatedAt\": \"2026-12-10T09:50:16.876Z\",\n  \"uptimeSec\": 100,\n  \"userAgent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\n  \"device\": {\n    \"dpr\": 3,\n    \"cssViewport\": \"844x390\",\n    \"renderResolution\": \"1688x780\",\n    \"hardwareScaling\": 0.5,\n    \"visibilityState\": \"visible\",\n    \"orientation\": \"landscape\",\n    \"activeRenderLoops\": 1,\n    \"renderCounters\": {\n      \"drawCalls\": 48,\n      \"activeMeshes\": 50,\n      \"activeIndices\": 467214,\n      \"textures\": 31,\n      \"materials\": 62\n    },\n    \"assetsManifest\": 31\n  },\n  \"caps\": {\n    \"babylonVersion\": \"9.38.1\",\n    \"webGLVersion\": 2,\n    \"glVendor\": \"Google Inc. (Google)\",\n    \"glRenderer\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n    \"glVersion\": \"WebGL 2.0 (OpenGL ES 3.0 Chromium)\",\n    \"astc\": true,\n    \"etc2\": true,\n    \"s3tc\": true,\n    \"bptc\": true,\n    \"webAssembly\": true,\n    \"ktx2Target\": \"ASTC\",\n    \"floatRender\": true,\n    \"halfFloatRender\": true,\n    \"maxTextureSize\": 8192,\n    \"maxMSAASamples\": 4\n  },\n  \"totals\": {\n    \"jsErrors\": 0,\n    \"rejections\": 0,\n    \"nonFinite\": 0,\n    \"naturalLost\": 1,\n    \"testLost\": 11,\n    \"naturalRestored\": 1,\n    \"testRestored\": 11,\n    \"naturalRecovered\": 1,\n    \"testRecovered\": 11,\n    \"unrecovered\": 0,\n    \"lastRecoveryMs\": 435.8999999999942,\n    \"maxRecoveryMs\": 1542.5,\n    \"duplicateLostCallbacks\": 0,\n    \"orphanRestoreCallbacks\": 0,\n    \"engineLostWithoutDom\": 0,\n    \"expiredTestRequests\": 0\n  },\n  \"lifecycle\": {\n    \"engineInits\": 1,\n    \"engineDisposals\": 0,\n    \"duplicateBootAttempts\": 1,\n    \"sceneInits\": 1,\n    \"sceneDisposals\": 0,\n    \"renderLoopStarts\": 24,\n    \"renderLoopStops\": 23,\n    \"backgroundPauses\": 23,\n    \"foregroundResumes\": 23,\n    \"redundantVisibilityEvents\": 0,\n    \"pageHides\": 3,\n    \"pageShows\": 3,\n    \"pageShowsFromCache\": 3,\n    \"resizes\": 63,\n    \"rotations\": 20\n  },\n  \"listeners\": {\n    \"window:error\": 1,\n    \"window:unhandledrejection\": 1,\n    \"canvas:webglcontextlost\": 1,\n    \"canvas:webglcontextrestored\": 1,\n    \"document:visibilitychange\": 1,\n    \"window:pagehide\": 1,\n    \"window:pageshow\": 1,\n    \"window:resize\": 1,\n    \"screen.orientation:change\": 1\n  },\n  \"perf\": {\n    \"state\": \"recovery\",\n    \"currentFps\": 21.159542953870634,\n    \"lastFrameMs\": 70.5,\n    \"totalFrames\": 471,\n    \"session\": {\n      \"frames\": 5,\n      \"sampleSec\": 0.23630000000001747,\n      \"avgFps\": 21.159542953870634,\n      \"onePercentLowFps\": 14.184397163",
   "finalSnapshot": {
     "perf": {
       "state": "recovery",
-      "currentFps": 29.853716787739383,
-      "lastFrameMs": 13.20000000006985,
-      "totalFrames": 420,
+      "currentFps": 42.035077547471005,
+      "lastFrameMs": 16.89999999999418,
+      "totalFrames": 495,
       "session": {
-        "frames": 30,
-        "sampleSec": 1.0049000000000232,
-        "avgFps": 29.853716787739383,
-        "onePercentLowFps": 6.722689075630252,
-        "avgFrameMs": 33.496666666667444,
-        "p95FrameMs": 122.4,
-        "p99FrameMs": 148.79999999993015,
-        "maxFrameMs": 148.79999999993015,
+        "frames": 29,
+        "sampleSec": 0.6898999999999942,
+        "avgFps": 42.035077547471005,
+        "onePercentLowFps": 13.596193065941536,
+        "avgFrameMs": 23.789655172413593,
+        "p95FrameMs": 70.60000000000001,
+        "p99FrameMs": 73.59999999997672,
+        "maxFrameMs": 73.59999999997672,
         "invalidSamples": 0
       },
       "stable": {
@@ -179,20 +179,20 @@
         "invalidSamples": 0
       },
       "recovery": {
-        "frames": 30,
-        "sampleSec": 1.0049000000000232,
-        "avgFps": 29.853716787739383,
-        "onePercentLowFps": 6.722689075630252,
-        "avgFrameMs": 33.496666666667444,
-        "p95FrameMs": 122.4,
-        "p99FrameMs": 148.79999999993015,
-        "maxFrameMs": 148.79999999993015,
+        "frames": 29,
+        "sampleSec": 0.6898999999999942,
+        "avgFps": 42.035077547471005,
+        "onePercentLowFps": 13.596193065941536,
+        "avgFrameMs": 23.789655172413593,
+        "p95FrameMs": 70.60000000000001,
+        "p99FrameMs": 73.59999999997672,
+        "maxFrameMs": 73.59999999997672,
         "invalidSamples": 0
       },
       "recoveryWindows": 12,
       "resets": 1,
       "warmupRemainingMs": 0,
-      "recoveryRemainingMs": 8874
+      "recoveryRemainingMs": 9226.100000000006
     },
     "status": {
       "caps": {
@@ -237,8 +237,8 @@
       "naturalRecovered": 1,
       "testRecovered": 11,
       "unrecovered": 0,
-      "lastRecoveryMs": 459.80000000004657,
-      "maxRecoveryMs": 1562.2999999999884,
+      "lastRecoveryMs": 435.8999999999942,
+      "maxRecoveryMs": 1542.5,
       "duplicateLostCallbacks": 0,
       "orphanRestoreCallbacks": 0,
       "engineLostWithoutDom": 0,
@@ -279,11 +279,11 @@
         "trigger": {
           "source": "HUD 按鈕",
           "requestId": 1,
-          "armedAgoMs": 10909.799999999988
+          "armedAgoMs": 4557.200000000012
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855075187,
-        "uptimeMs": 38510,
+        "lostAtEpochMs": 1796896142552,
+        "uptimeMs": 25482.70000000001,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -300,10 +300,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 1488.7000000000116,
-        "babylonRebuildMs": 64.89999999996508,
+        "restoreMs": 1496.0999999999913,
+        "babylonRebuildMs": 39.19999999999709,
         "recovered": true,
-        "recoveryMs": 1562.2999999999884,
+        "recoveryMs": 1542.5,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -313,11 +313,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 2,
-          "armedAgoMs": 10065.599999999977
+          "armedAgoMs": 4106
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855110673,
-        "uptimeMs": 73995.59999999998,
+        "lostAtEpochMs": 1796896160252,
+        "uptimeMs": 43182.8,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -334,10 +334,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 406.5,
-        "babylonRebuildMs": 55.40000000002328,
+        "restoreMs": 403.3000000000029,
+        "babylonRebuildMs": 28.19999999999709,
         "recovered": true,
-        "recoveryMs": 471.70000000006985,
+        "recoveryMs": 435.1000000000058,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -347,11 +347,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 3,
-          "armedAgoMs": 317.5999999999767
+          "armedAgoMs": 158.1999999999971
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855111723,
-        "uptimeMs": 75046.19999999995,
+        "lostAtEpochMs": 1796896160875,
+        "uptimeMs": 43804.90000000001,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -368,10 +368,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 399.9000000000233,
-        "babylonRebuildMs": 36,
+        "restoreMs": 387.3000000000029,
+        "babylonRebuildMs": 20.09999999999127,
         "recovered": true,
-        "recoveryMs": 441.30000000004657,
+        "recoveryMs": 412.5,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -381,11 +381,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 4,
-          "armedAgoMs": 259.39999999990687
+          "armedAgoMs": 130.5
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855112635,
-        "uptimeMs": 75957.69999999995,
+        "lostAtEpochMs": 1796896161481,
+        "uptimeMs": 44412,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -402,10 +402,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 395.10000000009313,
-        "babylonRebuildMs": 40.09999999997672,
+        "restoreMs": 397.5,
+        "babylonRebuildMs": 20.10000000000582,
         "recovered": true,
-        "recoveryMs": 439.60000000009313,
+        "recoveryMs": 421.40000000000873,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -415,11 +415,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 5,
-          "armedAgoMs": 283.0999999999767
+          "armedAgoMs": 153.6999999999971
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855113415,
-        "uptimeMs": 76738.40000000002,
+        "lostAtEpochMs": 1796896162120,
+        "uptimeMs": 45050.100000000006,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -436,10 +436,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 389.19999999995343,
-        "babylonRebuildMs": 35.300000000046566,
+        "restoreMs": 401.1999999999971,
+        "babylonRebuildMs": 21.80000000000291,
         "recovered": true,
-        "recoveryMs": 431.4000000000233,
+        "recoveryMs": 425.6000000000058,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -449,11 +449,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 6,
-          "armedAgoMs": 288.5
+          "armedAgoMs": 134
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855114277,
-        "uptimeMs": 77600.19999999995,
+        "lostAtEpochMs": 1796896162730,
+        "uptimeMs": 45660.8,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -470,10 +470,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 353.60000000009313,
-        "babylonRebuildMs": 41.5,
+        "restoreMs": 391.5,
+        "babylonRebuildMs": 20,
         "recovered": true,
-        "recoveryMs": 401.70000000006985,
+        "recoveryMs": 414.6999999999971,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -483,11 +483,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 7,
-          "armedAgoMs": 237.40000000002328
+          "armedAgoMs": 132.3000000000029
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855115057,
-        "uptimeMs": 78379.5,
+        "lostAtEpochMs": 1796896163348,
+        "uptimeMs": 46278.600000000006,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -504,10 +504,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 402.69999999995343,
-        "babylonRebuildMs": 34.5,
+        "restoreMs": 401.5,
+        "babylonRebuildMs": 25.19999999999709,
         "recovered": true,
-        "recoveryMs": 444.80000000004657,
+        "recoveryMs": 429.8000000000029,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -517,11 +517,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 8,
-          "armedAgoMs": 259.5
+          "armedAgoMs": 156
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855115878,
-        "uptimeMs": 79200.59999999998,
+        "lostAtEpochMs": 1796896163994,
+        "uptimeMs": 46924.40000000001,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -538,10 +538,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 401.30000000004657,
-        "babylonRebuildMs": 38.90000000002328,
+        "restoreMs": 396.59999999999127,
+        "babylonRebuildMs": 19.10000000000582,
         "recovered": true,
-        "recoveryMs": 449.30000000004657,
+        "recoveryMs": 418.6999999999971,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -551,11 +551,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 9,
-          "armedAgoMs": 268.29999999993015
+          "armedAgoMs": 133.3000000000029
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855116714,
-        "uptimeMs": 80037.19999999995,
+        "lostAtEpochMs": 1796896164610,
+        "uptimeMs": 47540.40000000001,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -572,10 +572,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 398.70000000006985,
-        "babylonRebuildMs": 36.5,
+        "restoreMs": 400.8000000000029,
+        "babylonRebuildMs": 19.29999999998836,
         "recovered": true,
-        "recoveryMs": 441.60000000009313,
+        "recoveryMs": 423.09999999999127,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -585,11 +585,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 10,
-          "armedAgoMs": 283.5
+          "armedAgoMs": 140
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855117562,
-        "uptimeMs": 80884.90000000002,
+        "lostAtEpochMs": 1796896165239,
+        "uptimeMs": 48169.40000000001,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -606,10 +606,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 399.0999999999767,
-        "babylonRebuildMs": 36.59999999997672,
+        "restoreMs": 402.3999999999942,
+        "babylonRebuildMs": 20,
         "recovered": true,
-        "recoveryMs": 445.69999999995343,
+        "recoveryMs": 425.3000000000029,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -619,11 +619,11 @@
         "trigger": {
           "source": "automation",
           "requestId": 11,
-          "armedAgoMs": 314.0999999999767
+          "armedAgoMs": 140
         },
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855118447,
-        "uptimeMs": 81770.19999999995,
+        "lostAtEpochMs": 1796896165937,
+        "uptimeMs": 48867.70000000001,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
@@ -640,10 +640,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 405.30000000004657,
-        "babylonRebuildMs": 46.90000000002328,
+        "restoreMs": 392.6999999999971,
+        "babylonRebuildMs": 19.59999999999127,
         "recovered": true,
-        "recoveryMs": 461.20000000006985,
+        "recoveryMs": 415.29999999998836,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       },
@@ -652,15 +652,15 @@
         "kind": "natural",
         "trigger": null,
         "cause": "Unknown",
-        "lostAtEpochMs": 1796855198589,
-        "uptimeMs": 161912.09999999998,
+        "lostAtEpochMs": 1796896216046,
+        "uptimeMs": 98976.1,
         "diag": {
           "visibilityState": "visible",
           "hidden": false,
           "orientation": "landscape",
-          "lastRotationAgoMs": 12988,
-          "lastResizeAgoMs": 11409,
-          "lastVisibilityChangeAgoMs": 45714.79999999993,
+          "lastRotationAgoMs": 5747.5,
+          "lastResizeAgoMs": 5072.600000000006,
+          "lastVisibilityChangeAgoMs": 21653.899999999994,
           "renderWidth": 1688,
           "renderHeight": 780,
           "dpr": 3,
@@ -670,10 +670,10 @@
         },
         "babylonLostSeen": true,
         "restored": true,
-        "restoreMs": 404.20000000006985,
-        "babylonRebuildMs": 50.79999999993015,
+        "restoreMs": 406.3999999999942,
+        "babylonRebuildMs": 26.89999999999418,
         "recovered": true,
-        "recoveryMs": 459.80000000004657,
+        "recoveryMs": 435.8999999999942,
         "duplicateLostCallbacks": 0,
         "duplicateRestoreCallbacks": 0
       }
@@ -682,252 +682,252 @@
       {
         "kind": "contextlost",
         "message": "#11 test (automation) cause=Unknown",
-        "timeMs": 1796855118447
+        "timeMs": 1796896165937
       },
       {
         "kind": "contextrestored",
-        "message": "#11 test restored in 405 ms",
-        "timeMs": 1796855118852
+        "message": "#11 test restored in 393 ms",
+        "timeMs": 1796896166330
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855119671
+        "timeMs": 1796896166822
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855120873
+        "timeMs": 1796896168025
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855120996
+        "timeMs": 1796896168175
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855122202
+        "timeMs": 1796896169378
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855122344
+        "timeMs": 1796896169507
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855123548
+        "timeMs": 1796896170711
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855123684
+        "timeMs": 1796896170845
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855124886
+        "timeMs": 1796896172048
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855124934
+        "timeMs": 1796896172180
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855126139
+        "timeMs": 1796896173384
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855126397
+        "timeMs": 1796896173523
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855127600
+        "timeMs": 1796896174728
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855128423
+        "timeMs": 1796896174860
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855129627
+        "timeMs": 1796896176064
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855130457
+        "timeMs": 1796896176096
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855131659
+        "timeMs": 1796896177299
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855132482
+        "timeMs": 1796896177435
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855133685
+        "timeMs": 1796896178638
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855134968
+        "timeMs": 1796896178766
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855136172
+        "timeMs": 1796896179970
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855136550
+        "timeMs": 1796896180096
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855137753
+        "timeMs": 1796896181300
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855138596
+        "timeMs": 1796896181428
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855139799
+        "timeMs": 1796896182631
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855140049
+        "timeMs": 1796896182760
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855141252
+        "timeMs": 1796896183965
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855141622
+        "timeMs": 1796896184098
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855142827
+        "timeMs": 1796896185300
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855142978
+        "timeMs": 1796896185437
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855144184
+        "timeMs": 1796896186640
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855144225
+        "timeMs": 1796896186773
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855145427
+        "timeMs": 1796896187977
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855145584
+        "timeMs": 1796896188109
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855146788
+        "timeMs": 1796896189312
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855146926
+        "timeMs": 1796896189446
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855148128
+        "timeMs": 1796896190649
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855148293
+        "timeMs": 1796896190775
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855149498
+        "timeMs": 1796896191978
       },
       {
         "kind": "info",
         "message": "background (visibilitychange)",
-        "timeMs": 1796855149655
+        "timeMs": 1796896192132
       },
       {
         "kind": "info",
         "message": "foreground (visibilitychange)",
-        "timeMs": 1796855150858
+        "timeMs": 1796896193335
       },
       {
         "kind": "info",
         "message": "background (pagehide)",
-        "timeMs": 1796855151002
+        "timeMs": 1796896193474
       },
       {
         "kind": "info",
         "message": "foreground (pageshow)",
-        "timeMs": 1796855151105
+        "timeMs": 1796896193576
       },
       {
         "kind": "info",
         "message": "background (pagehide)",
-        "timeMs": 1796855151723
+        "timeMs": 1796896193822
       },
       {
         "kind": "info",
         "message": "foreground (pageshow)",
-        "timeMs": 1796855151826
+        "timeMs": 1796896193927
       },
       {
         "kind": "info",
         "message": "background (pagehide)",
-        "timeMs": 1796855152772
+        "timeMs": 1796896194290
       },
       {
         "kind": "info",
         "message": "foreground (pageshow)",
-        "timeMs": 1796855152874
+        "timeMs": 1796896194392
       },
       {
         "kind": "contextlost",
         "message": "#12 natural cause=Unknown",
-        "timeMs": 1796855198589
+        "timeMs": 1796896216046
       },
       {
         "kind": "contextrestored",
-        "message": "#12 natural restored in 404 ms",
-        "timeMs": 1796855198993
+        "message": "#12 natural restored in 406 ms",
+        "timeMs": 1796896216452
       }
     ]
   },
@@ -982,7 +982,7 @@
       "name": "效能統計（瀏覽器內）：預熱後進入穩定取樣、數值有限且 P95 ≤ P99 ≤ 最大",
       "simulated": true,
       "pass": true,
-      "detail": "stable frames=3 avg=1.7 1%L=1.7 p95=577.3999999999651 p99=577.3999999999651 max=577.3999999999651"
+      "detail": "stable frames=8 avg=4.1 1%L=1.3 p95=797.3999999999942 p99=797.3999999999942 max=797.3999999999942"
     },
     {
       "id": "T01",
@@ -996,21 +996,21 @@
       "name": "DOM 與 Babylon 事件不重複計數",
       "simulated": true,
       "pass": true,
-      "detail": "babylonLostSeen=true, restored=1, rebuildMs=64.89999999996508"
+      "detail": "babylonLostSeen=true, restored=1, rebuildMs=39.19999999999709"
     },
     {
       "id": "T16",
       "name": "恢復後材質、陰影、畫面與鏡頭操作正常",
       "simulated": true,
       "pass": true,
-      "detail": "ready=true/true/true casters=9 lum 90.6→90.6 diff=0.00 cameraΔ=-0.892 (before: {\"sceneReady\":true,\"materialsReady\":true,\"shadowMapReady\":true,\"shadowCasters\":9,\"cameraAlpha\":-1.5707963267948966,\"cameraRadius\":30,\"contextLost\":false})"
+      "detail": "ready=true/true/true casters=9 lum 90.6→90.6 diff=0.00 cameraΔ=-0.878 (before: {\"sceneReady\":true,\"materialsReady\":true,\"shadowMapReady\":true,\"shadowCasters\":9,\"cameraAlpha\":-1.5707963267948966,\"cameraRadius\":30,\"contextLost\":false})"
     },
     {
       "id": "T10",
       "name": "連續 10 次手動 Context Lost 及恢復",
       "simulated": true,
       "pass": true,
-      "detail": "test lost/restored/recovered=11/11/11, unrecovered=0, maxRecovery=1562ms"
+      "detail": "test lost/restored/recovered=11/11/11, unrecovered=0, maxRecovery=1543ms"
     },
     {
       "id": "T04",
@@ -1024,7 +1024,7 @@
       "name": "連續 20 次背景/前景切換（另含 3 次 pagehide/pageshow）",
       "simulated": true,
       "pass": true,
-      "detail": "pauses=23, resumes=23, loops start/stop=24/23, active=1, session max 10954.099999999977→10954.099999999977 ms (background gaps of 1.2 s not recorded as frames)"
+      "detail": "pauses=23, resumes=23, loops start/stop=24/23, active=1, session max 4846→4846 ms (background gaps of 1.2 s not recorded as frames)"
     },
     {
       "id": "T12",
@@ -1038,14 +1038,14 @@
       "name": "手動與自然事件正確分類（未經測試觸發的遺失 → 自然，原因 Unknown）",
       "simulated": true,
       "pass": true,
-      "detail": "kind=natural, cause=Unknown, natural=1, test=11, diag={\"visibilityState\":\"visible\",\"hidden\":false,\"orientation\":\"landscape\",\"lastRotationAgoMs\":12988,\"lastResizeAgoMs\":11409,\"lastVisibilityChangeAgoMs\":45714.79999999993,\"renderWidth\":1688,\"renderHeight\":780,\"dpr\":3,\"engineInits\":1,\"sceneInits\":1,\"activeRenderLoops\":1}"
+      "detail": "kind=natural, cause=Unknown, natural=1, test=11, diag={\"visibilityState\":\"visible\",\"hidden\":false,\"orientation\":\"landscape\",\"lastRotationAgoMs\":5747.5,\"lastResizeAgoMs\":5072.600000000006,\"lastVisibilityChangeAgoMs\":21653.899999999994,\"renderWidth\":1688,\"renderHeight\":780,\"dpr\":3,\"engineInits\":1,\"sceneInits\":1,\"activeRenderLoops\":1}"
     },
     {
       "id": "T18",
       "name": "重新開始效能取樣不影響錯誤及 Context Lost 累計",
       "simulated": true,
       "pass": true,
-      "detail": "session frames 351→0"
+      "detail": "session frames 427→0"
     },
     {
       "id": "T09",
@@ -1059,7 +1059,7 @@
       "name": "複製完整診斷報告可正確輸出",
       "simulated": true,
       "pass": true,
-      "detail": "clipboard, 50281 chars, events=12"
+      "detail": "clipboard, 51297 chars, events=12"
     },
     {
       "id": "E02",
