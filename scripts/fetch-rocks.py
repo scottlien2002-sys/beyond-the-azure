@@ -44,7 +44,7 @@ ASSETS = {
 }
 # per-kind LOD0 budget override and LOD ratios (ferns are ground cover: many instances, alpha cards)
 FERN_LOD0, FERN_RATIO = 700, (1.0, 0.32, 0.1)
-LOD_RATIO = (1.0, 0.28, 0.07)
+LOD_RATIO = (1.0, 0.25, 0.06)
 
 
 def get(url, binary=False):
@@ -77,12 +77,16 @@ def download(aid, res):
 def lod0_target(extent):
     """LOD0 triangle budget by the piece's largest dimension (metres)."""
     if extent > 2.5:
-        return 3200
+        return 2400
     if extent > 1.2:
-        return 2200
+        return 1600
     if extent > 0.5:
-        return 1200
-    return 500
+        return 900
+    return 400
+
+
+class SkipAsset(Exception):
+    pass
 
 
 def ml_filter(ms, *keywords):
@@ -96,41 +100,47 @@ def ml_filter(ms, *keywords):
 
 
 def decimate(V, F, UVV, target):
-    """V/F/UVV: mesh split at UV seams (per-vertex UVs, as glTF stores it). pymeshlab's textured
-    QEM needs wedge texcoords *with a texture index*: transfer_vertex_to_wedge provides both
-    (a raw wedge matrix gave "inconsistent tex coordinates"). Seams act as preserved boundaries."""
+    """Geometric QEM on the POSITION-WELDED mesh (UV seams must not become boundaries — that
+    blocked any reduction on boulder_01 / tree_stump_01), then UVs are re-projected from the
+    original scan: every output face takes the UV chart (island) of the original triangle nearest
+    its centroid; each corner gets the UV of its closest original point when that point lies in
+    the same chart, otherwise the UV extrapolated on the chart triangle's plane. Vertices are
+    split per chart, so seams stay sharp."""
     import pymeshlab
+    import trimesh
 
+    M = trimesh.Trimesh(V, F, process=False)
+    chart = trimesh.graph.connected_component_labels(M.face_adjacency, node_count=len(F))
+    W = M.copy()
+    W.merge_vertices()
     ms = pymeshlab.MeshSet()
-    ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=UVV.astype(np.float64)))
-    wedge = True
-    try:
-        ml_filter(ms, "texcoord", "vertex_to_wedge")()
-        if len(F) > target:
-            ml_filter(ms, "quadric", "texture")(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
-    except pymeshlab.PyMeshLabException as e:
-        # fallback: geometric QEM on the seam-split mesh; seams are boundaries (kept), every
-        # surviving vertex keeps its own per-vertex UV
-        print(f"    textured QEM unavailable ({str(e).splitlines()[-1][:80]}); geometric QEM with preserved seams")
-        wedge = False
-        ms = pymeshlab.MeshSet()
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=UVV.astype(np.float64)))
-        if len(F) > target:
-            names = [n for n in dir(ms) if "quadric" in n and "texture" not in n and not n.startswith("_")]
-            getattr(ms, sorted(names, key=len)[0])(targetfacenum=int(target), qualitythr=0.5, preserveboundary=True, boundaryweight=3.0, optimalplacement=False, preservenormal=True, planarquadric=True, autoclean=True)
+    ms.add_mesh(pymeshlab.Mesh(vertex_matrix=np.asarray(W.vertices, np.float64), face_matrix=np.asarray(W.faces, np.int32)))
+    if len(W.faces) > target:
+        names = [n for n in dir(ms) if "quadric" in n and "texture" not in n and not n.startswith("_")]
+        getattr(ms, sorted(names, key=len)[0])(targetfacenum=int(target), qualitythr=0.4, preserveboundary=False, optimalplacement=True, preservenormal=True, preservetopology=True, planarquadric=True, autoclean=True)
     ml_filter(ms, "normal", "per_vertex")()
     m = ms.current_mesh()
     v, f, n = m.vertex_matrix(), m.face_matrix(), m.vertex_normal_matrix()
-    wt = m.wedge_tex_coord_matrix().reshape(-1, 3, 2) if wedge else m.vertex_tex_coord_matrix()[f]
-    # unweld by (vertex, uv) so UV seams survive
+    q = trimesh.proximity.ProximityQuery(M)
+    cen = v[f].mean(1)
+    _, _, tc = q.on_surface(cen)
+    pv, _, tv = q.on_surface(v)
+    tri = M.triangles
+
+    def uv_at(tids, pts):
+        bc = trimesh.triangles.points_to_barycentric(tri[tids], pts)
+        return np.einsum("ij,ijk->ik", bc, UVV[F[tids]])
+
+    uv_v = uv_at(tv, pv)
     key = {}
     P, N, T, I = [], [], [], []
     for fi in range(len(f)):
+        ch = chart[tc[fi]]
         for c in range(3):
             vi = int(f[fi, c])
-            uv = (round(float(wt[fi, c, 0]), 5), round(float(wt[fi, c, 1]), 5))
-            k = (vi, uv)
+            k = (vi, int(ch))
             if k not in key:
+                uv = uv_v[vi] if chart[tv[vi]] == ch else uv_at(np.array([tc[fi]]), v[vi][None])[0]
                 key[k] = len(P)
                 P.append(v[vi])
                 N.append(n[vi] / (np.linalg.norm(n[vi]) or 1))
@@ -227,7 +237,7 @@ def main():
     t0 = time.time()
     manifest = {"generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "licence": "CC0 1.0", "licenceUrl": "https://polyhaven.com/license", "assets": []}
     sheet_items = []
-    for aid, (res, kind) in ASSETS.items():
+    def process(aid, res, kind):
         main_path, d, rec, info = download(aid, res)
         scene = trimesh.load(main_path, force="scene")
         meshes = []
@@ -271,7 +281,16 @@ def main():
                 entry["alphaCoverage"] = round(cov, 4)
                 print(f"  {aid} albedo alpha coverage {cov:.3f}")
                 if cov > 0.98:
-                    raise RuntimeError(f"{aid}: albedo has no usable alpha (coverage {cov:.3f})")
+                    # alpha shipped as a separate map?
+                    alt = [os.path.join(r_, f_) for r_, _, fs in os.walk(d) for f_ in fs if any(k in f_.lower() for k in ("alpha", "opacity", "mask"))]
+                    if alt:
+                        a_img = Image.open(alt[0]).convert("L").resize(img.size)
+                        img.putalpha(a_img)
+                        cov = float(np.mean(np.asarray(img)[..., 3] > 127))
+                        entry["alphaCoverage"] = round(cov, 4)
+                        print(f"  {aid}: alpha from {os.path.basename(alt[0])}, coverage {cov:.3f}")
+                    if cov > 0.98:
+                        raise SkipAsset(f"{aid}: no usable alpha (files: {sorted(os.listdir(d))[:12]})")
             base = f"{aid}_{key}"
             png_out = key != "albedo" or alpha
             img.save(f"{OUT}/{base}.png" if png_out else f"{OUT}/{base}.jpg", **({} if png_out else {"quality": 90}))
@@ -319,6 +338,13 @@ def main():
             })
             print(f"{aid} piece {pi}: {len(F)} → {[l['triangles'] for l in lods]} tris, size {ext.round(2).tolist()} m")
         manifest["assets"].append(entry)
+
+    for aid, (res, kind) in ASSETS.items():
+        try:
+            process(aid, res, kind)
+        except SkipAsset as e:
+            print(f"SKIPPED {e}")
+            manifest.setdefault("skipped", []).append(str(e)[:300])
     with open("public/assets/forest/rocks.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
     # contact sheet: orthographic shaded silhouettes of every LOD0 piece (z-buffer-free painter's sort)

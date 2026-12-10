@@ -9,6 +9,7 @@
 import { makeNoise } from "../lab/groundLayout.ts";
 import { MAP, MAIN_ROAD, MAIN_ROAD_HALF, TRAILS, TRAIL_HALF, STREAM, PADS, LANDMARKS, polyDistance, regionAt, type TerrainQuery, type Region } from "./emeraldTerrain.ts";
 import type { Species } from "./treeGen.ts";
+import { FOREST_VIEWS, alphaForBearing } from "./emeraldViews.ts";
 
 export type PlantKind = Species | "grassTuft" | "fern" | "shrub" | "flowers";
 export const TREE_VARIANTS = 2;
@@ -53,6 +54,25 @@ export function clearance(x: number, z: number): number {
   return Math.min(road, trail, stream, pad, tree);
 }
 
+/**
+ * Fixed art viewpoints (Stage 2.6) must not start inside a tree crown or a bush: the sight line from
+ * each close viewpoint's target to its camera position (ArcRotate pose) is kept clear.
+ */
+const VIEW_SEGMENTS: [number, number, number, number][] = FOREST_VIEWS.filter((v) => v.r <= 20).map((v) => {
+  const a = alphaForBearing(v.bearingDeg);
+  const h = v.r * Math.sin(v.beta);
+  return [v.x, v.z, v.x + Math.cos(a) * h, v.z + Math.sin(a) * h];
+});
+export function viewCorridorDist(x: number, z: number): number {
+  let m = Infinity;
+  for (const [ax, az, bx, bz] of VIEW_SEGMENTS) {
+    const dx = bx - ax, dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+    m = Math.min(m, Math.hypot(x - ax - dx * t, z - az - dz * t));
+  }
+  return m;
+}
+
 export function scatterTrees(q: TerrainQuery, seed: number = MAP.seed): Plant[] {
   const r = rng(seed + 101);
   const out: Plant[] = [];
@@ -67,6 +87,7 @@ export function scatterTrees(q: TerrainQuery, seed: number = MAP.seed): Plant[] 
     // canopy edge: trees may stand 3 m from the road (crowns overhang), never on it
     const c = clearance(x, z);
     if (c < (region === "roadside" ? 3 : 2.2)) continue;
+    if (viewCorridorDist(x, z) < 5.5) continue;
     const local = sp * (0.8 + 0.5 * nz(x / 20, z / 20));
     let ok = true;
     for (let gx = -2; gx <= 2 && ok; gx++)
@@ -115,6 +136,7 @@ export function scatterGround(q: TerrainQuery, trees: Plant[], seed: number = MA
     else if (region === "rocky") kind = r() < 0.35 ? "grassTuft" : r() < 0.25 ? "fern" : null;
     else if (region === "streamReserve") kind = r() < 0.5 ? "grassTuft" : r() < 0.3 ? "fern" : null;
     if (!kind) continue;
+    if ((kind === "shrub" || kind === "fern") && viewCorridorDist(x, z) < 1.6) continue;
     if (kind !== "grassTuft" && trees.some((t) => Math.abs(t.x - x) < 0.7 && Math.abs(t.z - z) < 0.7)) continue;
     out.push({ kind, x, y: q.heightAt(x, z) - 0.02, z, rot: r() * Math.PI * 2, scale: 0.7 + r() * 0.6, variant: 0 });
   }
@@ -181,7 +203,7 @@ export function scatterRocks(q: TerrainQuery, trees: Plant[], seed: number = MAP
   };
   const place = (cls: RockClass, x: number, z: number, size: number) => {
     const rad = size * 0.5;
-    if (!free(x, z, rad)) return false;
+    if (!free(x, z, rad) || viewCorridorDist(x, z) < rad + 0.8) return false;
     const s = q.slopeDeg(x, z);
     if (s > (cls === "rockL" ? 38 : 32)) return false;
     const fm = footprintMin(q, x, z, rad);

@@ -201,6 +201,7 @@ try {
     const tree = pick("tallBroadleaf", 4) ?? pick("midBroadleaf", 3);
     const shrub = pick("shrub", 2) ?? pick("fern", 2);
     const art: { png: Buffer; caption: string }[] = [];
+    await lab(page, "hideMinimap(true)");
     const take = async (name: string, caption: string, pose: [number, number, number, number, number, number]) => {
       await zone("fOpen");
       await lab(page, `cameraSet(${pose.join(", ")})`);
@@ -217,7 +218,10 @@ try {
     if (tree) st.push((await take("bark", "樹幹與樹皮特寫", [tree.x, 1.6, tree.z, alphaForBearing(60), 1.5, 3.2])).mean);
     if (tree) st.push((await take("canopy", "樹冠仰視（光斑）", [tree.x, 2, tree.z, alphaForBearing(60), 2.2, 6])).mean);
     st.push((await take("sky", "天空與雲層", [-30, 25, 24, alphaForBearing(150), 1.85, 30])).mean);
-    st.push((await take("mountains", "遠山與雪頂（東北）", [40, 3, 40, alphaForBearing(45), 1.52, 8])).mean);
+    // above the canopy on the north rise, looking north-east at the snow-capped massif
+    st.push((await take("mountains", "遠山與雪頂（東北，樹冠上方）", [30, 30, 45, alphaForBearing(45), 1.5, 12])).mean);
+    st.push((await take("mountainsW", "遠景山脈（西南，樹冠上方）", [-30, 30, -30, alphaForBearing(225), 1.5, 12])).mean);
+    await lab(page, "hideMinimap(false)");
     writeFileSync(`${shotDir}/cmp_forest_art.png`, await sheet(page, art, "Stage 2 美術特寫（SwiftShader 實際渲染，非 iPhone）", 3));
     const tiers: { png: Buffer; caption: string }[] = [];
     for (const t of ["low", "medium", "high"]) {
@@ -231,7 +235,7 @@ try {
     }
     await lab(page, "setTier('medium')");
     writeFileSync(`${shotDir}/cmp_forest_tiers.png`, await sheet(page, tiers, "Stage 2 低／中／高畫質（石板路視點，SwiftShader）", 3));
-    S.check("F17", "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）", st.length === 6 && st.every((m) => m > 15 && m < 240) && tiers.length === 3, `特寫 ${st.length}：亮度 ${st.map((m) => m.toFixed(0)).join("/")}；畫質：${tiers.map((t) => t.caption).join("；")}`, "render-evidence");
+    S.check("F17", "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）", st.length === 7 && st.every((m) => m > 15 && m < 240) && tiers.length === 3, `特寫 ${st.length}：亮度 ${st.map((m) => m.toFixed(0)).join("/")}；畫質：${tiers.map((t) => t.caption).join("；")}`, "render-evidence");
   });
 
   await S.guard("F13", "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示", async () => {

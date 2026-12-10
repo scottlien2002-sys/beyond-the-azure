@@ -202,7 +202,7 @@ jobs:
             {
               { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
               { sudo apt-get install -y -qq libopengl0 libglu1-mesa libgomp1 >/dev/null || true; } &&
-              python3 -m pip install --user -q pillow numpy scipy trimesh pymeshlab &&
+              python3 -m pip install --user -q pillow numpy scipy trimesh rtree pymeshlab &&
               python3 -c "import pymeshlab; ms = pymeshlab.MeshSet(); print('pymeshlab', getattr(pymeshlab, '__version__', '?'), len([n for n in dir(ms) if not n.startswith('_')]), 'filters')" &&
               python3 scripts/fetch-rocks.py;
             } 2>&1 | tee reports/ci/rock-assets.log

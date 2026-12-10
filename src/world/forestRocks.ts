@@ -18,7 +18,7 @@ import type { Camera } from "@babylonjs/core/Cameras/camera";
 import type { TextureCache } from "../lab/textureCache.ts";
 import type { RockClass, RockPlacement } from "./emeraldScatter.ts";
 
-export const ROCK_LOD_DIST = { lod0: 22, lod1: 55 } as const;
+export const ROCK_LOD_DIST = { lod0: 12, lod1: 32 } as const;
 /** ferns (scanned CC0 fern_02, alpha-tested) are ground cover: drawn within this radius (m) */
 export const FERN_RADIUS = 26;
 

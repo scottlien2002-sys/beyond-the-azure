@@ -45,6 +45,8 @@ interface Entry {
 }
 
 export interface TextureRecord {
+  /** this entry's Texture shares a GPU texture already listed by another entry (gpuBytes = 0) */
+  sharedGpu: boolean;
   /** URL actually loaded (the fallback image when usedFallback) */
   url: string;
   /** URL originally requested */
@@ -233,6 +235,9 @@ export class TextureCache {
   /** Per-texture record with the GPU format actually reported after upload. */
   records(): TextureRecord[] {
     const out: TextureRecord[] = [];
+    // Babylon's engine cache hands the same InternalTexture to Texture objects with the same URL
+    // and options (e.g. one file used at two uScale values): count that GPU memory once
+    const seenIt = new Set<unknown>();
     for (const e of this.map.values()) {
       const url = e.usedFallback ? e.req.fallbackUrl! : e.req.url;
       const container = containerOf(url);
@@ -257,7 +262,10 @@ export class TextureCache {
         downloadSource = "manifest";
       }
       const loadMs = e.loadedAt !== null ? e.loadedAt - e.requestedAt : null;
+      const sharedGpu = !!it && seenIt.has(it);
+      if (it) seenIt.add(it);
       out.push({
+        sharedGpu,
         url,
         requestUrl: e.req.url,
         kind: e.req.kind,
@@ -273,7 +281,7 @@ export class TextureCache {
         compressed: f.compressed,
         rawFormat: it?.format ?? null,
         rawType: it?.type ?? null,
-        gpuBytes: w && h ? estimateBytes(w, h, f, levels) : 0,
+        gpuBytes: w && h && !sharedGpu ? estimateBytes(w, h, f, levels) : 0,
         downloadBytes,
         downloadSource,
         networkMs,

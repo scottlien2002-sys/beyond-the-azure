@@ -741,6 +741,7 @@ export class RenderingLab {
     const breakdown: MemoryBreakdown["breakdown"] = [];
     let material = 0, env = 0, labels = 0, other = 0, rts = 0;
     for (const r of records) {
+      if (r.sharedGpu) continue; // same GPU texture as an earlier record (not a second copy)
       material += r.gpuBytes;
       breakdown.push({ name: r.url.split("/").pop()!, category: "material", w: r.width, h: r.height, cube: false, format: r.gpuFormat, levels: r.levels, bytes: r.gpuBytes });
     }

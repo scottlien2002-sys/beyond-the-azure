@@ -83,3 +83,14 @@ test("V-07 quality tiers: vegetation detail is monotonic, medium = baseline, not
   assert.ok(v("low").lodScale < 1 && v("low").groundRadiusScale < 1 && v("low").groundRadiusScale >= 0.6);
   assert.ok(v("high").lodScale > 1 && v("high").groundRadiusScale > 1);
 });
+
+test("V-08 fixed art viewpoints: no tree within 5.5 m, no bush / fern within 1.6 m of the sight line", async () => {
+  const { buildTerrain, TerrainQuery } = await import("../src/world/emeraldTerrain.ts");
+  const { scatterTrees, scatterGround, viewCorridorDist } = await import("../src/world/emeraldScatter.ts");
+  const q = new TerrainQuery(buildTerrain());
+  const trees = scatterTrees(q);
+  assert.ok(trees.every((t) => viewCorridorDist(t.x, t.z) >= 5.5));
+  const g = scatterGround(q, trees);
+  assert.ok(g.filter((p) => p.kind === "shrub" || p.kind === "fern").every((p) => viewCorridorDist(p.x, p.z) >= 1.6));
+  assert.ok(trees.length > 300, `trees ${trees.length}`);
+});

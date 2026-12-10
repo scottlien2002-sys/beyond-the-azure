@@ -376,6 +376,7 @@ if (!report.pass) {
     return { title: "Rendering Lab（Stage 1.1）", rows };
   };
   // ---------- Stage 2.6 forest free exploration: minimap tap-to-move + return to default ----------
+  let miniHiddenForShots = false;
   const mini = document.createElement("div");
   mini.id = "forestMinimap";
   mini.style.cssText = "position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:40;display:none;font:11px -apple-system,system-ui,sans-serif;color:#e8eef5";
@@ -402,7 +403,7 @@ if (!report.pass) {
   });
   miniHome.onclick = () => boot?.lab.setZone("fRoad" as never);
   setInterval(() => {
-    const on = !!boot && boot.lab.activeArea === "forest";
+    const on = !!boot && boot.lab.activeArea === "forest" && !miniHiddenForShots;
     mini.style.display = on ? "block" : "none";
     if (!on || !boot) return;
     const cam = boot.scene.activeCamera as unknown as { target?: { x: number; z: number }; alpha: number } | null;
@@ -989,6 +990,12 @@ if (!report.pass) {
             return gy + y;
           },
           minimapVisible: () => mini.style.display !== "none",
+          /** art screenshots without the exploration overlay */
+          hideMinimap: (h: boolean) => {
+            miniHiddenForShots = h;
+            mini.style.display = h ? "none" : mini.style.display;
+            return h;
+          },
           cameraClearance: () => {
             const c = b.scene.activeCamera!;
             const p = c.globalPosition;

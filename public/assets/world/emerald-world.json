@@ -21,10 +21,10 @@
     },
     "plants": {
       "path": "assets/world/emerald-plants.bin",
-      "bytes": 438288,
-      "sha256": "595a605e328b878ea860bfc6cd31567040ce3aec8a09e5b9a99e2cca52498bd8",
-      "trees": 346,
-      "ground": 17916,
+      "bytes": 434592,
+      "sha256": "1a3cc39668e68590fd8b9a98754ca66f205b6cc72788d8d08815b18ff040643d",
+      "trees": 330,
+      "ground": 17778,
       "layout": "6 × float32 per plant: kind, x, y, z, rotY, scale + variant × 10"
     }
   }
