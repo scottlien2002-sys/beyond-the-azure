@@ -176,7 +176,9 @@ def toktx(out, inputs, srgb, mipmap_inputs=True):
         args += ["--mipmap"]
     elif not mipmap_inputs:
         args += ["--genmipmap", "--wmode", "wrap"]
-    subprocess.run(args + [out] + inputs, check=True)
+    r = subprocess.run(args + [out] + inputs, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"toktx failed for {out}: {r.stderr.strip()[:400]} {r.stdout.strip()[:200]}")
 
 
 def sha(p):
@@ -292,11 +294,18 @@ def main():
                 im = im.resize((1024, 1024), Image.LANCZOS)
             jpg = f"{d}/{bid}_{role}.jpg"
             im.save(jpg, quality=92)
-            png = f"{CACHE}/{bid}_{role}.png"
-            im.save(png)
+            # explicit mip chain (box filter; the bark tiles, so edges wrap naturally at these sizes)
+            levels, lv = [], im
+            while True:
+                pth = f"{CACHE}/{bid}_{role}_{len(levels)}.png"
+                lv.save(pth)
+                levels.append(pth)
+                if max(lv.size) <= 1:
+                    break
+                lv = lv.resize((max(1, lv.size[0] // 2), max(1, lv.size[1] // 2)), Image.BOX)
             k = f"{d}/{bid}_{role}.ktx2"
-            toktx(k, [png], srgb, mipmap_inputs=False)
-            files[role] = {"ktx2": k.replace("public/", ""), "jpg": jpg.replace("public/", ""), "ktx2Bytes": os.path.getsize(k), "jpgBytes": os.path.getsize(jpg), "sha256": sha(k)}
+            toktx(k, levels, srgb)
+            files[role] = {"ktx2": k.replace("public/", ""), "jpg": jpg.replace("public/", ""), "ktx2Bytes": os.path.getsize(k), "jpgBytes": os.path.getsize(jpg), "sha256": sha(k), "levels": len(levels)}
         bark.append({"id": bid, "files": files})
 
     manifest = {
