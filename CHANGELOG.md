@@ -10,6 +10,14 @@
 ### Stage 1.6 渲染框架整合
 - 自然環境展示區、遊戲內一鍵自測（可複製／下載報告）、壓力與長時間測試。決策：`docs/decisions/STAGE1_6_SHOWCASE.md`；除錯紀錄：`docs/decisions/DEBUG_LOG_STAGE1_2_TO_1_6.md`。
 
+## [Stage 1.2 收尾] — 2026-12-08（自主開發模式）
+### Added
+- `docs/AUTONOMOUS_DEVELOPMENT_PROTOCOL.md`；陰影決策紀錄 `docs/decisions/STAGE1_2_SHADOWS.md`。
+- 緊縮 RT（R16F）能力檢測（無 WebGL2 浮點顏色渲染時停用）與執行期驗證，失敗自動退回 RGBA 並記錄原因。
+- CI 可選擇瀏覽器測試套件（iteration 用；合併與部署仍跑全部）；bias 研究改為選用（`SHADOW_STUDY=1`）。
+### Unchanged
+- 預設仍為 PCF 1024、30 m、bias 0.002／normal bias 0.03；Shadow Lab 25/25（瀏覽器模擬）。iPhone 驗收仍未完成。
+
 ## [0.1.3-stage1-2] — 2026-12-08 Cinematic Sunlight & Shadow Foundation
 ### Added
 - SunLighting 模組（方位／仰角／強度／色溫、HDRI 同步與方位對齊、A／B／C 測試光照、保存／恢復）。
