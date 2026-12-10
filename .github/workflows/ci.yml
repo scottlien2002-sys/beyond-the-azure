@@ -139,6 +139,16 @@ jobs:
           python3 scripts/probe-polyhaven-models.py 2>&1 | tee reports/ci/polyhaven-models.log
           node scripts/probe-pbr-shader.mjs 2>&1 | tee reports/ci/pbr-shader.log
 
+      - name: Stage 2 sky + foliage availability probe — on request
+        id: skyprobe
+        if: ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'skyprobe') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
+          python3 scripts/probe-sky-foliage.py 2>&1 | tee reports/ci/sky-foliage-probe.log
+
       - name: Stage 1.4 ground materials (Poly Haven CC0 fetch + KTX2) — only when missing
         id: groundassets
         continue-on-error: true
