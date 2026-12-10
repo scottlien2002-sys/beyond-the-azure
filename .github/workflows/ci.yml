@@ -170,6 +170,22 @@ jobs:
             } 2>&1 | tee reports/ci/ground-assets.log
           fi
 
+      - name: Stage 2.2 foliage / bark pipeline (ambientCG CC0 → cards + KTX2) — when missing or requested
+        id: foliageassets
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -f public/assets/forest/forest-assets.json ] && ! ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'foliage') }}; then
+            echo "forest assets already present" | tee reports/ci/foliage-assets.log
+          else
+            {
+              { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
+              python3 -m pip install --user -q pillow numpy scipy &&
+              python3 scripts/fetch-foliage.py;
+            } 2>&1 | tee reports/ci/foliage-assets.log
+          fi
+
       - name: Stage 1.2 verify Babylon shadow/light API from installed type definitions
         id: shadowapi
         continue-on-error: true
@@ -303,6 +319,7 @@ jobs:
             echo "| Stage 1.5 quality tiers + resources browser tests + renders | ${{ steps.e2equality.outcome }} |"
             echo "| Stage 1.6 showcase + stress / long run | ${{ steps.e2estress.outcome }} |"
             echo "| Stage 2 Emerald Forest browser tests + renders | ${{ steps.e2eforest.outcome }} |"
+            echo "| Stage 2.2 foliage / bark assets | ${{ steps.foliageassets.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -324,7 +341,7 @@ jobs:
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
                    reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
-                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2 reports/stage2-forest-e2e.json; do
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2 reports/stage2-forest-e2e.json public/assets/forest public/assets/world; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -335,7 +352,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}" "${{ steps.foliageassets.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done
