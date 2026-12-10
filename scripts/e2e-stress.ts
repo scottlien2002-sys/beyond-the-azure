@@ -105,12 +105,16 @@ try {
       const p = await proj(SHOWCASE.x + x, 0.02, SHOWCASE.z + z);
       if (!p.visible || p.x < 0.02 || p.x > 0.98 || p.y < 0.02 || p.y > 0.98) continue;
       onPath.push(greenRatio(await pixels(page, png, [p.x - 0.01, p.y - 0.015, p.x + 0.01, p.y + 0.015], 1)));
-      const q = await proj(SHOWCASE.x + x + 4.5, 0.02, SHOWCASE.z + z);
-      if (q.visible && q.x > 0.02 && q.x < 0.98 && q.y > 0.02 && q.y < 0.98 && pathDistance(x + 4.5, z) > 3) offPath.push(greenRatio(await pixels(page, png, [q.x - 0.01, q.y - 0.015, q.x + 0.01, q.y + 0.015], 1)));
+      // grass on either side of the path (4.5 m along ±x / ±z), only where it is clear of the stones
+      for (const [ox, oz] of [[4.5, 0], [-4.5, 0], [0, 4.5], [0, -4.5]] as const) {
+        if (pathDistance(x + ox, z + oz) <= 3) continue;
+        const q = await proj(SHOWCASE.x + x + ox, 0.02, SHOWCASE.z + z + oz);
+        if (q.visible && q.x > 0.02 && q.x < 0.98 && q.y > 0.02 && q.y < 0.98) offPath.push(greenRatio(await pixels(page, png, [q.x - 0.01, q.y - 0.015, q.x + 0.01, q.y + 0.015], 1)));
+      }
     }
     const avg = (a: number[]) => a.reduce((t, v) => t + v, 0) / Math.max(1, a.length);
     const ok = onPath.length >= 2 && offPath.length >= 2 && avg(onPath) < avg(offPath) - 0.01;
-    S.check("X03", "石板路與岩石在畫面上的位置與佈局一致（遮罩方向正確）", ok, `路面綠色比 ${onPath.map((v) => v.toFixed(3)).join("/")}（平均 ${avg(onPath).toFixed(3)}）；路旁 4.5 m ${offPath.map((v) => v.toFixed(3)).join("/")}（平均 ${avg(offPath).toFixed(3)}）`, "render-evidence");
+    S.check("X03", "石板路與岩石在畫面上的位置與佈局一致（遮罩方向正確）", ok, `路面綠色比 ${onPath.map((v) => v.toFixed(3)).join("/")}（平均 ${avg(onPath).toFixed(3)}）；路旁 4.5 m（${offPath.length} 點）${offPath.map((v) => v.toFixed(3)).join("/")}（平均 ${avg(offPath).toFixed(3)}）`, "render-evidence");
   });
 
   // ---------- X04 draw calls / memory budget ----------
