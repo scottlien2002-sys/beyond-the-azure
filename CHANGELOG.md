@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [Stage 1.3–1.6] — 2026-12-09（自主開發模式，等待 iPhone 人工驗收）
+### Stage 1.3 色彩／曝光／Tone Mapping
+- 4 組色彩方案（基準、A 自然寫實、B 電影暖陽、C 柔和奇幻），固定鏡頭比較；遊戲區暫定 A（KHR PBR Neutral、無 Bloom、無 Vignette）。決策：`docs/decisions/STAGE1_3_COLOR.md`。
+### Stage 1.4 正式地表材質
+- Poly Haven CC0：leafy_grass、forest_ground_04、rock_face_03、mossy_rock、grey_stone_path（KTX2）；程序遮罩過渡、防重複層、AO 缺失防護、草地色調。決策：`docs/decisions/STAGE1_4_GROUND.md`。
+### Stage 1.5 畫質分級與資源管理
+- 低／中（預設）／高畫質；QualityManager、AreaResidency（重複載入防護、Shader 預熱、區域釋放）。決策：`docs/decisions/STAGE1_5_QUALITY.md`。
+### Stage 1.6 渲染框架整合
+- 自然環境展示區、遊戲內一鍵自測（可複製／下載報告）、壓力與長時間測試。決策：`docs/decisions/STAGE1_6_SHOWCASE.md`；除錯紀錄：`docs/decisions/DEBUG_LOG_STAGE1_2_TO_1_6.md`。
+
 ## [Stage 1.2 收尾] — 2026-12-08（自主開發模式）
 ### Added
 - `docs/AUTONOMOUS_DEVELOPMENT_PROTOCOL.md`；陰影決策紀錄 `docs/decisions/STAGE1_2_SHADOWS.md`。

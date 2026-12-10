@@ -3,4 +3,5 @@
 > tsx scripts/validate-assets.ts
 
 lab assets: 4, requireKtx2: true, problems: 0
+ground assets: 5, problems: 0
 assets: 31, problems: 0

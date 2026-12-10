@@ -1,0 +1,63 @@
+{
+  "info": {
+    "type": 1,
+    "tags": [
+      "grass",
+      "pathway",
+      "path",
+      "ground",
+      "stones",
+      "sidewalk",
+      "rural",
+      "farm"
+    ],
+    "date_published": 1529359200,
+    "name": "Grass Path 2",
+    "old_id": 97,
+    "categories": [
+      "terrain",
+      "natural",
+      "outdoor"
+    ],
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "dimensions": [
+      1000,
+      1000
+    ],
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "files_hash": "b4f12e39d7b91eb602717bd76dc4ed8a0ab34185",
+    "description": "Free 8K texture of a compacted dirt path with scattered stones and small grass tufts, rough, grainy earth with subtle displacement and worn, patchy areas.",
+    "category_id": "dd06ef8e-5807-534b-b7ac-19fb07264599",
+    "category": "Ground & Terrain/Rocky Ground/Rocky Paths & Trails",
+    "attributes": {
+      "surface_use": "ground",
+      "condition": [
+        "worn"
+      ],
+      "origin": "natural",
+      "setting": "outdoor"
+    },
+    "img_version": "7dd04a04",
+    "download_count": 82301,
+    "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/grass_path_2.png?width=256&height=256&format=webp&v=7dd04a04"
+  },
+  "fileKeys": [
+    "Diffuse",
+    "nor_dx",
+    "nor_gl",
+    "blend",
+    "gltf",
+    "Bump",
+    "arm",
+    "AO",
+    "Displacement",
+    "Rough",
+    "spec",
+    "mtlx"
+  ]
+}

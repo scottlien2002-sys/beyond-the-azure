@@ -52,6 +52,8 @@ export interface LabDerived {
 }
 
 export interface LabAsset {
+  /** physical size (m) of one texture repeat, from Poly Haven info.dimensions (Stage 1.4 ground assets) */
+  realSizeM?: [number, number];
   labId: string;
   kind: "hdri" | "texture";
   name: string;

@@ -12,6 +12,15 @@ import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import type { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import type { ShadowSystem } from "./shadowSystem.ts";
 import { SunLighting } from "./sunLighting.ts";
+import { ColorPipeline } from "./colorPipeline.ts";
+import { DEFAULT_GAME_GRADE } from "../lighting/colorGrading.ts";
+import { GroundLab } from "./groundLab.ts";
+import { ShowcaseArea } from "./showcaseArea.ts";
+import { SHOWCASE_ZONES, SHOWCASE_CAMERAS, type ShowcaseZoneId } from "./showcaseLayout.ts";
+import { QualityManager } from "./qualityManager.ts";
+import { AreaResidency } from "./areaResidency.ts";
+import type { Material } from "@babylonjs/core/Materials/material";
+import { GROUND_ZONES, GROUND_CAMERAS, type GroundZoneId } from "./groundLayout.ts";
 import { DEFAULT_SHADOW, type ShadowConfig } from "../lighting/shadowConfig.ts";
 import { buildShadowLab, SHADOW_ZONES, SHADOW_CAMERAS, RANGE_EYE_Z, type ShadowZoneId, type BuiltShadowLab } from "./shadowLab.ts";
 
@@ -44,7 +53,7 @@ export interface LabState {
   backgroundEnabled: boolean;
   rotationDeg: number;
   normalLevel: number;
-  zone: ZoneId | ShadowZoneId;
+  zone: ZoneId | ShadowZoneId | GroundZoneId | ShowcaseZoneId;
 }
 
 export interface SwitchTiming {
@@ -93,6 +102,9 @@ type NaturalId = (typeof NATURAL)[number];
 const NATURAL_LAB_ID: Record<NaturalId, string> = { rock: "LAB-TEX-ROCK", wood: "LAB-TEX-WOOD", moss: "LAB-TEX-MOSS" };
 const NATURAL_LABEL: Record<NaturalId, string> = { rock: "自然岩石", wood: "風化木材", moss: "青苔石材" };
 
+export type Area = "lab" | "shadow" | "ground" | "showcase";
+export type ResidentAreaId = "ground" | "showcase";
+
 export class RenderingLab {
   /** Vector3 constructor exposed for test hooks (avoids importing Babylon in main.ts). */
   static readonly V = Vector3;
@@ -114,10 +126,21 @@ export class RenderingLab {
   lastModeSwitch: { mode: TextureMode; ms: number; peakBytes: number } | null = null;
   switching = false;
   readonly sunLighting: SunLighting;
+  readonly color: ColorPipeline;
   shadowLab: BuiltShadowLab | null = null;
   /** meshes per enable group: "lab" (Stage 1.1 zones), "shadow" (Stage 1.2 Shadow Lab), "common" */
-  private readonly groupOf = new Map<Mesh, "lab" | "shadow" | "common">();
-  activeArea: "lab" | "shadow" = "lab";
+  private readonly groupOf = new Map<Mesh, Area | "common">();
+  activeArea: Area = "lab";
+  readonly ground: GroundLab;
+  readonly showcase: ShowcaseArea;
+  /** last load error per resident area */
+  readonly areaErrors: Partial<Record<ResidentAreaId, string>> = {};
+  groundBuilding = false;
+  groundError: string | null = null;
+  /** Stage 1.5: quality tiers and area residency (one region resident at a time) */
+  readonly quality: QualityManager;
+  readonly residency: AreaResidency;
+  private readonly areaCasters = new Set<Mesh>();
   private readonly offClear: Color4;
 
   constructor(
@@ -128,8 +151,55 @@ export class RenderingLab {
     private readonly baseUrl: string,
   ) {
     this.sunLighting = new SunLighting(sun);
+    this.color = new ColorPipeline(scene, camera);
     this.cache = new TextureCache(scene);
     this.factory = new MaterialFactory(scene, this.cache);
+    const areaHooks = (area: ResidentAreaId) =>
+      [
+        (m: Mesh, cast: boolean) => {
+          this.groupOf.set(m, area);
+          m.receiveShadows = true;
+          if (cast) {
+            this.shadows.addCaster(area, m);
+            this.areaCasters.add(m);
+          }
+          m.setEnabled(this.activeArea === area);
+        },
+        (m: Mesh) => {
+          this.groupOf.delete(m);
+          this.areaCasters.delete(m);
+          this.shadows.removeCaster(area, m);
+        },
+      ] as const;
+    this.ground = new GroundLab(scene, this.factory, baseUrl, ...areaHooks("ground"));
+    this.showcase = new ShowcaseArea(scene, this.factory, baseUrl, ...areaHooks("showcase"), "show:");
+    this.quality = new QualityManager(scene, shadows, this.color, this.cache);
+    // shader prewarm: compile each mesh's material (incl. shadow-receiving defines) before it is shown
+    this.residency = new AreaResidency(async (m) => {
+      const mesh = m as unknown as Mesh;
+      const mat = mesh.material as Material | null;
+      if (mat) await mat.forceCompilationAsync(mesh);
+      // casters also need the shadow-depth effect of the current generator
+      const gen = this.shadows.gen;
+      if (gen && this.areaCasters.has(mesh)) {
+        for (let i = 0; i < 600; i++) {
+          if (mesh.subMeshes.every((sm) => gen.isReady(sm, false, !!mat?.needAlphaBlendingForMesh(mesh)))) break;
+          await new Promise((r) => setTimeout(r, 16));
+        }
+      }
+    });
+    this.residency.register({
+      id: "ground",
+      load: () => this.ground.build(),
+      release: () => this.ground.release(),
+      meshesForPrewarm: () => this.ground.meshes,
+    });
+    this.residency.register({
+      id: "showcase",
+      load: () => this.showcase.build(),
+      release: () => this.showcase.release(),
+      meshesForPrewarm: () => this.showcase.meshes,
+    });
     this.engineInst = new EngineInstrumentation(scene.getEngine());
     this.engineInst.captureShaderCompilationTime = true;
     shadows.compileTime = () => this.engineInst.shaderCompilationTimeCounter.total;
@@ -168,9 +238,15 @@ export class RenderingLab {
     this.buildNormal();
     this.buildColor();
     this.buildShadowLab();
+    this.color.setGrade("baseline");
     this.applyPreset("mid");
     this.setZone("overview");
     this.ready = true;
+    // a tier saved on this browser is restored after boot (default medium = the boot configuration)
+    const saved = this.quality.stored();
+    if (saved && saved !== this.quality.tier) {
+      this.quality.apply(saved).catch((e: unknown) => console.error(`restore quality tier failed: ${String(e)}`));
+    }
   }
 
   private tex(asset: LabAsset | undefined, role: string, mode: TextureMode = "original"): string | undefined {
@@ -199,7 +275,7 @@ export class RenderingLab {
   private buildShadowLab(): void {
     const grey = this.factory.get({ name: "shadow:grey", baseColor: hexToLinear("#8a8a8a"), metallic: 0, roughness: 0.75 });
     const byName = (n: string) => this.scene.getMaterialByName(n);
-    const built = buildShadowLab(this.scene, { grey, rock: byName("lab:rock"), wood: byName("lab:wood"), moss: byName("lab:moss") });
+    const built = buildShadowLab(this.scene, { grey, rock: byName("lab:rock"), wood: byName("lab:wood"), moss: byName("lab:moss") }, SWATCHES.map((w) => hexToLinear(w.srgb)));
     for (const m of built.meshes) this.add(m, built.casters.includes(m), "shadow");
     for (const z of SHADOW_ZONES) {
       const lines: Record<ShadowZoneId, string[]> = {
@@ -207,6 +283,7 @@ export class RenderingLab {
         sContact: ["S2 接地感：岩石／木材／石材（既有 PBR）", "堆疊、斜靠、2 cm 縫隙（測試幾何）"],
         sFoliage: ["S3 植被斑駁：程序生成葉片遮罩（Alpha Cutout）", "右側 8×8 棋盤鏤空板＝50% 覆蓋（非正式森林資產）"],
         sRange: ["S4 遠近走廊：2 / 5 / 10 / 20 / 40 / 80 / 150 m", "150 m 僅為測試尺度"],
+        sColor: ["S5 色彩比較：18% 灰卡、白／黑／鉻球、色票、既有 PBR 與葉片", "固定鏡頭比較 Tone Mapping／曝光／色彩方案"],
       };
       // behind the test objects (beyond where their shadows fall) and inside the zone camera's view
       this.label(z.id, lines[z.id], z.x + (z.id === "sRange" ? 0 : 1.5), z.id === "sRange" ? 4.2 : 2.9, 6, z.id === "sRange" ? RANGE_LABEL_Z : 7.5, "shadow", z.id === "sRange" ? Math.PI : 0);
@@ -222,10 +299,34 @@ export class RenderingLab {
   }
 
   /** Enable one area's meshes (and casters); the other area is disabled (never both rendered). */
-  private setArea(area: "lab" | "shadow"): void {
+  private setArea(area: Area): void {
+    const prev = this.activeArea;
     this.activeArea = area;
+    // residency: an area's materials / GPU textures live only while it is shown (one region at a time)
+    if ((prev === "ground" || prev === "showcase") && area !== prev) this.residency.release(prev);
     for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
+    // the showcase has its own (larger) ground: the grey lab floor would z-fight with it far away
+    this.scene.getMeshByName("lab:ground")?.setEnabled(area !== "showcase");
+    if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
+  }
+
+  /** busy while an area or texture set is being (re)built — tests wait on this */
+  busy(): boolean {
+    return this.switching || this.groundBuilding || this.residency.loading();
+  }
+
+  private placeCamera(v: { target: [number, number, number]; r: number; alpha: number; beta: number }): void {
+    const c = this.camera;
+    c.inertialAlphaOffset = 0;
+    c.inertialBetaOffset = 0;
+    c.inertialRadiusOffset = 0;
+    c.inertialPanningX = 0;
+    c.inertialPanningY = 0;
+    c.setTarget(new Vector3(...v.target));
+    c.alpha = v.alpha;
+    c.beta = v.beta;
+    c.radius = v.r;
   }
 
   private label(name: string, lines: string[], x: number, y: number, width: number, z = 0.6, group: "lab" | "shadow" = "lab", rotY = 0): void {
@@ -399,10 +500,56 @@ export class RenderingLab {
     for (const id of NATURAL) this.factory.setNormalStrength(`lab:${id}`, level);
   }
 
-  setZone(id: ZoneId | ShadowZoneId): void {
+  /** Show a resident area: load (shared, prewarmed) on first entry, then enable it. */
+  private enterResident(area: ResidentAreaId, stillWanted: () => boolean): void {
+    if (this.residency.state(area) === "resident") {
+      this.setArea(area);
+      return;
+    }
+    delete this.areaErrors[area];
+    if (area === "ground") {
+      this.groundBuilding = true;
+      this.groundError = null;
+    }
+    this.residency
+      .request(area)
+      .then((resident) => {
+        // the user may have moved on while textures loaded
+        if (!resident) return;
+        if (stillWanted()) this.setArea(area);
+        else this.residency.release(area);
+      })
+      .catch((e: unknown) => {
+        this.areaErrors[area] = String(e);
+        if (area === "ground") this.groundError = String(e);
+        console.error(`${area} area build failed: ${String(e)}`);
+      })
+      .finally(() => {
+        if (area === "ground") this.groundBuilding = false;
+      });
+  }
+
+  setZone(id: ZoneId | ShadowZoneId | GroundZoneId | ShowcaseZoneId): void {
     this.state.zone = id;
     const c = this.camera;
     const sz = SHADOW_ZONES.find((x) => x.id === id);
+    const gz = GROUND_ZONES.find((x) => x.id === id);
+    const shz = SHOWCASE_ZONES.find((x) => x.id === id);
+    // neutral grade for material / shadow evaluation; the game grade for game-facing areas
+    if (!this.color.manual) {
+      const want = sz?.id === "sColor" || gz || shz ? DEFAULT_GAME_GRADE : "baseline";
+      if (this.color.grade.id !== want) this.color.setGrade(want);
+    }
+    if (gz) {
+      this.placeCamera(GROUND_CAMERAS[gz.id]);
+      this.enterResident("ground", () => GROUND_ZONES.some((z) => z.id === this.state.zone));
+      return;
+    }
+    if (shz) {
+      this.placeCamera(SHOWCASE_CAMERAS[shz.view]);
+      this.enterResident("showcase", () => SHOWCASE_ZONES.some((z) => z.id === this.state.zone));
+      return;
+    }
     if (sz) {
       this.setArea("shadow");
       const v = SHADOW_CAMERAS[sz.id];
@@ -814,7 +961,7 @@ export class RenderingLab {
   }
 
   zoneLabel(): string {
-    return [...ZONES, ...SHADOW_ZONES].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
+    return [...ZONES, ...SHADOW_ZONES, ...GROUND_ZONES, ...SHOWCASE_ZONES].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
   }
 
   /** World point → normalised screen position (test hook). */

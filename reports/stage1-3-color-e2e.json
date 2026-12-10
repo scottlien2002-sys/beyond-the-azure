@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-09T23:00:25.537Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader）；非 iPhone、非美術驗收",
+  "artTarget": {
+    "meanL": 100.2,
+    "p5": 26.4,
+    "p50": 88.7,
+    "p95": 210.5,
+    "clipped": 0.0047,
+    "crushed": 0.0054,
+    "saturation": 0.374,
+    "warmHighlights": 13.3,
+    "warmShadows": 16.4
+  },
+  "khrNeutralSupported": true,
+  "gradeStats": {
+    "baseline": {
+      "meanL": 85.94409056714106,
+      "p5": 52.8656,
+      "p50": 88.2556,
+      "p95": 119.09219999999999,
+      "clipped": 0,
+      "crushed": 0,
+      "saturation": 0.3969874339292264,
+      "warmHighlights": 22.055902777777778,
+      "warmShadows": 12.619994212962963,
+      "verdict": {
+        "ok": true,
+        "violations": [],
+        "score": 3.7536537417804046
+      }
+    },
+    "natural": {
+      "meanL": 96.90189605555669,
+      "p5": 60.858399999999996,
+      "p50": 99.6848,
+      "p95": 131.024,
+      "clipped": 0,
+      "crushed": 0,
+      "saturation": 0.49666165366444504,
+      "warmHighlights": 32.997395833333336,
+      "warmShadows": 20.373640046296295,
+      "verdict": {
+        "ok": true,
+        "violations": [],
+        "score": 4.444582468588867
+      }
+    },
+    "cinematic": {
+      "meanL": 64.18581047107156,
+      "p5": 33.705999999999996,
+      "p50": 64.4978,
+      "p95": 94.5896,
+      "clipped": 0,
+      "crushed": 0.00003472222222222222,
+      "saturation": 0.45017748097335564,
+      "warmHighlights": 27.78405671296296,
+      "warmShadows": 10.584172453703705,
+      "verdict": {
+        "ok": true,
+        "violations": [],
+        "score": 4.803422881290101
+      }
+    },
+    "fantasy": {
+      "meanL": 76.25855532639406,
+      "p5": 44.724,
+      "p50": 77.17939999999999,
+      "p95": 104.9198,
+      "clipped": 0,
+      "crushed": 0.000005787037037037037,
+      "saturation": 0.4860876201956881,
+      "warmHighlights": 29.882494212962964,
+      "warmShadows": 13.935416666666667,
+      "verdict": {
+        "ok": true,
+        "violations": [],
+        "score": 4.96971731879703
+      }
+    }
+  },
+  "bestByScore": "natural",
+  "finalMemory": 57846648,
+  "checks": [
+    {
+      "id": "C01",
+      "name": "色彩方案切換實際套用到 Image Processing（Tone Mapping、Exposure、Contrast、Curves）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "baseline: tm 1（ACES）exp 1 con 1 curves false；natural: tm 2（KHR PBR Neutral）exp 1 con 1.08 curves true；cinematic: tm 1（ACES）exp 1.12 con 1.12 curves true；fantasy: tm 1（ACES）exp 1.18 con 1.04 curves true"
+    },
+    {
+      "id": "C02",
+      "name": "Tone Mapping 支援偵測（KHR PBR Neutral 實際可用或明確退回 ACES）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "KHR Neutral 支援 true；套用 KHR PBR Neutral（type 2）"
+    },
+    {
+      "id": "C03",
+      "name": "固定鏡頭比較 4 組色彩方案（中性灰卡＋3 個自然展示鏡頭，實際渲染＋色調統計）",
+      "kind": "render-evidence",
+      "pass": true,
+      "detail": "概念圖：平均 100.2 p5 26.4 p95 210.5 飽和 0.374；baseline: 平均 85.9 p5 53 p95 119 過曝 0.00% 死黑 0.00% 飽和 0.397 亮/暗 R−B 22.1/12.6 分數 3.75｜natural: 平均 96.9 p5 61 p95 131 過曝 0.00% 死黑 0.00% 飽和 0.497 亮/暗 R−B 33.0/20.4 分數 4.44｜cinematic: 平均 64.2 p5 34 p95 95 過曝 0.00% 死黑 0.00% 飽和 0.450 亮/暗 R−B 27.8/10.6 分數 4.80｜fantasy: 平均 76.3 p5 45 p95 105 過曝 0.00% 死黑 0.00% 飽和 0.486 亮/暗 R−B 29.9/13.9 分數 4.97"
+    },
+    {
+      "id": "C04",
+      "name": "暫定預設 natural 通過美術限制（過曝 ≤1%、死黑 ≤2%、亮部偏暖、飽和度不過高）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "無違規；統計最接近概念圖且合格：natural"
+    },
+    {
+      "id": "C05",
+      "name": "暖色陽光／冷色陰影（受光地面比陰影地面更偏暖）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "受光地面 R−B -8.0；陰影地面 R−B -18.9"
+    },
+    {
+      "id": "C06",
+      "name": "高光過渡（白球受光面與鉻球不大面積過曝）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "白球：過曝像素 0.0%、最高 242；鉻球：過曝 0.2%（反射天空太陽，允許小面積）"
+    },
+    {
+      "id": "C07",
+      "name": "暗部保留細節（黑球不死黑、陰影中的岩石仍有紋理）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "黑球 中位亮度 53.4、≤6 的像素 0.0%；岩石暗面細節能量 11.52／亮面 15.75"
+    },
+    {
+      "id": "C08",
+      "name": "Bloom 適量（與無 Bloom 相比整體差異小、不增加過曝）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "cinematic：mean|Δ| 0.10；過曝 0.00% → 0.00%"
+    },
+    {
+      "id": "C09",
+      "name": "後處理管線生命週期（20 次切換，無 RT 增長；無 Bloom 時不建立管線）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "管線 建立 0／釋放 0；RT 12.00 → 12.00 MB；引擎貼圖 25 → 25"
+    },
+    {
+      "id": "C10",
+      "name": "FXAA 可開關（管線建立／釋放正確），邊緣品質不低於原生 MSAA（高頻能量 ≤ +5%）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "全畫面 mean|Δ| 0.325（FXAA 實際改變畫面）；柱子邊緣高頻能量 原生 MSAA 0.659 → FXAA（管線內無 MSAA）0.663（0.7%）；FXAA 時管線 true"
+    },
+    {
+      "id": "C11",
+      "name": "Context Lost 恢復 3 次（Bloom 管線使用中，畫面一致）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "mean|Δ| 0.000/0.000/0.000；自然遺失 0"
+    },
+    {
+      "id": "C12",
+      "name": "背景切換後色彩與管線正常",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "mean|Δ| 0.000"
+    },
+    {
+      "id": "C13",
+      "name": "區域預設：Lab／Shadow 測試區用中性基準、S5 用遊戲色彩；手動選擇會保留，「依區域自動」可還原",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "Lab baseline、S5 natural、手動後 Lab fantasy、還原 baseline"
+    },
+    {
+      "id": "C14",
+      "name": "HUD 與診斷報告一致（色彩欄位）",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "6 欄位一致"
+    },
+    {
+      "id": "C15",
+      "name": "無 JS Error、Promise Rejection、NaN、Infinity",
+      "kind": "browser-sim",
+      "pass": true,
+      "detail": "page 0 console 0 js 0 rej 0 nan 0"
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "serverLog": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
+}

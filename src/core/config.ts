@@ -3,8 +3,8 @@ export const PROJECT = {
   nameZh: "蒼穹之境",
   nameEn: "Beyond the Azure",
   repository: "beyond-the-azure",
-  stage: "Stage 1.1",
-  version: "0.1.1-stage1-1",
+  stage: "Stage 1.6",
+  version: "0.1.6-stage1-6",
 } as const;
 
 /** 1 Babylon unit = 1 meter. */

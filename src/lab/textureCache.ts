@@ -97,8 +97,21 @@ export class TextureCache {
   failures = 0;
   fallbacks = 0;
   readonly failureLog: { url: string; reason: string; at: string }[] = [];
+  /** anisotropic filtering for material maps (Stage 1.5 quality tier); 4 = the accepted Stage 1.1 value */
+  anisotropy = 4;
 
   constructor(private readonly scene: Scene) {}
+
+  /** Distinct filtering levels currently set on cached textures (tests: tier really applied). */
+  anisotropyLevels(): number[] {
+    return [...new Set([...this.map.values()].map((e) => e.tex.anisotropicFilteringLevel))].sort((a, b) => a - b);
+  }
+
+  /** Apply a filtering level to every cached texture and to textures created later. */
+  setAnisotropy(level: number): void {
+    this.anisotropy = level;
+    for (const e of this.map.values()) e.tex.anisotropicFilteringLevel = level;
+  }
 
   onReplaced(fn: (oldTex: Texture, newTex: Texture) => void): void {
     this.replaceListeners.add(fn);
@@ -127,7 +140,7 @@ export class TextureCache {
     tex.vScale = r.vScale ?? 1;
     tex.wrapU = Texture.WRAP_ADDRESSMODE;
     tex.wrapV = Texture.WRAP_ADDRESSMODE;
-    tex.anisotropicFilteringLevel = 4;
+    tex.anisotropicFilteringLevel = this.anisotropy;
     tex.name = `${r.kind}:${url.split("/").pop()}`;
     return tex;
   }

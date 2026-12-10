@@ -4,6 +4,8 @@
  */
 import { HDRI_PRESETS, NORMAL_LEVELS, NORMAL_LEVEL_LABELS, ZONES, type HdriPresetId, type ZoneId } from "./labPresets.ts";
 import { SHADOW_ZONES } from "./shadowLab.ts";
+import { SHOWCASE_ZONES } from "./showcaseLayout.ts";
+import { GROUND_ZONES } from "./groundLayout.ts";
 
 /**
  * Stage 1.2 Shadow Lab commands (button id → command). Commands are interpreted by main.ts.
@@ -16,6 +18,10 @@ export const SHADOW_BUTTONS: { group: string; items: [string, string, string][] 
   { group: "Shadow Map 解析度", items: [["shSize-512", "512", "size:512"], ["shSize-1024", "1024", "size:1024"], ["shSize-2048", "2048", "size:2048"], ["shSize-4096", "4096（診斷）", "size:4096"], ["shRed", "緊湊 RT（R 通道，待 iPhone 驗證）", "red:toggle"]] },
   { group: "陰影參數", items: [["shDist-", "距離 −", "dist:-1"], ["shDist+", "距離 +", "dist:1"], ["shBias-", "Bias −", "bias:-1"], ["shBias+", "Bias +", "bias:1"], ["shNBias-", "Normal Bias −", "nbias:-1"], ["shNBias+", "Normal Bias +", "nbias:1"], ["shQ-low", "品質 低", "quality:low"], ["shQ-medium", "品質 中", "quality:medium"], ["shQ-high", "品質 高", "quality:high"], ["shLight-", "PCSS 光源 −", "lsize:-1"], ["shLight+", "PCSS 光源 +", "lsize:1"]] },
   { group: "太陽光（曝光固定）", items: [["sunP-hdri", "基準（HDRI）", "sun:hdri"], ["sunP-morning", "A 上午", "sun:morning"], ["sunP-afternoon", "B 午後", "sun:afternoon"], ["sunP-low", "C 低角度", "sun:low"], ["sunAz-", "方位 −15°", "az:-15"], ["sunAz+", "方位 +15°", "az:15"], ["sunEl-", "仰角 −5°", "el:-5"], ["sunEl+", "仰角 +5°", "el:5"], ["sunI-", "強度 −0.2", "int:-0.2"], ["sunI+", "強度 +0.2", "int:0.2"], ["sunK-", "色溫 −300K", "kelvin:-300"], ["sunK+", "色溫 +300K", "kelvin:300"], ["sunAlign", "HDRI 方位對齊", "align:toggle"]] },
+  { group: "地表材質（Stage 1.4；進入時載入、離開時釋放）", items: [...GROUND_ZONES.map((z) => [`labZone-${z.id}`, z.label, `zone:${z.id}`] as [string, string, string]), ["gVar", "防重複層 開／關", "gvar:toggle"]] },
+  { group: "色彩／曝光（Stage 1.3；曝光由方案決定）", items: [["cg-baseline", "基準", "grade:baseline"], ["cg-natural", "A 自然寫實", "grade:natural"], ["cg-cinematic", "B 電影暖陽", "grade:cinematic"], ["cg-fantasy", "C 柔和奇幻", "grade:fantasy"], ["cgAuto", "依區域自動", "gradeAuto:"], ["cgFxaa", "FXAA", "fxaa:toggle"]] },
+  { group: "自然環境展示（Stage 1.6；非正式地圖）", items: [...SHOWCASE_ZONES.map((z) => [`labZone-${z.id}`, z.label.replace("S6 自然環境展示：", "").replace("S6 展示：", ""), `zone:${z.id}`] as [string, string, string]), ["stQuick", "快速自測（約 2 分）", "selftest:quick"], ["stFull", "一鍵自測（約 5 分）", "selftest:full"], ["stLong", "長時間自測（約 15 分）", "selftest:long"], ["stShow", "顯示上次自測", "selftest:show"]] },
+  { group: "畫質（Stage 1.5；高畫質尚待 iPhone 驗證）", items: [["qt-low", "低", "tier:low"], ["qt-medium", "中（預設）", "tier:medium"], ["qt-high", "高", "tier:high"], ["qtSave", "保存畫質", "tierSave:"]] },
   { group: "設定", items: [["setSave", "保存設定", "settings:save"], ["setRestore", "恢復已保存", "settings:restore"], ["setReset", "恢復預設設定", "settings:reset"]] },
 ];
 

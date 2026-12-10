@@ -1,0 +1,17 @@
+PASS  C01 [browser-sim] 色彩方案切換實際套用到 Image Processing（Tone Mapping、Exposure、Contrast、Curves）  — baseline: tm 1（ACES）exp 1 con 1 curves false；natural: tm 2（KHR PBR Neutral）exp 1 con 1.08 curves true；cinematic: tm 1（ACES）exp 1.12 con 1.12 curves true；fantasy: tm 1（ACES）exp 1.18 con 1.04 curves true
+PASS  C02 [browser-sim] Tone Mapping 支援偵測（KHR PBR Neutral 實際可用或明確退回 ACES）  — KHR Neutral 支援 true；套用 KHR PBR Neutral（type 2）
+PASS  C03 [render-evidence] 固定鏡頭比較 4 組色彩方案（中性灰卡＋3 個自然展示鏡頭，實際渲染＋色調統計）  — 概念圖：平均 100.2 p5 26.4 p95 210.5 飽和 0.374；baseline: 平均 85.9 p5 53 p95 119 過曝 0.00% 死黑 0.00% 飽和 0.397 亮/暗 R−B 22.1/12.6 分數 3.75｜natural: 平均 96.9 p5 61 p95 131 過曝 0.00% 死黑 0.00% 飽和 0.497 亮/暗 R−B 33.0/20.4 分數 4.44｜cinematic: 平均 64.2 p5 34 p95 95 過曝 0.00% 死黑 0.00% 飽和 0.450 亮/暗 R−B 27.8/10.6 分數 4.80｜fantasy: 平均 76.3 p5 45 p95 105 過曝 0.00% 死黑 0.00% 飽和 0.486 亮/暗 R−B 29.9/13.9 分數 4.97
+PASS  C04 [browser-sim] 暫定預設 natural 通過美術限制（過曝 ≤1%、死黑 ≤2%、亮部偏暖、飽和度不過高）  — 無違規；統計最接近概念圖且合格：natural
+PASS  C05 [browser-sim] 暖色陽光／冷色陰影（受光地面比陰影地面更偏暖）  — 受光地面 R−B -8.0；陰影地面 R−B -18.9
+PASS  C06 [browser-sim] 高光過渡（白球受光面與鉻球不大面積過曝）  — 白球：過曝像素 0.0%、最高 242；鉻球：過曝 0.2%（反射天空太陽，允許小面積）
+PASS  C07 [browser-sim] 暗部保留細節（黑球不死黑、陰影中的岩石仍有紋理）  — 黑球 中位亮度 53.4、≤6 的像素 0.0%；岩石暗面細節能量 11.52／亮面 15.75
+PASS  C08 [browser-sim] Bloom 適量（與無 Bloom 相比整體差異小、不增加過曝）  — cinematic：mean|Δ| 0.10；過曝 0.00% → 0.00%
+PASS  C09 [browser-sim] 後處理管線生命週期（20 次切換，無 RT 增長；無 Bloom 時不建立管線）  — 管線 建立 0／釋放 0；RT 12.00 → 12.00 MB；引擎貼圖 25 → 25
+PASS  C10 [browser-sim] FXAA 可開關（管線建立／釋放正確），邊緣品質不低於原生 MSAA（高頻能量 ≤ +5%）  — 全畫面 mean|Δ| 0.325（FXAA 實際改變畫面）；柱子邊緣高頻能量 原生 MSAA 0.659 → FXAA（管線內無 MSAA）0.663（0.7%）；FXAA 時管線 true
+PASS  C11 [browser-sim] Context Lost 恢復 3 次（Bloom 管線使用中，畫面一致）  — mean|Δ| 0.000/0.000/0.000；自然遺失 0
+PASS  C12 [browser-sim] 背景切換後色彩與管線正常  — mean|Δ| 0.000
+PASS  C13 [browser-sim] 區域預設：Lab／Shadow 測試區用中性基準、S5 用遊戲色彩；手動選擇會保留，「依區域自動」可還原  — Lab baseline、S5 natural、手動後 Lab fantasy、還原 baseline
+PASS  C14 [browser-sim] HUD 與診斷報告一致（色彩欄位）  — 6 欄位一致
+PASS  C15 [browser-sim] 無 JS Error、Promise Rejection、NaN、Infinity  — page 0 console 0 js 0 rej 0 nan 0
+
+15/15 colour checks passed → reports/stage1-3-color-e2e.json

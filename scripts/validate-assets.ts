@@ -75,6 +75,34 @@ if (existsSync(LAB)) {
   console.log("lab assets: (not fetched yet)");
 }
 
+// ---- Stage 1.4 formal ground materials (licence / provenance / real-world size) ----
+const GROUND = "public/assets/ground/ground-assets.json";
+if (existsSync(GROUND)) {
+  const g = JSON.parse(readFileSync(GROUND, "utf8")) as LabManifest & { assets: (LabManifest["assets"][number] & { realSizeM?: [number, number]; slotUse?: string })[] };
+  const gp = validateLabManifest(g, { requireKtx2: g.assets.some((a) => a.files.some((f) => f.ktx2)) });
+  for (const x of gp) problems.push(`ground ${x}`);
+  const kb = (n: number) => `${(n / 1024).toFixed(0)} KB`;
+  const rowsG = g.assets.map((a) => {
+    const files = a.files.map((f) => `${f.role}: ${f.format} ${f.width ?? "?"}×${f.height ?? "?"} ${kb(f.bytes)} md5 ${f.md5.slice(0, 8)}${f.ktx2 ? `；KTX2 ${f.ktx2.levels} mips ${kb(f.ktx2.bytes)} sha256 ${f.ktx2.sha256.slice(0, 8)}` : ""}`).join("<br>");
+    return `| ${a.labId} | [${a.name}](${a.sourceUrl}) | ${a.authors.map((x) => `${x.name}（${x.role}）`).join("、")} | ${a.license}（[條款](${a.licenseUrl})） | 允許 | 允許 | 不需要 | ${a.realSizeM ? `${a.realSizeM[0].toFixed(2)}×${a.realSizeM[1].toFixed(2)} m` : "—"} | ${a.originalResolution} | ${a.gameResolution} | ${files} | ${a.fetchedAt.slice(0, 10)} |`;
+  });
+  const tbl = "| ID | 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 真實尺寸 | 原始解析度 | 遊戲使用解析度 | 檔案 | 下載日 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n" + rowsG.join("\n");
+  const GB = "<!-- GROUND_ASSETS:BEGIN -->";
+  const GE = "<!-- GROUND_ASSETS:END -->";
+  const lp3 = "docs/ASSET_LICENSES.md";
+  const d = readFileSync(lp3, "utf8");
+  const block = `${GB}\n${tbl}\n${GE}`;
+  const gi = d.indexOf(GB);
+  const gj = d.indexOf(GE);
+  writeFileSync(
+    lp3,
+    gi >= 0 && gj > gi
+      ? d.slice(0, gi) + block + d.slice(gj + GE.length)
+      : `${d.trimEnd()}\n\n## 6. Stage 1.4 正式地表材質（自動產生）\n\n來源：\`public/assets/ground/ground-assets.json\`（CI 透過 Poly Haven 公開 API 下載、MD5 驗證、KTX2 UASTC 編碼；選擇過程存於 \`reports/stage1-4/asset-selection.json\`）。Stage 1.6 自然環境展示共用同一組貼圖。全部 CC0：可商用、可修改、不需署名。\n\n${block}\n`,
+  );
+  console.log(`ground assets: ${g.assets.length}, problems: ${gp.length}`);
+}
+
 console.log(`assets: ${manifest.assets.length}, problems: ${problems.length}`);
 for (const p of problems) console.error("  ✗ " + p);
 process.exit(problems.length ? 1 : 0);

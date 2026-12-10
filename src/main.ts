@@ -11,6 +11,9 @@ import { LabPanel } from "./lab/labPanel.ts";
 import { HDRI_PRESETS, BASELINE, type HdriPresetId, type ZoneId } from "./lab/labPresets.ts";
 import { DEFAULT_SHADOW, DISTANCES, BIAS_STEPS, NORMAL_BIAS_STEPS, LIGHT_SIZE_STEPS, clampShadow, shadowModeKey, type ShadowConfig } from "./lighting/shadowConfig.ts";
 import type { SunPresetId } from "./lighting/sunMath.ts";
+import { QUALITY_TIERS, parseTier } from "./lighting/qualityTiers.ts";
+import { SelfTest, selfTestText, type SelfTestResult } from "./lab/selfTest.ts";
+import { tourAt } from "./lab/showcaseLayout.ts";
 import { mb } from "./rendering/gpuMemory.ts";
 
 type BtaWindow = Window & {
@@ -134,7 +137,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])) } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), ground: boot.lab.ground.info(), groundHud: Object.fromEntries(groundRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])), quality: boot.lab.quality.info(), areas: boot.lab.residency.info(), showcase: boot.lab.showcase.info(), selfTest: lastSelfTest(), qualityHud: Object.fromEntries(qualityRows(boot).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -356,6 +359,10 @@ if (!report.pass) {
       { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
       ...ktx2Rows(m, b.lab.state.textureMode),
       ...shadowRows(b),
+      ...showcaseRows(b),
+      ...qualityRows(b),
+      ...colorRows(b),
+      ...groundRows(b),
     ];
     for (const p of HDRI_PRESETS) {
       for (const [key, h] of Object.entries(per)) {
@@ -365,6 +372,81 @@ if (!report.pass) {
     }
     return { title: "Rendering Lab（Stage 1.1）", rows };
   };
+  // ---------- Stage 1.6 one-click self-test ----------
+  let selfTest: SelfTest | null = null;
+  const stPanel = document.createElement("div");
+  stPanel.id = "selfTestPanel";
+  stPanel.style.cssText = "position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;max-width:min(92vw,720px);max-height:86vh;overflow:auto;background:rgba(8,14,22,.92);color:#e8eef5;font:12px/1.45 -apple-system,system-ui,sans-serif;border:1px solid #3a5068;border-radius:8px;padding:8px 10px;display:none;-webkit-user-select:text;user-select:text";
+  document.body.appendChild(stPanel);
+  const stButton = (label: string, fn: () => void) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.style.cssText = "margin:6px 6px 0 0;padding:6px 10px;border-radius:6px;border:1px solid #4d6a88;background:#16273a;color:#e8eef5;font-size:12px";
+    b.onclick = fn;
+    return b;
+  };
+  const showSelfTest = (r: SelfTestResult | null, progress?: string) => {
+    stPanel.replaceChildren();
+    stPanel.style.display = "block";
+    const head = document.createElement("div");
+    head.style.fontWeight = "600";
+    head.textContent = progress ? `自測進行中：${progress}（請勿切換 App）` : r ? `自測結果：${r.verdict.ok ? "工程 PASS" : `未通過 ${r.verdict.failed.join(", ")}`}` : "尚無自測結果";
+    stPanel.appendChild(head);
+    if (progress) {
+      stPanel.appendChild(stButton("取消", () => selfTest?.cancel()));
+      return;
+    }
+    if (r) {
+      const pre = document.createElement("pre");
+      pre.style.cssText = "white-space:pre-wrap;margin:6px 0 0;font:11px/1.4 ui-monospace,Menlo,monospace";
+      pre.textContent = selfTestText(r);
+      stPanel.appendChild(pre);
+      const copy = async (text: string, what: string) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          overlay.toast(`已複製${what}`);
+        } catch {
+          overlay.toast("無法自動複製：請長按文字選取");
+        }
+      };
+      stPanel.appendChild(stButton("複製文字", () => void copy(selfTestText(r), "自測文字")));
+      stPanel.appendChild(stButton("複製 JSON", () => void copy(JSON.stringify(r), "自測 JSON")));
+      stPanel.appendChild(
+        stButton("下載 JSON", () => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 2)], { type: "application/json" }));
+          a.download = `bta-selftest-${r.startedAt.replace(/[:.]/g, "-")}.json`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        }),
+      );
+    }
+    stPanel.appendChild(stButton("關閉", () => (stPanel.style.display = "none")));
+  };
+  const lastSelfTest = (): SelfTestResult | null => {
+    if (selfTest?.last) return selfTest.last;
+    try {
+      const raw = localStorage.getItem("bta.selftest.last");
+      return raw ? (JSON.parse(raw) as SelfTestResult) : null;
+    } catch {
+      return null;
+    }
+  };
+  async function runSelfTest(mode: "quick" | "full" | "long"): Promise<SelfTestResult | null> {
+    if (!boot || !selfTest || selfTest.running) return null;
+    showSelfTest(null, "準備中");
+    try {
+      const r = await selfTest.run(mode, (p) => showSelfTest(null, p));
+      showSelfTest(r);
+      return r;
+    } catch (e) {
+      tel.log.record("error", `自測失敗：${String(e)}`);
+      overlay.toast(`自測失敗：${String(e)}`);
+      stPanel.style.display = "none";
+      return null;
+    }
+  }
+
   // ---------- Stage 1.2 Shadow Lab ----------
   let shadowBusy = false;
   async function runShadowCmd(cmd: string): Promise<void> {
@@ -428,6 +510,42 @@ if (!report.pass) {
         break;
       case "red":
         await shadowChange({ redTarget: !c.redTarget }, c.redTarget ? "RGBA RT" : "R 通道 RT");
+        break;
+      case "grade":
+        lab.color.setGrade(arg, true);
+        overlay.toast(`色彩：${lab.color.grade.label}`);
+        break;
+      case "gradeAuto":
+        lab.color.manual = false;
+        lab.setZone(lab.state.zone as never);
+        break;
+      case "gvar":
+        lab.ground.setVariation(!lab.ground.variationEnabled);
+        break;
+      case "fxaa":
+        lab.color.setPost({ fxaa: !lab.color.post.fxaa });
+        break;
+      case "tier": {
+        const t = parseTier(arg);
+        if (!t || lab.quality.isBusy()) break;
+        shadowBusy = true;
+        try {
+          const r = await lab.quality.apply(t);
+          overlay.toast(`畫質：${QUALITY_TIERS[t].label} ${r.ms.toFixed(0)} ms`);
+        } catch (e) {
+          tel.log.record("error", `畫質切換失敗：${String(e)}`);
+          overlay.toast(`畫質切換失敗：${String(e)}`);
+        } finally {
+          shadowBusy = false;
+        }
+        break;
+      }
+      case "selftest":
+        if (arg === "show") showSelfTest(lastSelfTest());
+        else void runSelfTest(arg as "quick" | "full" | "long");
+        break;
+      case "tierSave":
+        overlay.toast(lab.quality.save() ? `已保存畫質：${QUALITY_TIERS[lab.quality.tier].label}` : "無法保存（瀏覽器儲存不可用）");
         break;
       case "quality":
         await shadowChange({ quality: arg as ShadowConfig["quality"] }, `品質 ${arg}`);
@@ -512,6 +630,11 @@ if (!report.pass) {
     if (c.technique === "csm") on.push(`shCsmF-${c.csmFilter}`, `shCasc-${c.cascades}`);
     if (sun.state.alignHdri) on.push("sunAlign");
     if (c.redTarget) on.push("shRed");
+    on.push(`cg-${b.lab.color.grade.id}`);
+    if (b.lab.ground.variationEnabled) on.push("gVar");
+    if (b.lab.color.post.fxaa) on.push("cgFxaa");
+    if (!b.lab.color.manual) on.push("cgAuto");
+    on.push(`qt-${b.lab.quality.tier}`);
     const disabled: Record<string, string> = {};
     const check = (id: string, p: Partial<ShadowConfig>) => {
       const s2 = sh.support(p);
@@ -538,6 +661,53 @@ if (!report.pass) {
         ["lab.sun", "太陽", `${si.state.presetId === "custom" ? "自訂" : si.state.presetId}／方位 ${si.azimuthDeg.toFixed(0)}° 仰角 ${si.elevationDeg.toFixed(0)}°／${si.state.fixedColor ? "基準色" : `${si.state.kelvin} K`}／強度 ${si.intensity.toFixed(1)}`],
       ],
     };
+  }
+
+  function groundRows(b: BootHandle): HudRow[] {
+    const g = b.lab.ground.info();
+    return [
+      { k: "gr.state", label: "地表材質區", value: b.lab.groundError ? `錯誤：${b.lab.groundError}` : b.lab.groundBuilding ? "載入中…" : g.built ? `已載入（${g.materials.length} 材質、${g.meshes} 網格、${g.masks} 遮罩，建立 ${g.lastBuildMs?.toFixed(0) ?? "—"} ms）` : `未載入（離開時釋放；建立 ${g.builds}／釋放 ${g.releases}）` },
+      { k: "gr.assets", label: "地表資產", value: g.slots.length ? g.slots.map((x) => `${x.slot}:${x.polyhavenId} ${x.realSizeM.map((v) => v.toFixed(2)).join("×")}m${x.ktx2 ? "" : "（無KTX2）"}`).join("；") : "清單未載入" },
+      { k: "gr.variation", label: "防重複層", value: g.variationEnabled ? "開（旋轉縮放第二層＋泥土斑塊）" : "關" },
+    ];
+  }
+
+  function showcaseRows(b: BootHandle): HudRow[] {
+    const i = b.lab.showcase.info();
+    const st = b.lab.residency.state("showcase");
+    const err = b.lab.areaErrors.showcase;
+    const last = lastSelfTest();
+    return [
+      { k: "sc.state", label: "自然環境展示", value: err ? `錯誤：${err}` : st === "loading" ? "載入中…" : i.built ? `已載入（${i.meshes} 網格、${i.materials.length} 材質、${i.masks} 遮罩、草叢 ${i.tufts}，建立 ${i.lastBuildMs?.toFixed(0) ?? "—"} ms）` : `未載入（建立 ${i.builds}／釋放 ${i.releases}）` },
+      { k: "sc.selftest", label: "上次自測", value: last ? `${last.verdict.ok ? "工程 PASS" : `未通過 ${last.verdict.failed.join(",")}`}（${last.mode}，${new Date(last.startedAt).toLocaleString()}）` : "—" },
+    ];
+  }
+
+  function qualityRows(b: BootHandle): HudRow[] {
+    const q = b.lab.quality.info();
+    const res = b.lab.residency.info();
+    return [
+      { k: "q.tier", label: "畫質等級", value: `${q.label}${q.saved ? "（已保存）" : ""}` },
+      { k: "q.res", label: "渲染解析度", value: `${q.renderWidth}×${q.renderHeight}（Hardware Scaling ${q.hardwareScaling.toFixed(3)}）` },
+      { k: "q.shadow", label: "畫質陰影", value: q.shadowLabel },
+      { k: "q.tex", label: "貼圖濾波", value: `KTX2＋JPG 後備；各向異性 ${q.anisotropy}×` },
+      { k: "q.post", label: "抗鋸齒／後處理", value: `原生 MSAA${q.bloom ? `；HDR 管線 Bloom＋RT MSAA ${q.pipelineSamples}×` : "；無後處理管線"}` },
+      { k: "q.fb", label: "畫面緩衝（估算）", value: `${(q.framebufferEstimateBytes / 1048576).toFixed(1)} MB（Estimated）` },
+      { k: "q.switch", label: "畫質切換", value: q.lastSwitchMs === null ? "—" : `${q.lastSwitchMs.toFixed(0)} ms（共 ${q.switches} 次）` },
+      { k: "q.areas", label: "區域駐留", value: res.map((r) => `${r.id}:${r.state} 載入${r.loads}/釋放${r.releases}/共用請求${r.sharedRequests}${r.lastPrewarmMs !== null ? `/預熱${r.lastPrewarmMs.toFixed(0)}ms` : ""}${r.error ? `/錯誤 ${r.error}` : ""}`).join("；") },
+    ];
+  }
+
+  function colorRows(b: BootHandle): HudRow[] {
+    const c = b.lab.color.info();
+    return [
+      { k: "cg.grade", label: "色彩方案", value: `${c.label}${c.manual ? "（手動）" : "（區域預設）"}` },
+      { k: "cg.tone", label: "Tone Mapping", value: c.toneMappingApplied },
+      { k: "cg.expo", label: "Exposure／Contrast", value: `${c.exposure.toFixed(2)} / ${c.contrast.toFixed(2)}` },
+      { k: "cg.curves", label: "Color Curves／Vignette", value: `${c.curves ? "開（暖亮部／冷暗部）" : "關"} / ${c.vignette === null ? "關" : c.vignette}` },
+      { k: "cg.bloom", label: "Bloom", value: c.bloom ? `門檻 ${c.bloom.threshold}、強度 ${c.bloom.weight}、kernel ${c.bloom.kernel}、scale ${c.bloom.scale}` : "關" },
+      { k: "cg.post", label: "後處理管線", value: `${c.pipelineActive ? "使用中" : "未使用（材質內影像處理）"}；FXAA ${c.fxaa ? "開" : "關"}；建立 ${c.pipelineBuilds}／釋放 ${c.pipelineDisposals}` },
+    ];
   }
 
   function shadowRows(b: BootHandle): HudRow[] {
@@ -612,6 +782,39 @@ if (!report.pass) {
     .then(({ bootEngine }) => {
       boot = bootEngine(canvas, perf, tel, import.meta.env.BASE_URL);
       const b = boot;
+      selfTest = new SelfTest({
+        version: `${BUILD.stage} ${BUILD.commit}`,
+        gpu: () => { const st = b.status(); return `${st.caps.glRenderer ?? "?"}（WebGL${st.caps.webGLVersion}）`; },
+        zone: (id) => b.lab.setZone(id as never),
+        areaReady: () => b.lab.residency.state("showcase") === "resident" && b.lab.activeArea === "showcase",
+        busy: () => b.lab.busy() || b.lab.quality.isBusy() || b.lab.shadows.info().ready === false,
+        setTier: (t) => b.lab.quality.apply(t),
+        tier: () => b.lab.quality.tier,
+        setShadow: (p) => b.lab.setShadow(p),
+        shadowConfig: () => ({ ...b.lab.shadows.config }),
+        setTextureMode: (m) => (b.lab.state.textureMode === m ? Promise.resolve() : b.lab.setTextureMode(m)),
+        setBackground: (h) => b.setBackground(h, "self-test"),
+        resizeEvent: () => window.dispatchEvent(new Event("resize")),
+        loseContext: (ms) => b.simulateContextLoss("self-test", ms),
+        totals: () => { const t = tel.totals(); return { jsErrors: t.jsErrors, rejections: t.rejections, nonFinite: t.nonFinite, naturalLost: t.naturalLost, testLost: t.testLost, testRecovered: t.testRecovered, unrecovered: t.unrecovered }; },
+        lifecycle: () => ({ engineInits: tel.lifecycle.engineInits, sceneInits: tel.lifecycle.sceneInits, renderLoops: b.status().activeRenderLoops }),
+        gpuBytes: () => b.lab.memory().totalBytes,
+        textureEntries: () => b.lab.metrics().cache.entries,
+        counters: () => { const c = b.status().counters; return { drawCalls: c.drawCalls, activeMeshes: c.activeMeshes }; },
+        renderSize: () => { const st = b.status(); return `${st.renderWidth}×${st.renderHeight}`; },
+        camera: (p) => {
+          const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number };
+          c.setTarget(new (b.lab.constructor as unknown as { V: new (x: number, y: number, z: number) => unknown }).V(...p.target));
+          c.alpha = p.alpha;
+          c.beta = p.beta;
+          c.radius = p.radius;
+        },
+        tourAt,
+        onFrame: (cb) => {
+          const o = b.engine.onEndFrameObservable.add(() => cb(performance.now()));
+          return () => b.engine.onEndFrameObservable.remove(o);
+        },
+      });
       if (w.__BTA__) {
         w.__BTA__.ready = true;
         w.__BTA__.report = buildReport;
@@ -655,6 +858,23 @@ if (!report.pass) {
           shadowProbes: () => b.lab.shadowProbes(),
           shadowCmd: (cmd: string) => runShadowCmd(cmd),
           shadowHud: () => Object.fromEntries(shadowRows(b).map((r) => [r.k, r.value])),
+          colorInfo: () => b.lab.color.info(),
+          busy: () => b.lab.busy(),
+          groundInfo: () => ({ ...b.lab.ground.info(), building: b.lab.groundBuilding, error: b.lab.groundError, ready: b.lab.ground.built && b.lab.ground.texturesReady() }),
+          groundVariation: (on: boolean) => b.lab.ground.setVariation(on),
+          groundHud: () => Object.fromEntries(groundRows(b).map((r) => [r.k, r.value])),
+          ipState: () => { const ip = b.scene.imageProcessingConfiguration; return { toneMappingEnabled: ip.toneMappingEnabled, toneMappingType: ip.toneMappingType, exposure: ip.exposure, contrast: ip.contrast, curves: ip.colorCurvesEnabled, vignette: ip.vignetteEnabled, postProcesses: b.scene.postProcesses.length + (b.scene.activeCamera?._postProcesses?.filter(Boolean).length ?? 0) }; },
+          setGrade: (id: string, manual = true) => b.lab.color.setGrade(id, manual),
+          setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean; samples?: number }) => b.lab.color.setPost(p),
+          colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
+          qualityInfo: () => b.lab.quality.info(),
+          showcaseInfo: () => ({ ...b.lab.showcase.info(), state: b.lab.residency.state("showcase"), active: b.lab.activeArea === "showcase", error: b.lab.areaErrors.showcase ?? null, ready: b.lab.showcase.built && b.lab.showcase.texturesReady() }),
+          selfTest: (mode: "quick" | "full" | "long") => runSelfTest(mode),
+          selfTestLast: () => lastSelfTest(),
+          selfTestProgress: () => selfTest?.progress ?? "",
+          setTier: (t: "low" | "medium" | "high") => b.lab.quality.apply(t),
+          residency: () => b.lab.residency.info(),
+          qualityHud: () => Object.fromEntries(qualityRows(b).map((r) => [r.k, r.value])),
           caps: () => { const c = b.engine.getCaps(); return { astc: !!c.astc, bptc: !!c.bptc, etc2: !!c.etc2, s3tc: !!c.s3tc, etc1: !!c.etc1, pvrtc: !!c.pvrtc }; },
           readPixelsAt: (x: number, y: number, w: number, h: number) => b.engine.readPixels(x, y, w, h).then((d) => Array.from(d as Uint8Array)),
           perPreset: () => perPreset.snapshot(),
