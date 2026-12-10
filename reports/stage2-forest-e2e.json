@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:48:59.222Z",
+  "generatedAt": "2026-12-10T20:14:26.514Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收",
   "world": {
     "hash": "e6cc0ca8",
@@ -20,7 +20,7 @@
       "rock_face_03",
       "grey_stone_path"
     ],
-    "lastBuildMs": 3009.5999999999767,
+    "lastBuildMs": 2752,
     "error": null,
     "skyActive": true,
     "landscapeTriangles": 17920,
@@ -36,10 +36,10 @@
       ],
       "culled": 49,
       "visibleGround": 287,
-      "treeTriangles": 58314,
+      "treeTriangles": 65438,
       "groundTriangles": 2870,
-      "updates": 9,
-      "lastUpdateMs": 4.5
+      "updates": 6,
+      "lastUpdateMs": 4.400000000023283
     },
     "rocks": {
       "placements": 535,
@@ -63,14 +63,14 @@
     "overview": {
       "drawCalls": 95,
       "activeMeshes": 75,
-      "activeIndices": 580395,
+      "activeIndices": 609843,
       "textures": 68,
       "materials": 76
     },
     "back": {
       "drawCalls": 118,
       "activeMeshes": 83,
-      "activeIndices": 687684,
+      "activeIndices": 696540,
       "textures": 68,
       "materials": 76
     }
@@ -79,7 +79,7 @@
     "lines": [
       {
         "category": "compressedTextures",
-        "bytes": 96470160,
+        "bytes": 58721424,
         "entries": 43,
         "status": "Estimated",
         "note": "KTX2 轉碼後的實際格式（上傳後回報）"
@@ -121,14 +121,14 @@
       },
       {
         "category": "geometry",
-        "bytes": 24320768,
+        "bytes": 24493776,
         "entries": 1,
         "status": "Estimated",
         "note": "頂點＋索引＋實例矩陣緩衝"
       },
       {
         "category": "cpu",
-        "bytes": 260099649,
+        "bytes": 160766536,
         "entries": 1,
         "status": "Estimated",
         "note": "CPU 解碼暫存（非 GPU）"
@@ -141,8 +141,8 @@
         "note": "其他（1×1 預設貼圖等）"
       }
     ],
-    "gpuTotalBytes": 199438156,
-    "textureAndTargetBytes": 168297548,
+    "gpuTotalBytes": 161862428,
+    "textureAndTargetBytes": 130548812,
     "duplicates": [
       {
         "name": "rock_face_03_albedo_1k.ktx2",
@@ -170,10 +170,10 @@
     ],
     "culled": 224,
     "visibleGround": 380,
-    "treeTriangles": 59178,
+    "treeTriangles": 60582,
     "groundTriangles": 8556,
-    "updates": 452,
-    "lastUpdateMs": 4.7000000001862645
+    "updates": 447,
+    "lastUpdateMs": 4
   },
   "vegDebug": [
     {
@@ -921,7 +921,7 @@
       "name": "進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3010 ms"
+      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 2752 ms"
     },
     {
       "id": "F03",
@@ -935,21 +935,21 @@
       "name": "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "fOverview mean 81 hf 20.4；fSpawn mean 103 hf 11.8；fRoad mean 87 hf 16.2；fTrail mean 85 hf 15.2；fDense mean 112 hf 17.7；fOpen mean 84 hf 16.8；fClearing mean 101 hf 18.8；fHills mean 110 hf 19.6；fRocks mean 94 hf 18.6；fStream mean 99 hf 11.3"
+      "detail": "fOverview mean 79 hf 20.8；fSpawn mean 103 hf 11.8；fRoad mean 87 hf 16.1；fTrail mean 85 hf 15.1；fDense mean 113 hf 17.8；fOpen mean 84 hf 17.1；fClearing mean 102 hf 18.8；fHills mean 110 hf 19.6；fRocks mean 94 hf 18.7；fStream mean 99 hf 11.3"
     },
     {
       "id": "F05",
       "name": "LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "全景 DC 95／三角形 193465；REF 視點 LOD0 5、LOD1 4；回頭 剔除 10／16、DC 118、三角形 229228"
+      "detail": "全景 DC 95／三角形 203281；REF 視點 LOD0 5、LOD1 4；回頭 剔除 10／16、DC 118、三角形 232180"
     },
     {
       "id": "F06",
       "name": "預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "DC 95；三角形 193465；GPU（估算）160.5 MB（材質 92.0）；分類：compressedTextures 92.0、uncompressedTextures 16.0、environment 40.5、shadowTargets 12.0、postTargets 0.0、framebuffer 6.5、geometry 23.2、cpu 248.1、other 0.0；重複計算 2"
+      "detail": "DC 95；三角形 203281；GPU（估算）124.5 MB（材質 56.0）；分類：compressedTextures 56.0、uncompressedTextures 16.0、environment 40.5、shadowTargets 12.0、postTargets 0.0、framebuffer 6.5、geometry 23.4、cpu 153.3、other 0.0；重複計算 2"
     },
     {
       "id": "F07",
@@ -970,35 +970,35 @@
       "name": "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "8 方向平均亮度 76/75/86/82/85/79/88/83"
+      "detail": "8 方向平均亮度 76/76/86/82/84/79/85/81"
     },
     {
       "id": "F11",
       "name": "植被：樹木與地被載入、依距離分 LOD、視錐外剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "樹 330（可見 106：LOD0 9／LOD1 54／LOD2 43，剔除 224）；地被 10787（可見 380）；樹三角形 59178、地被 8556；更新 4.7 ms；thin instance 未生效網格 0/51"
+      "detail": "樹 330（可見 106：LOD0 9／LOD1 54／LOD2 43，剔除 224）；地被 10787（可見 380）；樹三角形 60582、地被 8556；更新 4.0 ms；thin instance 未生效網格 0/51"
     },
     {
       "id": "F12",
       "name": "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "fDense DC 129／三角形 292649（樹 94874、地被 10638、岩石 33249、地形 LOD0 區塊 4）；fRoad DC 123／三角形 218864（樹 59178、地被 8556、岩石 19034、地形 LOD0 區塊 5）；fOverview DC 93／三角形 192425（樹 58314、地被 2870、岩石 41633、地形 LOD0 區塊 0）；fClearing DC 100／三角形 242350（樹 80268、地被 11654、岩石 14596、地形 LOD0 區塊 3）"
+      "detail": "fDense DC 129／三角形 297577（樹 97110、地被 10638、岩石 33249、地形 LOD0 區塊 4）；fRoad DC 123／三角形 222960（樹 60582、地被 8556、岩石 19034、地形 LOD0 區塊 5）；fOverview DC 93／三角形 202241（樹 65438、地被 2870、岩石 41633、地形 LOD0 區塊 0）；fClearing DC 100／三角形 245042（樹 80268、地被 11654、岩石 14596、地形 LOD0 區塊 3）"
     },
     {
       "id": "F16",
       "name": "岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "擺放 535；掃描件 15；可見 96（LOD 6/24/66），剔除 439；三角形 27824；接地由單元測試 V-06 驗證"
+      "detail": "擺放 535；掃描件 15；可見 96（LOD 6/24/66），剔除 439；三角形 27824；蕨類 0（可見 0）；接地由單元測試 V-06 驗證"
     },
     {
       "id": "F17",
       "name": "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "特寫 7：亮度 97/84/74/60/107/127/102；畫質：low：DC 116／168k tris／樹 LOD 7/28/71／地被 191；medium：DC 123／219k tris／樹 LOD 9/54/43／地被 380；high：DC 173／360k tris／樹 LOD 14/68/24／地被 516"
+      "detail": "特寫 7：亮度 97/85/74/60/101/92/95；畫質：low：DC 116／173k tris／樹 LOD 7/28/71／地被 191；medium：DC 123／223k tris／樹 LOD 9/54/43／地被 380；high：DC 169／322k tris／樹 LOD 11/60/35／地被 452"
     },
     {
       "id": "F13",

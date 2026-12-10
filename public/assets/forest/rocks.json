@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T18:46:03Z",
+ "generatedAt": "2026-12-10T20:12:32Z",
  "licence": "CC0 1.0",
  "licenceUrl": "https://polyhaven.com/license",
  "assets": [
@@ -14,16 +14,16 @@
    "licence": "CC0 1.0",
    "commercialUse": true,
    "modification": true,
-   "originalGltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rock_moss_set_01/rock_moss_set_01_2k.gltf",
+   "originalGltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf",
    "originalFilesSha256": {
-    "rock_moss_set_01_2k.gltf": "794beaf2f4dc0ab155114f286049dc912a8f3287520965ca8bf6bb0d821ae3e2",
+    "rock_moss_set_01_1k.gltf": "c36675aca9c6b2be7785c2534cf413b03ec82a5a2a5407a2b1c0cdb0346c9727",
+    "textures/rock_moss_set_01_nor_gl_1k.jpg": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e",
     "rock_moss_set_01.bin": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e",
-    "textures/rock_moss_set_01_diff_2k.jpg": "bdee6da8baba67bd7e85e414e669cd46aab9afaf755114fb5163f0e68775c3d6",
-    "textures/rock_moss_set_01_nor_gl_2k.jpg": "f11c238a203eebd5e82da3a50468040a78d25fd2e46783c4ad79b1022b144c0d",
-    "textures/rock_moss_set_01_rough_2k.jpg": "a05a8bd9f2563cf55b738484b894671df7b2391aa02d66451366c5ad38077cd2"
+    "textures/rock_moss_set_01_rough_1k.jpg": "4d6ec46623abd8e2cdb855f59c7ce31873ad61b36b60e4de579e9e776a497c6b",
+    "textures/rock_moss_set_01_diff_1k.jpg": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
    },
    "originalTriangles": 63127,
-   "textureResolution": "2k",
+   "textureResolution": "1k",
    "pieces": [
     {
      "file": "assets/forest/rocks/rock_moss_set_01_p0.bin",
@@ -216,28 +216,29 @@
     "albedo": {
      "ktx2": "assets/forest/rocks/rock_moss_set_01_albedo.ktx2",
      "fallback": "assets/forest/rocks/rock_moss_set_01_albedo.jpg",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "bbb54697e1532cf73682bb1c662e3f5b18cb0b926372c6a68fd0ea9857caa466",
-     "bytes": 3279219
+     "width": 1024,
+     "height": 1024,
+     "sha256": "025903007d9dcee513c636c5de723c778657bb6bceeb9beb048fd8762878cbaf",
+     "bytes": 846133
     },
     "normal": {
      "ktx2": "assets/forest/rocks/rock_moss_set_01_normal.ktx2",
      "fallback": "assets/forest/rocks/rock_moss_set_01_normal.png",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "82a5559e850bff3f1c8accacc8dabe4bc6c123813b6145a3743ddc4b85bbc664",
-     "bytes": 3339256
+     "width": 1024,
+     "height": 1024,
+     "sha256": "0356bcd7a8aaaf23f7fcee401447ef0115da07296ee92f6b7a470dd37e0c6c23",
+     "bytes": 848583
     },
     "orm": {
      "ktx2": "assets/forest/rocks/rock_moss_set_01_orm.ktx2",
      "fallback": "assets/forest/rocks/rock_moss_set_01_orm.png",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "2842321538a2646b2282c1c63b4d2f7aa4e55dd385de0e1317f8efac55d6c30b",
-     "bytes": 1812440
+     "width": 1024,
+     "height": 1024,
+     "sha256": "752c91be2e99ae9f6e5345c23f8b321fc3a2063cd407b42d1c4c26118fe55087",
+     "bytes": 521170
     }
-   }
+   },
+   "doubleSided": true
   },
   {
    "id": "rock_moss_set_02",
@@ -250,16 +251,16 @@
    "licence": "CC0 1.0",
    "commercialUse": true,
    "modification": true,
-   "originalGltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rock_moss_set_02/rock_moss_set_02_2k.gltf",
+   "originalGltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_02/rock_moss_set_02_1k.gltf",
    "originalFilesSha256": {
-    "rock_moss_set_02_2k.gltf": "d17cf3d4ea94bdc5007b249cdc2f42c8525cf312043a90c6762361ef5c03fd4a",
-    "textures/rock_moss_set_02_diff_2k.jpg": "796cbab6ee2708f443f5a57e9081ac8747c703ab035e9cf3a438147bcde187f0",
-    "rock_moss_set_02.bin": "2df9d8eaaca4207529b0f613d4886d3962d0b9ffc0cdfd2bc4bf35dbcd391cb5",
-    "textures/rock_moss_set_02_nor_gl_2k.jpg": "5d2d7095a4ad459b40d3da2c5d9083e0735484a7df6033ac696e4379fb2e86f3",
-    "textures/rock_moss_set_02_rough_2k.jpg": "89a178fc23de0c3df2f316a869bcd74a3c17bc646405a3ba66e4c6c51230a9e6"
+    "rock_moss_set_02_1k.gltf": "c3b992a7622e94f7d8da97a47277a2a5177a513af0312a127ec908d4056c97db",
+    "textures/rock_moss_set_02_nor_gl_1k.jpg": "dd2503789089fb72ef469efd14364d393e769c0de8781a251475cac7e0b6f51d",
+    "textures/rock_moss_set_02_diff_1k.jpg": "91dd2cc77d5198b067d77e5bdb3fa8ee7b8950aeff5aec2c1ccaddb76dcca481",
+    "textures/rock_moss_set_02_rough_1k.jpg": "12252219a98a560940359973e83af831abdcfab0ead3f0a2a7b135a0143105f1",
+    "rock_moss_set_02.bin": "2df9d8eaaca4207529b0f613d4886d3962d0b9ffc0cdfd2bc4bf35dbcd391cb5"
    },
    "originalTriangles": 57647,
-   "textureResolution": "2k",
+   "textureResolution": "1k",
    "pieces": [
     {
      "file": "assets/forest/rocks/rock_moss_set_02_p0.bin",
@@ -483,28 +484,29 @@
     "albedo": {
      "ktx2": "assets/forest/rocks/rock_moss_set_02_albedo.ktx2",
      "fallback": "assets/forest/rocks/rock_moss_set_02_albedo.jpg",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "183880efa46ccefea095ceb40d23580996912d2ee6fc145a2c7c7ef6dbff6d92",
-     "bytes": 3742190
+     "width": 1024,
+     "height": 1024,
+     "sha256": "18b5a1273e5e65748d212125e3341e5dbda44b1925359cc7a7bb7c902209694c",
+     "bytes": 972692
     },
     "normal": {
      "ktx2": "assets/forest/rocks/rock_moss_set_02_normal.ktx2",
      "fallback": "assets/forest/rocks/rock_moss_set_02_normal.png",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "f3e1251765b64be2cb06c646af4ce61288ddbdb53f9b4e5be8bdad81e8878707",
-     "bytes": 3877981
+     "width": 1024,
+     "height": 1024,
+     "sha256": "4c47c43f459cd4d29b3cc923f327d06eb7e5494a580bbbedf4147abdb2b36a1a",
+     "bytes": 999704
     },
     "orm": {
      "ktx2": "assets/forest/rocks/rock_moss_set_02_orm.ktx2",
      "fallback": "assets/forest/rocks/rock_moss_set_02_orm.png",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "fb145384997fad1974ea32aa52b56534cf050f9cb45a3d6877d1623692e031e6",
-     "bytes": 2411033
+     "width": 1024,
+     "height": 1024,
+     "sha256": "43e797ff8bd860fb0eb591459c951177005396b91be12847ec4f90a9c8fc78ae",
+     "bytes": 685703
     }
-   }
+   },
+   "doubleSided": true
   },
   {
    "id": "boulder_01",
@@ -517,16 +519,16 @@
    "licence": "CC0 1.0",
    "commercialUse": true,
    "modification": true,
-   "originalGltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/boulder_01/boulder_01_2k.gltf",
+   "originalGltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf",
    "originalFilesSha256": {
-    "boulder_01_2k.gltf": "52d118b56748a18509e4ec0075d07b254d72a0401793f22363c0bb3a682e7361",
-    "textures/boulder_01_nor_gl_2k.jpg": "5174b318712ac7725cbcb55d422607f9c66d7f8d035c5412ab897b5939e2db6b",
-    "textures/boulder_01_diff_2k.jpg": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3",
+    "boulder_01_1k.gltf": "51487934db898b4c24072780a451e34eca5c02e3ada24a62bbc600bbc4019e92",
+    "textures/boulder_01_arm_1k.jpg": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87",
+    "textures/boulder_01_diff_1k.jpg": "c38f0e918f6dc16b8d386ba3cdd89805c78320c119a1ceec85856f82b09a65b8",
     "boulder_01.bin": "7f5b06503d62bd95bfe9c6b8a354a5cc8ff04a4d271a8cf87a3e3125db4232d7",
-    "textures/boulder_01_arm_2k.jpg": "ab52859dde519b4822111aa60916b6d21f8a6966c67b6cec44d1cd0775b8a86a"
+    "textures/boulder_01_nor_gl_1k.jpg": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa"
    },
    "originalTriangles": 66122,
-   "textureResolution": "2k",
+   "textureResolution": "1k",
    "pieces": [
     {
      "file": "assets/forest/rocks/boulder_01_p0.bin",
@@ -564,28 +566,29 @@
     "albedo": {
      "ktx2": "assets/forest/rocks/boulder_01_albedo.ktx2",
      "fallback": "assets/forest/rocks/boulder_01_albedo.jpg",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "c2473b7ce7c9dce66ac9c940fc668b9ee3c408be3dca156367b93b523ccd53f7",
-     "bytes": 5091103
+     "width": 1024,
+     "height": 1024,
+     "sha256": "b3fd39f68975c16b74c89bda69a0c36b6234d8cb6f2734168ed584220d0f7e9b",
+     "bytes": 1302181
     },
     "normal": {
      "ktx2": "assets/forest/rocks/boulder_01_normal.ktx2",
      "fallback": "assets/forest/rocks/boulder_01_normal.png",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "37381e217d131d4e77fd2d9913e38d5ae61806abdd62a876ee17520dbb36e34f",
-     "bytes": 5135658
+     "width": 1024,
+     "height": 1024,
+     "sha256": "1ee30405e8ecd76b66dd51d51a746ce7ad42ed3688d8f80781496bcf9620537f",
+     "bytes": 1302861
     },
     "orm": {
      "ktx2": "assets/forest/rocks/boulder_01_orm.ktx2",
      "fallback": "assets/forest/rocks/boulder_01_orm.png",
-     "width": 2048,
-     "height": 2048,
-     "sha256": "8d6b585ebf9bc0a638de2e29d5b1f911b384dd6a3d7f46a4b6a02a467a7ccb0a",
-     "bytes": 3558162
+     "width": 1024,
+     "height": 1024,
+     "sha256": "25ed84c88cd03657ddc70eb418fc2288d488206d75ca97c505c2a949f4bc933e",
+     "bytes": 932374
     }
-   }
+   },
+   "doubleSided": true
   },
   {
    "id": "tree_stump_01",
@@ -666,7 +669,8 @@
      "sha256": "7939136f10f85fd3da772738d1a7567b3b28320322bfe61d53e50a7a4fccdd43",
      "bytes": 944202
     }
-   }
+   },
+   "doubleSided": true
   }
  ],
  "skipped": [

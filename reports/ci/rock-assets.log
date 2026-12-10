@@ -30,14 +30,14 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 pymeshlab ? 312 filters
-  textures: {'albedo': 'rock_moss_set_01_diff_2k.jpg', 'normal': 'rock_moss_set_01_nor_gl_2k.jpg', 'orm': 'merged_orm.png'}
+  textures: {'albedo': 'rock_moss_set_01_diff_1k.jpg', 'normal': 'rock_moss_set_01_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
 rock_moss_set_01 piece 0: 11000 → [2400, 600, 144] tris, size [2.24, 1.47, 3.37] m
 rock_moss_set_01 piece 1: 10996 → [2400, 600, 204] tris, size [2.66, 1.26, 3.26] m
 rock_moss_set_01 piece 2: 16548 → [2400, 600, 144] tris, size [1.82, 1.21, 3.0] m
 rock_moss_set_01 piece 3: 8994 → [2400, 600, 144] tris, size [2.13, 1.26, 2.76] m
 rock_moss_set_01 piece 4: 10580 → [1600, 400, 96] tris, size [2.13, 1.77, 1.96] m
 rock_moss_set_01 piece 5: 5000 → [1600, 400, 96] tris, size [2.11, 1.1, 2.08] m
-  textures: {'albedo': 'rock_moss_set_02_diff_2k.jpg', 'normal': 'rock_moss_set_02_nor_gl_2k.jpg', 'orm': 'merged_orm.png'}
+  textures: {'albedo': 'rock_moss_set_02_diff_1k.jpg', 'normal': 'rock_moss_set_02_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
 rock_moss_set_02 piece 0: 8000 → [1600, 400, 96] tris, size [2.2, 0.77, 1.55] m
 rock_moss_set_02 piece 1: 7928 → [1600, 400, 96] tris, size [2.09, 1.26, 1.14] m
 rock_moss_set_02 piece 2: 8000 → [1600, 400, 96] tris, size [1.95, 1.31, 1.53] m
@@ -45,11 +45,11 @@ rock_moss_set_02 piece 3: 9826 → [1600, 400, 96] tris, size [1.69, 0.74, 1.22]
 rock_moss_set_02 piece 4: 7894 → [1600, 400, 96] tris, size [1.63, 0.61, 1.01] m
 rock_moss_set_02 piece 5: 7999 → [1599, 399, 95] tris, size [1.58, 0.74, 1.44] m
 rock_moss_set_02 piece 6: 8000 → [1600, 400, 96] tris, size [1.21, 0.53, 0.98] m
-  textures: {'albedo': 'boulder_01_diff_2k.jpg', 'normal': 'boulder_01_nor_gl_2k.jpg', 'orm': 'merged_orm.png'}
+  textures: {'albedo': 'boulder_01_diff_1k.jpg', 'normal': 'boulder_01_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
 boulder_01 piece 0: 66122 → [1600, 400, 96] tris, size [1.27, 1.0, 1.83] m
   textures: {'albedo': 'tree_stump_01_diff_1k.jpg', 'normal': 'tree_stump_01_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
 tree_stump_01 piece 0: 41046 → [1599, 400, 96] tris, size [1.43, 0.57, 1.59] m
   textures: {'albedo': 'fern_02_diff_1k.jpg', 'normal': 'fern_02_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
   fern_02 albedo alpha coverage 1.000
 SKIPPED fern_02: no usable alpha (files: ['fern_02.bin', 'fern_02_1k.gltf', 'merged_orm.png', 'textures'])
-rocks done in 125 s
+rocks done in 55 s

@@ -8,4 +8,4 @@ beyond-the-azure@0.1.1-stage1-1 /home/runner/work/beyond-the-azure/beyond-the-az
 ├── typescript@6.0.3
 └── vite@7.3.8
 
-runner: Linux ubuntu26 20261207.23.1
+runner: Linux ubuntu26 20261129.15.1
