@@ -1,17 +1,1 @@
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- /etc/needrestart/restart.d/dbus.service
- systemctl restart hosted-compute-agent.service
- systemctl restart networkd-dispatcher.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-installed KTX-Software-4.3.2-Linux-x86_64.deb (fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07): toktx v4.3.0~28
-foliage pipeline: 4 cards, 3 barks in 70 s
+forest assets already present
