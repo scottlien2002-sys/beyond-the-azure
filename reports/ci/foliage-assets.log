@@ -1,3 +1,34 @@
-gh: To use GitHub CLI in a GitHub Actions workflow, set the GH_TOKEN environment variable. Example:
-  env:
-    GH_TOKEN: ${{ github.token }}
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart hosted-compute-agent.service
+ systemctl restart networkd-dispatcher.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+installed KTX-Software-4.3.2-Linux-x86_64.deb (fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07): toktx v4.3.0~28
+toktx: too few input images for 11 levels, 1 layers and 1 faces.
+Traceback (most recent call last):
+  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-foliage.py", line 315, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-foliage.py", line 279, in main
+    cards.append(write_card("grass", c, 0.4))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-foliage.py", line 206, in write_card
+    toktx(f"{d}/{name}_albedo.ktx2", paths, True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-foliage.py", line 179, in toktx
+    subprocess.run(args + [out] + inputs, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['toktx', '--t2', '--encode', 'uastc', '--uastc_quality', '3', '--zcmp', '19', '--assign_oetf', 'srgb', '--assign_primaries', 'bt709', '--mipmap', 'public/assets/forest/cards/grass/grass_albedo.ktx2', '.lab-cache/foliage/grass_albedo_0.png', '.lab-cache/foliage/grass_albedo_1.png', '.lab-cache/foliage/grass_albedo_2.png', '.lab-cache/foliage/grass_albedo_3.png', '.lab-cache/foliage/grass_albedo_4.png', '.lab-cache/foliage/grass_albedo_5.png', '.lab-cache/foliage/grass_albedo_6.png', '.lab-cache/foliage/grass_albedo_7.png', '.lab-cache/foliage/grass_albedo_8.png', '.lab-cache/foliage/grass_albedo_9.png']' returned non-zero exit status 1.
