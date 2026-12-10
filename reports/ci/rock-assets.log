@@ -14,46 +14,47 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 installed KTX-Software-4.3.2-Linux-x86_64.deb (fa0670f157b77bc67e2da00fb4825a2df69a1a0ed12058626c9852dd23b90f07): toktx v4.3.0~28
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart hosted-compute-agent.service
+ systemctl restart networkd-dispatcher.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+pymeshlab ? 312 filters
   textures: {'albedo': 'rock_moss_set_01_diff_2k.jpg', 'normal': 'rock_moss_set_01_nor_gl_2k.jpg', 'orm': 'merged_orm.png'}
-Warning:
-Unable to load the following plugins:
-
-	libfilter_ao.so: libfilter_ao.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_ao.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libfilter_meshing.so: libfilter_meshing.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_meshing.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libfilter_plymc.so: libfilter_plymc.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_plymc.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libfilter_sample_gpu.so: libfilter_sample_gpu.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_sample_gpu.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libfilter_sdfgpu.so: libfilter_sdfgpu.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_sdfgpu.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libfilter_ssynth.so: libfilter_ssynth.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_ssynth.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libfilter_texture_defragmentation.so: libfilter_texture_defragmentation.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libfilter_texture_defragmentation.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libio_base.so: libio_base.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libio_base.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-	libio_x3d.so: libio_x3d.so does not seem to be a Qt Plugin.
-
-Cannot load library /home/runner/.local/lib/python3.14/site-packages/pymeshlab/lib/plugins/libio_x3d.so: (libOpenGL.so.0: cannot open shared object file: No such file or directory)
-
+rock_moss_set_01 piece 0: 11000 → [3200, 1130, 1130] tris, size [2.24, 1.47, 3.37] m
+rock_moss_set_01 piece 1: 10996 → [3200, 1386, 1386] tris, size [2.66, 1.26, 3.26] m
+rock_moss_set_01 piece 2: 16548 → [3200, 896, 524] tris, size [1.82, 1.21, 3.0] m
+rock_moss_set_01 piece 3: 8994 → [3200, 896, 492] tris, size [2.13, 1.26, 2.76] m
+rock_moss_set_01 piece 4: 10580 → [2200, 734, 734] tris, size [2.13, 1.77, 1.96] m
+rock_moss_set_01 piece 5: 5000 → [2200, 616, 452] tris, size [2.11, 1.1, 2.08] m
+  textures: {'albedo': 'rock_moss_set_02_diff_2k.jpg', 'normal': 'rock_moss_set_02_nor_gl_2k.jpg', 'orm': 'merged_orm.png'}
+rock_moss_set_02 piece 0: 8000 → [2200, 616, 320] tris, size [2.2, 0.77, 1.55] m
+rock_moss_set_02 piece 1: 7928 → [2200, 616, 442] tris, size [2.09, 1.26, 1.14] m
+rock_moss_set_02 piece 2: 8000 → [2200, 616, 452] tris, size [1.95, 1.31, 1.53] m
+rock_moss_set_02 piece 3: 9826 → [2200, 616, 510] tris, size [1.69, 0.74, 1.22] m
+rock_moss_set_02 piece 4: 7894 → [2200, 616, 320] tris, size [1.63, 0.61, 1.01] m
+rock_moss_set_02 piece 5: 7999 → [2199, 623, 623] tris, size [1.58, 0.74, 1.44] m
+rock_moss_set_02 piece 6: 8000 → [2200, 616, 304] tris, size [1.21, 0.53, 0.98] m
+  textures: {'albedo': 'boulder_01_diff_2k.jpg', 'normal': 'boulder_01_nor_gl_2k.jpg', 'orm': 'merged_orm.png'}
+boulder_01 piece 0: 66122 → [65526, 65526, 65526] tris, size [1.27, 1.0, 1.83] m
+  textures: {'albedo': 'tree_stump_01_diff_1k.jpg', 'normal': 'tree_stump_01_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
+tree_stump_01 piece 0: 41046 → [3900, 3900, 3900] tris, size [1.43, 0.57, 1.59] m
+  textures: {'albedo': 'fern_02_diff_1k.jpg', 'normal': 'fern_02_nor_gl_1k.jpg', 'orm': 'merged_orm.png'}
+  fern_02 albedo alpha coverage 1.000
 Traceback (most recent call last):
-  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-rocks.py", line 320, in <module>
+  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-rocks.py", line 351, in <module>
     main()
     ~~~~^^
-  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-rocks.py", line 266, in main
-    P, N, UV, I = decimate(V, F, Wd, tgt)
-                  ~~~~~~~~^^^^^^^^^^^^^^^
-  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-rocks.py", line 99, in decimate
-    ms.meshing_decimation_quadric_edge_collapse_with_texture(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'pymeshlab.pmeshlab.MeshSet' object has no attribute 'meshing_decimation_quadric_edge_collapse_with_texture'
+  File "/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/fetch-rocks.py", line 274, in main
+    raise RuntimeError(f"{aid}: albedo has no usable alpha (coverage {cov:.3f})")
+RuntimeError: fern_02: albedo has no usable alpha (coverage 1.000)
