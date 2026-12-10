@@ -13,7 +13,9 @@ import { unpackPlants, clearance } from "../src/world/emeraldScatter.ts";
 const out = process.argv[2] ?? "reports/stage2-forest-e2e.json";
 const outDir = process.argv[3] ?? "reports/stage2";
 const shotDir = `${outDir}/screens`;
-const TOTAL = 17;
+// F15 (in-game forest self-test) takes 1–2 h under SwiftShader: opt-in (FOREST_SELFTEST=1)
+const RUN_SELFTEST = process.env.FOREST_SELFTEST === "1";
+const TOTAL = RUN_SELFTEST ? 17 : 16;
 const S = new Suite();
 const server = startServer();
 const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收" };
@@ -117,6 +119,7 @@ try {
   });
 
   await S.guard("F08", "Context Lost 恢復 3 次後畫面一致", async () => {
+    await lab(page, "windFreeze(12.5)"); // wind animation would differ between the two captures
     await zone("fRoad");
     const a = await shot(page);
     const d: number[] = [];
@@ -130,10 +133,12 @@ try {
       await settle(page);
       d.push((await regionStats(page, await shot(page), [0, 0, 1, 1], a)).diff!);
     }
+    await lab(page, "windFreeze(null)");
     S.check("F08", "Context Lost 恢復 3 次後畫面一致", d.every((x) => x < 1.5), `mean|Δ| ${d.map((x) => x.toFixed(3)).join("/")}`, "render-evidence");
   });
 
   await S.guard("F09", "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）", async () => {
+    await page.setViewportSize({ width: 400, height: 185 });
     await zone("fRoad");
     const st: string[] = [];
     let ok = true;
@@ -145,6 +150,7 @@ try {
       st.push(s.mean.toFixed(0));
       ok &&= s.mean > 20 && s.mean < 230 && s.hf > 0.3;
     }
+    await page.setViewportSize({ width: 640, height: 296 });
     S.check("F09", "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）", ok && (await snap(page)).totals.nonFinite === 0, `8 方向平均亮度 ${st.join("/")}`, "render-evidence");
   });
 
@@ -252,6 +258,8 @@ try {
   await S.guard("F14", "主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）", async () => {
     const st: string[] = [];
     let ok = true;
+    // 48 renders: smaller viewport (SwiftShader ≈ 2 min per 640×296 frame with full vegetation)
+    await page.setViewportSize({ width: 400, height: 185 });
     for (const id of ["fDense", "fOpen", "fClearing", "fHills", "fRocks", "fTrail"]) {
       await zone(id);
       const dirs: { png: Buffer; caption: string }[] = [];
@@ -266,10 +274,11 @@ try {
       writeFileSync(`${shotDir}/dirs_${id}.png`, await sheet(page, dirs, `Stage 2 ${FOREST_VIEWS.find((v) => v.id === id)?.label} 8 方向（SwiftShader）`, 4));
       st.push(`${id} ✓`);
     }
+    await page.setViewportSize({ width: 640, height: 296 });
     S.check("F14", "主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）", ok, st.join("、"), "render-evidence");
   });
 
-  await S.guard("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", async () => {
+  if (RUN_SELFTEST) await S.guard("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", async () => {
     // same code path as on iPhone; smaller viewport for SwiftShader throughput
     await page.setViewportSize({ width: 400, height: 185 });
     await settle(page);

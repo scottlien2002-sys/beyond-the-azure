@@ -58,7 +58,7 @@ export interface ForestInfo {
 }
 
 /** natural forest-floor grass (Stage 1.4 showcase keeps its own tint [0.55, 1, 0.4]) */
-export const FOREST_GRASS_TINT: [number, number, number] = [0.66, 0.88, 0.5];
+export const FOREST_GRASS_TINT: [number, number, number] = [0.6, 0.86, 0.48];
 
 let groundManifest: Promise<LabManifest | null> | null = null;
 

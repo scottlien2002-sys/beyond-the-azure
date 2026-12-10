@@ -25,8 +25,12 @@ import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
 import { generateTree, SPECIES, type Species } from "./treeGen.ts";
 import { TREE_VARIANTS, type Plant } from "./emeraldScatter.ts";
 import { WindPlugin, type WindProfile } from "./windMaterial.ts";
+export { WindPlugin };
 
-export const LOD_DIST = { lod0: 30, lod1: 70 } as const;
+export const LOD_DIST = { lod0: 30, lod1: 85 } as const;
+/** Stage 2 art pass: the scanned leaves read lime / cartoon-bright on cards without crown AO →
+ * darker, less saturated albedo multipliers (semi-realistic target, ART_DIRECTION) */
+export const LEAF_TINT: Record<string, [number, number, number]> = { broadleaf: [0.7, 0.74, 0.6], oak: [0.66, 0.7, 0.56], conifer: [0.82, 0.86, 0.8], grass: [0.74, 0.76, 0.58] };
 export const GROUND_RADIUS = { grassTuft: 38, shrub: 34 } as const;
 /** shrubs switch to a sparser card set beyond this distance (m) */
 export const SHRUB_NEAR = 14;
@@ -143,7 +147,7 @@ export class ForestVegetation {
     const barkMats = new Map<string, PBRMaterial>();
     const leafMats = new Map<string, PBRMaterial>();
     const barkMat = (id: string) => barkMats.get(id) ?? barkMats.set(id, this.material(`forest:bark:${id}`, this.tex(bark(id).files.albedo!, "color"), this.tex(bark(id).files.normal!, "normal"), { roughness: 0.92, wind: WIND_TREE })).get(id)!;
-    const leafMat = (n: string) => leafMats.get(n) ?? leafMats.set(n, this.material(`forest:leaves:${n}`, this.tex(card(n).files.albedo, "color"), this.tex(card(n).files.normal, "normal"), { cutoff: card(n).cutoff, roughness: 0.78, wind: WIND_TREE })).get(n)!;
+    const leafMat = (n: string) => leafMats.get(n) ?? leafMats.set(n, this.material(`forest:leaves:${n}`, this.tex(card(n).files.albedo, "color"), this.tex(card(n).files.normal, "normal"), { cutoff: card(n).cutoff, roughness: 0.78, wind: WIND_TREE, ...(LEAF_TINT[n] ? { tint: LEAF_TINT[n] } : {}) })).get(n)!;
 
     const species = Object.keys(SPECIES) as Species[];
     for (const sp of species)
@@ -158,7 +162,7 @@ export class ForestVegetation {
         }
 
     // ground cover: grass tuft (two crossed grass cards) and leaf-card bushes
-    const grassMat = this.material("forest:grass", this.tex(card("grass").files.albedo, "color"), this.tex(card("grass").files.normal, "normal"), { cutoff: card("grass").cutoff, roughness: 0.85, wind: WIND_GRASS });
+    const grassMat = this.material("forest:grass", this.tex(card("grass").files.albedo, "color"), this.tex(card("grass").files.normal, "normal"), { cutoff: card("grass").cutoff, roughness: 0.85, wind: WIND_GRASS, tint: LEAF_TINT.grass! });
     {
       const pos: number[] = [], nor: number[] = [], uv: number[] = [], wind: number[] = [], idx: number[] = [];
       for (let k = 0; k < 3; k++) {
@@ -202,7 +206,7 @@ export class ForestVegetation {
     this.info.ground = this.groundPlants.length;
     this.info.meshes = this.meshes.length;
     this.obs = this.scene.onBeforeRenderObservable.add(() => {
-      WindPlugin.time = performance.now() / 1000;
+      WindPlugin.time = WindPlugin.frozen ?? performance.now() / 1000;
       this.maybeUpdate();
     });
   }

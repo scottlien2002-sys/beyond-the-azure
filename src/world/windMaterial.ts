@@ -29,6 +29,8 @@ export const WIND = { dirX: 0.8, dirZ: 0.6, strength: 1, fadeStart: 35, fadeEnd:
 export class WindPlugin extends MaterialPluginBase {
   profile: WindProfile;
   static time = 0;
+  /** tests / screenshots: hold the wind at a fixed time (null = live) */
+  static frozen: number | null = null;
 
   constructor(material: PBRMaterial, profile: WindProfile) {
     super(material, "BTAWind", 210, new WindDefines());

@@ -14,6 +14,7 @@ import type { SunPresetId } from "./lighting/sunMath.ts";
 import { QUALITY_TIERS, parseTier } from "./lighting/qualityTiers.ts";
 import { SelfTest, selfTestText, type SelfTestResult, type SelfTestMode } from "./lab/selfTest.ts";
 import { FOREST_VIEWS } from "./world/emeraldViews.ts";
+import { WindPlugin } from "./world/windMaterial.ts";
 import { tourAt } from "./lab/showcaseLayout.ts";
 import { mb } from "./rendering/gpuMemory.ts";
 
@@ -972,6 +973,10 @@ if (!report.pass) {
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
           activeMeshNames: () => b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length).map((m) => m.name),
           forestGoto: (x: number, z: number) => b.lab.forestGoto(x, z),
+          windFreeze: (t: number | null) => {
+            WindPlugin.frozen = t;
+            return WindPlugin.frozen;
+          },
           /** art screenshots: absolute ArcRotate pose (target y relative to the terrain when rel=true) */
           cameraSet: (x: number, y: number, z: number, alpha: number, beta: number, radius: number, rel = true) => {
             const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number; inertialAlphaOffset: number; inertialBetaOffset: number; inertialRadiusOffset: number };

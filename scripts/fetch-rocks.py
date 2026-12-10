@@ -95,25 +95,33 @@ def ml_filter(ms, *keywords):
     return getattr(ms, names[0])
 
 
-def decimate(V, F, W, target):
-    """V/F: position-welded mesh; W: per-corner (wedge) UVs (F*3, 2) so seams are not boundaries."""
+def decimate(V, F, UVV, target):
+    """V/F/UVV: mesh split at UV seams (per-vertex UVs, as glTF stores it). pymeshlab's textured
+    QEM needs wedge texcoords *with a texture index*: transfer_vertex_to_wedge provides both
+    (a raw wedge matrix gave "inconsistent tex coordinates"). Seams act as preserved boundaries."""
     import pymeshlab
 
     ms = pymeshlab.MeshSet()
+    ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=UVV.astype(np.float64)))
+    wedge = True
     try:
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), w_tex_coords_matrix=W.astype(np.float64)))
-    except TypeError:
-        # older pymeshlab: per-vertex UVs (seams stay split → treated as boundaries)
-        uvv = np.zeros((len(V), 2))
-        uvv[F.reshape(-1)] = W
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=uvv))
         ml_filter(ms, "texcoord", "vertex_to_wedge")()
-    if len(F) > target:
-        ml_filter(ms, "quadric", "texture")(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
+        if len(F) > target:
+            ml_filter(ms, "quadric", "texture")(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
+    except pymeshlab.PyMeshLabException as e:
+        # fallback: geometric QEM on the seam-split mesh; seams are boundaries (kept), every
+        # surviving vertex keeps its own per-vertex UV
+        print(f"    textured QEM unavailable ({str(e).splitlines()[-1][:80]}); geometric QEM with preserved seams")
+        wedge = False
+        ms = pymeshlab.MeshSet()
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=UVV.astype(np.float64)))
+        if len(F) > target:
+            names = [n for n in dir(ms) if "quadric" in n and "texture" not in n and not n.startswith("_")]
+            getattr(ms, sorted(names, key=len)[0])(targetfacenum=int(target), qualitythr=0.5, preserveboundary=True, boundaryweight=3.0, optimalplacement=False, preservenormal=True, planarquadric=True, autoclean=True)
     ml_filter(ms, "normal", "per_vertex")()
     m = ms.current_mesh()
     v, f, n = m.vertex_matrix(), m.face_matrix(), m.vertex_normal_matrix()
-    wt = m.wedge_tex_coord_matrix().reshape(-1, 3, 2)
+    wt = m.wedge_tex_coord_matrix().reshape(-1, 3, 2) if wedge else m.vertex_tex_coord_matrix()[f]
     # unweld by (vertex, uv) so UV seams survive
     key = {}
     P, N, T, I = [], [], [], []
@@ -274,11 +282,9 @@ def main():
             uv = getattr(m.visual, "uv", None)
             if uv is None or len(uv) != len(m.vertices):
                 raise RuntimeError(f"{aid} piece {pi}: missing UVs")
-            Wd = np.asarray(uv, np.float64)[np.asarray(m.faces)].reshape(-1, 2)
-            w = m.copy()
-            w.merge_vertices(merge_tex=True, merge_norm=True)
-            V = np.asarray(w.vertices, np.float64)
-            F = np.asarray(w.faces, np.int64)
+            V = np.asarray(m.vertices, np.float64)
+            F = np.asarray(m.faces, np.int64)
+            UVV = np.asarray(uv, np.float64)
             # pivot: centre of the footprint, y = lowest point
             c = np.array([(V[:, 0].min() + V[:, 0].max()) / 2, V[:, 1].min(), (V[:, 2].min() + V[:, 2].max()) / 2])
             V = V - c
@@ -288,7 +294,7 @@ def main():
             blob = bytearray()
             for li, r in enumerate(FERN_RATIO if kind == "fern" else LOD_RATIO):
                 tgt = max(60, int(t0n * r))
-                P, N, UV, I = decimate(V, F, Wd, tgt)
+                P, N, UV, I = decimate(V, F, UVV, tgt)
                 # glTF is right-handed; Babylon is left-handed: mirror z (keeps the index order valid)
                 P[:, 2] *= -1
                 N[:, 2] *= -1

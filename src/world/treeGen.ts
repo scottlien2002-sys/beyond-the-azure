@@ -198,7 +198,8 @@ export function generateTree(species: Species, seed: number, lod: 0 | 1 | 2): Tr
     // two crossed quads per card; the card's base sits on the branch, it extends along dir
     const roll = c.phase * Math.PI;
     const side0 = norm(cross(c.dir, Math.abs(c.dir[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0]));
-    for (const rot of lod === 2 ? [0] : [0, Math.PI / 2]) {
+    // crossed quads on every LOD (single quads went edge-on from above: sparse "stick" crowns)
+    for (const rot of [0, Math.PI / 2]) {
       const ang = roll + rot;
       const s = norm(add(mul(side0, Math.cos(ang)), mul(cross(c.dir, side0), Math.sin(ang))));
       const up = c.dir;

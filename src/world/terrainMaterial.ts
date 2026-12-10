@@ -156,7 +156,7 @@ vec2 btaRot(vec2 p) { return vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
   alb *= 1.0 + (m1 - 0.5) * 2.0 * btaFar.z;
   // grass: dry olive patches and darker damp patches break the uniform "lawn" read
   float dry = smoothstep(0.45, 0.8, m2), lush = smoothstep(0.5, 0.15, m2);
-  vec3 gAdj = mix(vec3(1.0), vec3(1.16, 1.0, 0.7), dry) * mix(vec3(1.0), vec3(0.8, 0.88, 0.84), lush);
+  vec3 gAdj = mix(vec3(1.0), vec3(1.1, 1.0, 0.8), dry) * mix(vec3(1.0), vec3(0.8, 0.88, 0.84), lush);
   alb = mix(alb, alb * gAdj, clamp(wb.x * btaFar.z * 4.0, 0.0, 1.0));
   surfaceAlbedo = alb;
   // normals: blend tangent-space normals, apply on a world-aligned frame (terrain uv = world xz)
