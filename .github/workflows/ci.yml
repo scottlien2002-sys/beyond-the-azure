@@ -128,6 +128,16 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
           python3 scripts/probe-polyhaven.py 2>&1 | tee reports/ci/polyhaven-probe.log
 
+      - name: Stage 2 Poly Haven nature-model probe — on request
+        id: modelprobe
+        if: ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'models') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
+          python3 scripts/probe-polyhaven-models.py 2>&1 | tee reports/ci/polyhaven-models.log
+
       - name: Stage 1.4 ground materials (Poly Haven CC0 fetch + KTX2) — only when missing
         id: groundassets
         continue-on-error: true
@@ -295,7 +305,7 @@ jobs:
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
                    reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
-                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md; do
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
