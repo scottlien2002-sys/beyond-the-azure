@@ -1,10 +1,10 @@
 # CI summary
-- commit: 021c2b0ed43e31b7c8e5eb5b7713eb9b8b2ae89f
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48104521817
-- date: 2026-12-08T16:40:46Z
+- commit: 3b2556cb0dc3b4dbb3070940864ba3ef6f4e5e82
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48446869639
+- date: 2026-12-10T01:53:42Z
 - lockfile created this run: false
 
-- suites: shadow
+- suites: all (push)
 | step | outcome |
 |---|---|
 | npm ci | success |
@@ -14,10 +14,10 @@
 | build | success |
 | chromium install | success |
 | lab assets | success |
-| e2e boot test | skipped |
-| e2e lab test | skipped |
+| e2e boot test | success |
+| e2e lab test | success |
 | KTX2 decoder vendoring | success |
 | KTX2 encoding | success |
-| e2e KTX2 test | skipped |
+| e2e KTX2 test | success |
 | Babylon shadow API probe | success |
 | e2e shadow test | success |
