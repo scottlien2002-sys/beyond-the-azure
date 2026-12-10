@@ -245,6 +245,13 @@ jobs:
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-quality.ts reports/stage1-5-quality-e2e.json reports/stage1-5 2>&1 | tee reports/ci/e2equality.log
 
+      - name: Stage 2 Emerald Forest browser tests + renders
+        id: e2eforest
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'forest') }}
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-forest.ts reports/stage2-forest-e2e.json reports/stage2 2>&1 | tee reports/ci/e2eforest.log
+
       - name: Stage 1.6 showcase + stress / long-run (in-game self-test, long mode)
         id: e2estress
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'stress') }}
@@ -285,6 +292,7 @@ jobs:
             echo "| Stage 1.4 ground materials browser tests + renders | ${{ steps.e2eground.outcome }} |"
             echo "| Stage 1.5 quality tiers + resources browser tests + renders | ${{ steps.e2equality.outcome }} |"
             echo "| Stage 1.6 showcase + stress / long run | ${{ steps.e2estress.outcome }} |"
+            echo "| Stage 2 Emerald Forest browser tests + renders | ${{ steps.e2eforest.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -306,7 +314,7 @@ jobs:
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
                    reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
-                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2; do
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2 reports/stage2-forest-e2e.json; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -317,7 +325,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done

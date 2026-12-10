@@ -104,7 +104,7 @@ export function resample(pts: readonly P2[], step = 1): [number, number][] {
 const gauss = (x: number, z: number, cx: number, cz: number, r: number) => Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (r * r));
 
 /** Natural ground before streams / roads (the authored landforms). Defined everywhere, also outside the map. */
-export function baseHeight(x: number, z: number, seed = MAP.seed): number {
+export function baseHeight(x: number, z: number, seed: number = MAP.seed): number {
   const n1 = makeNoise(seed), n2 = makeNoise(seed + 1), n3 = makeNoise(seed + 2);
   let h = 4.2;
   h += (n1(x / 38 + 100, z / 38 + 100) - 0.5) * 6.5; // rolling hills
@@ -118,15 +118,17 @@ export function baseHeight(x: number, z: number, seed = MAP.seed): number {
   // north cliff behind the small waterfall (drop 6–8 m to the pool at (32, 66))
   h += 7.5 * smoothstep(66, 69.5, z) * smoothstep(8, 20, x) * (1 - smoothstep(48, 62, x));
   // enclosing edges: steep rise in the last metres (no visible walls), lower towards the east road exit
-  const edge = Math.max(Math.abs(x), Math.abs(z));
+  // rounded (p-norm 6) and noise-perturbed rim so the enclosure reads as natural slopes, not a frame
+  const edge = (Math.abs(x) ** 6 + Math.abs(z) ** 6) ** (1 / 6);
   const exitEast = gauss(x, z, 75, 12, 9);
   const exitSouth = gauss(x, z, 20, -75, 9);
-  h += 6 * smoothstep(64, 76, edge) * (1 - 0.8 * Math.max(exitEast, exitSouth));
+  const rimStart = 58 + 8 * n2(x / 17 + 9, z / 17 + 9);
+  h += (4 + 6 * n1(x / 23 + 31, z / 23 + 31)) * smoothstep(rimStart, 78, edge) * (1 - 0.8 * Math.max(exitEast, exitSouth));
   return h;
 }
 
 
-export function buildTerrain(seed = MAP.seed): Terrain {
+export function buildTerrain(seed: number = MAP.seed): Terrain {
   const res = MAP.res, cell = CELL;
   const H = new Float32Array(res * res);
   const X = (i: number) => -MAP.half + i * cell;
@@ -308,13 +310,18 @@ export class TerrainQuery {
 
 /** World regions (for vegetation density, tests and the self-test route). */
 export type Region = "denseForest" | "openForest" | "clearing" | "roadside" | "rocky" | "streamReserve" | "reserved";
-export function regionAt(q: TerrainQuery, x: number, z: number, seed = MAP.seed): Region {
+export function regionAt(q: TerrainQuery, x: number, z: number, seed: number = MAP.seed): Region {
   const f = q.features(x, z);
   if (f.stream < 7) return "streamReserve";
   if (PADS.some(([px, pz, r]) => Math.hypot(x - px, z - pz) < r + 1)) return "reserved";
   if (f.road < MAIN_ROAD_HALF + 3.5 || f.trail < TRAIL_HALF + 2) return "roadside";
-  if (q.slopeDeg(x, z) > 24 || Math.hypot(x + 45, z + 5) < 9) return "rocky";
   const n = makeNoise(seed + 21)(x / 26, z / 26);
+  const slope = q.slopeDeg(x, z);
+  const rim = (Math.abs(x) ** 6 + Math.abs(z) ** 6) ** (1 / 6) > 56 + 9 * makeNoise(seed + 23)(x / 14, z / 14);
+  // enclosing slopes read as dense forest with rock outcrops, not as a stone frame
+  if (rim) return slope > 33 && n > 0.45 ? "rocky" : "denseForest";
+  const knoll = Math.hypot(x + 45, z + 5) < 7 + 5 * makeNoise(seed + 22)(x / 6, z / 6);
+  if (slope > 24 || knoll) return "rocky";
   if (Math.hypot(x + 30, z - 24) < 12 || n < 0.33) return "clearing";
   return n > 0.56 ? "denseForest" : "openForest";
 }

@@ -28,6 +28,8 @@
     "src/lab/showcaseLayout.ts",
     "src/lab/selfTest.ts",
     "src/world/emeraldTerrain.ts",
+    "src/world/emeraldSplat.ts",
+    "src/world/emeraldViews.ts",
     "src/assets/ktx2Header.ts",
     "src/assets/labAssets.ts",
     "src/rendering/gpuMemory.ts"

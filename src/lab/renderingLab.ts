@@ -16,6 +16,8 @@ import { ColorPipeline } from "./colorPipeline.ts";
 import { DEFAULT_GAME_GRADE } from "../lighting/colorGrading.ts";
 import { GroundLab } from "./groundLab.ts";
 import { ShowcaseArea } from "./showcaseArea.ts";
+import { EmeraldForest } from "../world/emeraldForest.ts";
+import { FOREST_VIEWS, alphaForBearing, type ForestViewId } from "../world/emeraldViews.ts";
 import { SHOWCASE_ZONES, SHOWCASE_CAMERAS, type ShowcaseZoneId } from "./showcaseLayout.ts";
 import { QualityManager } from "./qualityManager.ts";
 import { AreaResidency } from "./areaResidency.ts";
@@ -53,7 +55,7 @@ export interface LabState {
   backgroundEnabled: boolean;
   rotationDeg: number;
   normalLevel: number;
-  zone: ZoneId | ShadowZoneId | GroundZoneId | ShowcaseZoneId;
+  zone: ZoneId | ShadowZoneId | GroundZoneId | ShowcaseZoneId | ForestViewId;
 }
 
 export interface SwitchTiming {
@@ -102,8 +104,8 @@ type NaturalId = (typeof NATURAL)[number];
 const NATURAL_LAB_ID: Record<NaturalId, string> = { rock: "LAB-TEX-ROCK", wood: "LAB-TEX-WOOD", moss: "LAB-TEX-MOSS" };
 const NATURAL_LABEL: Record<NaturalId, string> = { rock: "自然岩石", wood: "風化木材", moss: "青苔石材" };
 
-export type Area = "lab" | "shadow" | "ground" | "showcase";
-export type ResidentAreaId = "ground" | "showcase";
+export type Area = "lab" | "shadow" | "ground" | "showcase" | "forest";
+export type ResidentAreaId = "ground" | "showcase" | "forest";
 
 export class RenderingLab {
   /** Vector3 constructor exposed for test hooks (avoids importing Babylon in main.ts). */
@@ -133,6 +135,8 @@ export class RenderingLab {
   activeArea: Area = "lab";
   readonly ground: GroundLab;
   readonly showcase: ShowcaseArea;
+  /** Stage 2: the formal Emerald Forest map */
+  readonly forest: EmeraldForest;
   /** last load error per resident area */
   readonly areaErrors: Partial<Record<ResidentAreaId, string>> = {};
   groundBuilding = false;
@@ -173,6 +177,7 @@ export class RenderingLab {
       ] as const;
     this.ground = new GroundLab(scene, this.factory, baseUrl, ...areaHooks("ground"));
     this.showcase = new ShowcaseArea(scene, this.factory, baseUrl, ...areaHooks("showcase"), "show:");
+    this.forest = new EmeraldForest(scene, this.cache, baseUrl, ...areaHooks("forest"));
     this.quality = new QualityManager(scene, shadows, this.color, this.cache);
     // shader prewarm: compile each mesh's material (incl. shadow-receiving defines) before it is shown
     this.residency = new AreaResidency(async (m) => {
@@ -199,6 +204,12 @@ export class RenderingLab {
       load: () => this.showcase.build(),
       release: () => this.showcase.release(),
       meshesForPrewarm: () => this.showcase.meshes,
+    });
+    this.residency.register({
+      id: "forest",
+      load: () => this.forest.build(),
+      release: () => this.forest.release(),
+      meshesForPrewarm: () => this.forest.allMeshes(),
     });
     this.engineInst = new EngineInstrumentation(scene.getEngine());
     this.engineInst.captureShaderCompilationTime = true;
@@ -306,7 +317,9 @@ export class RenderingLab {
     if ((prev === "ground" || prev === "showcase") && area !== prev) this.residency.release(prev);
     for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
     // the showcase has its own (larger) ground: the grey lab floor would z-fight with it far away
-    this.scene.getMeshByName("lab:ground")?.setEnabled(area !== "showcase");
+    this.scene.getMeshByName("lab:ground")?.setEnabled(area !== "showcase" && area !== "forest");
+    // the 150 m map needs a wider orbit than the test areas
+    this.camera.upperRadiusLimit = area === "forest" ? 140 : 60;
     if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
   }
@@ -529,16 +542,31 @@ export class RenderingLab {
       });
   }
 
-  setZone(id: ZoneId | ShadowZoneId | GroundZoneId | ShowcaseZoneId): void {
+  setZone(id: ZoneId | ShadowZoneId | GroundZoneId | ShowcaseZoneId | ForestViewId): void {
     this.state.zone = id;
     const c = this.camera;
     const sz = SHADOW_ZONES.find((x) => x.id === id);
     const gz = GROUND_ZONES.find((x) => x.id === id);
     const shz = SHOWCASE_ZONES.find((x) => x.id === id);
+    const fv = FOREST_VIEWS.find((x) => x.id === id);
     // neutral grade for material / shadow evaluation; the game grade for game-facing areas
     if (!this.color.manual) {
-      const want = sz?.id === "sColor" || gz || shz ? DEFAULT_GAME_GRADE : "baseline";
+      const want = sz?.id === "sColor" || gz || shz || fv ? DEFAULT_GAME_GRADE : "baseline";
       if (this.color.grade.id !== want) this.color.setGrade(want);
+    }
+    if (fv) {
+      const place = () => {
+        const h = this.forest.query?.heightAt(fv.x, fv.z) ?? 5;
+        this.camera.upperRadiusLimit = 140;
+        this.placeCamera({ target: [fv.x, h + fv.eye, fv.z], r: fv.r, alpha: alphaForBearing(fv.bearingDeg), beta: fv.beta });
+      };
+      if (this.forest.query) place();
+      this.enterResident("forest", () => {
+        const ok = FOREST_VIEWS.some((z) => z.id === this.state.zone);
+        if (ok) place();
+        return ok;
+      });
+      return;
     }
     if (gz) {
       this.placeCamera(GROUND_CAMERAS[gz.id]);
@@ -961,7 +989,7 @@ export class RenderingLab {
   }
 
   zoneLabel(): string {
-    return [...ZONES, ...SHADOW_ZONES, ...GROUND_ZONES, ...SHOWCASE_ZONES].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
+    return [...ZONES, ...SHADOW_ZONES, ...GROUND_ZONES, ...SHOWCASE_ZONES, ...FOREST_VIEWS].find((z) => z.id === this.state.zone)?.label ?? String(this.state.zone);
   }
 
   /** World point → normalised screen position (test hook). */

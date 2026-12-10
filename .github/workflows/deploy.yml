@@ -49,6 +49,7 @@ jobs:
           npx tsx scripts/e2e-ground.ts reports/deploy-ground-e2e.json reports/deploy-ground
           npx tsx scripts/e2e-quality.ts reports/deploy-quality-e2e.json reports/deploy-quality
           npx tsx scripts/e2e-stress.ts reports/deploy-stress-e2e.json reports/deploy-stress full
+          npx tsx scripts/e2e-forest.ts reports/deploy-forest-e2e.json reports/deploy-forest
       - uses: actions/upload-artifact@v4
         if: always()
         with:

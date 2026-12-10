@@ -1,0 +1,23 @@
+{
+  "map": "Emerald Forest 翡翠森林",
+  "generatedBy": "scripts/bake-emerald.ts (deterministic; procedural from the fixed seed — no external asset)",
+  "seed": 20261210,
+  "sizeM": 150,
+  "heightRes": 257,
+  "cellM": 0.5859375,
+  "terrainHash": "4007d4b9",
+  "splatRes": 1024,
+  "splatChannels": "R grass, G forest dirt, B rock; stone road = 1 − R − G − B",
+  "files": {
+    "heights": {
+      "path": "assets/world/emerald-heights.bin",
+      "bytes": 264196,
+      "sha256": "e506abcf95b36f49d19147deeb4010640b304f8bd11e3f98f309eb28b1ecccf5"
+    },
+    "splat": {
+      "path": "assets/world/emerald-splat.png",
+      "bytes": 1005205,
+      "sha256": "96ae7ef79d40f291d4c4041cc50bde8f1b30614d5d9a938ebc19f7afa045e527"
+    }
+  }
+}

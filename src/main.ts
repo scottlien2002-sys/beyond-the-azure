@@ -137,7 +137,7 @@ if (!report.pass) {
       },
       caps: st ? { ...st.caps } : null,
       perf: { ...perf.snapshot(), perLabSetting: perPreset.snapshot() },
-      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), ground: boot.lab.ground.info(), groundHud: Object.fromEntries(groundRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])), quality: boot.lab.quality.info(), areas: boot.lab.residency.info(), showcase: boot.lab.showcase.info(), selfTest: lastSelfTest(), qualityHud: Object.fromEntries(qualityRows(boot).map((r) => [r.k, r.value])) } : null,
+      lab: boot ? { state: { ...boot.lab.state }, ready: boot.lab.ready, error: boot.lab.error, env: boot.lab.envInfo(), metrics: boot.lab.metrics(), textureHud: Object.fromEntries(ktx2Rows(boot.lab.metrics(), boot.lab.state.textureMode).map((r) => [r.k, r.value])), shadow: boot.lab.shadows.info(), sun: boot.lab.sunLighting.info(), shadowHud: Object.fromEntries(shadowRows(boot).map((r) => [r.k, r.value])), ground: boot.lab.ground.info(), groundHud: Object.fromEntries(groundRows(boot).map((r) => [r.k, r.value])), color: boot.lab.color.info(), colorHud: Object.fromEntries(colorRows(boot).map((r) => [r.k, r.value])), quality: boot.lab.quality.info(), areas: boot.lab.residency.info(), showcase: boot.lab.showcase.info(), forest: boot.lab.forest.info(), selfTest: lastSelfTest(), qualityHud: Object.fromEntries(qualityRows(boot).map((r) => [r.k, r.value])) } : null,
       telemetry: tel,
     });
   };
@@ -359,6 +359,7 @@ if (!report.pass) {
       { k: "lab.cache", label: "貼圖快取", value: `${m.cache.entries} 項 / 引用 ${m.cache.refs} / 命中 ${m.cache.hits}` },
       ...ktx2Rows(m, b.lab.state.textureMode),
       ...shadowRows(b),
+      ...forestRows(b),
       ...showcaseRows(b),
       ...qualityRows(b),
       ...colorRows(b),
@@ -672,6 +673,16 @@ if (!report.pass) {
     ];
   }
 
+  function forestRows(b: BootHandle): HudRow[] {
+    const f = b.lab.forest.info();
+    const st = b.lab.residency.state("forest");
+    const err = b.lab.areaErrors.forest;
+    return [
+      { k: "fo.state", label: "翡翠森林", value: err ? `錯誤：${err}` : st === "loading" ? "載入中…" : f.built ? `已載入（地形 ${f.chunks} 區塊＋${f.lodMeshes} LOD、${Math.round(f.terrainTriangles / 1000)}k 三角形、建立 ${f.lastBuildMs?.toFixed(0) ?? "—"} ms）` : `未載入（建立 ${f.builds}／釋放 ${f.releases}）` },
+      { k: "fo.terrain", label: "地形資料", value: f.terrainHash ? `Seed 固定、hash ${f.terrainHash}；材質 ${f.layers.join("／")}` : "—" },
+    ];
+  }
+
   function showcaseRows(b: BootHandle): HudRow[] {
     const i = b.lab.showcase.info();
     const st = b.lab.residency.state("showcase");
@@ -868,6 +879,8 @@ if (!report.pass) {
           setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean; samples?: number }) => b.lab.color.setPost(p),
           colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
           qualityInfo: () => b.lab.quality.info(),
+          forestInfo: () => ({ ...b.lab.forest.info(), state: b.lab.residency.state("forest"), active: b.lab.activeArea === "forest", error: b.lab.areaErrors.forest ?? null }),
+          forestHeight: (x: number, z: number) => b.lab.forest.query?.heightAt(x, z) ?? null,
           showcaseInfo: () => ({ ...b.lab.showcase.info(), state: b.lab.residency.state("showcase"), active: b.lab.activeArea === "showcase", error: b.lab.areaErrors.showcase ?? null, ready: b.lab.showcase.built && b.lab.showcase.texturesReady() }),
           selfTest: (mode: "quick" | "full" | "long") => runSelfTest(mode),
           selfTestLast: () => lastSelfTest(),
@@ -879,6 +892,12 @@ if (!report.pass) {
           readPixelsAt: (x: number, y: number, w: number, h: number) => b.engine.readPixels(x, y, w, h).then((d) => Array.from(d as Uint8Array)),
           perPreset: () => perPreset.snapshot(),
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
+          activeMeshNames: () => b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length).map((m) => m.name),
+          rotateCamera: (dAlpha: number) => {
+            const c = b.scene.activeCamera as unknown as { alpha: number };
+            c.alpha += dAlpha;
+            return c.alpha;
+          },
           sceneCounts: () => ({ materials: b.scene.materials.length, textures: b.scene.textures.length, meshes: b.scene.meshes.length, engineTextures: b.engine.getLoadedTexturesCache().length }),
           envState: () => ({ envTexture: b.scene.environmentTexture?.name ?? null, envIntensity: b.scene.environmentIntensity, iblRotationY: b.lab.env?.ibl.rotationY ?? null, bgRotationY: b.lab.env?.background.rotationY ?? null, bgLevel: b.lab.env?.background.level ?? null, sunDir: b.scene.lights.find((l) => l.name === "sun") ? (() => { const d = (b.scene.lights.find((l) => l.name === "sun") as unknown as { direction: { x: number; y: number; z: number } }).direction; return [d.x, d.y, d.z]; })() : null }),
           gltfCompat: () => b.lab.gltfCompat(),
