@@ -28,6 +28,9 @@ export interface TexRequest {
   levels?: number;
   /** encoded file size from the asset manifest (used when Resource Timing is unavailable) */
   fileBytes?: number;
+  /** the user samples with its own UVs (shader plugin): share any resident copy of the same file
+   * whatever its uScale / vScale (avoids a second GPU copy of the same texture) */
+  anyScale?: boolean;
 }
 
 interface Entry {
@@ -147,7 +150,8 @@ export class TextureCache {
 
   acquire(r: TexRequest): Texture {
     const key = cacheKey(r);
-    const hit = this.map.get(key);
+    let hit = this.map.get(key);
+    if (!hit && r.anyScale) for (const e of this.map.values()) if (e.req.url === r.url && e.req.kind === r.kind) hit = e;
     if (hit) {
       hit.refs++;
       this.hits++;

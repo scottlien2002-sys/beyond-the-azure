@@ -19,12 +19,15 @@ import type { TextureCache } from "../lab/textureCache.ts";
 import type { RockClass, RockPlacement } from "./emeraldScatter.ts";
 
 export const ROCK_LOD_DIST = { lod0: 22, lod1: 55 } as const;
+/** ferns (scanned CC0 fern_02, alpha-tested) are ground cover: drawn within this radius (m) */
+export const FERN_RADIUS = 26;
 
 interface TexFile { ktx2: string; fallback: string; width: number; height: number; sha256: string; bytes: number }
 export interface RockManifest {
   assets: {
     id: string;
-    kind: "mossRock" | "boulder" | "stump";
+    kind: "mossRock" | "boulder" | "stump" | "fern";
+    alphaCutoff?: number;
     textures: Record<"albedo" | "normal" | "orm", TexFile>;
     pieces: { file: string; size: [number, number, number]; lods: { vertices: number; indices: number; triangles: number; offset: number }[] }[];
   }[];
@@ -52,6 +55,8 @@ export interface RockInfo {
   lod: [number, number, number];
   culled: number;
   triangles: number;
+  ferns?: number;
+  visibleFerns?: number;
 }
 
 export class ForestRocks {
@@ -59,7 +64,7 @@ export class ForestRocks {
   private readonly pieces: Piece[] = [];
   private readonly acquired: Texture[] = [];
   private readonly materials: PBRMaterial[] = [];
-  private placements: { p: RockPlacement; piece: Piece; scale: number }[] = [];
+  private placements: { p: RockPlacement; piece: Piece; scale: number; fern?: boolean }[] = [];
   private lastCam = new Vector3(1e9, 0, 0);
   private lastDir = new Vector3();
   private lastTime = 0;
@@ -80,7 +85,7 @@ export class ForestRocks {
     return t;
   }
 
-  async build(M: RockManifest, placements: RockPlacement[]): Promise<void> {
+  async build(M: RockManifest, placements: RockPlacement[], ferns: { x: number; y: number; z: number; rot: number; scale: number }[] = []): Promise<void> {
     for (const a of M.assets) {
       const mat = new PBRMaterial(`forest:rock:${a.id}`, this.scene);
       mat.albedoTexture = this.tex(a.textures.albedo, "color");
@@ -91,6 +96,13 @@ export class ForestRocks {
       mat.useMetallnessFromMetallicTextureBlue = true;
       mat.metallic = 1; // scaled by the texture's blue channel (0 for rock)
       mat.roughness = 1;
+      if (a.kind === "fern") {
+        mat.useAlphaFromAlbedoTexture = true;
+        mat.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATEST;
+        mat.alphaCutOff = a.alphaCutoff ?? 0.5;
+        mat.backFaceCulling = false;
+        mat.twoSidedLighting = true;
+      }
       this.materials.push(mat);
       const bins = await Promise.all(
         a.pieces.map(async (p) => {
@@ -120,7 +132,7 @@ export class ForestRocks {
           m.thinInstanceSetBuffer("matrix", new Float32Array(16), 16, false);
           m.thinInstanceCount = 0;
           m.alwaysSelectAsActiveMesh = true;
-          this.register(m, li < 2);
+          this.register(m, li < 2 && a.kind !== "fern");
           this.meshes.push(m);
           return { mesh: m, tris: l.triangles, matrices: new Float32Array(16 * 16), count: 0 };
         });
@@ -135,13 +147,20 @@ export class ForestRocks {
       rockS: moss.length ? moss.slice(Math.floor(moss.length / 3)) : this.pieces,
       stump: this.pieces.filter((p) => p.kind === "stump"),
     };
+    const fernPieces = this.pieces.filter((p) => p.kind === "fern");
     this.placements = [];
     for (const pl of placements) {
       const pool = pools[pl.cls].length ? pools[pl.cls] : pools.rockM;
       const piece = pool[pl.variant % pool.length]!;
       this.placements.push({ p: pl, piece, scale: pl.size / Math.max(0.05, piece.span) });
     }
-    this.info = { ...this.info, placements: this.placements.length, pieces: this.pieces.length };
+    if (fernPieces.length)
+      for (const [i, f] of ferns.entries()) {
+        const piece = fernPieces[i % fernPieces.length]!;
+        // ~0.9–1.6 m wide fronds; pivot at the base, slightly sunk
+        this.placements.push({ p: { cls: "rockS", x: f.x, y: f.y - 0.03, z: f.z, rot: f.rot, size: 1.1 * f.scale, variant: 0 }, piece, scale: (1.1 * f.scale) / Math.max(0.05, piece.span), fern: true });
+      }
+    this.info = { ...this.info, placements: this.placements.length, pieces: this.pieces.length, ferns: this.placements.filter((x) => x.fern).length };
   }
 
   /** force a re-bucket on the next frame (quality change) */
@@ -181,7 +200,15 @@ export class ForestRocks {
     const lod: [number, number, number] = [0, 0, 0];
     let culled = 0, tris = 0;
     const m = new Matrix(), q = new Quaternion(), s = new Vector3(), t = new Vector3(), c = new Vector3();
-    for (const { p, piece, scale } of this.placements) {
+    const fernR = FERN_RADIUS * this.detail.groundRadiusScale;
+    let fernVis = 0;
+    for (const { p, piece, scale: s0, fern } of this.placements) {
+      let scale = s0;
+      if (fern) {
+        const d = Math.hypot(p.x - cp.x, p.z - cp.z);
+        if (d > fernR) continue;
+        scale *= Math.min(1, (fernR - d) / 5); // fade in at the edge instead of popping
+      }
       const h = piece.height * scale;
       c.set(p.x, p.y + h * 0.5, p.z);
       const rad = Math.hypot(p.size * 0.5, h * 0.5);
@@ -219,7 +246,7 @@ export class ForestRocks {
         l.mesh.thinInstanceCount = l.count;
         l.mesh.isVisible = l.count > 0;
       }
-    this.info = { ...this.info, visible: lod[0] + lod[1] + lod[2], lod, culled, triangles: tris };
+    this.info = { ...this.info, visible: lod[0] + lod[1] + lod[2], lod, culled, triangles: tris, visibleFerns: fernVis };
   }
 
   release(): void {

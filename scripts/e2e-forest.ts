@@ -16,7 +16,7 @@ const shotDir = `${outDir}/screens`;
 const TOTAL = 17;
 const S = new Suite();
 const server = startServer();
-const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，844×390，DPR 1）；非 iPhone、非美術驗收" };
+const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收" };
 let exit = 1;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -33,7 +33,7 @@ try {
     return meta.seed === MAP.seed && meta.terrainHash === T.hash && same && sha(h) === meta.files.heights.sha256 && sha(p) === meta.files.splat.sha256 && h.length === MAP.res * MAP.res * 4;
   })(), "logic");
 
-  const { browser, page, consoleErrors, pageErrors } = await openLab(BASE, { dpr: 1, viewport: { width: 844, height: 390 } });
+  const { browser, page, consoleErrors, pageErrors } = await openLab(BASE, { dpr: 1, viewport: { width: 640, height: 296 } });
   const zone = async (z: string) => {
     await lab(page, `zone('${z}')`);
     for (let i = 0; i < 1800; i++) {
@@ -170,7 +170,9 @@ try {
       await settle(page);
       const c = (await snap(page)).status.counters;
       const tri = Math.round(c.activeIndices / 3);
-      st.push(`${z} DC ${c.drawCalls}／三角形 ${tri}`);
+      const fv = await lab(page, "forestInfo()");
+      const v = fv.vegetation, r = fv.rocks;
+      st.push(`${z} DC ${c.drawCalls}／三角形 ${tri}（樹 ${v?.treeTriangles ?? "—"}、地被 ${v?.groundTriangles ?? "—"}、岩石 ${r?.triangles ?? "—"}、地形 LOD0 區塊 ${(await lab(page, "forestLods()")).filter((n: string) => !n.includes(":lod1") && n !== "culled").length}）`);
       ok &&= c.drawCalls <= 250 && tri <= 300000;
     }
     S.check("F12", "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k", ok, st.join("；"));
@@ -269,7 +271,7 @@ try {
 
   await S.guard("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", async () => {
     // same code path as on iPhone; smaller viewport for SwiftShader throughput
-    await page.setViewportSize({ width: 480, height: 222 });
+    await page.setViewportSize({ width: 400, height: 185 });
     await settle(page);
     const t0 = Date.now();
     await ev(page, "(window.__BTA__.lab.selfTest('forest'), true)");
@@ -281,7 +283,7 @@ try {
       r = await lab(page, "selfTestLast()");
       if (r && Date.parse(r.startedAt) >= t0 - 5000 && p.startsWith("自測完成")) break;
     }
-    await page.setViewportSize({ width: 844, height: 390 });
+    await page.setViewportSize({ width: 640, height: 296 });
     result.forestSelfTest = r;
     const route = (r?.samples ?? []).filter((x: any) => x.label.startsWith("route:"));
     const failed: string[] = r?.verdict?.failed ?? ["no result"];

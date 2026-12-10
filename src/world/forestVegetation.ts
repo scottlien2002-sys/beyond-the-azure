@@ -27,7 +27,9 @@ import { TREE_VARIANTS, type Plant } from "./emeraldScatter.ts";
 import { WindPlugin, type WindProfile } from "./windMaterial.ts";
 
 export const LOD_DIST = { lod0: 30, lod1: 70 } as const;
-export const GROUND_RADIUS = { grassTuft: 38, shrub: 55 } as const;
+export const GROUND_RADIUS = { grassTuft: 38, shrub: 34 } as const;
+/** shrubs switch to a sparser card set beyond this distance (m) */
+export const SHRUB_NEAR = 14;
 
 interface ForestAssets {
   cards: { name: string; cutoff: number; files: Record<"albedo" | "normal", { ktx2: string; png: string; ktx2Bytes: number; levels: number }> }[];
@@ -64,7 +66,7 @@ export interface VegetationInfo {
 export class ForestVegetation {
   readonly meshes: Mesh[] = [];
   private readonly buckets: Bucket[] = [];
-  private readonly ground: { mesh: Mesh; kind: "grassTuft" | "shrub"; tris: number; matrices: Float32Array; count: number }[] = [];
+  private readonly ground: { mesh: Mesh; kind: "grassTuft" | "shrub"; far: boolean; tris: number; matrices: Float32Array; count: number }[] = [];
   private readonly materials: PBRMaterial[] = [];
   private readonly acquired: Texture[] = [];
   private trees: Plant[] = [];
@@ -169,7 +171,7 @@ export class ForestVegetation {
         idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
       }
       const m = this.mesh("forest:grassTuft", pos, nor, uv, wind, idx, grassMat, false);
-      this.ground.push({ mesh: m, kind: "grassTuft", tris: idx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
+      this.ground.push({ mesh: m, kind: "grassTuft", far: false, tris: idx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
     }
     {
       const g = generateTree("sapling", 77, 1);
@@ -177,7 +179,13 @@ export class ForestVegetation {
       const leafIdx = g.indices.slice(g.barkIndexCount);
       const pos = g.positions.map((v, i) => (i % 3 === 1 ? v * 0.45 - 0.6 : v * 0.8));
       const m = this.mesh("forest:shrub", pos, g.normals, g.uvs, g.wind, leafIdx, leafMat("oak"), true);
-      this.ground.push({ mesh: m, kind: "shrub", tris: leafIdx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
+      this.ground.push({ mesh: m, kind: "shrub", far: false, tris: leafIdx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
+      // far shrub: every 3rd leaf card (cards = 2 crossed quads = 12 indices), slightly larger to keep the mass
+      const farIdx: number[] = [];
+      for (let c = 0; c * 12 < leafIdx.length; c += 3) farIdx.push(...leafIdx.slice(c * 12, c * 12 + 12));
+      const posFar = pos.map((v, i) => (i % 3 === 1 ? v : v * 1.08));
+      const mf = this.mesh("forest:shrubFar", posFar, g.normals, g.uvs, g.wind, farIdx, leafMat("oak"), false);
+      this.ground.push({ mesh: mf, kind: "shrub", far: true, tris: farIdx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
     }
     // TextureCache may swap a failed KTX2 for its PNG / JPG fallback
     this.cache.onReplaced((oldTex, newTex) => {
@@ -277,9 +285,10 @@ export class ForestVegetation {
     let gVis = 0, gTris = 0;
     for (const g of this.ground) g.count = 0;
     for (const gp of this.groundPlants) {
-      const g = this.ground.find((x) => x.kind === gp.kind)!;
-      const rad = GROUND_RADIUS[g.kind] * this.detail.groundRadiusScale;
+      const rad = GROUND_RADIUS[gp.kind as "grassTuft" | "shrub"] * this.detail.groundRadiusScale;
       const dist = Math.hypot(gp.x - p.x, gp.z - p.z);
+      const far = gp.kind === "shrub" && dist > SHRUB_NEAR * this.detail.lodScale;
+      const g = this.ground.find((x) => x.kind === gp.kind && x.far === far)!;
       if (dist > rad) continue;
       c.set(gp.x, gp.y + 0.4, gp.z);
       let inside = true;

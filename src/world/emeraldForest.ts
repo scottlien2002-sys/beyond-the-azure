@@ -126,7 +126,7 @@ export class EmeraldForest {
       if (!a) throw new Error(`${id} missing`);
       this.layerNames.push(a.polyhavenId);
       const f = (role: string) => a.files.find((x) => x.role === role)!;
-      const req = (role: string, kind: TexRequest["kind"]): TexRequest => ({ url: `${this.baseUrl}${f(role).ktx2?.path ?? f(role).committedPath}`, kind, fallbackUrl: `${this.baseUrl}${f(role).committedPath}`, levels: f(role).ktx2?.levels ?? 1, fileBytes: f(role).ktx2?.bytes ?? f(role).bytes });
+      const req = (role: string, kind: TexRequest["kind"]): TexRequest => ({ url: `${this.baseUrl}${f(role).ktx2?.path ?? f(role).committedPath}`, kind, fallbackUrl: `${this.baseUrl}${f(role).committedPath}`, levels: f(role).ktx2?.levels ?? 1, fileBytes: f(role).ktx2?.bytes ?? f(role).bytes, anyScale: true });
       const albedo = this.cache.acquire(req("albedo", "color"));
       const normal = this.cache.acquire(req("normal", "normal"));
       this.acquired.push(albedo, normal);
@@ -242,7 +242,7 @@ export class EmeraldForest {
     if (rockManifest) {
       this.rocks = new ForestRocks(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
       this.rocks.detail = { ...this.detail };
-      await this.rocks.build(rockManifest, scatterRocks(this.query!, trees));
+      await this.rocks.build(rockManifest, scatterRocks(this.query!, trees), plants.filter((p) => p.kind === "fern"));
       this.rockObs = this.scene.onBeforeRenderObservable.add(() => {
         const cam = this.scene.activeCamera;
         if (cam && this.rocks) this.rocks.maybeUpdate(cam, performance.now());

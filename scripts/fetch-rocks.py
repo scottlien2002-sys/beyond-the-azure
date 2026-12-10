@@ -40,7 +40,10 @@ ASSETS = {
     "rock_moss_set_02": ("2k", "mossRock"),
     "boulder_01": ("2k", "boulder"),
     "tree_stump_01": ("1k", "stump"),
+    "fern_02": ("1k", "fern"),
 }
+# per-kind LOD0 budget override and LOD ratios (ferns are ground cover: many instances, alpha cards)
+FERN_LOD0, FERN_RATIO = 700, (1.0, 0.32, 0.1)
 LOD_RATIO = (1.0, 0.28, 0.07)
 
 
@@ -82,6 +85,16 @@ def lod0_target(extent):
     return 500
 
 
+def ml_filter(ms, *keywords):
+    """pymeshlab renamed its filters between releases: find one by keywords."""
+    names = [n for n in dir(ms) if not n.startswith("_") and all(k in n for k in keywords)]
+    if not names:
+        avail = [n for n in dir(ms) if "quadric" in n or "texcoord" in n or "normal" in n]
+        raise RuntimeError(f"pymeshlab filter {keywords} not found; candidates: {avail}")
+    names.sort(key=len)
+    return getattr(ms, names[0])
+
+
 def decimate(V, F, W, target):
     """V/F: position-welded mesh; W: per-corner (wedge) UVs (F*3, 2) so seams are not boundaries."""
     import pymeshlab
@@ -94,10 +107,10 @@ def decimate(V, F, W, target):
         uvv = np.zeros((len(V), 2))
         uvv[F.reshape(-1)] = W
         ms.add_mesh(pymeshlab.Mesh(vertex_matrix=V.astype(np.float64), face_matrix=F.astype(np.int32), v_tex_coords_matrix=uvv))
-        ms.compute_texcoord_transfer_vertex_to_wedge()
+        ml_filter(ms, "texcoord", "vertex_to_wedge")()
     if len(F) > target:
-        ms.meshing_decimation_quadric_edge_collapse_with_texture(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
-    ms.compute_normal_per_vertex()
+        ml_filter(ms, "quadric", "texture")(targetfacenum=int(target), qualitythr=0.5, extratcoordw=1.0, preserveboundary=True, boundaryweight=2.0, optimalplacement=True, preservenormal=True, planarquadric=True)
+    ml_filter(ms, "normal", "per_vertex")()
     m = ms.current_mesh()
     v, f, n = m.vertex_matrix(), m.face_matrix(), m.vertex_normal_matrix()
     wt = m.wedge_tex_coord_matrix().reshape(-1, 3, 2)
@@ -218,7 +231,7 @@ def main():
         # Poly Haven ships LODs as separate nodes (…_LOD0…_LOD3) for some models: keep LOD0 only
         lod0 = [m for m, n in zip(meshes, scene.graph.nodes_geometry) if "lod" not in n.lower() or "lod0" in n.lower()]
         src_tris = int(sum(len(m.faces) for m in lod0))
-        parts = pieces(lod0)
+        parts = [trimesh.util.concatenate(lod0)] if kind == "fern" else pieces(lod0)
         parts.sort(key=lambda m: -float(np.max(m.extents)))
         parts = parts[:8]
         tex = gltf_textures(main_path, d)
@@ -238,12 +251,24 @@ def main():
             "pieces": [],
             "textures": {},
         }
+        gmat = json.load(open(main_path, encoding="utf-8"))["materials"][0]
+        alpha = gmat.get("alphaMode") == "MASK" or kind == "fern"
+        if alpha:
+            entry["alphaCutoff"] = float(gmat.get("alphaCutoff", 0.5))
         for key, p in tex.items():
-            img = Image.open(p).convert("RGB")
+            img = Image.open(p)
+            img = img.convert("RGBA") if (key == "albedo" and alpha) else img.convert("RGB")
+            if key == "albedo" and alpha:
+                cov = float(np.mean(np.asarray(img)[..., 3] > 127))
+                entry["alphaCoverage"] = round(cov, 4)
+                print(f"  {aid} albedo alpha coverage {cov:.3f}")
+                if cov > 0.98:
+                    raise RuntimeError(f"{aid}: albedo has no usable alpha (coverage {cov:.3f})")
             base = f"{aid}_{key}"
-            img.save(f"{OUT}/{base}.png" if key != "albedo" else f"{OUT}/{base}.jpg", **({} if key != "albedo" else {"quality": 90}))
+            png_out = key != "albedo" or alpha
+            img.save(f"{OUT}/{base}.png" if png_out else f"{OUT}/{base}.jpg", **({} if png_out else {"quality": 90}))
             toktx(f"{OUT}/{base}.ktx2", tex_levels(img, base), key == "albedo")
-            fb = f"{base}.png" if key != "albedo" else f"{base}.jpg"
+            fb = f"{base}.png" if png_out else f"{base}.jpg"
             entry["textures"][key] = {"ktx2": f"assets/forest/rocks/{base}.ktx2", "fallback": f"assets/forest/rocks/{fb}", "width": img.size[0], "height": img.size[1], "sha256": sha(f"{OUT}/{base}.ktx2"), "bytes": os.path.getsize(f"{OUT}/{base}.ktx2")}
         for pi, m in enumerate(parts):
             uv = getattr(m.visual, "uv", None)
@@ -258,10 +283,10 @@ def main():
             c = np.array([(V[:, 0].min() + V[:, 0].max()) / 2, V[:, 1].min(), (V[:, 2].min() + V[:, 2].max()) / 2])
             V = V - c
             ext = V.max(0) - V.min(0)
-            t0n = min(len(F), lod0_target(float(ext.max())))
+            t0n = min(len(F), FERN_LOD0 if kind == "fern" else lod0_target(float(ext.max())))
             lods = []
             blob = bytearray()
-            for li, r in enumerate(LOD_RATIO):
+            for li, r in enumerate(FERN_RATIO if kind == "fern" else LOD_RATIO):
                 tgt = max(60, int(t0n * r))
                 P, N, UV, I = decimate(V, F, Wd, tgt)
                 # glTF is right-handed; Babylon is left-handed: mirror z (keeps the index order valid)
