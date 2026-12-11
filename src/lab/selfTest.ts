@@ -23,8 +23,12 @@ export interface FrameSample {
   maxFrameMs: number;
   drawCalls: number;
   activeMeshes: number;
+  /** visible triangles (engine counter, thin instances included); absent in Stage 1.6 reports */
+  triangles?: number;
   gpuMB: number;
   renderSize: string;
+  /** area-specific detail (e.g. visible trees / LOD distribution in the forest) */
+  extra?: string;
 }
 
 export interface SelfTestStep {
@@ -37,7 +41,7 @@ export interface SelfTestStep {
 
 export interface SelfTestResult {
   version: string;
-  mode: "quick" | "full" | "long";
+  mode: SelfTestMode;
   startedAt: string;
   durationSec: number;
   device: { userAgent: string; dpr: number; screen: string; gpu: string };
@@ -53,11 +57,25 @@ export interface SelfTestResult {
 
 export const FPS_BUDGET = { avgMin: 45, onePercentLowMin: 30 } as const;
 
+export type SelfTestMode = "quick" | "full" | "long" | "forest" | "forestLong";
+
+export interface AreaPlan {
+  /** zone the self-test starts from / returns to ("showcase" or a forest viewpoint) */
+  homeZone: string;
+  /** optional per-region FPS route (Stage 2 forest) */
+  route?: { id: string; label: string }[];
+  /** camera tour for this area (defaults to the showcase tour) */
+  tourAt?: (t: number) => { alpha: number; beta: number; radius: number; target: [number, number, number] };
+}
+
 export interface SelfTestHost {
   version: string;
   gpu(): string;
   zone(id: string): void;
+  /** which area the run targets; forest modes use the Stage 2 map with a per-region route */
+  areaPlan(mode: SelfTestMode): AreaPlan;
   areaReady(): boolean;
+  extra?: () => string;
   busy(): boolean;
   setTier(t: QualityTier): Promise<unknown>;
   tier(): QualityTier;
@@ -71,7 +89,7 @@ export interface SelfTestHost {
   lifecycle(): SelfTestResult["lifecycle"];
   gpuBytes(): number;
   textureEntries(): number;
-  counters(): { drawCalls: number; activeMeshes: number };
+  counters(): { drawCalls: number; activeMeshes: number; triangles: number };
   renderSize(): string;
   camera(p: { alpha: number; beta: number; radius: number; target: [number, number, number] }): void;
   tourAt(t: number): { alpha: number; beta: number; radius: number; target: [number, number, number] };
@@ -84,6 +102,10 @@ export const SELF_TEST_PLAN = {
   quick: { settleSec: 1.5, sampleSec: 5, tourSec: 10, switches: 6, contextLoss: 3, longMin: 0 },
   full: { settleSec: 2.5, sampleSec: 12, tourSec: 30, switches: 20, contextLoss: 10, longMin: 0 },
   long: { settleSec: 2.5, sampleSec: 12, tourSec: 30, switches: 20, contextLoss: 10, longMin: 10 },
+  /** Stage 2 forest route, ~5 min on device */
+  forest: { settleSec: 2, sampleSec: 10, tourSec: 20, switches: 6, contextLoss: 3, longMin: 0 },
+  /** Stage 2 forest route + 10 min long run over the route, ~15 min on device */
+  forestLong: { settleSec: 2.5, sampleSec: 12, tourSec: 30, switches: 10, contextLoss: 5, longMin: 10 },
 } as const;
 
 export class SelfTest {
@@ -117,7 +139,7 @@ export class SelfTest {
     const dts: number[] = [];
     let prev: number | null = null;
     const t0 = performance.now();
-    let draws = 0, meshes = 0, n = 0, peak = 0;
+    let draws = 0, meshes = 0, tris = 0, n = 0, peak = 0;
     const off = this.h.onFrame((now) => {
       if (prev !== null) dts.push(now - prev);
       prev = now;
@@ -125,6 +147,7 @@ export class SelfTest {
       const c = this.h.counters();
       draws = Math.max(draws, c.drawCalls);
       meshes = Math.max(meshes, c.activeMeshes);
+      tris = Math.max(tris, c.triangles);
       n++;
     });
     await sleep(sec * 1000);
@@ -142,16 +165,20 @@ export class SelfTest {
       maxFrameMs: sorted.at(-1) ?? 0,
       drawCalls: draws,
       activeMeshes: meshes,
+      triangles: tris,
       gpuMB: peak / 1048576,
       renderSize: this.h.renderSize(),
+      ...(this.h.extra ? { extra: this.h.extra() } : {}),
     };
   }
 
-  async run(mode: "quick" | "full" | "long" = "full", onProgress?: (s: string) => void): Promise<SelfTestResult> {
+  async run(mode: SelfTestMode = "full", onProgress?: (s: string) => void): Promise<SelfTestResult> {
     if (this.running) throw new Error("self-test already running");
     this.running = true;
     this.cancelled = false;
     const plan = SELF_TEST_PLAN[mode];
+    const area = this.h.areaPlan(mode);
+    const home = area.homeZone;
     const t0 = performance.now();
     const say = (s: string) => {
       this.progress = s;
@@ -176,8 +203,8 @@ export class SelfTest {
     const startShadow = this.h.shadowConfig();
     let startMB = 0, texStart = 0;
     try {
-      await step("prep", "進入展示區並預熱", async () => {
-        this.h.zone("showcase");
+      await step("prep", area.route ? "進入正式地圖並預熱" : "進入展示區並預熱", async () => {
+        this.h.zone(home);
         const ok = await this.until(() => this.h.areaReady() && !this.h.busy(), 120_000);
         await this.settle(plan.settleSec);
         startMB = this.h.gpuBytes() / 1048576;
@@ -185,6 +212,20 @@ export class SelfTest {
         return { ok, detail: `GPU（估算）${startMB.toFixed(1)} MB；貼圖 ${texStart}` };
       });
 
+      // Stage 2: per-region route (dense / open forest, clearing, hills, road, rocks, far views)
+      for (const v of area.route ?? []) {
+        if (this.cancelled) break;
+        await step(`route-${v.id}`, `區域 FPS：${v.label}`, async () => {
+          this.h.zone(v.id);
+          await this.until(() => this.h.areaReady() && !this.h.busy(), 60_000);
+          await this.settle(plan.settleSec);
+          const s = await this.sample(`route:${v.id}`, Math.max(4, plan.sampleSec * 0.6));
+          samples.push(s);
+          peak = Math.max(peak, s.gpuMB);
+          return { ok: s.frames >= 5, detail: `${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／${s.drawCalls} DC／${Math.round((s.triangles ?? 0) / 1000)}k 三角形${s.extra ? "／" + s.extra : ""}` };
+        });
+      }
+      if (area.route) this.h.zone(home);
       for (const t of ["medium", "low", "high", "medium"] as QualityTier[]) {
         await step(`fps-${t}-${samples.length}`, `FPS 取樣（${t}）`, async () => {
           await this.h.setTier(t);
@@ -197,10 +238,10 @@ export class SelfTest {
         });
       }
 
-      await step("tour", "鏡頭巡航（旋轉＋推拉）", async () => {
-        const s = await this.sample("tour:medium", plan.tourSec, (k) => this.h.camera(this.h.tourAt(k)));
+      await step("tour", area.route ? "鏡頭巡航（森林 360° 環繞＋推拉）" : "鏡頭巡航（旋轉＋推拉）", async () => {
+        const s = await this.sample("tour:medium", plan.tourSec, (k) => this.h.camera((area.tourAt ?? this.h.tourAt)(k)));
         samples.push(s);
-        this.h.zone("showcase");
+        this.h.zone(home);
         return { ok: s.frames >= 5, detail: `${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms` };
       });
 
@@ -256,7 +297,12 @@ export class SelfTest {
           const end = performance.now() + plan.longMin * 60_000;
           let k = 0;
           while (performance.now() < end && !this.cancelled) {
-            const s = await this.sample(`long:${segs.length}`, 30, (t) => this.h.camera(this.h.tourAt((k + t) / 4)));
+            const r = area.route;
+            if (r?.length) {
+              this.h.zone(r[k % r.length]!.id);
+              await this.until(() => this.h.areaReady() && !this.h.busy(), 30_000);
+            }
+            const s = await this.sample(`long:${segs.length}`, 30, r?.length ? undefined : (t) => this.h.camera(this.h.tourAt((k + t) / 4)));
             k++;
             segs.push(s);
             samples.push(s);
@@ -266,13 +312,13 @@ export class SelfTest {
           const first = segs[0]!, lastS = segs.at(-1)!;
           return { ok: segs.length > 0 && lastS.gpuMB <= first.gpuMB + 1, detail: `首段 ${first.avgFps.toFixed(1)} FPS → 末段 ${lastS.avgFps.toFixed(1)} FPS；GPU ${first.gpuMB.toFixed(1)} → ${lastS.gpuMB.toFixed(1)} MB` };
         });
-        this.h.zone("showcase");
+        this.h.zone(home);
       }
 
       await step("restore", "恢復初始設定並檢查資源", async () => {
         await this.h.setTier(startTier);
         await this.h.setTextureMode("ktx2");
-        this.h.zone("showcase");
+        this.h.zone(home);
         await this.settle(plan.settleSec);
         const endMB = this.h.gpuBytes() / 1048576;
         const tex = this.h.textureEntries();
@@ -302,7 +348,7 @@ export class SelfTest {
       memory: { startMB, endMB, peakMB: Math.max(peak, endMB), textureEntriesStart: texStart, textureEntriesEnd: this.h.textureEntries() },
       verdict: { ok: failed.length === 0, failed, note: "工程自測（裝置上實測 FPS 與穩定性）；美術品質仍需人工目視驗收" },
       performance: samples
-        .filter((x) => x.label.startsWith("tier:") || x.label.startsWith("tour:"))
+        .filter((x) => x.label.startsWith("tier:") || x.label.startsWith("tour:") || x.label.startsWith("route:"))
         .map((x) => ({ tier: x.label, avgFps: x.avgFps, onePercentLowFps: x.onePercentLowFps, ok: x.avgFps >= FPS_BUDGET.avgMin && x.onePercentLowFps >= FPS_BUDGET.onePercentLowMin })),
     };
     this.last = result;
@@ -325,7 +371,7 @@ export function selfTestText(r: SelfTestResult): string {
   L.push(`工程結果：${r.verdict.ok ? "PASS" : `未通過：${r.verdict.failed.join(", ")}`}`);
   L.push(`效能（預算 平均 ≥ ${FPS_BUDGET.avgMin} FPS、1% Low ≥ ${FPS_BUDGET.onePercentLowMin}）：${(r.performance ?? []).map((p) => `${p.tier} ${p.ok ? "達標" : "未達標"}`).join("／") || "—"}`);
   L.push("— FPS（裝置實測）—");
-  for (const s of r.samples.filter((x) => !x.label.startsWith("long:"))) L.push(`${s.label}: ${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms／${s.drawCalls} DC／${s.renderSize}／GPU ${s.gpuMB.toFixed(1)} MB`);
+  for (const s of r.samples.filter((x) => !x.label.startsWith("long:"))) L.push(`${s.label}: ${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms／${s.drawCalls} DC／${s.triangles !== undefined ? Math.round(s.triangles / 1000) + "k" : "—"} tris／${s.renderSize}／GPU ${s.gpuMB.toFixed(1)} MB${s.extra ? "／" + s.extra : ""}`);
   const long = r.samples.filter((x) => x.label.startsWith("long:"));
   if (long.length) L.push(`長時間：${long.map((s) => s.avgFps.toFixed(0)).join(" ")} FPS（每 30 秒）`);
   L.push("— 步驟 —");

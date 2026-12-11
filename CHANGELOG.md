@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [Stage 2 — 翡翠森林 Emerald Forest 2.1–2.6] — 2026-12-11（自主開發模式，等待使用者整合驗收）
+### 2.1 地形與布局
+- 150×150 m 固定 Seed 地形（離線烘焙＋hash／SHA-256）、高度／坡度／區域查詢；石板主道路與泥土支線（坡度上限、填挖方）；溪床、石橋、水車、城堡與瀑布視線只做預留。俯視圖與區域圖：`reports/stage2/map_*.png`。
+### 2.2 植被
+- 5 種樹（程序化枝幹＋ambientCG CC0 葉片／樹皮卡），每種 2 變體 × 3 LOD，Thin Instances 逐實例 LOD／視錐剔除；草叢、灌木（近／遠兩組）；GPU 頂點風（樹幹不彎、距離漸弱）；Alpha Cutout 與覆蓋率保持 mip。
+- 修正：Babylon 9 thin instance 副作用模組未匯入（每個視角只看到一棵樹）。
+### 2.3 地表與自然物件
+- 4 層 Splat 地表（連續密度場、遠距反重複、岩石遠景旋轉取樣、草色降飽和＋乾濕變化）；Poly Haven CC0 苔蘚岩、巨石、樹樁掃描 → 減面 3 級 LOD，535 個擺放（接地單元測試）。
+### 2.4 天空與遠景
+- 純天空 HDRI（IBL＋背景，與 Lab 郊區 HDRI 分離）、3 km 環形遠景（丘陵→山脈→東北雪山）、EXP2 大氣霧；天空球取代會擋住遠景的 1000 m skybox。
+### 2.5 效能
+- Draw Calls 80–130、可見三角形中畫質 ≤ 30 萬（SwiftShader 量測）；畫質分級影響植被細節；GPU 記憶體分類稽核（Estimated）。
+### 2.6 整合
+- 正式地圖入口與 10 個固定觀察點（視線淨空）、小地圖點擊移動、回到預設視角、單指旋轉／雙指縮放、鏡頭不入地；森林一鍵自測（約 5／15 分）。
+### 測試
+- 單元測試 102；森林瀏覽器測試 16 項（F15 森林自測為選用）。決策：`docs/decisions/STAGE2_FOREST.md`；除錯：`docs/decisions/DEBUG_LOG_STAGE2.md`。
+
+## [Stage 1.6 驗收結案] — 2026-12-10
+- 使用者 iPhone 整合目視驗收 10/10 PASS；一鍵自測數值 PENDING。開始 Stage 2 — Emerald Forest（備份 `backup/stage1-6-visual-accepted` = 09a3bc0）。
+
 ## [Stage 1.3–1.6] — 2026-12-09（自主開發模式，等待 iPhone 人工驗收）
 ### Stage 1.3 色彩／曝光／Tone Mapping
 - 4 組色彩方案（基準、A 自然寫實、B 電影暖陽、C 柔和奇幻），固定鏡頭比較；遊戲區暫定 A（KHR PBR Neutral、無 Bloom、無 Vignette）。決策：`docs/decisions/STAGE1_3_COLOR.md`。

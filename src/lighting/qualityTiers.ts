@@ -22,6 +22,8 @@ export interface QualityProfile {
   /** post-processing */
   bloom: boolean;
   textures: "ktx2";
+  /** Stage 2 forest: LOD distance and ground-cover radius multipliers (vegetation is never removed from the map) */
+  vegetation: { lodScale: number; groundRadiusScale: number };
   /** shadow distance shown in docs (m) */
   notes: string;
 }
@@ -36,6 +38,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityProfile> = {
     aa: { nativeMsaa: true, fxaa: false, pipelineSamples: 1 },
     bloom: false,
     textures: "ktx2",
+    vegetation: { lodScale: 0.75, groundRadiusScale: 0.7 },
     notes: "解析度上限 1.5×DPR；單張 PCF 1024（低）30 m；無後處理管線（保留原生 MSAA）",
   },
   medium: {
@@ -47,6 +50,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityProfile> = {
     aa: { nativeMsaa: true, fxaa: false, pipelineSamples: 1 },
     bloom: false,
     textures: "ktx2",
+    vegetation: { lodScale: 1, groundRadiusScale: 1 },
     notes: "與 Stage 0/1.1 iPhone 實測配置同成本：2×DPR、單張 PCF 1024（中）、原生 MSAA、無後處理管線",
   },
   high: {
@@ -58,6 +62,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityProfile> = {
     aa: { nativeMsaa: true, fxaa: false, pipelineSamples: 4 },
     bloom: true,
     textures: "ktx2",
+    vegetation: { lodScale: 1, groundRadiusScale: 1 },
     notes: "2×DPR、CSM 2 層 PCF 1024 60 m、各向異性 8、HDR 管線（Bloom＋4× MSAA RT）",
   },
 };

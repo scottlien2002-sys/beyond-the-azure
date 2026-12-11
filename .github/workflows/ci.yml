@@ -128,6 +128,27 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
           python3 scripts/probe-polyhaven.py 2>&1 | tee reports/ci/polyhaven-probe.log
 
+      - name: Stage 2 Poly Haven nature-model probe — on request
+        id: modelprobe
+        if: ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'models') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
+          python3 scripts/probe-polyhaven-models.py 2>&1 | tee reports/ci/polyhaven-models.log
+          node scripts/probe-pbr-shader.mjs 2>&1 | tee reports/ci/pbr-shader.log
+
+      - name: Stage 2 sky + foliage availability probe — on request
+        id: skyprobe
+        if: ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'skyprobe') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pip install --quiet --break-system-packages pillow 2>/dev/null || python3 -m pip install --quiet pillow
+          python3 scripts/probe-sky-foliage.py 2>&1 | tee reports/ci/sky-foliage-probe.log
+
       - name: Stage 1.4 ground materials (Poly Haven CC0 fetch + KTX2) — only when missing
         id: groundassets
         continue-on-error: true
@@ -147,6 +168,61 @@ jobs:
               python3 scripts/ground-channel-stats.py public/assets/ground/ground-assets.json &&
               npx tsx scripts/encode-ktx2.mjs public/assets/ground/ground-assets.json public/assets/textures/ground-ktx2 15;
             } 2>&1 | tee reports/ci/ground-assets.log
+          fi
+
+      - name: Stage 2.2 foliage / bark pipeline (ambientCG CC0 → cards + KTX2) — when missing or requested
+        id: foliageassets
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if [ -f public/assets/forest/forest-assets.json ] && ! ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'foliage') }}; then
+            echo "forest assets already present" | tee reports/ci/foliage-assets.log
+          else
+            {
+              { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
+              python3 -m pip install --user -q pillow numpy scipy &&
+              python3 scripts/fetch-foliage.py;
+            } 2>&1 | tee reports/ci/foliage-assets.log
+          fi
+
+      - name: Stage 2.3 rocks / stumps (Poly Haven CC0 scans → decimated LODs + KTX2) — when missing or requested
+        id: rockassets
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          if [ -f public/assets/forest/rocks.json ] && ! ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'rocks') }}; then
+            echo "rock assets already present" | tee reports/ci/rock-assets.log
+          else
+            {
+              { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
+              { sudo apt-get install -y -qq libopengl0 libglu1-mesa libgomp1 >/dev/null || true; } &&
+              python3 -m pip install --user -q pillow numpy scipy trimesh rtree pymeshlab &&
+              python3 -c "import pymeshlab; ms = pymeshlab.MeshSet(); print('pymeshlab', getattr(pymeshlab, '__version__', '?'), len([n for n in dir(ms) if not n.startswith('_')]), 'filters')" &&
+              python3 scripts/fetch-rocks.py;
+            } 2>&1 | tee reports/ci/rock-assets.log
+          fi
+
+      - name: Stage 2.4 formal sky (Poly Haven pure sky HDR → .env) — when missing or requested
+        id: skyassets
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -f public/assets/sky/sky-assets.json ] && ! ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'sky') }}; then
+            echo "sky assets already present" | tee reports/ci/sky-assets.log
+          else
+            {
+              node scripts/fetch-sky.mjs &&
+              npx vite build --config vite.tools.config.ts &&
+              HDR_SRC=.lab-cache/sky.hdr HDR_ID=kloofendal_48d_partly_cloudy_puresky CONVERT_RESULT=.lab-cache/sky-convert.json npx tsx scripts/convert-env.ts &&
+              node scripts/build-sky-manifest.mjs;
+            } 2>&1 | tee reports/ci/sky-assets.log
           fi
 
       - name: Stage 1.2 verify Babylon shadow/light API from installed type definitions
@@ -234,6 +310,15 @@ jobs:
         shell: bash
         run: set -o pipefail; npx tsx scripts/e2e-quality.ts reports/stage1-5-quality-e2e.json reports/stage1-5 2>&1 | tee reports/ci/e2equality.log
 
+      - name: Stage 2 Emerald Forest browser tests + renders
+        id: e2eforest
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'forest') }}
+        continue-on-error: true
+        shell: bash
+        env:
+          FOREST_SELFTEST: ${{ (github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'forestst')) && '1' || '0' }}
+        run: set -o pipefail; npx tsx scripts/e2e-forest.ts reports/stage2-forest-e2e.json reports/stage2 2>&1 | tee reports/ci/e2eforest.log
+
       - name: Stage 1.6 showcase + stress / long-run (in-game self-test, long mode)
         id: e2estress
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'stress') }}
@@ -274,6 +359,10 @@ jobs:
             echo "| Stage 1.4 ground materials browser tests + renders | ${{ steps.e2eground.outcome }} |"
             echo "| Stage 1.5 quality tiers + resources browser tests + renders | ${{ steps.e2equality.outcome }} |"
             echo "| Stage 1.6 showcase + stress / long run | ${{ steps.e2estress.outcome }} |"
+            echo "| Stage 2 Emerald Forest browser tests + renders | ${{ steps.e2eforest.outcome }} |"
+            echo "| Stage 2.2 foliage / bark assets | ${{ steps.foliageassets.outcome }} |"
+            echo "| Stage 2.3 rock assets | ${{ steps.rockassets.outcome }} |"
+            echo "| Stage 2.4 formal sky assets | ${{ steps.skyassets.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit lockfile and evidence back to branch
@@ -295,7 +384,7 @@ jobs:
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
                    reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
-                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md; do
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2 reports/stage2-forest-e2e.json public/assets/forest public/assets/world public/assets/sky public/assets/hdri; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -306,7 +395,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}" "${{ steps.foliageassets.outcome }}" "${{ steps.rockassets.outcome }}" "${{ steps.skyassets.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done

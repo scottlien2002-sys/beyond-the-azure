@@ -75,3 +75,52 @@ Tripo 產出物的商業使用權依使用者的 Tripo 帳號方案與當時服�
 | GRD-MOSS | [Mossy Rock](https://polyhaven.com/a/mossy_rock) | Rob Tuytel（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 3.00×3.00 m | 最高 8192×8192（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 1098 KB md5 a57fbbf5；KTX2 11 mips 1294 KB sha256 e9f43ad8<br>normal: jpg 1024×1024 972 KB md5 59370f9b；KTX2 11 mips 1257 KB sha256 2a3d7028<br>orm: jpg 1024×1024 905 KB md5 aa606bf7；KTX2 11 mips 1176 KB sha256 0d53691e | 2026-12-08 |
 | GRD-PATH | [Grey Stone Path](https://polyhaven.com/a/grey_stone_path) | Amal Kumar（All） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 1.80×1.80 m | 最高 16384×16384（Poly Haven 原始） | 1k：albedo 1024×1024、normal 1024×1024、orm 1024×1024 | albedo: jpg 1024×1024 820 KB md5 587730d9；KTX2 11 mips 1170 KB sha256 9149675f<br>normal: jpg 1024×1024 893 KB md5 8a25acc9；KTX2 11 mips 1197 KB sha256 b658d388<br>orm: jpg 1024×1024 763 KB md5 1bb04953；KTX2 11 mips 1115 KB sha256 2b5d967b | 2026-12-08 |
 <!-- GROUND_ASSETS:END -->
+
+## 7. Stage 2 翡翠森林資產（自動產生）
+
+全部 CC0：可商用、可修改、不需署名；未購買任何素材、未使用 Tripo。
+
+<!-- STAGE2_ASSETS:BEGIN -->
+### 葉片卡、草卡與樹皮（ambientCG，CC0 1.0）
+
+| 來源 ID | 用途 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 原始檔 | 原始 SHA-256 |
+|---|---|---|---|---|---|---|---|---|
+| [LeafSet024](https://ambientcg.com/view?id=LeafSet024) | 葉片卡 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | LeafSet024_2K-JPG.zip 14855 KB | 5e750c97b02717b9… |
+| [LeafSet016](https://ambientcg.com/view?id=LeafSet016) | 葉片卡 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | LeafSet016_2K-JPG.zip 12492 KB | 70993c9ff7a002ec… |
+| [LeafSet019](https://ambientcg.com/view?id=LeafSet019) | 葉片卡 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | LeafSet019_2K-JPG.zip 16145 KB | 3b2b26b9120fa29b… |
+| [Foliage001](https://ambientcg.com/view?id=Foliage001) | 草卡 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | Foliage001_1K-JPG.zip 3808 KB | 9d24074827b412ad… |
+| [Foliage006](https://ambientcg.com/view?id=Foliage006) | 草卡 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | Foliage006_1K-JPG.zip 2227 KB | e842382a2967cb3e… |
+| [Foliage008](https://ambientcg.com/view?id=Foliage008) | 草卡 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | Foliage008_1K-JPG.zip 2793 KB | 3feeee164be2ed6a… |
+| [Bark014](https://ambientcg.com/view?id=Bark014) | 樹皮 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | Bark014_1K-JPG.zip 8497 KB | c73728c32d6f0f36… |
+| [Bark012](https://ambientcg.com/view?id=Bark012) | 樹皮 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | Bark012_1K-JPG.zip 10094 KB | 6e26e4c24fe53cf5… |
+| [Bark016](https://ambientcg.com/view?id=Bark016) | 樹皮 | ambientCG (Lennart Demes) | CC0 1.0（[條款](https://docs.ambientcg.com/license/)） | 允許 | 允許 | 不需要 | Bark016_1K-JPG.zip 9224 KB | 68dd19eb9308feed… |
+
+| 衍生資產 | 解析度 | KTX2 | 備註 |
+|---|---|---|---|
+| 卡片 broadleaf | 1024×1024 | albedo 318 KB（11 mips）、normal 272 KB | alpha cutoff 0.45、覆蓋率 19%；由單片葉掃描合成（腳本 fetch-foliage.py，固定 seed） |
+| 卡片 oak | 1024×1024 | albedo 387 KB（11 mips）、normal 330 KB | alpha cutoff 0.45、覆蓋率 24%；由單片葉掃描合成（腳本 fetch-foliage.py，固定 seed） |
+| 卡片 conifer | 1024×1024 | albedo 677 KB（11 mips）、normal 621 KB | alpha cutoff 0.5、覆蓋率 42%；由單片葉掃描合成（腳本 fetch-foliage.py，固定 seed） |
+| 卡片 grass | 1024×512 | albedo 394 KB（11 mips）、normal 277 KB | alpha cutoff 0.4、覆蓋率 34%；由單片葉掃描合成（腳本 fetch-foliage.py，固定 seed） |
+| 樹皮 Bark014 | 1024×1024 | albedo 1287 KB、normal 1249 KB、roughness 1054 KB | 平鋪 |
+| 樹皮 Bark012 | 1024×1024 | albedo 1282 KB、normal 1277 KB、roughness 1028 KB | 平鋪 |
+| 樹皮 Bark016 | 1024×1024 | albedo 1303 KB、normal 1280 KB、roughness 1024 KB | 平鋪 |
+
+### 岩石與樹樁（Poly Haven 掃描，CC0 1.0）
+
+| 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 原始三角形 | 拆件 | LOD0／1／2 三角形（每件） | 貼圖 | 原始 glTF |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) | Kless Gyzen | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 63,127 | 6 | 2400/600/144；2400/600/204；2400/600/144；2400/600/144；1600/400/96；1600/400/96 | 1k：albedo 826 KB、normal 829 KB、orm 509 KB | rock_moss_set_01_1k.gltf c36675aca9c6<br>textures/rock_moss_set_01_nor_gl_1k.jpg eb4aad3f207f<br>rock_moss_set_01.bin de8360e61758<br>textures/rock_moss_set_01_rough_1k.jpg 4d6ec46623ab<br>textures/rock_moss_set_01_diff_1k.jpg 40cea65d8aa4 |
+| [Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02) | Kless Gyzen | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 57,647 | 7 | 1600/400/96；1600/400/96；1600/400/96；1600/400/96；1600/400/96；1599/399/95；1600/400/96 | 1k：albedo 950 KB、normal 976 KB、orm 670 KB | rock_moss_set_02_1k.gltf c3b992a7622e<br>textures/rock_moss_set_02_nor_gl_1k.jpg dd2503789089<br>textures/rock_moss_set_02_diff_1k.jpg 91dd2cc77d51<br>textures/rock_moss_set_02_rough_1k.jpg 12252219a98a<br>rock_moss_set_02.bin 2df9d8eaaca4 |
+| [Boulder 01](https://polyhaven.com/a/boulder_01) | Rico Cilliers | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 66,122 | 1 | 1600/400/96 | 1k：albedo 1272 KB、normal 1272 KB、orm 911 KB | boulder_01_1k.gltf 51487934db89<br>textures/boulder_01_arm_1k.jpg c57187c5746b<br>textures/boulder_01_diff_1k.jpg c38f0e918f6d<br>boulder_01.bin 7f5b06503d62<br>textures/boulder_01_nor_gl_1k.jpg 0810cf6e89d8 |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 41,046 | 1 | 1599/400/96 | 1k：albedo 1250 KB、normal 1267 KB、orm 922 KB | tree_stump_01_1k.gltf 9c66ba87d693<br>tree_stump_01.bin b4d9ca70b3c9<br>textures/tree_stump_01_diff_1k.jpg 781ebe420ac4<br>textures/tree_stump_01_nor_gl_1k.jpg 425117514b03<br>textures/tree_stump_01_arm_1k.jpg d845cd6ab452 |
+
+### 正式天空（Poly Haven，CC0 1.0）
+
+| 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 原始檔 | 衍生 |
+|---|---|---|---|---|---|---|---|
+| [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | Greg Zaal（Original）、Jarod Guest（Sky edits） | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 2k HDR 5324 KB md5 2eba3a4d、sha256 5244534e9cf5 | ibl 256 775 KB、bg 512 2681 KB |
+
+### 世界資料（原創，程序生成）
+
+地形高度、材質權重、植被分佈與遠景地形全部由本專案程式以固定 Seed 20261210 生成（terrain hash e6cc0ca8），無外部授權限制。樹木枝幹為程序幾何，非外部模型。
+<!-- STAGE2_ASSETS:END -->

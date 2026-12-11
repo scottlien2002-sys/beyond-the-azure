@@ -1,0 +1,7993 @@
+{
+ "fetchedAt": "2026-12-10T10:17:53Z",
+ "count": 300,
+ "skies": [
+  {
+   "id": "kloofendal_48d_partly_cloudy_puresky",
+   "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 905795,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_48d_partly_cloudy_puresky.png?width=256&height=256&format=webp&v=691edf4f",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "moonless_golf",
+   "name": "Moonless Golf",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "medium contrast",
+    "natural light",
+    "artificial light"
+   ],
+   "tags": [
+    "grass",
+    "golf",
+    "stars",
+    "milky way",
+    "field"
+   ],
+   "downloads": 787220,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/moonless_golf.png?width=256&height=256&format=webp&v=20dd8fed",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "lilienstein",
+   "name": "Lilienstein",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "forest",
+    "meadow"
+   ],
+   "downloads": 772820,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lilienstein.png?width=256&height=256&format=webp&v=98fc6623",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "satara_night",
+   "name": "Satara Night",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "night",
+    "high contrast",
+    "artificial light"
+   ],
+   "tags": [
+    "stars",
+    "tree",
+    "lamp",
+    "milky way",
+    "galaxy",
+    "hut"
+   ],
+   "downloads": 620852,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/satara_night.png?width=256&height=256&format=webp&v=c56b2516",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "the_sky_is_on_fire",
+   "name": "The Sky Is On Fire",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "twilight",
+    "rail",
+    "promenade",
+    "path",
+    "ocean",
+    "wave",
+    "backplates"
+   ],
+   "downloads": 610575,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/the_sky_is_on_fire.png?width=256&height=256&format=webp&v=153627cb",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "kloppenheim_02",
+   "name": "Kloppenheim 02",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "dark",
+    "stars",
+    "moon",
+    "galaxy"
+   ],
+   "downloads": 591259,
+   "evs": 19,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_02.png?width=256&height=256&format=webp&v=9c23458c",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "spruit_sunrise",
+   "name": "Spruit Sunrise",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "grass",
+    "path",
+    "field",
+    "park",
+    "mist",
+    "power line"
+   ],
+   "downloads": 554302,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spruit_sunrise.png?width=256&height=256&format=webp&v=b1c8ae1e",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "satara_night_no_lamps",
+   "name": "Satara Night (No Lamps)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "night",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "stars",
+    "tree",
+    "milky way",
+    "galaxy"
+   ],
+   "downloads": 526696,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/satara_night_no_lamps.png?width=256&height=256&format=webp&v=c85d7e04",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_06_puresky",
+   "name": "Kloppenheim 06 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 509200,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_06_puresky.png?width=256&height=256&format=webp&v=2602f66e",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "kiara_1_dawn",
+   "name": "Kiara 1 Dawn",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 454011,
+   "evs": 10,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_1_dawn.png?width=256&height=256&format=webp&v=53299e21",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "belfast_sunset_puresky",
+   "name": "Belfast Sunset (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 418593,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/belfast_sunset_puresky.png?width=256&height=256&format=webp&v=b632c40f",
+   "authors": {
+    "Greg Zaal": "Processing",
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "autumn_field_puresky",
+   "name": "Autumn Field (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 378279,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_field_puresky.png?width=256&height=256&format=webp&v=9c6ed423",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "venice_sunset",
+   "name": "Venice Sunset",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "sunrise-sunset",
+    "clear",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "europe",
+    "architecture",
+    "building",
+    "street",
+    "town",
+    "ocean",
+    "river",
+    "cobblestone"
+   ],
+   "downloads": 369951,
+   "evs": 19,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/venice_sunset.png?width=256&height=256&format=webp&v=665fbec1",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "overcast_soil_puresky",
+   "name": "Overcast Soil (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 368345,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/overcast_soil_puresky.png?width=256&height=256&format=webp&v=7ac47c1c",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "golden_gate_hills",
+   "name": "Golden Gate Hills",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "hilltop",
+    "mountain",
+    "view",
+    "rock"
+   ],
+   "downloads": 367732,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/golden_gate_hills.png?width=256&height=256&format=webp&v=828f9be8",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "noon_grass",
+   "name": "Noon Grass",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "grass"
+   ],
+   "downloads": 365189,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/noon_grass.png?width=256&height=256&format=webp&v=edf3eb07",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "citrus_orchard_road_puresky",
+   "name": "Citrus Orchard Road (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "low contrast",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 362046,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/citrus_orchard_road_puresky.png?width=256&height=256&format=webp&v=3df74da1",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "kloppenheim_06",
+   "name": "Kloppenheim 06",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "rays",
+    "hill",
+    "rock",
+    "view"
+   ],
+   "downloads": 356822,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_06.png?width=256&height=256&format=webp&v=bbdaf22f",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rural_asphalt_road",
+   "name": "Rural Asphalt Road",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "tree",
+    "asphalt",
+    "road"
+   ],
+   "downloads": 354776,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rural_asphalt_road.png?width=256&height=256&format=webp&v=bb02359a",
+   "authors": {
+    "Alexander Scholten": "All"
+   }
+  },
+  {
+   "id": "rooitou_park",
+   "name": "Rooitou Park",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "park"
+   ],
+   "downloads": 354183,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rooitou_park.png?width=256&height=256&format=webp&v=29c33b38",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rogland_clear_night",
+   "name": "Rogland Clear Night",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "stars",
+    "milky way",
+    "galaxy",
+    "astronomy",
+    "dark",
+    "rocky",
+    "arid",
+    "desert"
+   ],
+   "downloads": 346744,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rogland_clear_night.png?width=256&height=256&format=webp&v=32136969",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "spiaggia_di_mondello",
+   "name": "Spiaggia di Mondello",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "beach",
+    "sand"
+   ],
+   "downloads": 333212,
+   "evs": 25,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spiaggia_di_mondello.png?width=256&height=256&format=webp&v=9ca38ada",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "sunflowers_puresky",
+   "name": "Sunflowers (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 330519,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sunflowers_puresky.png?width=256&height=256&format=webp&v=77034621",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "sunflowers",
+   "name": "Sunflowers",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "field",
+    "road",
+    "flower",
+    "asphalt",
+    "backplates"
+   ],
+   "downloads": 329514,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sunflowers.png?width=256&height=256&format=webp&v=466e6ef7",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "autumn_park",
+   "name": "Autumn Park",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "grass",
+    "field",
+    "backplates"
+   ],
+   "downloads": 317688,
+   "evs": 26,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_park.png?width=256&height=256&format=webp&v=3a0719a6",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "limpopo_golf_course",
+   "name": "Limpopo Golf Course",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "high contrast",
+    "morning-afternoon",
+    "skies"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "grass",
+    "dam",
+    "pond",
+    "golf"
+   ],
+   "downloads": 311352,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/limpopo_golf_course.png?width=256&height=256&format=webp&v=179c2d21",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "moonlit_golf",
+   "name": "Moonlit Golf",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "moon",
+    "field",
+    "stars",
+    "grass",
+    "tree"
+   ],
+   "downloads": 308773,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/moonlit_golf.png?width=256&height=256&format=webp&v=f230f748",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "scythian_tombs_2",
+   "name": "Scythian Tombs 2",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "skies"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "sun",
+    "backplates"
+   ],
+   "downloads": 308701,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/scythian_tombs_2.png?width=256&height=256&format=webp&v=2d92b43f",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "je_gray_park",
+   "name": "J&E Gray Park",
+   "categories": [
+    "outdoor",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "natural light",
+    "high contrast",
+    "skies"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "sun"
+   ],
+   "downloads": 300983,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/je_gray_park.png?width=256&height=256&format=webp&v=bd12f148",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "industrial_sunset_puresky",
+   "name": "Industrial Sunset (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 296544,
+   "evs": 13,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/industrial_sunset_puresky.png?width=256&height=256&format=webp&v=8aa73c88",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "rock",
+    "hill",
+    "view",
+    "cannon",
+    "ocean",
+    "mountain"
+   ],
+   "downloads": 286371,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cannon.png?width=256&height=256&format=webp&v=f58e2295",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "umhlanga_sunrise",
+   "name": "Umhlanga Sunrise",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "natural light",
+    "low contrast",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "sun",
+    "beach",
+    "ocean",
+    "wave",
+    "sand",
+    "backplates"
+   ],
+   "downloads": 280781,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/umhlanga_sunrise.png?width=256&height=256&format=webp&v=c7b95ba8",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "resting_place",
+   "name": "Resting Place",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "skies",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "tree",
+    "dam",
+    "lake",
+    "park",
+    "hut",
+    "cabin"
+   ],
+   "downloads": 279973,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/resting_place.png?width=256&height=256&format=webp&v=15125d20",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "oberer_kuhberg",
+   "name": "Oberer Kuhberg",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "fort",
+    "tower"
+   ],
+   "downloads": 257455,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/oberer_kuhberg.png?width=256&height=256&format=webp&v=d111e74f",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "mud_road_puresky",
+   "name": "Mud Road (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 253697,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/mud_road_puresky.png?width=256&height=256&format=webp&v=a47499e5",
+   "authors": {
+    "Sergey Rudavin": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "drackenstein_quarry",
+   "name": "Drackenstein Quarry",
+   "categories": [
+    "outdoor",
+    "skies",
+    "partly cloudy",
+    "nature",
+    "natural light",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "hill",
+    "hilltop",
+    "grass",
+    "field",
+    "sun"
+   ],
+   "downloads": 250446,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/drackenstein_quarry.png?width=256&height=256&format=webp&v=b3d82ccd",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "clarens_midday",
+   "name": "Clarens Midday",
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "low contrast",
+    "midday",
+    "partly cloudy",
+    "skies"
+   ],
+   "tags": [
+    "mountain",
+    "hilltop",
+    "grass",
+    "shrub",
+    "valley",
+    "lookout"
+   ],
+   "downloads": 240160,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/clarens_midday.png?width=256&height=256&format=webp&v=39df27ee",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "dreifaltigkeitsberg",
+   "name": "Dreifaltigkeitsberg",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "midday",
+    "clear"
+   ],
+   "tags": [
+    "field",
+    "tree",
+    "grass",
+    "sun"
+   ],
+   "downloads": 239696,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dreifaltigkeitsberg.png?width=256&height=256&format=webp&v=9febf680",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "hilly_terrain_01",
+   "name": "Hilly Terrain 01",
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "natural light",
+    "skies"
+   ],
+   "tags": [
+    "grass",
+    "hill",
+    "field",
+    "view",
+    "hilltop"
+   ],
+   "downloads": 231082,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hilly_terrain_01.png?width=256&height=256&format=webp&v=f2c6cf8f",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "evening_road_01_puresky",
+   "name": "Evening Road 01 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 229108,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/evening_road_01_puresky.png?width=256&height=256&format=webp&v=6a07c071",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "cape_hill",
+   "name": "Cape Hill",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "rock",
+    "shrub",
+    "view",
+    "ocean",
+    "hill",
+    "hilltop",
+    "sun",
+    "backplates"
+   ],
+   "downloads": 222423,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cape_hill.png?width=256&height=256&format=webp&v=6f78ee51",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "sunset_in_the_chalk_quarry",
+   "name": "Sunset in the Chalk Quarry",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "hill",
+    "sand"
+   ],
+   "downloads": 220141,
+   "evs": 18,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sunset_in_the_chalk_quarry.png?width=256&height=256&format=webp&v=473151b9",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "green_point_park",
+   "name": "Green Point Park",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "buildings",
+    "mountain",
+    "field",
+    "backplates"
+   ],
+   "downloads": 220117,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/green_point_park.png?width=256&height=256&format=webp&v=f26c15f0",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "kloofendal_43d_clear_puresky",
+   "name": "Kloofendal 43d Clear (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 213893,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_43d_clear_puresky.png?width=256&height=256&format=webp&v=42a7010c",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloofendal_48d_partly_cloudy",
+   "name": "Kloofendal 48d Partly Cloudy",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "rock",
+    "view"
+   ],
+   "downloads": 207756,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_48d_partly_cloudy.png?width=256&height=256&format=webp&v=ecb05ad7",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "delta_2",
+   "name": "Delta 2",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "grass",
+    "tree",
+    "bench",
+    "park",
+    "fence",
+    "hill",
+    "lake",
+    "dam",
+    "sun"
+   ],
+   "downloads": 206694,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/delta_2.png?width=256&height=256&format=webp&v=47cb68b2",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rosendal_plains_2",
+   "name": "Rosendal Plains 2",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "skies",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "view",
+    "landscape",
+    "rock",
+    "farm"
+   ],
+   "downloads": 205730,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rosendal_plains_2.png?width=256&height=256&format=webp&v=b192c657",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "sunset_fairway",
+   "name": "Sunset Fairway",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "golf",
+    "grass",
+    "tree",
+    "pond",
+    "path",
+    "tee",
+    "mountain"
+   ],
+   "downloads": 204266,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sunset_fairway.png?width=256&height=256&format=webp&v=5cdc2880",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "autumn_field",
+   "name": "Autumn Field",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "green",
+    "farm",
+    "long grass",
+    "backplates"
+   ],
+   "downloads": 202070,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_field.png?width=256&height=256&format=webp&v=6d475ccf",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "belfast_sunset",
+   "name": "Belfast Sunset",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "tags": [
+    "grass",
+    "hill",
+    "hilltop",
+    "field",
+    "view",
+    "dry",
+    "dry grass"
+   ],
+   "downloads": 201273,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/belfast_sunset.png?width=256&height=256&format=webp&v=b1753ac0",
+   "authors": {
+    "Greg Zaal": "Processing",
+    "Dimitrios Savva": "Photography"
+   }
+  },
+  {
+   "id": "abandoned_tank_farm_04",
+   "name": "Abandoned Tank Farm 04",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "hill",
+    "backplates"
+   ],
+   "downloads": 200271,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_tank_farm_04.png?width=256&height=256&format=webp&v=6c51a7f1",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "rooftop_night",
+   "name": "Rooftop Night",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "artificial light",
+    "night"
+   ],
+   "tags": [
+    "parking",
+    "moon",
+    "twilight",
+    "roof",
+    "concrete"
+   ],
+   "downloads": 190380,
+   "evs": 16,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rooftop_night.png?width=256&height=256&format=webp&v=1524d801",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "cloud_layers",
+   "name": "Cloud Layers",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "natural light",
+    "high contrast"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "path"
+   ],
+   "downloads": 186523,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cloud_layers.png?width=256&height=256&format=webp&v=1f524e6e",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "industrial_sunset_02_puresky",
+   "name": "Industrial Sunset 02 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 186407,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/industrial_sunset_02_puresky.png?width=256&height=256&format=webp&v=55c53c6a",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "goegap_road",
+   "name": "Goegap Road",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "road",
+    "asphalt",
+    "mountain",
+    "flower",
+    "straight",
+    "desert",
+    "desolate",
+    "backplates",
+    "arid"
+   ],
+   "downloads": 181299,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/goegap_road.png?width=256&height=256&format=webp&v=da6f4158",
+   "authors": {
+    "Greg Zaal": "All",
+    "James Ray Cock": "Backplates"
+   }
+  },
+  {
+   "id": "driving_school",
+   "name": "Driving School",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "parking",
+    "road",
+    "asphalt",
+    "tire",
+    "backplates"
+   ],
+   "downloads": 173709,
+   "evs": 26,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/driving_school.png?width=256&height=256&format=webp&v=8d3c72a7",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "horn-koppe_spring",
+   "name": "Horn-koppe Spring",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "midday",
+    "high contrast"
+   ],
+   "tags": [
+    "grass",
+    "sun",
+    "field",
+    "summer"
+   ],
+   "downloads": 169080,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/horn-koppe_spring.png?width=256&height=256&format=webp&v=93052e6c",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "clarens_night_02",
+   "name": "Clarens Night 02",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "high contrast",
+    "skies",
+    "night"
+   ],
+   "tags": [
+    "mountain",
+    "hilltop",
+    "grass",
+    "shrub",
+    "valley",
+    "lookout",
+    "stars",
+    "milky way",
+    "moon"
+   ],
+   "downloads": 165058,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/clarens_night_02.png?width=256&height=256&format=webp&v=de5ffa5f",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_dusk_2_puresky",
+   "name": "Qwantani Dusk 2 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "partly cloudy",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 163755,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dusk_2_puresky.png?width=256&height=256&format=webp&v=7fca2fa1",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "grasslands_sunset",
+   "name": "Grasslands Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "sun"
+   ],
+   "downloads": 161155,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/grasslands_sunset.png?width=256&height=256&format=webp&v=f7eefb8f",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "table_mountain_1",
+   "name": "Table Mountain 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "city",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 161041,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/table_mountain_1.png?width=256&height=256&format=webp&v=7f05da62",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "shanghai_riverside",
+   "name": "Shanghai Riverside",
+   "categories": [
+    "outdoor",
+    "urban",
+    "medium contrast",
+    "sunrise-sunset",
+    "clear",
+    "natural light",
+    "skies"
+   ],
+   "tags": [
+    "city",
+    "china",
+    "shanghai",
+    "concrete",
+    "promenade",
+    "sun"
+   ],
+   "downloads": 158202,
+   "evs": 25,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/shanghai_riverside.png?width=256&height=256&format=webp&v=c1f040a3",
+   "authors": {
+    "Alex Radosnov": "All"
+   }
+  },
+  {
+   "id": "approaching_storm",
+   "name": "Approaching Storm",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "grass",
+    "path",
+    "park"
+   ],
+   "downloads": 153858,
+   "evs": 13,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/approaching_storm.png?width=256&height=256&format=webp&v=43ef4368",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_02_puresky",
+   "name": "Kloppenheim 02 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 151203,
+   "evs": 19,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_02_puresky.png?width=256&height=256&format=webp&v=20dda87b",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "citrus_orchard_puresky",
+   "name": "Citrus Orchard (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "low contrast",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 150974,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/citrus_orchard_puresky.png?width=256&height=256&format=webp&v=184359e1",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "minedump_flats",
+   "name": "Minedump Flats",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "sun",
+    "quarry",
+    "dirt",
+    "tree",
+    "pond",
+    "sand"
+   ],
+   "downloads": 150448,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/minedump_flats.png?width=256&height=256&format=webp&v=85f661b0",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "snowy_field",
+   "name": "Snowy Field",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "snow",
+    "field",
+    "tracks"
+   ],
+   "downloads": 145860,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snowy_field.png?width=256&height=256&format=webp&v=45f6e694",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "flower_road",
+   "name": "Flower Road",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "road",
+    "flower",
+    "path",
+    "dirt",
+    "gravel",
+    "mountain",
+    "field",
+    "farm",
+    "backplates"
+   ],
+   "downloads": 145397,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/flower_road.png?width=256&height=256&format=webp&v=6a1d45c8",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rustig_koppie_puresky",
+   "name": "Rustig Koppie (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 143999,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rustig_koppie_puresky.png?width=256&height=256&format=webp&v=4a97292d",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "kloppenheim_07_puresky",
+   "name": "Kloppenheim 07 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "artificial light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 135282,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_07_puresky.png?width=256&height=256&format=webp&v=b88df53d",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "syferfontein_1d_clear",
+   "name": "Syferfontein 1d Clear",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "hill",
+    "view",
+    "backplates"
+   ],
+   "downloads": 135231,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_1d_clear.png?width=256&height=256&format=webp&v=e216c0a7",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "sunny_rose_garden",
+   "name": "Sunny Rose Garden",
+   "categories": [
+    "high contrast",
+    "natural light",
+    "nature",
+    "outdoor",
+    "skies",
+    "partly cloudy",
+    "midday"
+   ],
+   "tags": [
+    "grass",
+    "flower",
+    "path",
+    "palm tree",
+    "rose bushes",
+    "scattered clouds",
+    "rural"
+   ],
+   "downloads": 134398,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sunny_rose_garden.png?width=256&height=256&format=webp&v=eef7546f",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "derelict_overpass",
+   "name": "Derelict Overpass",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "asphalt",
+    "sun",
+    "highway",
+    "bridge",
+    "overpass",
+    "road",
+    "backplates",
+    "backplates"
+   ],
+   "downloads": 130675,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/derelict_overpass.png?width=256&height=256&format=webp&v=258d56dd",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_07",
+   "name": "Kloppenheim 07",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "artificial light"
+   ],
+   "tags": [
+    "dark",
+    "moon",
+    "field",
+    "grass"
+   ],
+   "downloads": 130529,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_07.png?width=256&height=256&format=webp&v=dd75dbbf",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "museumplein",
+   "name": "Museumplein",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "grass",
+    "building",
+    "tree",
+    "autumn",
+    "amsterdam",
+    "museum",
+    "park",
+    "path",
+    "field"
+   ],
+   "downloads": 125417,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/museumplein.png?width=256&height=256&format=webp&v=ae267096",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "bambanani_sunset",
+   "name": "Bambanani Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "sun",
+    "field",
+    "power line",
+    "grass",
+    "tower"
+   ],
+   "downloads": 122814,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bambanani_sunset.png?width=256&height=256&format=webp&v=c0501916",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "venice_dawn_1",
+   "name": "Venice Dawn 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "europe",
+    "venice",
+    "architecture",
+    "road",
+    "river",
+    "street",
+    "backplates"
+   ],
+   "downloads": 122680,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/venice_dawn_1.png?width=256&height=256&format=webp&v=e9aefe01",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "simons_town_rocks",
+   "name": "Simon's Town Rocks",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "ocean",
+    "rock",
+    "hill",
+    "backplates"
+   ],
+   "downloads": 122542,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/simons_town_rocks.png?width=256&height=256&format=webp&v=4349bf17",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "qwantani_dusk_2",
+   "name": "Qwantani Dusk 2",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "partly cloudy"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass"
+   ],
+   "downloads": 122120,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dusk_2.png?width=256&height=256&format=webp&v=f2a4d78a",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani",
+   "name": "Qwantani",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass"
+   ],
+   "downloads": 117316,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani.png?width=256&height=256&format=webp&v=1e7bce94",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rural_landscape",
+   "name": "Rural Landscape",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "dirt",
+    "road",
+    "track",
+    "lake",
+    "backplates"
+   ],
+   "downloads": 117185,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rural_landscape.png?width=256&height=256&format=webp&v=e40563b2",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "kiara_8_sunset",
+   "name": "Kiara 8 Sunset",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 117041,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_8_sunset.png?width=256&height=256&format=webp&v=608f2ee1",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_05",
+   "name": "Kloppenheim 05",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "cloud",
+    "field",
+    "grass",
+    "sun"
+   ],
+   "downloads": 116630,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_05.png?width=256&height=256&format=webp&v=db565a88",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "abandoned_tank_farm_03",
+   "name": "Abandoned Tank Farm 03",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "parking",
+    "abandoned",
+    "asphalt",
+    "backplates"
+   ],
+   "downloads": 115570,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_tank_farm_03.png?width=256&height=256&format=webp&v=871ddc69",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "winter_lake_01",
+   "name": "Winter Lake 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "field",
+    "lake",
+    "snow",
+    "winter",
+    "frozen"
+   ],
+   "downloads": 111410,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/winter_lake_01.png?width=256&height=256&format=webp&v=21850642",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "table_mountain_2_puresky",
+   "name": "Table Mountain 2 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 111123,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/table_mountain_2_puresky.png?width=256&height=256&format=webp&v=a70d33a3",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "kloppenheim_04",
+   "name": "Kloppenheim 04",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "night",
+    "overcast",
+    "low contrast",
+    "artificial light"
+   ],
+   "tags": [
+    "field",
+    "grass",
+    "mist",
+    "fog"
+   ],
+   "downloads": 109831,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_04.png?width=256&height=256&format=webp&v=932b1544",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "champagne_castle_1",
+   "name": "Champagne Castle 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "grass",
+    "mountain",
+    "path",
+    "hill"
+   ],
+   "downloads": 109669,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/champagne_castle_1.png?width=256&height=256&format=webp&v=d7a852ff",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "flamingo_pan",
+   "name": "Flamingo Pan",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "sun",
+    "tree",
+    "hilltop",
+    "dam",
+    "lake",
+    "grass",
+    "dirt",
+    "view"
+   ],
+   "downloads": 109612,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/flamingo_pan.png?width=256&height=256&format=webp&v=7643a416",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "kloofendal_overcast_puresky",
+   "name": "Kloofendal Overcast (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 107033,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_overcast_puresky.png?width=256&height=256&format=webp&v=444576fe",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "round_platform",
+   "name": "Round Platform",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "brick",
+    "street",
+    "square",
+    "backplates"
+   ],
+   "downloads": 106814,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/round_platform.png?width=256&height=256&format=webp&v=42ddd793",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "syferfontein_0d_clear",
+   "name": "Syferfontein 0d Clear",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "hill",
+    "view",
+    "backplates"
+   ],
+   "downloads": 105933,
+   "evs": 10,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_0d_clear.png?width=256&height=256&format=webp&v=8840a078",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "symmetrical_garden",
+   "name": "Symmetrical Garden",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "grass",
+    "garden",
+    "bush",
+    "symmetrical",
+    "fountain"
+   ],
+   "downloads": 105345,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/symmetrical_garden.png?width=256&height=256&format=webp&v=2a839ebc",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "industrial_sunset_02",
+   "name": "Industrial Sunset 02",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "partly cloudy",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "farm",
+    "factory"
+   ],
+   "downloads": 104886,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/industrial_sunset_02.png?width=256&height=256&format=webp&v=14d08fec",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "ehingen_hillside",
+   "name": "Ehingen Hillside",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "sunrise-sunset",
+    "partly cloudy"
+   ],
+   "tags": [
+    "sun",
+    "tree",
+    "grass",
+    "path",
+    "hill"
+   ],
+   "downloads": 104636,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ehingen_hillside.png?width=256&height=256&format=webp&v=f5735e38",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "quarry_cloudy",
+   "name": "Quarry Cloudy",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "morning-afternoon",
+    "midday"
+   ],
+   "tags": [
+    "rocky",
+    "lake",
+    "dam",
+    "quarry",
+    "storm",
+    "weather",
+    "gloomy",
+    "dark"
+   ],
+   "downloads": 101290,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_cloudy.png?width=256&height=256&format=webp&v=e3d87501",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "lake_pier",
+   "name": "Lake Pier",
+   "categories": [
+    "outdoor",
+    "urban",
+    "natural light",
+    "medium contrast",
+    "low contrast",
+    "sunrise-sunset",
+    "skies",
+    "partly cloudy"
+   ],
+   "tags": [
+    "pier",
+    "lake",
+    "water",
+    "ocean",
+    "concrete",
+    "harbour",
+    "harbor",
+    "dock"
+   ],
+   "downloads": 101100,
+   "evs": 11,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lake_pier.png?width=256&height=256&format=webp&v=2153cb99",
+   "authors": {
+    "Alexander Scholten": "All"
+   }
+  },
+  {
+   "id": "abandoned_parking",
+   "name": "Abandoned Parking",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "parking",
+    "asphalt",
+    "road",
+    "tree",
+    "bush",
+    "derelict",
+    "abandoned",
+    "industrial",
+    "backplates"
+   ],
+   "downloads": 100758,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_parking.png?width=256&height=256&format=webp&v=50d010fe",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "wasteland_clouds_puresky",
+   "name": "Wasteland Clouds (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 100615,
+   "evs": 16,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wasteland_clouds_puresky.png?width=256&height=256&format=webp&v=4e0a025a",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "lonely_road_afternoon_puresky",
+   "name": "Lonely Road Afternoon (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "sunrise-sunset",
+    "high contrast",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 100258,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lonely_road_afternoon_puresky.png?width=256&height=256&format=webp&v=48fd9ae6",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "fouriesburg_mountain_midday",
+   "name": "Fouriesburg Mountain Midday",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "midday",
+    "high contrast",
+    "skies"
+   ],
+   "tags": [
+    "hilltop",
+    "hill",
+    "view",
+    "rock",
+    "valley",
+    "mountain"
+   ],
+   "downloads": 99547,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fouriesburg_mountain_midday.png?width=256&height=256&format=webp&v=953d5d38",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "bloem_field_sunrise",
+   "name": "Bloem Field Sunrise",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "sun"
+   ],
+   "downloads": 99190,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bloem_field_sunrise.png?width=256&height=256&format=webp&v=bd14a635",
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Greg Zaal": "Processing"
+   }
+  },
+  {
+   "id": "drackenstein_quarry_puresky",
+   "name": "Drackenstein Quarry (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "partly cloudy",
+    "nature",
+    "natural light",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 97515,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/drackenstein_quarry_puresky.png?width=256&height=256&format=webp&v=38ba16ba",
+   "authors": {
+    "Andreas Mischok": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "evening_field",
+   "name": "Evening Field",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "grass",
+    "path",
+    "birch",
+    "field",
+    "farm",
+    "rural",
+    "countryside"
+   ],
+   "downloads": 95782,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/evening_field.png?width=256&height=256&format=webp&v=95ab683c",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "farm_field_puresky",
+   "name": "Farm Field (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "midday",
+    "skies",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 94736,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/farm_field_puresky.png?width=256&height=256&format=webp&v=c6d6ba02",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing & Sky Edits"
+   }
+  },
+  {
+   "id": "sandsloot",
+   "name": "Sandsloot",
+   "categories": [
+    "artificial light",
+    "night",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "partly cloudy",
+    "skies"
+   ],
+   "tags": [
+    "sand",
+    "beach",
+    "dam",
+    "tree"
+   ],
+   "downloads": 94515,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sandsloot.png?width=256&height=256&format=webp&v=cc872b90",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "quarry_01",
+   "name": "Quarry 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "sand",
+    "tracks"
+   ],
+   "downloads": 92194,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_01.png?width=256&height=256&format=webp&v=ed1406f4",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "fouriesburg_mountain_cloudy",
+   "name": "Fouriesburg Mountain Cloudy",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "low contrast",
+    "morning-afternoon",
+    "overcast",
+    "skies"
+   ],
+   "tags": [
+    "hilltop",
+    "hill",
+    "view",
+    "rock",
+    "valley",
+    "mountain"
+   ],
+   "downloads": 92118,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fouriesburg_mountain_cloudy.png?width=256&height=256&format=webp&v=904a2890",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "syferfontein_1d_clear_puresky",
+   "name": "Syferfontein 1d Clear (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 91926,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_1d_clear_puresky.png?width=256&height=256&format=webp&v=46809552",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "rosendal_plains_1",
+   "name": "Rosendal Plains 1",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "skies",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "view",
+    "landscape",
+    "autumn"
+   ],
+   "downloads": 90871,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rosendal_plains_1.png?width=256&height=256&format=webp&v=485095b5",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "table_mountain_2",
+   "name": "Table Mountain 2",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "city",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 90253,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/table_mountain_2.png?width=256&height=256&format=webp&v=84a022e8",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "yellow_field",
+   "name": "Yellow Field",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "grass",
+    "field",
+    "path",
+    "sun"
+   ],
+   "downloads": 89863,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/yellow_field.png?width=256&height=256&format=webp&v=4990949c",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloofendal_38d_partly_cloudy",
+   "name": "Kloofendal 38d Partly Cloudy",
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "natural light",
+    "midday",
+    "high contrast",
+    "skies",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "rock",
+    "view"
+   ],
+   "downloads": 89803,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_38d_partly_cloudy.png?width=256&height=256&format=webp&v=aaa50be0",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "bell_park_pier",
+   "name": "Bell Park Pier",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "water",
+    "dam",
+    "lake",
+    "pier",
+    "boat",
+    "hill",
+    "mountain"
+   ],
+   "downloads": 89409,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bell_park_pier.png?width=256&height=256&format=webp&v=2f0b07ba",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "wasteland_clouds",
+   "name": "Wasteland Clouds",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field"
+   ],
+   "downloads": 89101,
+   "evs": 16,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wasteland_clouds.png?width=256&height=256&format=webp&v=97921f22",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "qwantani_night_puresky",
+   "name": "Qwantani Night (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 88320,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_night_puresky.png?width=256&height=256&format=webp&v=0f408adc",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "quarry_03",
+   "name": "Quarry 03",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "hill",
+    "sand",
+    "backplates"
+   ],
+   "downloads": 88152,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_03.png?width=256&height=256&format=webp&v=e4c0b9f0",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "quarry_04",
+   "name": "Quarry 04",
+   "categories": [
+    "outdoor",
+    "skies",
+    "sunrise-sunset",
+    "low contrast",
+    "partly cloudy",
+    "natural light",
+    "nature"
+   ],
+   "tags": [
+    "sand"
+   ],
+   "downloads": 87727,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_04.png?width=256&height=256&format=webp&v=9fd775b8",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "fish_hoek_beach",
+   "name": "Fish Hoek Beach",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "beach",
+    "hill",
+    "ocean",
+    "water",
+    "backplates"
+   ],
+   "downloads": 86954,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fish_hoek_beach.png?width=256&height=256&format=webp&v=911ed246",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "table_mountain_1_puresky",
+   "name": "Table Mountain 1 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 85923,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/table_mountain_1_puresky.png?width=256&height=256&format=webp&v=4b9be5b4",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "small_harbor_01",
+   "name": "Small Harbor 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "lake",
+    "water",
+    "dam",
+    "dock",
+    "harbour",
+    "harbor",
+    "jetty",
+    "boat"
+   ],
+   "downloads": 85802,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/small_harbor_01.png?width=256&height=256&format=webp&v=e2afb14f",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_01",
+   "name": "Kloppenheim 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "field",
+    "mist",
+    "cloud",
+    "grass"
+   ],
+   "downloads": 85639,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_01.png?width=256&height=256&format=webp&v=1b64b6cf",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloofendal_38d_partly_cloudy_puresky",
+   "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "natural light",
+    "midday",
+    "high contrast",
+    "skies",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 85267,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_38d_partly_cloudy_puresky.png?width=256&height=256&format=webp&v=bc8fa97a",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "kloofendal_misty_morning_puresky",
+   "name": "Kloofendal Misty Morning (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 84502,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_misty_morning_puresky.png?width=256&height=256&format=webp&v=ad0e22c7",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloofendal_43d_clear",
+   "name": "Kloofendal 43d Clear",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "rock",
+    "hilltop",
+    "view"
+   ],
+   "downloads": 84034,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_43d_clear.png?width=256&height=256&format=webp&v=d517dd85",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "drakensberg_solitary_mountain",
+   "name": "Drakensberg Solitary Mountain",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "hill",
+    "mountain",
+    "hilltop",
+    "valley",
+    "vista",
+    "view",
+    "dry"
+   ],
+   "downloads": 82864,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/drakensberg_solitary_mountain.png?width=256&height=256&format=webp&v=6841033a",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "furry_clouds",
+   "name": "Furry Clouds",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "path",
+    "promenade",
+    "sun",
+    "field",
+    "building",
+    "ocean",
+    "railing",
+    "backplates"
+   ],
+   "downloads": 82850,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/furry_clouds.png?width=256&height=256&format=webp&v=9e300c8a",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "mealie_road",
+   "name": "Mealie Road",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "sun",
+    "corn",
+    "field",
+    "backplates"
+   ],
+   "downloads": 82314,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/mealie_road.png?width=256&height=256&format=webp&v=4563cffe",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_moon_noon_puresky",
+   "name": "Qwantani Moon Noon (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 82010,
+   "evs": 19,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_moon_noon_puresky.png?width=256&height=256&format=webp&v=80c98c28",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "evening_road_01",
+   "name": "Evening Road 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "asphalt",
+    "field",
+    "grass",
+    "backplates"
+   ],
+   "downloads": 81377,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/evening_road_01.png?width=256&height=256&format=webp&v=4cba648a",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "learner_park",
+   "name": "Learner Park",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "parking",
+    "road",
+    "roof"
+   ],
+   "downloads": 80300,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/learner_park.png?width=256&height=256&format=webp&v=c3096937",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "syferfontein_18d_clear",
+   "name": "Syferfontein 18d Clear",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "smoke",
+    "hill",
+    "view",
+    "backplates"
+   ],
+   "downloads": 80039,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_18d_clear.png?width=256&height=256&format=webp&v=93852009",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kiara_9_dusk",
+   "name": "Kiara 9 Dusk",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 79038,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_9_dusk.png?width=256&height=256&format=webp&v=5f1753dd",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_puresky",
+   "name": "Qwantani (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 78151,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_puresky.png?width=256&height=256&format=webp&v=82935b18",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "quarry_02",
+   "name": "Quarry 02",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "hill",
+    "sand",
+    "tracks",
+    "dirt road",
+    "backplates"
+   ],
+   "downloads": 78092,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_02.png?width=256&height=256&format=webp&v=6836a93a",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "blouberg_sunrise_2",
+   "name": "Blouberg Sunrise 2",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "beach",
+    "ocean",
+    "cape town",
+    "building",
+    "backplates"
+   ],
+   "downloads": 77924,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blouberg_sunrise_2.png?width=256&height=256&format=webp&v=90558257",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "lenong_2",
+   "name": "Lenong 2",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "sunrise-sunset",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "grass",
+    "mountain",
+    "tree",
+    "bush",
+    "rock",
+    "sun",
+    "sunrise"
+   ],
+   "downloads": 76718,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lenong_2.png?width=256&height=256&format=webp&v=bb8fabb8",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "scythian_tombs",
+   "name": "Scythian Tombs",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "skies",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "field",
+    "grass",
+    "backplates"
+   ],
+   "downloads": 76306,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/scythian_tombs.png?width=256&height=256&format=webp&v=b126414f",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "snow_field",
+   "name": "Snow Field",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "skies",
+    "overcast",
+    "low contrast",
+    "nature",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "snow",
+    "winter",
+    "field"
+   ],
+   "downloads": 76233,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_field.png?width=256&height=256&format=webp&v=1f1f24e3",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "syferfontein_18d_clear_puresky",
+   "name": "Syferfontein 18d Clear (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 75865,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_18d_clear_puresky.png?width=256&height=256&format=webp&v=c396f9b4",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "kloetzle_blei",
+   "name": "Kloetzle Blei",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "view",
+    "town",
+    "park",
+    "rock",
+    "hill"
+   ],
+   "downloads": 74795,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloetzle_blei.png?width=256&height=256&format=webp&v=f8c2e14f",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "syferfontein_0d_clear_puresky",
+   "name": "Syferfontein 0d Clear (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 74442,
+   "evs": 10,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_0d_clear_puresky.png?width=256&height=256&format=webp&v=9bb18f3d",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "plains_sunset",
+   "name": "Plains Sunset",
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "dry grass",
+    "yellow",
+    "safari",
+    "veld",
+    "field",
+    "plain",
+    "grassland"
+   ],
+   "downloads": 73312,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/plains_sunset.png?width=256&height=256&format=webp&v=76154684",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "waterbuck_trail",
+   "name": "Waterbuck Trail",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "rock",
+    "tree",
+    "mountain",
+    "hill",
+    "valley"
+   ],
+   "downloads": 72374,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/waterbuck_trail.png?width=256&height=256&format=webp&v=5a3f0567",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "cedar_bridge",
+   "name": "Cedar Bridge",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "partly cloudy",
+    "morning-afternoon",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "storm",
+    "path",
+    "rail",
+    "overpass",
+    "bridge"
+   ],
+   "downloads": 72092,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cedar_bridge.png?width=256&height=256&format=webp&v=914f9af6",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "klippad_sunrise_2",
+   "name": "Klippad Sunrise 2",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "sun",
+    "arid",
+    "hilltop",
+    "rocky",
+    "desolate",
+    "desert",
+    "mountain",
+    "valley"
+   ],
+   "downloads": 71768,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/klippad_sunrise_2.png?width=256&height=256&format=webp&v=9643cb16",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "overcast_soil",
+   "name": "Overcast Soil",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "soil",
+    "dirt",
+    "farm",
+    "field",
+    "rural",
+    "earth"
+   ],
+   "downloads": 71321,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/overcast_soil.png?width=256&height=256&format=webp&v=dc0bfc47",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "rustig_koppie",
+   "name": "Rustig Koppie",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "hill",
+    "rock",
+    "sun",
+    "dry grass",
+    "bush"
+   ],
+   "downloads": 70676,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rustig_koppie.png?width=256&height=256&format=webp&v=64f117be",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "zwartkops_straight_afternoon",
+   "name": "Zwartkops Straight Afternoon",
+   "categories": [
+    "outdoor",
+    "urban",
+    "skies",
+    "natural light",
+    "clear",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "road",
+    "track",
+    "asphalt",
+    "race",
+    "straight",
+    "barrier",
+    "circuit",
+    "backplates"
+   ],
+   "downloads": 69809,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/zwartkops_straight_afternoon.png?width=256&height=256&format=webp&v=5a3eff8e",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "rosendal_park_sunset",
+   "name": "Rosendal Park Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "field",
+    "dry grass",
+    "park"
+   ],
+   "downloads": 69438,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rosendal_park_sunset.png?width=256&height=256&format=webp&v=7aac41b3",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "white_cliff_top",
+   "name": "White Cliff Top",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "rock",
+    "ocean",
+    "sun",
+    "view",
+    "cliff",
+    "backplates"
+   ],
+   "downloads": 68419,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/white_cliff_top.png?width=256&height=256&format=webp&v=b1bfc527",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "kloppenheim_05_puresky",
+   "name": "Kloppenheim 05 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 67727,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_05_puresky.png?width=256&height=256&format=webp&v=0c22990e",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "reichstag_1",
+   "name": "Reichstag 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "urban",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "architecture",
+    "europe"
+   ],
+   "downloads": 67613,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/reichstag_1.png?width=256&height=256&format=webp&v=b90516d7",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_01_puresky",
+   "name": "Kloppenheim 01 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 67569,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_01_puresky.png?width=256&height=256&format=webp&v=fcc2ec1c",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "autumn_hill_view",
+   "name": "Autumn Hill View",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "tags": [
+    "sun",
+    "hilltop",
+    "autumn",
+    "field",
+    "vista",
+    "mountain",
+    "valley",
+    "view"
+   ],
+   "downloads": 66873,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_hill_view.png?width=256&height=256&format=webp&v=e99911c7",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "lakes",
+   "name": "Lakes",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "water",
+    "lake",
+    "dam",
+    "road",
+    "sun"
+   ],
+   "downloads": 66383,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lakes.png?width=256&height=256&format=webp&v=fe830ad4",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "freight_station",
+   "name": "Freight Station",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "industrial",
+    "crane",
+    "backplates"
+   ],
+   "downloads": 66313,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/freight_station.png?width=256&height=256&format=webp&v=8e31f012",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "wildflower_field",
+   "name": "Wildflower Field",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "tags": [
+    "field",
+    "flower",
+    "path",
+    "tree",
+    "grass",
+    "farm",
+    "rural"
+   ],
+   "downloads": 66240,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/wildflower_field.png?width=256&height=256&format=webp&v=80adbf70",
+   "authors": {
+    "Alexander Scholten": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_03",
+   "name": "Kloppenheim 03",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "cloud",
+    "field",
+    "grass"
+   ],
+   "downloads": 65901,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_03.png?width=256&height=256&format=webp&v=d1b71160",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "pizzo_pernice_puresky",
+   "name": "Pizzo Pernice (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "clear",
+    "midday",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 65423,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/pizzo_pernice_puresky.png?width=256&height=256&format=webp&v=c216307f",
+   "authors": {
+    "Andreas Mischok": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "qwantani_sunset_puresky",
+   "name": "Qwantani Sunset (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "medium contrast",
+    "sunrise-sunset",
+    "partly cloudy",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 65112,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_sunset_puresky.png?width=256&height=256&format=webp&v=eabc8c53",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "small_rural_road",
+   "name": "Small Rural Road",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "field",
+    "road",
+    "path",
+    "asphalt",
+    "gravel",
+    "dirt"
+   ],
+   "downloads": 64919,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/small_rural_road.png?width=256&height=256&format=webp&v=2cf64625",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "rolling_hills",
+   "name": "Rolling Hills",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "clear",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "dry grass",
+    "hilltop",
+    "mountain",
+    "hill",
+    "path"
+   ],
+   "downloads": 64404,
+   "evs": 26,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rolling_hills.png?width=256&height=256&format=webp&v=9d30a9ca",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "rosendal_park_sunset_puresky",
+   "name": "Rosendal Park Sunset (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 63764,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rosendal_park_sunset_puresky.png?width=256&height=256&format=webp&v=837a7eb8",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_sunset",
+   "name": "Qwantani Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "medium contrast",
+    "sunrise-sunset",
+    "partly cloudy"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass",
+    "sun"
+   ],
+   "downloads": 63513,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_sunset.png?width=256&height=256&format=webp&v=c0d76454",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "syferfontein_6d_clear",
+   "name": "Syferfontein 6d Clear",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "hill",
+    "view",
+    "backplates"
+   ],
+   "downloads": 63285,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_6d_clear.png?width=256&height=256&format=webp&v=dd4a17a6",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kiara_6_afternoon",
+   "name": "Kiara 6 Afternoon",
+   "categories": [
+    "outdoor",
+    "skies",
+    "morning-afternoon",
+    "nature",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 62756,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_6_afternoon.png?width=256&height=256&format=webp&v=205bc8a4",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "quarry_04_puresky",
+   "name": "Quarry 04 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "sunrise-sunset",
+    "low contrast",
+    "partly cloudy",
+    "natural light",
+    "nature",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 62347,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_04_puresky.png?width=256&height=256&format=webp&v=95057d93",
+   "authors": {
+    "Jarod Guest": "Sky edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "aristea_wreck_puresky",
+   "name": "Aristea Wreck (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 61979,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aristea_wreck_puresky.png?width=256&height=256&format=webp&v=1def94e7",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "hochsal_field",
+   "name": "Hochsal Field",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "tree",
+    "road",
+    "asphalt"
+   ],
+   "downloads": 60080,
+   "evs": 0,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hochsal_field.png?width=256&height=256&format=webp&v=c2934d83",
+   "authors": {
+    "Adrian Kubasa": "All"
+   }
+  },
+  {
+   "id": "mud_road",
+   "name": "Mud Road",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "path",
+    "field",
+    "farm"
+   ],
+   "downloads": 59926,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/mud_road.png?width=256&height=256&format=webp&v=b1a054f9",
+   "authors": {
+    "Sergey Rudavin": "All"
+   }
+  },
+  {
+   "id": "blouberg_sunrise_1",
+   "name": "Blouberg Sunrise 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light",
+    "collection: smugglers_cove"
+   ],
+   "tags": [
+    "beach",
+    "ocean",
+    "cape town",
+    "building",
+    "backplates"
+   ],
+   "downloads": 58818,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blouberg_sunrise_1.png?width=256&height=256&format=webp&v=60b3f463",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "pizzo_pernice",
+   "name": "Pizzo Pernice",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "clear",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "view",
+    "mountain",
+    "hilltop",
+    "alps",
+    "dry grass",
+    "flag",
+    "path"
+   ],
+   "downloads": 58235,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/pizzo_pernice.png?width=256&height=256&format=webp&v=d902d97a",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "zwartkops_straight_sunset",
+   "name": "Zwartkops Straight Sunset",
+   "categories": [
+    "outdoor",
+    "urban",
+    "skies",
+    "natural light",
+    "clear",
+    "sunrise-sunset",
+    "low contrast"
+   ],
+   "tags": [
+    "sun",
+    "road",
+    "track",
+    "asphalt",
+    "race",
+    "straight",
+    "barrier",
+    "circuit",
+    "backplates"
+   ],
+   "downloads": 57350,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/zwartkops_straight_sunset.png?width=256&height=256&format=webp&v=103f42b7",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "aristea_wreck",
+   "name": "Aristea Wreck",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "rock",
+    "ocean",
+    "shipwreck"
+   ],
+   "downloads": 57256,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aristea_wreck.png?width=256&height=256&format=webp&v=fe078281",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "bell_park_dawn",
+   "name": "Bell Park Dawn",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "dam",
+    "lake",
+    "grass",
+    "hill"
+   ],
+   "downloads": 56262,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bell_park_dawn.png?width=256&height=256&format=webp&v=6a9cc593",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "circus_maximus_2",
+   "name": "Circus Maximus 2",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "europe",
+    "field",
+    "rome",
+    "pebble",
+    "backplates"
+   ],
+   "downloads": 56192,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/circus_maximus_2.png?width=256&height=256&format=webp&v=0403f182",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "beach_parking",
+   "name": "Beach Parking",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "parking",
+    "fog",
+    "backplates"
+   ],
+   "downloads": 55677,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/beach_parking.png?width=256&height=256&format=webp&v=d1a297d8",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "industrial_sunset",
+   "name": "Industrial Sunset",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "factory",
+    "fume",
+    "field"
+   ],
+   "downloads": 55420,
+   "evs": 13,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/industrial_sunset.png?width=256&height=256&format=webp&v=672f58a1",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "straw_rolls_field_01",
+   "name": "Straw Rolls Field 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "asphalt",
+    "field",
+    "farm",
+    "backplates"
+   ],
+   "downloads": 55255,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/straw_rolls_field_01.png?width=256&height=256&format=webp&v=6929555e",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "qwantani_noon_puresky",
+   "name": "Qwantani Noon (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "midday",
+    "clear",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 54944,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_noon_puresky.png?width=256&height=256&format=webp&v=412192c9",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "citrus_orchard_road",
+   "name": "Citrus Orchard Road",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "tags": [
+    "grass",
+    "rows",
+    "farm",
+    "field",
+    "dirt road",
+    "path"
+   ],
+   "downloads": 53667,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/citrus_orchard_road.png?width=256&height=256&format=webp&v=2db6845d",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "hilly_terrain_01_puresky",
+   "name": "Hilly Terrain 01 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "natural light",
+    "skies",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 52605,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hilly_terrain_01_puresky.png?width=256&height=256&format=webp&v=b14d3c5d",
+   "authors": {
+    "Jarod Guest": "Sky edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "skidpan",
+   "name": "Skidpan",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "partly cloudy",
+    "low contrast",
+    "morning-afternoon",
+    "urban",
+    "skies"
+   ],
+   "tags": [
+    "asphalt",
+    "road",
+    "street",
+    "race",
+    "barrier",
+    "track"
+   ],
+   "downloads": 51235,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/skidpan.png?width=256&height=256&format=webp&v=43972cbf",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "kiara_2_sunrise",
+   "name": "Kiara 2 Sunrise",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "hill",
+    "backplates"
+   ],
+   "downloads": 51232,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_2_sunrise.png?width=256&height=256&format=webp&v=0dcf0593",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kiara_5_noon",
+   "name": "Kiara 5 Noon",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 51009,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_5_noon.png?width=256&height=256&format=webp&v=2c22cfa2",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rocky_ridge",
+   "name": "Rocky Ridge",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "view",
+    "hilltop",
+    "suburb",
+    "rock",
+    "grass"
+   ],
+   "downloads": 50955,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_ridge.png?width=256&height=256&format=webp&v=b0fc6453",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "versveldpas",
+   "name": "Versveldpas",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "sun",
+    "view",
+    "vista",
+    "mountain",
+    "valley",
+    "cliff",
+    "backplates"
+   ],
+   "downloads": 50652,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/versveldpas.png?width=256&height=256&format=webp&v=69865fbe",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_moonrise_puresky",
+   "name": "Qwantani Moonrise (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 50328,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_moonrise_puresky.png?width=256&height=256&format=webp&v=8ded777b",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "zwartkops_straight_morning",
+   "name": "Zwartkops Straight Morning",
+   "categories": [
+    "outdoor",
+    "urban",
+    "skies",
+    "natural light",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "tags": [
+    "sun",
+    "road",
+    "track",
+    "asphalt",
+    "race",
+    "straight",
+    "barrier",
+    "circuit",
+    "backplates"
+   ],
+   "downloads": 50081,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/zwartkops_straight_morning.png?width=256&height=256&format=webp&v=187a6e93",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "circus_maximus_1",
+   "name": "Circus Maximus 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "stone",
+    "gravel",
+    "pebble",
+    "field",
+    "rome",
+    "backplates"
+   ],
+   "downloads": 49749,
+   "evs": 10,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/circus_maximus_1.png?width=256&height=256&format=webp&v=19cbf02d",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "ludwikowice_farmland",
+   "name": "Ludwikowice Farmland",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "medium contrast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "field",
+    "hill",
+    "autumn",
+    "winter",
+    "dry grass",
+    "rural",
+    "countryside"
+   ],
+   "downloads": 49289,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ludwikowice_farmland.png?width=256&height=256&format=webp&v=58d19edd",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "dry_field",
+   "name": "Dry Field",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "partly cloudy",
+    "morning-afternoon",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "dry grass",
+    "yellow",
+    "winter",
+    "sun"
+   ],
+   "downloads": 48387,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dry_field.png?width=256&height=256&format=webp&v=092519dc",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rocky_ridge_puresky",
+   "name": "Rocky Ridge (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 48384,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rocky_ridge_puresky.png?width=256&height=256&format=webp&v=e1be7773",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky edits"
+   }
+  },
+  {
+   "id": "lenong_1",
+   "name": "Lenong 1",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "mountain",
+    "hill",
+    "pilanesberg"
+   ],
+   "downloads": 48302,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lenong_1.png?width=256&height=256&format=webp&v=06bc9a99",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "ostrich_road",
+   "name": "Ostrich Road",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "shrub",
+    "hill",
+    "bush",
+    "backplates"
+   ],
+   "downloads": 47148,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ostrich_road.png?width=256&height=256&format=webp&v=12528a45",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "rogland_moonlit_night",
+   "name": "Rogland Moonlit Night",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "night",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "rocky",
+    "arid",
+    "desert",
+    "astronomy",
+    "galaxy",
+    "stars",
+    "moon"
+   ],
+   "downloads": 47099,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rogland_moonlit_night.png?width=256&height=256&format=webp&v=44f29584",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "old_outdoor_theater",
+   "name": "Old Outdoor Theater",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "arena",
+    "europe"
+   ],
+   "downloads": 47079,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/old_outdoor_theater.png?width=256&height=256&format=webp&v=7cfb53ca",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "kiara_4_mid-morning",
+   "name": "Kiara 4 Mid-Morning",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 46718,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_4_mid-morning.png?width=256&height=256&format=webp&v=394ef455",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "winter_river",
+   "name": "Winter River",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "snow",
+    "field",
+    "bridge",
+    "tree",
+    "ice",
+    "frozen"
+   ],
+   "downloads": 44991,
+   "evs": 15,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/winter_river.png?width=256&height=256&format=webp&v=cfe4ddc7",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "mpumalanga_veld",
+   "name": "Mpumalanga Veld",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "grass",
+    "view",
+    "sun",
+    "wind"
+   ],
+   "downloads": 44496,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/mpumalanga_veld.png?width=256&height=256&format=webp&v=c826ee8b",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_dusk_1",
+   "name": "Qwantani Dusk 1",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass"
+   ],
+   "downloads": 44141,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dusk_1.png?width=256&height=256&format=webp&v=9e6a35cd",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "cedar_bridge_sunset_1",
+   "name": "Cedar Bridge Sunset 1",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "medium contrast",
+    "urban"
+   ],
+   "tags": [
+    "road",
+    "overpass",
+    "bridge",
+    "railing",
+    "sun",
+    "dramatic clouds"
+   ],
+   "downloads": 43645,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cedar_bridge_sunset_1.png?width=256&height=256&format=webp&v=9b927e61",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "ouchy_pier",
+   "name": "Ouchy Pier",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "overcast",
+    "skies",
+    "low contrast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "pier",
+    "rock",
+    "boat",
+    "lake",
+    "dam",
+    "sign",
+    "water"
+   ],
+   "downloads": 43543,
+   "evs": 11,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ouchy_pier.png?width=256&height=256&format=webp&v=eac5717e",
+   "authors": {
+    "Alexander Scholten": "All"
+   }
+  },
+  {
+   "id": "kiara_7_late-afternoon",
+   "name": "Kiara 7 Late-Afternoon",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 43379,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_7_late-afternoon.png?width=256&height=256&format=webp&v=371cc0de",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "lenong_3",
+   "name": "Lenong 3",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "hill",
+    "mountain",
+    "pilanesberg",
+    "rock",
+    "bush"
+   ],
+   "downloads": 43197,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lenong_3.png?width=256&height=256&format=webp&v=0ad4ad33",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "passendorf_snow",
+   "name": "Passendorf Snow",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "high contrast",
+    "skies",
+    "clear",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "snow",
+    "sun",
+    "winter",
+    "forest",
+    "field"
+   ],
+   "downloads": 42726,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/passendorf_snow.png?width=256&height=256&format=webp&v=f9b48090",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "kloofendal_overcast",
+   "name": "Kloofendal Overcast",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "natural light",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "grass",
+    "rock",
+    "view",
+    "hilltop"
+   ],
+   "downloads": 42708,
+   "evs": 6,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_overcast.png?width=256&height=256&format=webp&v=6617c8c2",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_dusk_1_puresky",
+   "name": "Qwantani Dusk 1 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "low contrast",
+    "partly cloudy",
+    "clear",
+    "skies",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 42582,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dusk_1_puresky.png?width=256&height=256&format=webp&v=301f1332",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "kiara_3_morning",
+   "name": "Kiara 3 Morning",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "valley",
+    "rock",
+    "backplates"
+   ],
+   "downloads": 42382,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kiara_3_morning.png?width=256&height=256&format=webp&v=3a1d8f53",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloppenheim_03_puresky",
+   "name": "Kloppenheim 03 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "medium contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 42114,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloppenheim_03_puresky.png?width=256&height=256&format=webp&v=34cf4f95",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "tiber_island",
+   "name": "Tiber Island",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "sun",
+    "river",
+    "architecture",
+    "europe",
+    "bridge",
+    "rome",
+    "backplates"
+   ],
+   "downloads": 41763,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/tiber_island.png?width=256&height=256&format=webp&v=d3f8dfb6",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "klippad_dawn_2",
+   "name": "Klippad Dawn 2",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "arid",
+    "hilltop",
+    "rocky",
+    "desolate",
+    "desert",
+    "mountain",
+    "valley"
+   ],
+   "downloads": 41740,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/klippad_dawn_2.png?width=256&height=256&format=webp&v=3af3d59e",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_night",
+   "name": "Qwantani Night",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "night"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass",
+    "stars",
+    "milky way",
+    "light pollution",
+    "astronomy"
+   ],
+   "downloads": 41243,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_night.png?width=256&height=256&format=webp&v=6ff60fd9",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "quarry_01_puresky",
+   "name": "Quarry 01 (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 41093,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/quarry_01_puresky.png?width=256&height=256&format=webp&v=c38a11df",
+   "authors": {
+    "Jarod Guest": "Sky edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "rural_evening_road",
+   "name": "Rural Evening Road",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "farm",
+    "grass",
+    "dirt road",
+    "wheat",
+    "field",
+    "countryside",
+    "rural"
+   ],
+   "downloads": 41039,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rural_evening_road.png?width=256&height=256&format=webp&v=897d70ab",
+   "authors": {
+    "Alexander Scholten": "All"
+   }
+  },
+  {
+   "id": "signal_hill_dawn",
+   "name": "Signal Hill Dawn",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "view",
+    "city",
+    "cape town",
+    "backplates"
+   ],
+   "downloads": 40905,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/signal_hill_dawn.png?width=256&height=256&format=webp&v=b4741978",
+   "authors": {
+    "Greg Zaal": "All",
+    "Rico Cilliers": "Backplates"
+   }
+  },
+  {
+   "id": "qwantani_noon",
+   "name": "Qwantani Noon",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "midday",
+    "clear"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "hilltop",
+    "view",
+    "mountain",
+    "dam",
+    "lake"
+   ],
+   "downloads": 40507,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_noon.png?width=256&height=256&format=webp&v=189e2b83",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "lonely_road_afternoon",
+   "name": "Lonely Road Afternoon",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "sunrise-sunset",
+    "high contrast"
+   ],
+   "tags": [
+    "dirt road",
+    "gravel",
+    "farm",
+    "field",
+    "countryside",
+    "rural"
+   ],
+   "downloads": 40502,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lonely_road_afternoon.png?width=256&height=256&format=webp&v=d86bd1fe",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "winter_sky",
+   "name": "Winter Sky",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "tree",
+    "dam",
+    "lake",
+    "grass",
+    "path",
+    "reeds"
+   ],
+   "downloads": 40462,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/winter_sky.png?width=256&height=256&format=webp&v=0c197572",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "hilltop_construction",
+   "name": "Hilltop Construction",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "truck",
+    "view",
+    "vista",
+    "valley",
+    "hill"
+   ],
+   "downloads": 40290,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hilltop_construction.png?width=256&height=256&format=webp&v=22079e74",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "hay_bales",
+   "name": "Hay Bales",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "field",
+    "farm",
+    "sun",
+    "hay",
+    "tree",
+    "crop",
+    "dry grass",
+    "agriculture",
+    "harvest",
+    "rural"
+   ],
+   "downloads": 40025,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hay_bales.png?width=256&height=256&format=webp&v=8cc22437",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "dry_cracked_lake",
+   "name": "Dry Cracked Lake",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "skies",
+    "partly cloudy",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "tree",
+    "dirt",
+    "field",
+    "mud",
+    "dry"
+   ],
+   "downloads": 39995,
+   "evs": 26,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dry_cracked_lake.png?width=256&height=256&format=webp&v=02a5c281",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "rural_winter_roadside",
+   "name": "Rural Winter Roadside",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "road",
+    "grass",
+    "field",
+    "snow",
+    "winter"
+   ],
+   "downloads": 39978,
+   "evs": 11,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rural_winter_roadside.png?width=256&height=256&format=webp&v=e819629d",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "scythian_tombs_puresky",
+   "name": "Scythian Tombs (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "skies",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 39586,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/scythian_tombs_puresky.png?width=256&height=256&format=webp&v=fb6d50d6",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "rogland_sunset",
+   "name": "Rogland Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "rocky",
+    "arid",
+    "desert",
+    "sun"
+   ],
+   "downloads": 39425,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rogland_sunset.png?width=256&height=256&format=webp&v=93790fee",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "spruit_dawn",
+   "name": "Spruit Dawn",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "river",
+    "grass",
+    "path",
+    "field",
+    "park",
+    "mist",
+    "power line"
+   ],
+   "downloads": 38889,
+   "evs": 8,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/spruit_dawn.png?width=256&height=256&format=webp&v=64228d13",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "noga",
+   "name": "Noga",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "bush",
+    "veld",
+    "pilanesberg",
+    "hill"
+   ],
+   "downloads": 38637,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/noga.png?width=256&height=256&format=webp&v=c5b9c6bb",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "drakensberg_solitary_mountain_puresky",
+   "name": "Drakensberg Solitary Mountain (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 38624,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/drakensberg_solitary_mountain_puresky.png?width=256&height=256&format=webp&v=3a01ae34",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_afternoon_puresky",
+   "name": "Qwantani Afternoon (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 38445,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_afternoon_puresky.png?width=256&height=256&format=webp&v=53266444",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "fouriesburg_mountain_lookout",
+   "name": "Fouriesburg Mountain Lookout",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "partly cloudy",
+    "sunrise-sunset",
+    "high contrast",
+    "skies"
+   ],
+   "tags": [
+    "sun",
+    "brick",
+    "wall",
+    "rock",
+    "mountain",
+    "view",
+    "valley",
+    "hilltop"
+   ],
+   "downloads": 37872,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fouriesburg_mountain_lookout.png?width=256&height=256&format=webp&v=d9e4622f",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "cayley_lookout",
+   "name": "Cayley Lookout",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "medium contrast",
+    "natural light"
+   ],
+   "tags": [
+    "balcony",
+    "dam",
+    "lake",
+    "mountain"
+   ],
+   "downloads": 37307,
+   "evs": 14,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cayley_lookout.png?width=256&height=256&format=webp&v=919dd1ba",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "clarens_night_01",
+   "name": "Clarens Night 01",
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "partly cloudy",
+    "high contrast",
+    "skies",
+    "night"
+   ],
+   "tags": [
+    "mountain",
+    "hilltop",
+    "grass",
+    "shrub",
+    "valley",
+    "lookout",
+    "stars",
+    "milky way",
+    "moon"
+   ],
+   "downloads": 37065,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/clarens_night_01.png?width=256&height=256&format=webp&v=61d9ef58",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "small_harbour_sunset",
+   "name": "Small Harbour Sunset",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "sunrise-sunset",
+    "nature",
+    "clear",
+    "medium contrast"
+   ],
+   "tags": [
+    "sun",
+    "lake",
+    "water",
+    "dam",
+    "dock",
+    "harbour",
+    "harbor",
+    "jetty",
+    "boat"
+   ],
+   "downloads": 36625,
+   "evs": 18,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/small_harbour_sunset.png?width=256&height=256&format=webp&v=0c930d4b",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "blue_lagoon",
+   "name": "Blue Lagoon",
+   "categories": [
+    "outdoor",
+    "skies",
+    "urban",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "ocean",
+    "post",
+    "pier",
+    "backplates"
+   ],
+   "downloads": 36309,
+   "evs": 17,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/blue_lagoon.png?width=256&height=256&format=webp&v=013f323a",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "rosendal_mountain_midmorning",
+   "name": "Rosendal Mountain Midmorning",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "dry grass",
+    "hill",
+    "bare",
+    "dry",
+    "yellow"
+   ],
+   "downloads": 35901,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rosendal_mountain_midmorning.png?width=256&height=256&format=webp&v=266313e1",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "mpumalanga_veld_puresky",
+   "name": "Mpumalanga Veld (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 35818,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/mpumalanga_veld_puresky.png?width=256&height=256&format=webp&v=7a763d36",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "farm_sunset",
+   "name": "Farm Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "tags": [
+    "veld",
+    "tree",
+    "winter",
+    "dry",
+    "grass",
+    "field",
+    "countryside",
+    "agriculture"
+   ],
+   "downloads": 35528,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/farm_sunset.png?width=256&height=256&format=webp&v=f6931bfb",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "snow_field_puresky",
+   "name": "Snow Field (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "skies",
+    "overcast",
+    "low contrast",
+    "nature",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 34952,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_field_puresky.png?width=256&height=256&format=webp&v=53b92254",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "etzwihl",
+   "name": "Etzwihl",
+   "categories": [
+    "outdoor",
+    "sunrise-sunset",
+    "skies",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "low contrast"
+   ],
+   "tags": [
+    "field",
+    "road",
+    "asphalt",
+    "countryside"
+   ],
+   "downloads": 34523,
+   "evs": 0,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/etzwihl.png?width=256&height=256&format=webp&v=b8a26a45",
+   "authors": {
+    "Adrian Kubasa": "All"
+   }
+  },
+  {
+   "id": "farmland_overcast",
+   "name": "Farmland Overcast",
+   "categories": [
+    "outdoor",
+    "low contrast",
+    "natural light",
+    "nature",
+    "skies",
+    "overcast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "field",
+    "farm",
+    "crop",
+    "path",
+    "agriculture"
+   ],
+   "downloads": 33389,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/farmland_overcast.png?width=256&height=256&format=webp&v=5a612314",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "harties",
+   "name": "Harties",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "view",
+    "hilltop",
+    "smoke",
+    "path",
+    "table"
+   ],
+   "downloads": 33309,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/harties.png?width=256&height=256&format=webp&v=980994a1",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "abandoned_tank_farm_05",
+   "name": "Abandoned Tank Farm 05",
+   "categories": [
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "natural light",
+    "skies",
+    "medium contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "sun",
+    "sand",
+    "dirt",
+    "building",
+    "mounds",
+    "winter",
+    "backplates"
+   ],
+   "downloads": 32972,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_tank_farm_05.png?width=256&height=256&format=webp&v=45c45858",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "ehingen_hillside_02",
+   "name": "Ehingen Hillside 02",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "high contrast",
+    "partly cloudy",
+    "morning-afternoon",
+    "skies"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "tree",
+    "dry",
+    "dry grass",
+    "view",
+    "hill"
+   ],
+   "downloads": 32483,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ehingen_hillside_02.png?width=256&height=256&format=webp&v=16fce550",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "railway_bridges",
+   "name": "Railway Bridges",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "train",
+    "rail",
+    "sun",
+    "grass",
+    "bridge",
+    "steel",
+    "backplates"
+   ],
+   "downloads": 31984,
+   "evs": 26,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/railway_bridges.png?width=256&height=256&format=webp&v=9b008c75",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "kloofendal_misty_morning",
+   "name": "Kloofendal Misty Morning",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "grass",
+    "rock",
+    "hilltop",
+    "mist",
+    "fog"
+   ],
+   "downloads": 31859,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_misty_morning.png?width=256&height=256&format=webp&v=8fe02806",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "kloofendal_28d_misty_puresky",
+   "name": "Kloofendal 28d Misty (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "medium contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 31610,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_28d_misty_puresky.png?width=256&height=256&format=webp&v=b75b21f2",
+   "authors": {
+    "Greg Zaal": "Processing",
+    "Jenelle van Heerden": "Photography"
+   }
+  },
+  {
+   "id": "ruckenkreuz",
+   "name": "Ruckenkreuz",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "overcast",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "monument",
+    "cross",
+    "park",
+    "grass"
+   ],
+   "downloads": 30910,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/ruckenkreuz.png?width=256&height=256&format=webp&v=887b5127",
+   "authors": {
+    "Andreas Mischok": "All"
+   }
+  },
+  {
+   "id": "dirt_bike_track_01",
+   "name": "Dirt Bike Track 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "partly cloudy",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "track",
+    "road",
+    "offroad",
+    "dirt",
+    "race",
+    "course",
+    "tire",
+    "backplates"
+   ],
+   "downloads": 30480,
+   "evs": 23,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/dirt_bike_track_01.png?width=256&height=256&format=webp&v=9edb2903",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "kloofendal_28d_misty",
+   "name": "Kloofendal 28d Misty",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "partly cloudy",
+    "medium contrast",
+    "morning-afternoon",
+    "collection: verdant_trail"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "rock",
+    "hilltop",
+    "mist",
+    "fog"
+   ],
+   "downloads": 30124,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/kloofendal_28d_misty.png?width=256&height=256&format=webp&v=f10f19cd",
+   "authors": {
+    "Greg Zaal": "Processing",
+    "Jenelle van Heerden": "Photography"
+   }
+  },
+  {
+   "id": "small_harbor_02",
+   "name": "Small Harbor 02",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "boat",
+    "dam",
+    "dock",
+    "harbor",
+    "harbour",
+    "jetty",
+    "lake",
+    "water"
+   ],
+   "downloads": 28163,
+   "evs": 9,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/small_harbor_02.png?width=256&height=256&format=webp&v=7551f5c3",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "abandoned_pathway",
+   "name": "Abandoned Pathway",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "morning-afternoon",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "sun",
+    "tree",
+    "road",
+    "path",
+    "field",
+    "backplates"
+   ],
+   "downloads": 27916,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/abandoned_pathway.png?width=256&height=256&format=webp&v=f34d7d9d",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "poolbeg",
+   "name": "Poolbeg",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "high contrast",
+    "midday"
+   ],
+   "tags": [
+    "sun",
+    "industrial",
+    "grass",
+    "ocean",
+    "chimney",
+    "smoke stack",
+    "backplates"
+   ],
+   "downloads": 27788,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/poolbeg.png?width=256&height=256&format=webp&v=bf114955",
+   "authors": {
+    "Savva Zakharov": "All"
+   }
+  },
+  {
+   "id": "harvest",
+   "name": "Harvest",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "field",
+    "dry grass",
+    "farm",
+    "rural",
+    "countryside",
+    "mud",
+    "backplates"
+   ],
+   "downloads": 27630,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/harvest.png?width=256&height=256&format=webp&v=900fbc58",
+   "authors": {
+    "Greg Zaal": "Processing",
+    "Sergej Majboroda": "Photography"
+   }
+  },
+  {
+   "id": "snow_field_2",
+   "name": "Snow Field 2",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "skies"
+   ],
+   "tags": [
+    "field",
+    "snow",
+    "winter",
+    "footprint"
+   ],
+   "downloads": 27457,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_field_2.png?width=256&height=256&format=webp&v=8c39d982",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "lot_01",
+   "name": "Lot 01",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "partly cloudy",
+    "low contrast",
+    "natural light"
+   ],
+   "tags": [
+    "tree",
+    "road",
+    "sun",
+    "hill"
+   ],
+   "downloads": 26926,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/lot_01.png?width=256&height=256&format=webp&v=8346a50a",
+   "authors": {
+    "Philip Modin": "All"
+   }
+  },
+  {
+   "id": "bloem_hill_01",
+   "name": "Bloem Hill 01",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "tags": [
+    "city",
+    "radio",
+    "tower",
+    "view",
+    "hilltop",
+    "bush"
+   ],
+   "downloads": 26878,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bloem_hill_01.png?width=256&height=256&format=webp&v=3093dd0a",
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Greg Zaal": "Processing"
+   }
+  },
+  {
+   "id": "syferfontein_6d_clear_puresky",
+   "name": "Syferfontein 6d Clear (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "natural light",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 26845,
+   "evs": 21,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/syferfontein_6d_clear_puresky.png?width=256&height=256&format=webp&v=530611e4",
+   "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+   }
+  },
+  {
+   "id": "misty_farm_road",
+   "name": "Misty Farm Road",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "skies"
+   ],
+   "tags": [
+    "farm",
+    "field",
+    "path",
+    "road",
+    "dirt road",
+    "gravel",
+    "mist",
+    "fog"
+   ],
+   "downloads": 26647,
+   "evs": 11,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/misty_farm_road.png?width=256&height=256&format=webp&v=53f30e2e",
+   "authors": {
+    "Alexander Scholten": "All"
+   }
+  },
+  {
+   "id": "citrus_orchard",
+   "name": "Citrus Orchard",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "sunrise-sunset",
+    "low contrast"
+   ],
+   "tags": [
+    "farm",
+    "field",
+    "rows",
+    "grass"
+   ],
+   "downloads": 26393,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/citrus_orchard.png?width=256&height=256&format=webp&v=1131009e",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "cedar_bridge_2",
+   "name": "Cedar Bridge 2",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "urban",
+    "high contrast",
+    "partly cloudy",
+    "midday",
+    "skies"
+   ],
+   "tags": [
+    "overpass",
+    "bridge",
+    "road",
+    "sidewalk",
+    "rail"
+   ],
+   "downloads": 25685,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cedar_bridge_2.png?width=256&height=256&format=webp&v=17d174cb",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "qwantani_sunrise_puresky",
+   "name": "Qwantani Sunrise (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 25533,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_sunrise_puresky.png?width=256&height=256&format=webp&v=dd4ca64d",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_moonrise",
+   "name": "Qwantani Moonrise",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "hilltop",
+    "lake",
+    "grass",
+    "stars",
+    "milky way",
+    "astronomy"
+   ],
+   "downloads": 25274,
+   "evs": 20,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_moonrise.png?width=256&height=256&format=webp&v=8c6738b2",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "sunset_meadow_path",
+   "name": "Sunset Meadow Path",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "low contrast",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "path",
+    "dirt road",
+    "countryside",
+    "rural"
+   ],
+   "downloads": 25134,
+   "evs": 14,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/sunset_meadow_path.png?width=256&height=256&format=webp&v=12a10400",
+   "authors": {
+    "Elvis Posa": "All"
+   }
+  },
+  {
+   "id": "qwantani_sunrise",
+   "name": "Qwantani Sunrise",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass"
+   ],
+   "downloads": 25112,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_sunrise.png?width=256&height=256&format=webp&v=8fb14b9c",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "klippad_dawn_1",
+   "name": "Klippad Dawn 1",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "hilltop",
+    "rocky",
+    "desolate",
+    "desert",
+    "mountain",
+    "valley",
+    "arid"
+   ],
+   "downloads": 24653,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/klippad_dawn_1.png?width=256&height=256&format=webp&v=3252ba6a",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "snow_field_2_puresky",
+   "name": "Snow Field 2 (Pure Sky)",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "skies",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 24110,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/snow_field_2_puresky.png?width=256&height=256&format=webp&v=978aea14",
+   "authors": {
+    "Jarod Guest": "Sky Edits",
+    "Sergej Majboroda": "Original"
+   }
+  },
+  {
+   "id": "horn-koppe_snow",
+   "name": "Horn-koppe Snow",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "snow",
+    "sun",
+    "winter",
+    "field",
+    "forest"
+   ],
+   "downloads": 23960,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/horn-koppe_snow.png?width=256&height=256&format=webp&v=c526e74b",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "veld_fire",
+   "name": "Veld Fire",
+   "categories": [
+    "outdoor",
+    "skies",
+    "nature",
+    "midday",
+    "clear",
+    "high contrast",
+    "natural light"
+   ],
+   "tags": [
+    "path",
+    "grass",
+    "fire",
+    "radio",
+    "tower",
+    "burnt",
+    "sun"
+   ],
+   "downloads": 23517,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/veld_fire.png?width=256&height=256&format=webp&v=7ef26691",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "safari_sunset",
+   "name": "Safari Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "sunrise-sunset",
+    "clear",
+    "low contrast",
+    "skies"
+   ],
+   "tags": [
+    "veld",
+    "bush",
+    "safari",
+    "dense",
+    "dry grass"
+   ],
+   "downloads": 23361,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/safari_sunset.png?width=256&height=256&format=webp&v=2aeec508",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_dawn_puresky",
+   "name": "Qwantani Dawn (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 23221,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dawn_puresky.png?width=256&height=256&format=webp&v=5c08269b",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "autumn_hilly_field",
+   "name": "Autumn Hilly Field",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "field",
+    "rolling hills",
+    "autumn",
+    "countryside"
+   ],
+   "downloads": 22192,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/autumn_hilly_field.png?width=256&height=256&format=webp&v=6adbf59c",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "fouriesburg_mountain_lookout_2",
+   "name": "Fouriesburg Mountain Lookout 2",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "clear",
+    "skies",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "brick",
+    "wall",
+    "rock",
+    "mountain",
+    "view",
+    "valley",
+    "hilltop"
+   ],
+   "downloads": 22111,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/fouriesburg_mountain_lookout_2.png?width=256&height=256&format=webp&v=202c82c2",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "valley_of_desolation",
+   "name": "Valley Of Desolation",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "high contrast",
+    "clear",
+    "morning-afternoon",
+    "skies"
+   ],
+   "tags": [
+    "sun",
+    "view",
+    "hilltop",
+    "rock formation",
+    "desert canyon",
+    "mesa",
+    "rocky outcrop",
+    "cliff edge",
+    "scrubland"
+   ],
+   "downloads": 21606,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/valley_of_desolation.png?width=256&height=256&format=webp&v=97e9eafe",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "farm_field",
+   "name": "Farm Field",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "nature",
+    "partly cloudy",
+    "low contrast",
+    "midday",
+    "skies"
+   ],
+   "tags": [
+    "farm",
+    "field",
+    "rows"
+   ],
+   "downloads": 21215,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/farm_field.png?width=256&height=256&format=webp&v=685c76b0",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_afternoon",
+   "name": "Qwantani Afternoon",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass"
+   ],
+   "downloads": 20277,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_afternoon.png?width=256&height=256&format=webp&v=cd6da9cc",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "farm_road",
+   "name": "Farm Road",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "tags": [
+    "dirt road",
+    "field",
+    "rural",
+    "countryside"
+   ],
+   "downloads": 20167,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/farm_road.png?width=256&height=256&format=webp&v=1a295d57",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "qwantani_morning_puresky",
+   "name": "Qwantani Morning (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 19166,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_morning_puresky.png?width=256&height=256&format=webp&v=e7dcee96",
+   "authors": {
+    "Jarod Guest": "All"
+   }
+  },
+  {
+   "id": "hausdorf_clear_sky",
+   "name": "Hausdorf Clear Sky",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "tags": [
+    "field",
+    "sun",
+    "grass",
+    "forest",
+    "dry"
+   ],
+   "downloads": 19078,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/hausdorf_clear_sky.png?width=256&height=256&format=webp&v=367b2656",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "overcast_soil_2",
+   "name": "Overcast Soil 2",
+   "categories": [
+    "outdoor",
+    "skies",
+    "natural light",
+    "nature",
+    "low contrast",
+    "overcast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "soil",
+    "dirt",
+    "farm",
+    "field",
+    "rural",
+    "earth",
+    "backplates"
+   ],
+   "downloads": 18469,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/overcast_soil_2.png?width=256&height=256&format=webp&v=54038f0a",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "qwantani_mid_morning_puresky",
+   "name": "Qwantani Mid Morning (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 18450,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_mid_morning_puresky.png?width=256&height=256&format=webp&v=b9d5164c",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "aviation_museum_hill",
+   "name": "Aviation Museum Hill",
+   "categories": [
+    "natural light",
+    "outdoor",
+    "skies",
+    "nature",
+    "clear",
+    "morning-afternoon",
+    "high contrast"
+   ],
+   "tags": [
+    "sun",
+    "grass",
+    "bench",
+    "platform",
+    "plane",
+    "backplates"
+   ],
+   "downloads": 17929,
+   "evs": 27,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aviation_museum_hill.png?width=256&height=256&format=webp&v=6296975e",
+   "authors": {
+    "Sergej Majboroda": "All"
+   }
+  },
+  {
+   "id": "klippad_sunrise_1",
+   "name": "Klippad Sunrise 1",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "partly cloudy",
+    "low contrast",
+    "sunrise-sunset",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "arid",
+    "hilltop",
+    "rocky",
+    "desolate",
+    "desert",
+    "mountain",
+    "valley"
+   ],
+   "downloads": 17894,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/klippad_sunrise_1.png?width=256&height=256&format=webp&v=b85c6ac1",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "magalies_field_sunset",
+   "name": "Magalies Field Sunset",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "sunrise-sunset",
+    "low contrast"
+   ],
+   "tags": [
+    "grass",
+    "field",
+    "dry",
+    "bare trees"
+   ],
+   "downloads": 17810,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/magalies_field_sunset.png?width=256&height=256&format=webp&v=d4f2a3fc",
+   "authors": {
+    "Dimitrios Savva": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "rogland_overcast",
+   "name": "Rogland Overcast",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "overcast",
+    "low contrast",
+    "morning-afternoon",
+    "collection: namaqualand"
+   ],
+   "tags": [
+    "rocky",
+    "arid",
+    "desert",
+    "cloud"
+   ],
+   "downloads": 16952,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/rogland_overcast.png?width=256&height=256&format=webp&v=b64a7908",
+   "authors": {
+    "Greg Zaal": "All"
+   }
+  },
+  {
+   "id": "qwantani_dawn",
+   "name": "Qwantani Dawn",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "low contrast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass"
+   ],
+   "downloads": 16332,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_dawn.png?width=256&height=256&format=webp&v=0b37d06f",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_late_afternoon_puresky",
+   "name": "Qwantani Late Afternoon (Pure Sky)",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear",
+    "pure skies"
+   ],
+   "tags": [
+    "pure skies"
+   ],
+   "downloads": 15806,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_late_afternoon_puresky.png?width=256&height=256&format=webp&v=e1a1c463",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_moon_noon",
+   "name": "Qwantani Moon Noon",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "clear",
+    "night"
+   ],
+   "tags": [
+    "mountain",
+    "view",
+    "dam",
+    "lake",
+    "hilltop",
+    "grass",
+    "stars"
+   ],
+   "downloads": 15568,
+   "evs": 19,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_moon_noon.png?width=256&height=256&format=webp&v=140780eb",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "pisztyk",
+   "name": "Pisztyk",
+   "categories": [
+    "natural light",
+    "nature",
+    "outdoor",
+    "skies",
+    "sunrise-sunset",
+    "partly cloudy",
+    "high contrast"
+   ],
+   "tags": [
+    "sun",
+    "field",
+    "snow",
+    "grass",
+    "tree",
+    "winter"
+   ],
+   "downloads": 15406,
+   "evs": 24,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/pisztyk.png?width=256&height=256&format=webp&v=15e9845b",
+   "authors": {
+    "Grzegorz Wronkowski": "All"
+   }
+  },
+  {
+   "id": "qwantani_morning",
+   "name": "Qwantani Morning",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "clear",
+    "high contrast",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "hilltop",
+    "dam",
+    "lake",
+    "grass"
+   ],
+   "downloads": 14139,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_morning.png?width=256&height=256&format=webp&v=db10e662",
+   "authors": {
+    "Jarod Guest": "All"
+   }
+  },
+  {
+   "id": "bloem_hill_02",
+   "name": "Bloem Hill 02",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "tags": [
+    "city",
+    "radio",
+    "tower",
+    "view",
+    "hilltop",
+    "bush"
+   ],
+   "downloads": 13269,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bloem_hill_02.png?width=256&height=256&format=webp&v=cee0e02e",
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Greg Zaal": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_late_afternoon",
+   "name": "Qwantani Late Afternoon",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "dam",
+    "hilltop",
+    "lake",
+    "grass"
+   ],
+   "downloads": 12984,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_late_afternoon.png?width=256&height=256&format=webp&v=24294484",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "qwantani_mid_morning",
+   "name": "Qwantani Mid Morning",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "high contrast",
+    "morning-afternoon",
+    "clear"
+   ],
+   "tags": [
+    "sun",
+    "mountain",
+    "view",
+    "dam",
+    "hilltop",
+    "grass",
+    "lake"
+   ],
+   "downloads": 11996,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/qwantani_mid_morning.png?width=256&height=256&format=webp&v=8c012966",
+   "authors": {
+    "Greg Zaal": "Photography",
+    "Jarod Guest": "Processing"
+   }
+  },
+  {
+   "id": "cedar_bridge_sunset_2",
+   "name": "Cedar Bridge Sunset 2",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "urban",
+    "partly cloudy",
+    "sunrise-sunset",
+    "skies",
+    "low contrast"
+   ],
+   "tags": [
+    "road",
+    "overpass",
+    "bridge",
+    "railing",
+    "dusk"
+   ],
+   "downloads": 10886,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/cedar_bridge_sunset_2.png?width=256&height=256&format=webp&v=e68e6238",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "malagas_ferry_road",
+   "name": "Malagas Ferry Road",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "high contrast",
+    "partly cloudy",
+    "morning-afternoon",
+    "skies"
+   ],
+   "tags": [
+    "sun",
+    "dirt road",
+    "hillside",
+    "forest",
+    "gravel",
+    "chevron"
+   ],
+   "downloads": 8420,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/malagas_ferry_road.png?width=256&height=256&format=webp&v=27aff5c4",
+   "authors": {
+    "Jenelle van Heerden": "All"
+   }
+  },
+  {
+   "id": "aarfontein_dusk",
+   "name": "Aarfontein Dusk",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "low contrast",
+    "skies",
+    "overcast",
+    "sunrise-sunset"
+   ],
+   "tags": [
+    "rocky",
+    "arid",
+    "hilltop",
+    "scrubland"
+   ],
+   "downloads": 6852,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aarfontein_dusk.png?width=256&height=256&format=webp&v=13146306",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "bloem_hill_03",
+   "name": "Bloem Hill 03",
+   "categories": [
+    "outdoor",
+    "natural light",
+    "nature",
+    "skies",
+    "low contrast",
+    "overcast",
+    "midday"
+   ],
+   "tags": [
+    "city",
+    "radio",
+    "tower",
+    "view",
+    "hilltop",
+    "bush"
+   ],
+   "downloads": 5746,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/bloem_hill_03.png?width=256&height=256&format=webp&v=57b4b953",
+   "authors": {
+    "Jenelle van Heerden": "Photography",
+    "Greg Zaal": "Processing"
+   }
+  },
+  {
+   "id": "toposcope_sunset",
+   "name": "Toposcope Sunset",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "low contrast",
+    "clear",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "tags": [
+    "hilltop",
+    "vista",
+    "valley",
+    "view",
+    "mountain",
+    "desolate",
+    "lookout",
+    "arid"
+   ],
+   "downloads": 4499,
+   "evs": 12,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/toposcope_sunset.png?width=256&height=256&format=webp&v=b6d62da8",
+   "authors": {
+    "Dario Barresi": "All"
+   }
+  },
+  {
+   "id": "waterkloof_farm",
+   "name": "Waterkloof Farm",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "high contrast",
+    "partly cloudy",
+    "skies",
+    "morning-afternoon"
+   ],
+   "tags": [
+    "sun",
+    "field",
+    "dirt road",
+    "farm",
+    "rural",
+    "dry",
+    "countryside"
+   ],
+   "downloads": 3759,
+   "evs": 22,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/waterkloof_farm.png?width=256&height=256&format=webp&v=bbbb4779",
+   "authors": {
+    "Jenelle van Heerden": "All"
+   }
+  },
+  {
+   "id": "aarfontein_dawn",
+   "name": "Aarfontein Dawn",
+   "categories": [
+    "outdoor",
+    "nature",
+    "natural light",
+    "medium contrast",
+    "clear",
+    "sunrise-sunset",
+    "skies"
+   ],
+   "tags": [
+    "hilltop",
+    "moon",
+    "dawn",
+    "twilight",
+    "blue hour",
+    "scrubland",
+    "boulders",
+    "arid",
+    "rocky plateau",
+    "grassland"
+   ],
+   "downloads": 1704,
+   "evs": 17,
+   "thumb": "https://cdn.polyhaven.com/asset_img/thumbs/aarfontein_dawn.png?width=256&height=256&format=webp&v=01ff5c8d",
+   "authors": {
+    "Jarod Guest": "processing",
+    "Greg Zaal": "photography"
+   }
+  }
+ ]
+}

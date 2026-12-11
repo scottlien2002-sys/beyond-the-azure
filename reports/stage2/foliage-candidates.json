@@ -1,0 +1,7052 @@
+{
+ "fetchedAt": "2026-12-10T10:17:53Z",
+ "license": "ambientCG assets are CC0 1.0 (https://docs.ambientcg.com/license/)",
+ "assets": [
+  {
+   "id": "LeafSet030",
+   "type": "Atlas",
+   "name": "Leaf Set 030",
+   "category": "Leaf Set",
+   "tags": [
+    "030",
+    "30",
+    "autumn",
+    "beige",
+    "brown",
+    "dried",
+    "fall",
+    "foliage",
+    "leaf",
+    "leaves",
+    "outdoor",
+    "rustic",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4047169,
+     "link": "https://ambientcg.com/get?file=LeafSet030_1K-JPG.zip",
+     "fileName": "LeafSet030_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 10149529,
+     "link": "https://ambientcg.com/get?file=LeafSet030_2K-JPG.zip",
+     "fileName": "LeafSet030_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 30904289,
+     "link": "https://ambientcg.com/get?file=LeafSet030_4K-JPG.zip",
+     "fileName": "LeafSet030_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 105537364,
+     "link": "https://ambientcg.com/get?file=LeafSet030_8K-JPG.zip",
+     "fileName": "LeafSet030_8K-JPG.zip"
+    },
+    {
+     "attribute": "12K-JPG",
+     "size": 224834255,
+     "link": "https://ambientcg.com/get?file=LeafSet030_12K-JPG.zip",
+     "fileName": "LeafSet030_12K-JPG.zip"
+    },
+    {
+     "attribute": "16K-JPG",
+     "size": 409551759,
+     "link": "https://ambientcg.com/get?file=LeafSet030_16K-JPG.zip",
+     "fileName": "LeafSet030_16K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 9015381,
+     "link": "https://ambientcg.com/get?file=LeafSet030_1K-PNG.zip",
+     "fileName": "LeafSet030_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 29446696,
+     "link": "https://ambientcg.com/get?file=LeafSet030_2K-PNG.zip",
+     "fileName": "LeafSet030_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 114466435,
+     "link": "https://ambientcg.com/get?file=LeafSet030_4K-PNG.zip",
+     "fileName": "LeafSet030_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 489431778,
+     "link": "https://ambientcg.com/get?file=LeafSet030_8K-PNG.zip",
+     "fileName": "LeafSet030_8K-PNG.zip"
+    },
+    {
+     "attribute": "12K-PNG",
+     "size": 1167492861,
+     "link": "https://ambientcg.com/get?file=LeafSet030_12K-PNG.zip",
+     "fileName": "LeafSet030_12K-PNG.zip"
+    },
+    {
+     "attribute": "16K-PNG",
+     "size": 1508489535,
+     "link": "https://ambientcg.com/get?file=LeafSet030_16K-PNG.zip",
+     "fileName": "LeafSet030_16K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet030.png"
+  },
+  {
+   "id": "LeafSet024",
+   "type": "Atlas",
+   "name": "Leaf Set 024",
+   "category": "Leaf Set",
+   "tags": [
+    "24",
+    "green",
+    "leaf",
+    "leaves",
+    "light",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4744373,
+     "link": "https://ambientcg.com/get?file=LeafSet024_1K-JPG.zip",
+     "fileName": "LeafSet024_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 15211530,
+     "link": "https://ambientcg.com/get?file=LeafSet024_2K-JPG.zip",
+     "fileName": "LeafSet024_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 52984112,
+     "link": "https://ambientcg.com/get?file=LeafSet024_4K-JPG.zip",
+     "fileName": "LeafSet024_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 176484197,
+     "link": "https://ambientcg.com/get?file=LeafSet024_8K-JPG.zip",
+     "fileName": "LeafSet024_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13125393,
+     "link": "https://ambientcg.com/get?file=LeafSet024_1K-PNG.zip",
+     "fileName": "LeafSet024_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 48645223,
+     "link": "https://ambientcg.com/get?file=LeafSet024_2K-PNG.zip",
+     "fileName": "LeafSet024_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 188004436,
+     "link": "https://ambientcg.com/get?file=LeafSet024_4K-PNG.zip",
+     "fileName": "LeafSet024_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 581959590,
+     "link": "https://ambientcg.com/get?file=LeafSet024_8K-PNG.zip",
+     "fileName": "LeafSet024_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet024.png"
+  },
+  {
+   "id": "ScatteredLeaves008",
+   "type": "Material",
+   "name": "Scattered Leaves 008",
+   "category": "Scattered Leaves",
+   "tags": [
+    "8",
+    "autumn",
+    "fall",
+    "fallen",
+    "floor",
+    "forest",
+    "ground",
+    "leaf",
+    "leaves",
+    "scattered",
+    "yellow"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9697948,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_1K-JPG.zip",
+     "fileName": "ScatteredLeaves008_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 33072436,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_2K-JPG.zip",
+     "fileName": "ScatteredLeaves008_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 121228264,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_4K-JPG.zip",
+     "fileName": "ScatteredLeaves008_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 470460966,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_8K-JPG.zip",
+     "fileName": "ScatteredLeaves008_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18309724,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_1K-PNG.zip",
+     "fileName": "ScatteredLeaves008_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 67370470,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_2K-PNG.zip",
+     "fileName": "ScatteredLeaves008_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 258908274,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_4K-PNG.zip",
+     "fileName": "ScatteredLeaves008_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1017985657,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves008_8K-PNG.zip",
+     "fileName": "ScatteredLeaves008_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves008.png"
+  },
+  {
+   "id": "Ground077",
+   "type": "Material",
+   "name": "Ground 077",
+   "category": "Ground",
+   "tags": [
+    "77",
+    "autumn",
+    "brown",
+    "cone",
+    "fall",
+    "forest",
+    "ground",
+    "leaf",
+    "leaves",
+    "pine"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10361535,
+     "link": "https://ambientcg.com/get?file=Ground077_1K-JPG.zip",
+     "fileName": "Ground077_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 37081102,
+     "link": "https://ambientcg.com/get?file=Ground077_2K-JPG.zip",
+     "fileName": "Ground077_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 139762196,
+     "link": "https://ambientcg.com/get?file=Ground077_4K-JPG.zip",
+     "fileName": "Ground077_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 529251112,
+     "link": "https://ambientcg.com/get?file=Ground077_8K-JPG.zip",
+     "fileName": "Ground077_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19245266,
+     "link": "https://ambientcg.com/get?file=Ground077_1K-PNG.zip",
+     "fileName": "Ground077_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72005866,
+     "link": "https://ambientcg.com/get?file=Ground077_2K-PNG.zip",
+     "fileName": "Ground077_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 278178287,
+     "link": "https://ambientcg.com/get?file=Ground077_4K-PNG.zip",
+     "fileName": "Ground077_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1085095333,
+     "link": "https://ambientcg.com/get?file=Ground077_8K-PNG.zip",
+     "fileName": "Ground077_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground077.png"
+  },
+  {
+   "id": "LeafSet029",
+   "type": "Atlas",
+   "name": "Leaf Set 029",
+   "category": "Leaf Set",
+   "tags": [
+    "29",
+    "green",
+    "ivy",
+    "leaf",
+    "leaves",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4001320,
+     "link": "https://ambientcg.com/get?file=LeafSet029_1K-JPG.zip",
+     "fileName": "LeafSet029_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 10229119,
+     "link": "https://ambientcg.com/get?file=LeafSet029_2K-JPG.zip",
+     "fileName": "LeafSet029_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 29512382,
+     "link": "https://ambientcg.com/get?file=LeafSet029_4K-JPG.zip",
+     "fileName": "LeafSet029_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 89616407,
+     "link": "https://ambientcg.com/get?file=LeafSet029_8K-JPG.zip",
+     "fileName": "LeafSet029_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 9839935,
+     "link": "https://ambientcg.com/get?file=LeafSet029_1K-PNG.zip",
+     "fileName": "LeafSet029_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 33141693,
+     "link": "https://ambientcg.com/get?file=LeafSet029_2K-PNG.zip",
+     "fileName": "LeafSet029_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 123138570,
+     "link": "https://ambientcg.com/get?file=LeafSet029_4K-PNG.zip",
+     "fileName": "LeafSet029_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 348022154,
+     "link": "https://ambientcg.com/get?file=LeafSet029_8K-PNG.zip",
+     "fileName": "LeafSet029_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet029.png"
+  },
+  {
+   "id": "LeafSet019",
+   "type": "Atlas",
+   "name": "Leaf Set 019",
+   "category": "Leaf Set",
+   "tags": [
+    "19",
+    "atlas",
+    "leaf",
+    "needles",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5544781,
+     "link": "https://ambientcg.com/get?file=LeafSet019_1K-JPG.zip",
+     "fileName": "LeafSet019_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 16532794,
+     "link": "https://ambientcg.com/get?file=LeafSet019_2K-JPG.zip",
+     "fileName": "LeafSet019_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 60294798,
+     "link": "https://ambientcg.com/get?file=LeafSet019_4K-JPG.zip",
+     "fileName": "LeafSet019_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 287174603,
+     "link": "https://ambientcg.com/get?file=LeafSet019_8K-JPG.zip",
+     "fileName": "LeafSet019_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13742259,
+     "link": "https://ambientcg.com/get?file=LeafSet019_1K-PNG.zip",
+     "fileName": "LeafSet019_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 50312283,
+     "link": "https://ambientcg.com/get?file=LeafSet019_2K-PNG.zip",
+     "fileName": "LeafSet019_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 200137430,
+     "link": "https://ambientcg.com/get?file=LeafSet019_4K-PNG.zip",
+     "fileName": "LeafSet019_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 395286259,
+     "link": "https://ambientcg.com/get?file=LeafSet019_8K-PNG.zip",
+     "fileName": "LeafSet019_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet019.png"
+  },
+  {
+   "id": "LeafSet027",
+   "type": "Atlas",
+   "name": "Leaf Set 027",
+   "category": "Leaf Set",
+   "tags": [
+    "27",
+    "autumn",
+    "fall",
+    "forest",
+    "green",
+    "leaf",
+    "leaves",
+    "maple",
+    "orange",
+    "set",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4685585,
+     "link": "https://ambientcg.com/get?file=LeafSet027_1K-JPG.zip",
+     "fileName": "LeafSet027_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12224682,
+     "link": "https://ambientcg.com/get?file=LeafSet027_2K-JPG.zip",
+     "fileName": "LeafSet027_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 36722160,
+     "link": "https://ambientcg.com/get?file=LeafSet027_4K-JPG.zip",
+     "fileName": "LeafSet027_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 117542985,
+     "link": "https://ambientcg.com/get?file=LeafSet027_8K-JPG.zip",
+     "fileName": "LeafSet027_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 10696306,
+     "link": "https://ambientcg.com/get?file=LeafSet027_1K-PNG.zip",
+     "fileName": "LeafSet027_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 35349680,
+     "link": "https://ambientcg.com/get?file=LeafSet027_2K-PNG.zip",
+     "fileName": "LeafSet027_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 131783824,
+     "link": "https://ambientcg.com/get?file=LeafSet027_4K-PNG.zip",
+     "fileName": "LeafSet027_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 380060305,
+     "link": "https://ambientcg.com/get?file=LeafSet027_8K-PNG.zip",
+     "fileName": "LeafSet027_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet027.png"
+  },
+  {
+   "id": "LeafSet022",
+   "type": "Atlas",
+   "name": "Leaf Set 022",
+   "category": "Leaf Set",
+   "tags": [
+    "22",
+    "green",
+    "leaf",
+    "leaves",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4312892,
+     "link": "https://ambientcg.com/get?file=LeafSet022_1K-JPG.zip",
+     "fileName": "LeafSet022_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 11273410,
+     "link": "https://ambientcg.com/get?file=LeafSet022_2K-JPG.zip",
+     "fileName": "LeafSet022_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 34233246,
+     "link": "https://ambientcg.com/get?file=LeafSet022_4K-JPG.zip",
+     "fileName": "LeafSet022_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 115834185,
+     "link": "https://ambientcg.com/get?file=LeafSet022_8K-JPG.zip",
+     "fileName": "LeafSet022_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 11120618,
+     "link": "https://ambientcg.com/get?file=LeafSet022_1K-PNG.zip",
+     "fileName": "LeafSet022_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 34465502,
+     "link": "https://ambientcg.com/get?file=LeafSet022_2K-PNG.zip",
+     "fileName": "LeafSet022_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 117476132,
+     "link": "https://ambientcg.com/get?file=LeafSet022_4K-PNG.zip",
+     "fileName": "LeafSet022_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 436601020,
+     "link": "https://ambientcg.com/get?file=LeafSet022_8K-PNG.zip",
+     "fileName": "LeafSet022_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet022.png"
+  },
+  {
+   "id": "LeafSet026",
+   "type": "Atlas",
+   "name": "Leaf Set 026",
+   "category": "Leaf Set",
+   "tags": [
+    "26",
+    "foliage",
+    "grass",
+    "leaf",
+    "leaves",
+    "set",
+    "vegetation"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3059525,
+     "link": "https://ambientcg.com/get?file=LeafSet026_1K-JPG.zip",
+     "fileName": "LeafSet026_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 7001339,
+     "link": "https://ambientcg.com/get?file=LeafSet026_2K-JPG.zip",
+     "fileName": "LeafSet026_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 19169040,
+     "link": "https://ambientcg.com/get?file=LeafSet026_4K-JPG.zip",
+     "fileName": "LeafSet026_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 61473309,
+     "link": "https://ambientcg.com/get?file=LeafSet026_8K-JPG.zip",
+     "fileName": "LeafSet026_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6364629,
+     "link": "https://ambientcg.com/get?file=LeafSet026_1K-PNG.zip",
+     "fileName": "LeafSet026_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 20171455,
+     "link": "https://ambientcg.com/get?file=LeafSet026_2K-PNG.zip",
+     "fileName": "LeafSet026_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 74131219,
+     "link": "https://ambientcg.com/get?file=LeafSet026_4K-PNG.zip",
+     "fileName": "LeafSet026_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 205911148,
+     "link": "https://ambientcg.com/get?file=LeafSet026_8K-PNG.zip",
+     "fileName": "LeafSet026_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet026.png"
+  },
+  {
+   "id": "LeafSet023",
+   "type": "Atlas",
+   "name": "Leaf Set 023",
+   "category": "Leaf Set",
+   "tags": [
+    "23",
+    "green",
+    "leaf",
+    "leaves",
+    "light",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5730325,
+     "link": "https://ambientcg.com/get?file=LeafSet023_1K-JPG.zip",
+     "fileName": "LeafSet023_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 17515005,
+     "link": "https://ambientcg.com/get?file=LeafSet023_2K-JPG.zip",
+     "fileName": "LeafSet023_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 55840645,
+     "link": "https://ambientcg.com/get?file=LeafSet023_4K-JPG.zip",
+     "fileName": "LeafSet023_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 181891561,
+     "link": "https://ambientcg.com/get?file=LeafSet023_8K-JPG.zip",
+     "fileName": "LeafSet023_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13670365,
+     "link": "https://ambientcg.com/get?file=LeafSet023_1K-PNG.zip",
+     "fileName": "LeafSet023_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 49531350,
+     "link": "https://ambientcg.com/get?file=LeafSet023_2K-PNG.zip",
+     "fileName": "LeafSet023_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 188618774,
+     "link": "https://ambientcg.com/get?file=LeafSet023_4K-PNG.zip",
+     "fileName": "LeafSet023_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 591736503,
+     "link": "https://ambientcg.com/get?file=LeafSet023_8K-PNG.zip",
+     "fileName": "LeafSet023_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet023.png"
+  },
+  {
+   "id": "LeafSet017",
+   "type": "Atlas",
+   "name": "Leaf Set 017",
+   "category": "Leaf Set",
+   "tags": [
+    "17",
+    "ivy",
+    "leaf",
+    "leaves",
+    "set",
+    "vine"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3906793,
+     "link": "https://ambientcg.com/get?file=LeafSet017_1K-JPG.zip",
+     "fileName": "LeafSet017_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 11557785,
+     "link": "https://ambientcg.com/get?file=LeafSet017_2K-JPG.zip",
+     "fileName": "LeafSet017_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 45235581,
+     "link": "https://ambientcg.com/get?file=LeafSet017_4K-JPG.zip",
+     "fileName": "LeafSet017_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 193316643,
+     "link": "https://ambientcg.com/get?file=LeafSet017_8K-JPG.zip",
+     "fileName": "LeafSet017_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 11262669,
+     "link": "https://ambientcg.com/get?file=LeafSet017_1K-PNG.zip",
+     "fileName": "LeafSet017_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 41933611,
+     "link": "https://ambientcg.com/get?file=LeafSet017_2K-PNG.zip",
+     "fileName": "LeafSet017_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 170093978,
+     "link": "https://ambientcg.com/get?file=LeafSet017_4K-PNG.zip",
+     "fileName": "LeafSet017_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 299696578,
+     "link": "https://ambientcg.com/get?file=LeafSet017_8K-PNG.zip",
+     "fileName": "LeafSet017_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet017.png"
+  },
+  {
+   "id": "Leaf001",
+   "type": "Material",
+   "name": "Leaf 001",
+   "category": "Leaf",
+   "tags": [
+    "1",
+    "green",
+    "leaf",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5098282,
+     "link": "https://ambientcg.com/get?file=Leaf001_1K-JPG.zip",
+     "fileName": "Leaf001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 15964649,
+     "link": "https://ambientcg.com/get?file=Leaf001_2K-JPG.zip",
+     "fileName": "Leaf001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 70962648,
+     "link": "https://ambientcg.com/get?file=Leaf001_4K-JPG.zip",
+     "fileName": "Leaf001_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13959802,
+     "link": "https://ambientcg.com/get?file=Leaf001_1K-PNG.zip",
+     "fileName": "Leaf001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 51959590,
+     "link": "https://ambientcg.com/get?file=Leaf001_2K-PNG.zip",
+     "fileName": "Leaf001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 82602711,
+     "link": "https://ambientcg.com/get?file=Leaf001_4K-PNG.zip",
+     "fileName": "Leaf001_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leaf001.png"
+  },
+  {
+   "id": "LeafSet028",
+   "type": "Atlas",
+   "name": "Leaf Set 028",
+   "category": "Leaf Set",
+   "tags": [
+    "28",
+    "autumn",
+    "brown",
+    "fall",
+    "forest",
+    "leaf",
+    "leaves",
+    "red",
+    "set",
+    "yellow"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3182701,
+     "link": "https://ambientcg.com/get?file=LeafSet028_1K-JPG.zip",
+     "fileName": "LeafSet028_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 7343756,
+     "link": "https://ambientcg.com/get?file=LeafSet028_2K-JPG.zip",
+     "fileName": "LeafSet028_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 21162349,
+     "link": "https://ambientcg.com/get?file=LeafSet028_4K-JPG.zip",
+     "fileName": "LeafSet028_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 72619894,
+     "link": "https://ambientcg.com/get?file=LeafSet028_8K-JPG.zip",
+     "fileName": "LeafSet028_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6282762,
+     "link": "https://ambientcg.com/get?file=LeafSet028_1K-PNG.zip",
+     "fileName": "LeafSet028_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 19198273,
+     "link": "https://ambientcg.com/get?file=LeafSet028_2K-PNG.zip",
+     "fileName": "LeafSet028_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 70046511,
+     "link": "https://ambientcg.com/get?file=LeafSet028_4K-PNG.zip",
+     "fileName": "LeafSet028_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 207103474,
+     "link": "https://ambientcg.com/get?file=LeafSet028_8K-PNG.zip",
+     "fileName": "LeafSet028_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet028.png"
+  },
+  {
+   "id": "LeafSet013",
+   "type": "Atlas",
+   "name": "Leaf Set 013",
+   "category": "Leaf Set",
+   "tags": [
+    "13",
+    "brown",
+    "green",
+    "leaf",
+    "leaves",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2266583,
+     "link": "https://ambientcg.com/get?file=LeafSet013_1K-JPG.zip",
+     "fileName": "LeafSet013_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 5565390,
+     "link": "https://ambientcg.com/get?file=LeafSet013_2K-JPG.zip",
+     "fileName": "LeafSet013_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 18545128,
+     "link": "https://ambientcg.com/get?file=LeafSet013_4K-JPG.zip",
+     "fileName": "LeafSet013_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 63406846,
+     "link": "https://ambientcg.com/get?file=LeafSet013_8K-JPG.zip",
+     "fileName": "LeafSet013_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 3995328,
+     "link": "https://ambientcg.com/get?file=LeafSet013_1K-PNG.zip",
+     "fileName": "LeafSet013_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 12873678,
+     "link": "https://ambientcg.com/get?file=LeafSet013_2K-PNG.zip",
+     "fileName": "LeafSet013_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 49457755,
+     "link": "https://ambientcg.com/get?file=LeafSet013_4K-PNG.zip",
+     "fileName": "LeafSet013_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 133183682,
+     "link": "https://ambientcg.com/get?file=LeafSet013_8K-PNG.zip",
+     "fileName": "LeafSet013_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet013.png"
+  },
+  {
+   "id": "LeafSet025",
+   "type": "Atlas",
+   "name": "Leaf Set 025",
+   "category": "Leaf Set",
+   "tags": [
+    "25",
+    "garden",
+    "leaf",
+    "leaves",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5089518,
+     "link": "https://ambientcg.com/get?file=LeafSet025_1K-JPG.zip",
+     "fileName": "LeafSet025_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 14793849,
+     "link": "https://ambientcg.com/get?file=LeafSet025_2K-JPG.zip",
+     "fileName": "LeafSet025_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 44855490,
+     "link": "https://ambientcg.com/get?file=LeafSet025_4K-JPG.zip",
+     "fileName": "LeafSet025_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 132083240,
+     "link": "https://ambientcg.com/get?file=LeafSet025_8K-JPG.zip",
+     "fileName": "LeafSet025_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12185283,
+     "link": "https://ambientcg.com/get?file=LeafSet025_1K-PNG.zip",
+     "fileName": "LeafSet025_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 42909156,
+     "link": "https://ambientcg.com/get?file=LeafSet025_2K-PNG.zip",
+     "fileName": "LeafSet025_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 158738179,
+     "link": "https://ambientcg.com/get?file=LeafSet025_4K-PNG.zip",
+     "fileName": "LeafSet025_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 514445479,
+     "link": "https://ambientcg.com/get?file=LeafSet025_8K-PNG.zip",
+     "fileName": "LeafSet025_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet025.png"
+  },
+  {
+   "id": "LeafSet014",
+   "type": "Atlas",
+   "name": "Leaf Set 014",
+   "category": "Leaf Set",
+   "tags": [
+    "14",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "spring"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3868150,
+     "link": "https://ambientcg.com/get?file=LeafSet014_1K-JPG.zip",
+     "fileName": "LeafSet014_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 11343601,
+     "link": "https://ambientcg.com/get?file=LeafSet014_2K-JPG.zip",
+     "fileName": "LeafSet014_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 36853968,
+     "link": "https://ambientcg.com/get?file=LeafSet014_4K-JPG.zip",
+     "fileName": "LeafSet014_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 117893781,
+     "link": "https://ambientcg.com/get?file=LeafSet014_8K-JPG.zip",
+     "fileName": "LeafSet014_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 8332736,
+     "link": "https://ambientcg.com/get?file=LeafSet014_1K-PNG.zip",
+     "fileName": "LeafSet014_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 28883328,
+     "link": "https://ambientcg.com/get?file=LeafSet014_2K-PNG.zip",
+     "fileName": "LeafSet014_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 105970181,
+     "link": "https://ambientcg.com/get?file=LeafSet014_4K-PNG.zip",
+     "fileName": "LeafSet014_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 382353576,
+     "link": "https://ambientcg.com/get?file=LeafSet014_8K-PNG.zip",
+     "fileName": "LeafSet014_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet014.png"
+  },
+  {
+   "id": "ScatteredLeaves001",
+   "type": "Material",
+   "name": "Scattered Leaves 001",
+   "category": "Scattered Leaves",
+   "tags": [
+    "1",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9920900,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_1K-JPG.zip",
+     "fileName": "ScatteredLeaves001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 31467506,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_2K-JPG.zip",
+     "fileName": "ScatteredLeaves001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 105401319,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_4K-JPG.zip",
+     "fileName": "ScatteredLeaves001_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 398428679,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_8K-JPG.zip",
+     "fileName": "ScatteredLeaves001_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 17713126,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_1K-PNG.zip",
+     "fileName": "ScatteredLeaves001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 59772884,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_2K-PNG.zip",
+     "fileName": "ScatteredLeaves001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 212288558,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_4K-PNG.zip",
+     "fileName": "ScatteredLeaves001_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 761477813,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves001_8K-PNG.zip",
+     "fileName": "ScatteredLeaves001_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves001.png"
+  },
+  {
+   "id": "LeafSet016",
+   "type": "Atlas",
+   "name": "Leaf Set 016",
+   "category": "Leaf Set",
+   "tags": [
+    "16",
+    "green",
+    "leaf",
+    "oak",
+    "set",
+    "spring"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4151038,
+     "link": "https://ambientcg.com/get?file=LeafSet016_1K-JPG.zip",
+     "fileName": "LeafSet016_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12792023,
+     "link": "https://ambientcg.com/get?file=LeafSet016_2K-JPG.zip",
+     "fileName": "LeafSet016_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 49945983,
+     "link": "https://ambientcg.com/get?file=LeafSet016_4K-JPG.zip",
+     "fileName": "LeafSet016_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 213148486,
+     "link": "https://ambientcg.com/get?file=LeafSet016_8K-JPG.zip",
+     "fileName": "LeafSet016_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 11796453,
+     "link": "https://ambientcg.com/get?file=LeafSet016_1K-PNG.zip",
+     "fileName": "LeafSet016_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 44299963,
+     "link": "https://ambientcg.com/get?file=LeafSet016_2K-PNG.zip",
+     "fileName": "LeafSet016_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 180149281,
+     "link": "https://ambientcg.com/get?file=LeafSet016_4K-PNG.zip",
+     "fileName": "LeafSet016_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 358869719,
+     "link": "https://ambientcg.com/get?file=LeafSet016_8K-PNG.zip",
+     "fileName": "LeafSet016_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet016.png"
+  },
+  {
+   "id": "LeafSet010",
+   "type": "Atlas",
+   "name": "Leaf Set 010",
+   "category": "Leaf Set",
+   "tags": [
+    "10",
+    "green",
+    "leaf",
+    "leafset",
+    "leaves",
+    "nature",
+    "set",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3862076,
+     "link": "https://ambientcg.com/get?file=LeafSet010_1K-JPG.zip",
+     "fileName": "LeafSet010_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12577060,
+     "link": "https://ambientcg.com/get?file=LeafSet010_2K-JPG.zip",
+     "fileName": "LeafSet010_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 49736604,
+     "link": "https://ambientcg.com/get?file=LeafSet010_4K-JPG.zip",
+     "fileName": "LeafSet010_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 220610564,
+     "link": "https://ambientcg.com/get?file=LeafSet010_8K-JPG.zip",
+     "fileName": "LeafSet010_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12111800,
+     "link": "https://ambientcg.com/get?file=LeafSet010_1K-PNG.zip",
+     "fileName": "LeafSet010_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 46032444,
+     "link": "https://ambientcg.com/get?file=LeafSet010_2K-PNG.zip",
+     "fileName": "LeafSet010_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 186652376,
+     "link": "https://ambientcg.com/get?file=LeafSet010_4K-PNG.zip",
+     "fileName": "LeafSet010_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 462962001,
+     "link": "https://ambientcg.com/get?file=LeafSet010_8K-PNG.zip",
+     "fileName": "LeafSet010_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet010.png"
+  },
+  {
+   "id": "LeafSet018",
+   "type": "Atlas",
+   "name": "Leaf Set 018",
+   "category": "Leaf Set",
+   "tags": [
+    "18",
+    "green",
+    "leaf",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2828704,
+     "link": "https://ambientcg.com/get?file=LeafSet018_1K-JPG.zip",
+     "fileName": "LeafSet018_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 7620153,
+     "link": "https://ambientcg.com/get?file=LeafSet018_2K-JPG.zip",
+     "fileName": "LeafSet018_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 26294692,
+     "link": "https://ambientcg.com/get?file=LeafSet018_4K-JPG.zip",
+     "fileName": "LeafSet018_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 100121137,
+     "link": "https://ambientcg.com/get?file=LeafSet018_8K-JPG.zip",
+     "fileName": "LeafSet018_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6272578,
+     "link": "https://ambientcg.com/get?file=LeafSet018_1K-PNG.zip",
+     "fileName": "LeafSet018_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 21549946,
+     "link": "https://ambientcg.com/get?file=LeafSet018_2K-PNG.zip",
+     "fileName": "LeafSet018_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 84685444,
+     "link": "https://ambientcg.com/get?file=LeafSet018_4K-PNG.zip",
+     "fileName": "LeafSet018_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 225070949,
+     "link": "https://ambientcg.com/get?file=LeafSet018_8K-PNG.zip",
+     "fileName": "LeafSet018_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet018.png"
+  },
+  {
+   "id": "LeafSet015",
+   "type": "Atlas",
+   "name": "Leaf Set 015",
+   "category": "Leaf Set",
+   "tags": [
+    "15",
+    "autumn",
+    "leaf",
+    "leaves",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4357253,
+     "link": "https://ambientcg.com/get?file=LeafSet015_1K-JPG.zip",
+     "fileName": "LeafSet015_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 14327670,
+     "link": "https://ambientcg.com/get?file=LeafSet015_2K-JPG.zip",
+     "fileName": "LeafSet015_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 56644229,
+     "link": "https://ambientcg.com/get?file=LeafSet015_4K-JPG.zip",
+     "fileName": "LeafSet015_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 231775204,
+     "link": "https://ambientcg.com/get?file=LeafSet015_8K-JPG.zip",
+     "fileName": "LeafSet015_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12407324,
+     "link": "https://ambientcg.com/get?file=LeafSet015_1K-PNG.zip",
+     "fileName": "LeafSet015_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 46600550,
+     "link": "https://ambientcg.com/get?file=LeafSet015_2K-PNG.zip",
+     "fileName": "LeafSet015_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 182882426,
+     "link": "https://ambientcg.com/get?file=LeafSet015_4K-PNG.zip",
+     "fileName": "LeafSet015_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 360592268,
+     "link": "https://ambientcg.com/get?file=LeafSet015_8K-PNG.zip",
+     "fileName": "LeafSet015_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet015.png"
+  },
+  {
+   "id": "LeafSet005",
+   "type": "Atlas",
+   "name": "Leaf Set 005",
+   "category": "Leaf Set",
+   "tags": [
+    "5",
+    "branch",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "stick",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3258830,
+     "link": "https://ambientcg.com/get?file=LeafSet005_1K-JPG.zip",
+     "fileName": "LeafSet005_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 8811451,
+     "link": "https://ambientcg.com/get?file=LeafSet005_2K-JPG.zip",
+     "fileName": "LeafSet005_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 30634136,
+     "link": "https://ambientcg.com/get?file=LeafSet005_4K-JPG.zip",
+     "fileName": "LeafSet005_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 140341726,
+     "link": "https://ambientcg.com/get?file=LeafSet005_8K-JPG.zip",
+     "fileName": "LeafSet005_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 7699374,
+     "link": "https://ambientcg.com/get?file=LeafSet005_1K-PNG.zip",
+     "fileName": "LeafSet005_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 26729020,
+     "link": "https://ambientcg.com/get?file=LeafSet005_2K-PNG.zip",
+     "fileName": "LeafSet005_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 102996454,
+     "link": "https://ambientcg.com/get?file=LeafSet005_4K-PNG.zip",
+     "fileName": "LeafSet005_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 206336870,
+     "link": "https://ambientcg.com/get?file=LeafSet005_8K-PNG.zip",
+     "fileName": "LeafSet005_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet005.png"
+  },
+  {
+   "id": "ScatteredLeaves006",
+   "type": "Material",
+   "name": "Scattered Leaves 006",
+   "category": "Scattered Leaves",
+   "tags": [
+    "6",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5442843,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_1K-JPG.zip",
+     "fileName": "ScatteredLeaves006_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 13326862,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_2K-JPG.zip",
+     "fileName": "ScatteredLeaves006_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 38665693,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_4K-JPG.zip",
+     "fileName": "ScatteredLeaves006_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 133228085,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_8K-JPG.zip",
+     "fileName": "ScatteredLeaves006_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 7966470,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_1K-PNG.zip",
+     "fileName": "ScatteredLeaves006_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 22093755,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_2K-PNG.zip",
+     "fileName": "ScatteredLeaves006_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 71130844,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_4K-PNG.zip",
+     "fileName": "ScatteredLeaves006_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 233731604,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves006_8K-PNG.zip",
+     "fileName": "ScatteredLeaves006_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves006.png"
+  },
+  {
+   "id": "LeafSet004",
+   "type": "Atlas",
+   "name": "Leaf Set 004",
+   "category": "Leaf Set",
+   "tags": [
+    "4",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4114097,
+     "link": "https://ambientcg.com/get?file=LeafSet004_1K-JPG.zip",
+     "fileName": "LeafSet004_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12003456,
+     "link": "https://ambientcg.com/get?file=LeafSet004_2K-JPG.zip",
+     "fileName": "LeafSet004_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 49363875,
+     "link": "https://ambientcg.com/get?file=LeafSet004_4K-JPG.zip",
+     "fileName": "LeafSet004_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12808042,
+     "link": "https://ambientcg.com/get?file=LeafSet004_1K-PNG.zip",
+     "fileName": "LeafSet004_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 47110472,
+     "link": "https://ambientcg.com/get?file=LeafSet004_2K-PNG.zip",
+     "fileName": "LeafSet004_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 91146940,
+     "link": "https://ambientcg.com/get?file=LeafSet004_4K-PNG.zip",
+     "fileName": "LeafSet004_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet004.png"
+  },
+  {
+   "id": "LeafSet021",
+   "type": "Atlas",
+   "name": "Leaf Set 021",
+   "category": "Leaf Set",
+   "tags": [
+    "21",
+    "autumn",
+    "fall",
+    "forest",
+    "leaf",
+    "set",
+    "yellow"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2765137,
+     "link": "https://ambientcg.com/get?file=LeafSet021_1K-JPG.zip",
+     "fileName": "LeafSet021_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 7396948,
+     "link": "https://ambientcg.com/get?file=LeafSet021_2K-JPG.zip",
+     "fileName": "LeafSet021_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 29546634,
+     "link": "https://ambientcg.com/get?file=LeafSet021_4K-JPG.zip",
+     "fileName": "LeafSet021_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 145155615,
+     "link": "https://ambientcg.com/get?file=LeafSet021_8K-JPG.zip",
+     "fileName": "LeafSet021_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 7024152,
+     "link": "https://ambientcg.com/get?file=LeafSet021_1K-PNG.zip",
+     "fileName": "LeafSet021_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 24812196,
+     "link": "https://ambientcg.com/get?file=LeafSet021_2K-PNG.zip",
+     "fileName": "LeafSet021_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 100288058,
+     "link": "https://ambientcg.com/get?file=LeafSet021_4K-PNG.zip",
+     "fileName": "LeafSet021_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 267454130,
+     "link": "https://ambientcg.com/get?file=LeafSet021_8K-PNG.zip",
+     "fileName": "LeafSet021_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet021.png"
+  },
+  {
+   "id": "ScatteredLeaves007",
+   "type": "Material",
+   "name": "Scattered Leaves 007",
+   "category": "Scattered Leaves",
+   "tags": [
+    "7",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 7767949,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_1K-JPG.zip",
+     "fileName": "ScatteredLeaves007_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 22673200,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_2K-JPG.zip",
+     "fileName": "ScatteredLeaves007_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 78952114,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_4K-JPG.zip",
+     "fileName": "ScatteredLeaves007_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 302851822,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_8K-JPG.zip",
+     "fileName": "ScatteredLeaves007_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 14104319,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_1K-PNG.zip",
+     "fileName": "ScatteredLeaves007_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 46504581,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_2K-PNG.zip",
+     "fileName": "ScatteredLeaves007_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 169611741,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_4K-PNG.zip",
+     "fileName": "ScatteredLeaves007_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 626083280,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves007_8K-PNG.zip",
+     "fileName": "ScatteredLeaves007_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves007.png"
+  },
+  {
+   "id": "LeafSet009",
+   "type": "Atlas",
+   "name": "Leaf Set 009",
+   "category": "Leaf Set",
+   "tags": [
+    "9",
+    "green",
+    "leaf",
+    "leafset",
+    "leaves",
+    "nature",
+    "set",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5021446,
+     "link": "https://ambientcg.com/get?file=LeafSet009_1K-JPG.zip",
+     "fileName": "LeafSet009_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 15490495,
+     "link": "https://ambientcg.com/get?file=LeafSet009_2K-JPG.zip",
+     "fileName": "LeafSet009_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 59949751,
+     "link": "https://ambientcg.com/get?file=LeafSet009_4K-JPG.zip",
+     "fileName": "LeafSet009_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 301044757,
+     "link": "https://ambientcg.com/get?file=LeafSet009_8K-JPG.zip",
+     "fileName": "LeafSet009_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13780819,
+     "link": "https://ambientcg.com/get?file=LeafSet009_1K-PNG.zip",
+     "fileName": "LeafSet009_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 50944073,
+     "link": "https://ambientcg.com/get?file=LeafSet009_2K-PNG.zip",
+     "fileName": "LeafSet009_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 201855830,
+     "link": "https://ambientcg.com/get?file=LeafSet009_4K-PNG.zip",
+     "fileName": "LeafSet009_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 505840116,
+     "link": "https://ambientcg.com/get?file=LeafSet009_8K-PNG.zip",
+     "fileName": "LeafSet009_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet009.png"
+  },
+  {
+   "id": "LeafSet020",
+   "type": "Atlas",
+   "name": "Leaf Set 020",
+   "category": "Leaf Set",
+   "tags": [
+    "20",
+    "atlas",
+    "dandelion",
+    "leaf",
+    "leaves",
+    "plants",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2344609,
+     "link": "https://ambientcg.com/get?file=LeafSet020_1K-JPG.zip",
+     "fileName": "LeafSet020_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 5464929,
+     "link": "https://ambientcg.com/get?file=LeafSet020_2K-JPG.zip",
+     "fileName": "LeafSet020_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 17824433,
+     "link": "https://ambientcg.com/get?file=LeafSet020_4K-JPG.zip",
+     "fileName": "LeafSet020_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 70950685,
+     "link": "https://ambientcg.com/get?file=LeafSet020_8K-JPG.zip",
+     "fileName": "LeafSet020_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 5520356,
+     "link": "https://ambientcg.com/get?file=LeafSet020_1K-PNG.zip",
+     "fileName": "LeafSet020_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 18011575,
+     "link": "https://ambientcg.com/get?file=LeafSet020_2K-PNG.zip",
+     "fileName": "LeafSet020_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 70876565,
+     "link": "https://ambientcg.com/get?file=LeafSet020_4K-PNG.zip",
+     "fileName": "LeafSet020_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 168733828,
+     "link": "https://ambientcg.com/get?file=LeafSet020_8K-PNG.zip",
+     "fileName": "LeafSet020_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet020.png"
+  },
+  {
+   "id": "Leaf003",
+   "type": "Material",
+   "name": "Leaf 003",
+   "category": "Leaf",
+   "tags": [
+    "3",
+    "green",
+    "leaf",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5808509,
+     "link": "https://ambientcg.com/get?file=Leaf003_1K-JPG.zip",
+     "fileName": "Leaf003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 18840919,
+     "link": "https://ambientcg.com/get?file=Leaf003_2K-JPG.zip",
+     "fileName": "Leaf003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 82942405,
+     "link": "https://ambientcg.com/get?file=Leaf003_4K-JPG.zip",
+     "fileName": "Leaf003_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 14726646,
+     "link": "https://ambientcg.com/get?file=Leaf003_1K-PNG.zip",
+     "fileName": "Leaf003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 54799377,
+     "link": "https://ambientcg.com/get?file=Leaf003_2K-PNG.zip",
+     "fileName": "Leaf003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 93599934,
+     "link": "https://ambientcg.com/get?file=Leaf003_4K-PNG.zip",
+     "fileName": "Leaf003_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leaf003.png"
+  },
+  {
+   "id": "ScatteredLeaves004",
+   "type": "Material",
+   "name": "Scattered Leaves 004",
+   "category": "Scattered Leaves",
+   "tags": [
+    "4",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4802928,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_1K-JPG.zip",
+     "fileName": "ScatteredLeaves004_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12255166,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_2K-JPG.zip",
+     "fileName": "ScatteredLeaves004_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 35763837,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_4K-JPG.zip",
+     "fileName": "ScatteredLeaves004_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 115291879,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_8K-JPG.zip",
+     "fileName": "ScatteredLeaves004_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6999999,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_1K-PNG.zip",
+     "fileName": "ScatteredLeaves004_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 19233114,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_2K-PNG.zip",
+     "fileName": "ScatteredLeaves004_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 60149718,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_4K-PNG.zip",
+     "fileName": "ScatteredLeaves004_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 182108825,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves004_8K-PNG.zip",
+     "fileName": "ScatteredLeaves004_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves004.png"
+  },
+  {
+   "id": "ScatteredLeaves003",
+   "type": "Material",
+   "name": "Scattered Leaves 003",
+   "category": "Scattered Leaves",
+   "tags": [
+    "3",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3840803,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_1K-JPG.zip",
+     "fileName": "ScatteredLeaves003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 10197001,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_2K-JPG.zip",
+     "fileName": "ScatteredLeaves003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 31023661,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_4K-JPG.zip",
+     "fileName": "ScatteredLeaves003_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 103780846,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_8K-JPG.zip",
+     "fileName": "ScatteredLeaves003_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 5725449,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_1K-PNG.zip",
+     "fileName": "ScatteredLeaves003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 16474787,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_2K-PNG.zip",
+     "fileName": "ScatteredLeaves003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 53378739,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_4K-PNG.zip",
+     "fileName": "ScatteredLeaves003_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 167414328,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves003_8K-PNG.zip",
+     "fileName": "ScatteredLeaves003_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves003.png"
+  },
+  {
+   "id": "LeafSet012",
+   "type": "Atlas",
+   "name": "Leaf Set 012",
+   "category": "Leaf Set",
+   "tags": [
+    "12",
+    "autumn",
+    "brown",
+    "fall",
+    "leaf",
+    "leaves",
+    "oak",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3436131,
+     "link": "https://ambientcg.com/get?file=LeafSet012_1K-JPG.zip",
+     "fileName": "LeafSet012_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 8719629,
+     "link": "https://ambientcg.com/get?file=LeafSet012_2K-JPG.zip",
+     "fileName": "LeafSet012_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 26213821,
+     "link": "https://ambientcg.com/get?file=LeafSet012_4K-JPG.zip",
+     "fileName": "LeafSet012_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 77981786,
+     "link": "https://ambientcg.com/get?file=LeafSet012_8K-JPG.zip",
+     "fileName": "LeafSet012_8K-JPG.zip"
+    },
+    {
+     "attribute": "12K-JPG",
+     "size": 149366226,
+     "link": "https://ambientcg.com/get?file=LeafSet012_12K-JPG.zip",
+     "fileName": "LeafSet012_12K-JPG.zip"
+    },
+    {
+     "attribute": "16K-JPG",
+     "size": 246186568,
+     "link": "https://ambientcg.com/get?file=LeafSet012_16K-JPG.zip",
+     "fileName": "LeafSet012_16K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6529424,
+     "link": "https://ambientcg.com/get?file=LeafSet012_1K-PNG.zip",
+     "fileName": "LeafSet012_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 21106410,
+     "link": "https://ambientcg.com/get?file=LeafSet012_2K-PNG.zip",
+     "fileName": "LeafSet012_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 75878884,
+     "link": "https://ambientcg.com/get?file=LeafSet012_4K-PNG.zip",
+     "fileName": "LeafSet012_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 275090072,
+     "link": "https://ambientcg.com/get?file=LeafSet012_8K-PNG.zip",
+     "fileName": "LeafSet012_8K-PNG.zip"
+    },
+    {
+     "attribute": "12K-PNG",
+     "size": 585726844,
+     "link": "https://ambientcg.com/get?file=LeafSet012_12K-PNG.zip",
+     "fileName": "LeafSet012_12K-PNG.zip"
+    },
+    {
+     "attribute": "16K-PNG",
+     "size": 869347352,
+     "link": "https://ambientcg.com/get?file=LeafSet012_16K-PNG.zip",
+     "fileName": "LeafSet012_16K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet012.png"
+  },
+  {
+   "id": "Ground011",
+   "type": "Material",
+   "name": "Ground 011",
+   "category": "Ground",
+   "tags": [
+    "11",
+    "forest",
+    "ground",
+    "leaf",
+    "leaves"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10004828,
+     "link": "https://ambientcg.com/get?file=Ground011_1K-JPG.zip",
+     "fileName": "Ground011_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 30529895,
+     "link": "https://ambientcg.com/get?file=Ground011_2K-JPG.zip",
+     "fileName": "Ground011_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 99247725,
+     "link": "https://ambientcg.com/get?file=Ground011_4K-JPG.zip",
+     "fileName": "Ground011_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 394447996,
+     "link": "https://ambientcg.com/get?file=Ground011_8K-JPG.zip",
+     "fileName": "Ground011_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18892745,
+     "link": "https://ambientcg.com/get?file=Ground011_1K-PNG.zip",
+     "fileName": "Ground011_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 67182484,
+     "link": "https://ambientcg.com/get?file=Ground011_2K-PNG.zip",
+     "fileName": "Ground011_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 249418318,
+     "link": "https://ambientcg.com/get?file=Ground011_4K-PNG.zip",
+     "fileName": "Ground011_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 617757295,
+     "link": "https://ambientcg.com/get?file=Ground011_8K-PNG.zip",
+     "fileName": "Ground011_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground011.png"
+  },
+  {
+   "id": "LeafSet002",
+   "type": "Atlas",
+   "name": "Leaf Set 002",
+   "category": "Leaf Set",
+   "tags": [
+    "2",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5487818,
+     "link": "https://ambientcg.com/get?file=LeafSet002_1K-JPG.zip",
+     "fileName": "LeafSet002_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 18623333,
+     "link": "https://ambientcg.com/get?file=LeafSet002_2K-JPG.zip",
+     "fileName": "LeafSet002_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 79075531,
+     "link": "https://ambientcg.com/get?file=LeafSet002_4K-JPG.zip",
+     "fileName": "LeafSet002_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 391163143,
+     "link": "https://ambientcg.com/get?file=LeafSet002_8K-JPG.zip",
+     "fileName": "LeafSet002_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 14483065,
+     "link": "https://ambientcg.com/get?file=LeafSet002_1K-PNG.zip",
+     "fileName": "LeafSet002_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 54822888,
+     "link": "https://ambientcg.com/get?file=LeafSet002_2K-PNG.zip",
+     "fileName": "LeafSet002_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 222483932,
+     "link": "https://ambientcg.com/get?file=LeafSet002_4K-PNG.zip",
+     "fileName": "LeafSet002_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 265635981,
+     "link": "https://ambientcg.com/get?file=LeafSet002_8K-PNG.zip",
+     "fileName": "LeafSet002_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet002.png"
+  },
+  {
+   "id": "ScatteredLeaves002",
+   "type": "Material",
+   "name": "Scattered Leaves 002",
+   "category": "Scattered Leaves",
+   "tags": [
+    "2",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 11370436,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_1K-JPG.zip",
+     "fileName": "ScatteredLeaves002_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 40661075,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_2K-JPG.zip",
+     "fileName": "ScatteredLeaves002_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 151079646,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_4K-JPG.zip",
+     "fileName": "ScatteredLeaves002_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 540788815,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_8K-JPG.zip",
+     "fileName": "ScatteredLeaves002_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 20492347,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_1K-PNG.zip",
+     "fileName": "ScatteredLeaves002_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 74178301,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_2K-PNG.zip",
+     "fileName": "ScatteredLeaves002_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 270145785,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_4K-PNG.zip",
+     "fileName": "ScatteredLeaves002_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 831626754,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves002_8K-PNG.zip",
+     "fileName": "ScatteredLeaves002_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves002.png"
+  },
+  {
+   "id": "ScatteredLeaves005",
+   "type": "Material",
+   "name": "Scattered Leaves 005",
+   "category": "Scattered Leaves",
+   "tags": [
+    "5",
+    "autumn",
+    "brown",
+    "fall",
+    "floor",
+    "leaf",
+    "leaves",
+    "orange",
+    "scattered"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 8188588,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_1K-JPG.zip",
+     "fileName": "ScatteredLeaves005_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 24133397,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_2K-JPG.zip",
+     "fileName": "ScatteredLeaves005_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 75257485,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_4K-JPG.zip",
+     "fileName": "ScatteredLeaves005_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 249855762,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_8K-JPG.zip",
+     "fileName": "ScatteredLeaves005_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13164771,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_1K-PNG.zip",
+     "fileName": "ScatteredLeaves005_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 40282642,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_2K-PNG.zip",
+     "fileName": "ScatteredLeaves005_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 131990633,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_4K-PNG.zip",
+     "fileName": "ScatteredLeaves005_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 409222924,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves005_8K-PNG.zip",
+     "fileName": "ScatteredLeaves005_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves005.png"
+  },
+  {
+   "id": "LeafSet001",
+   "type": "Atlas",
+   "name": "Leaf Set 001",
+   "category": "Leaf Set",
+   "tags": [
+    "1",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3319979,
+     "link": "https://ambientcg.com/get?file=LeafSet001_1K-JPG.zip",
+     "fileName": "LeafSet001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 10346917,
+     "link": "https://ambientcg.com/get?file=LeafSet001_2K-JPG.zip",
+     "fileName": "LeafSet001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 44658676,
+     "link": "https://ambientcg.com/get?file=LeafSet001_4K-JPG.zip",
+     "fileName": "LeafSet001_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 232903378,
+     "link": "https://ambientcg.com/get?file=LeafSet001_8K-JPG.zip",
+     "fileName": "LeafSet001_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12031905,
+     "link": "https://ambientcg.com/get?file=LeafSet001_1K-PNG.zip",
+     "fileName": "LeafSet001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 45351288,
+     "link": "https://ambientcg.com/get?file=LeafSet001_2K-PNG.zip",
+     "fileName": "LeafSet001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 182636993,
+     "link": "https://ambientcg.com/get?file=LeafSet001_4K-PNG.zip",
+     "fileName": "LeafSet001_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 169288506,
+     "link": "https://ambientcg.com/get?file=LeafSet001_8K-PNG.zip",
+     "fileName": "LeafSet001_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet001.png"
+  },
+  {
+   "id": "LeafSet007",
+   "type": "Atlas",
+   "name": "Leaf Set 007",
+   "category": "Leaf Set",
+   "tags": [
+    "7",
+    "autumn",
+    "fall",
+    "leaf",
+    "set",
+    "tree",
+    "yellow"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4082241,
+     "link": "https://ambientcg.com/get?file=LeafSet007_1K-JPG.zip",
+     "fileName": "LeafSet007_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12554933,
+     "link": "https://ambientcg.com/get?file=LeafSet007_2K-JPG.zip",
+     "fileName": "LeafSet007_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 54548242,
+     "link": "https://ambientcg.com/get?file=LeafSet007_4K-JPG.zip",
+     "fileName": "LeafSet007_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 289459744,
+     "link": "https://ambientcg.com/get?file=LeafSet007_8K-JPG.zip",
+     "fileName": "LeafSet007_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12803983,
+     "link": "https://ambientcg.com/get?file=LeafSet007_1K-PNG.zip",
+     "fileName": "LeafSet007_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 48580061,
+     "link": "https://ambientcg.com/get?file=LeafSet007_2K-PNG.zip",
+     "fileName": "LeafSet007_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 198849717,
+     "link": "https://ambientcg.com/get?file=LeafSet007_4K-PNG.zip",
+     "fileName": "LeafSet007_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 305931719,
+     "link": "https://ambientcg.com/get?file=LeafSet007_8K-PNG.zip",
+     "fileName": "LeafSet007_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet007.png"
+  },
+  {
+   "id": "LeafSet011",
+   "type": "Atlas",
+   "name": "Leaf Set 011",
+   "category": "Leaf Set",
+   "tags": [
+    "11",
+    "autumn",
+    "brown",
+    "fall",
+    "leaf",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4613380,
+     "link": "https://ambientcg.com/get?file=LeafSet011_1K-JPG.zip",
+     "fileName": "LeafSet011_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 14859220,
+     "link": "https://ambientcg.com/get?file=LeafSet011_2K-JPG.zip",
+     "fileName": "LeafSet011_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 59323327,
+     "link": "https://ambientcg.com/get?file=LeafSet011_4K-JPG.zip",
+     "fileName": "LeafSet011_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13183799,
+     "link": "https://ambientcg.com/get?file=LeafSet011_1K-PNG.zip",
+     "fileName": "LeafSet011_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 49167025,
+     "link": "https://ambientcg.com/get?file=LeafSet011_2K-PNG.zip",
+     "fileName": "LeafSet011_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 194873560,
+     "link": "https://ambientcg.com/get?file=LeafSet011_4K-PNG.zip",
+     "fileName": "LeafSet011_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet011.png"
+  },
+  {
+   "id": "LeafSet008",
+   "type": "Atlas",
+   "name": "Leaf Set 008",
+   "category": "Leaf Set",
+   "tags": [
+    "8",
+    "brown",
+    "fall",
+    "leaf",
+    "leaves",
+    "orange",
+    "set",
+    "yellow"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4893069,
+     "link": "https://ambientcg.com/get?file=LeafSet008_1K-JPG.zip",
+     "fileName": "LeafSet008_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 16011701,
+     "link": "https://ambientcg.com/get?file=LeafSet008_2K-JPG.zip",
+     "fileName": "LeafSet008_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 67788378,
+     "link": "https://ambientcg.com/get?file=LeafSet008_4K-JPG.zip",
+     "fileName": "LeafSet008_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 341408360,
+     "link": "https://ambientcg.com/get?file=LeafSet008_8K-JPG.zip",
+     "fileName": "LeafSet008_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13760207,
+     "link": "https://ambientcg.com/get?file=LeafSet008_1K-PNG.zip",
+     "fileName": "LeafSet008_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 52099041,
+     "link": "https://ambientcg.com/get?file=LeafSet008_2K-PNG.zip",
+     "fileName": "LeafSet008_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 212065651,
+     "link": "https://ambientcg.com/get?file=LeafSet008_4K-PNG.zip",
+     "fileName": "LeafSet008_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 239868072,
+     "link": "https://ambientcg.com/get?file=LeafSet008_8K-PNG.zip",
+     "fileName": "LeafSet008_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet008.png"
+  },
+  {
+   "id": "LeafSet006",
+   "type": "Atlas",
+   "name": "Leaf Set 006",
+   "category": "Leaf Set",
+   "tags": [
+    "6",
+    "autumn",
+    "fall",
+    "green",
+    "leaf",
+    "leaves",
+    "set"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3876413,
+     "link": "https://ambientcg.com/get?file=LeafSet006_1K-JPG.zip",
+     "fileName": "LeafSet006_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 10675623,
+     "link": "https://ambientcg.com/get?file=LeafSet006_2K-JPG.zip",
+     "fileName": "LeafSet006_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 39555527,
+     "link": "https://ambientcg.com/get?file=LeafSet006_4K-JPG.zip",
+     "fileName": "LeafSet006_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 206058608,
+     "link": "https://ambientcg.com/get?file=LeafSet006_8K-JPG.zip",
+     "fileName": "LeafSet006_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12410511,
+     "link": "https://ambientcg.com/get?file=LeafSet006_1K-PNG.zip",
+     "fileName": "LeafSet006_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 45736152,
+     "link": "https://ambientcg.com/get?file=LeafSet006_2K-PNG.zip",
+     "fileName": "LeafSet006_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 181819452,
+     "link": "https://ambientcg.com/get?file=LeafSet006_4K-PNG.zip",
+     "fileName": "LeafSet006_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 295047368,
+     "link": "https://ambientcg.com/get?file=LeafSet006_8K-PNG.zip",
+     "fileName": "LeafSet006_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet006.png"
+  },
+  {
+   "id": "Leaf002",
+   "type": "Material",
+   "name": "Leaf 002",
+   "category": "Leaf",
+   "tags": [
+    "2",
+    "green",
+    "leaf",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4024880,
+     "link": "https://ambientcg.com/get?file=Leaf002_1K-JPG.zip",
+     "fileName": "Leaf002_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 13944259,
+     "link": "https://ambientcg.com/get?file=Leaf002_2K-JPG.zip",
+     "fileName": "Leaf002_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 68318465,
+     "link": "https://ambientcg.com/get?file=Leaf002_4K-JPG.zip",
+     "fileName": "Leaf002_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12990051,
+     "link": "https://ambientcg.com/get?file=Leaf002_1K-PNG.zip",
+     "fileName": "Leaf002_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 49843894,
+     "link": "https://ambientcg.com/get?file=Leaf002_2K-PNG.zip",
+     "fileName": "Leaf002_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 79329340,
+     "link": "https://ambientcg.com/get?file=Leaf002_4K-PNG.zip",
+     "fileName": "Leaf002_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Leaf002.png"
+  },
+  {
+   "id": "LeafSet003",
+   "type": "Atlas",
+   "name": "Leaf Set 003",
+   "category": "Leaf Set",
+   "tags": [
+    "3",
+    "green",
+    "leaf",
+    "leaves",
+    "set",
+    "single",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4672961,
+     "link": "https://ambientcg.com/get?file=LeafSet003_1K-JPG.zip",
+     "fileName": "LeafSet003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 15850428,
+     "link": "https://ambientcg.com/get?file=LeafSet003_2K-JPG.zip",
+     "fileName": "LeafSet003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 74208245,
+     "link": "https://ambientcg.com/get?file=LeafSet003_4K-JPG.zip",
+     "fileName": "LeafSet003_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 13632809,
+     "link": "https://ambientcg.com/get?file=LeafSet003_1K-PNG.zip",
+     "fileName": "LeafSet003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 51831245,
+     "link": "https://ambientcg.com/get?file=LeafSet003_2K-PNG.zip",
+     "fileName": "LeafSet003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 87477110,
+     "link": "https://ambientcg.com/get?file=LeafSet003_4K-PNG.zip",
+     "fileName": "LeafSet003_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/LeafSet003.png"
+  },
+  {
+   "id": "ScatteredLeavesSubstance001",
+   "type": "Substance",
+   "name": "Scattered Leaves Substance 001",
+   "category": "Scattered Leaves Substance",
+   "tags": [
+    "1",
+    "autumn",
+    "floor",
+    "ground",
+    "leaf",
+    "leaves",
+    "sbsar",
+    "scattered",
+    "substance"
+   ],
+   "downloads": [
+    {
+     "attribute": "COMPILED",
+     "size": 28543481,
+     "link": "https://ambientcg.com/get?file=ScatteredLeavesSubstance001_COMPILED.sbsar",
+     "fileName": "ScatteredLeavesSubstance001_COMPILED.sbsar"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeavesSubstance001.png"
+  },
+  {
+   "id": "Ground106",
+   "type": "Material",
+   "name": "Ground 106",
+   "category": "Ground",
+   "tags": [
+    "106",
+    "beige",
+    "brown",
+    "dirt",
+    "earth",
+    "forest",
+    "ground",
+    "ground106",
+    "leaves",
+    "mud",
+    "muddy",
+    "natural",
+    "river",
+    "riverbed",
+    "rough",
+    "scattered",
+    "soil",
+    "uneven"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9709840,
+     "link": "https://ambientcg.com/get?file=Ground106_1K-JPG.zip",
+     "fileName": "Ground106_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 34247201,
+     "link": "https://ambientcg.com/get?file=Ground106_2K-JPG.zip",
+     "fileName": "Ground106_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 129314747,
+     "link": "https://ambientcg.com/get?file=Ground106_4K-JPG.zip",
+     "fileName": "Ground106_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 500456797,
+     "link": "https://ambientcg.com/get?file=Ground106_8K-JPG.zip",
+     "fileName": "Ground106_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 20293422,
+     "link": "https://ambientcg.com/get?file=Ground106_1K-PNG.zip",
+     "fileName": "Ground106_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 76432465,
+     "link": "https://ambientcg.com/get?file=Ground106_2K-PNG.zip",
+     "fileName": "Ground106_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 299045217,
+     "link": "https://ambientcg.com/get?file=Ground106_4K-PNG.zip",
+     "fileName": "Ground106_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1197765194,
+     "link": "https://ambientcg.com/get?file=Ground106_8K-PNG.zip",
+     "fileName": "Ground106_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground106.png"
+  },
+  {
+   "id": "ScatteredLeaves009",
+   "type": "Material",
+   "name": "Scattered Leaves 009",
+   "category": "Scattered Leaves",
+   "tags": [
+    "009",
+    "9",
+    "autumn",
+    "brown",
+    "cover",
+    "dry",
+    "fallen",
+    "forest",
+    "green",
+    "ground",
+    "leaves",
+    "natural",
+    "rough",
+    "scattered",
+    "scatteredleaves009",
+    "yellow"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10947905,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_1K-JPG.zip",
+     "fileName": "ScatteredLeaves009_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 37990728,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_2K-JPG.zip",
+     "fileName": "ScatteredLeaves009_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 139104534,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_4K-JPG.zip",
+     "fileName": "ScatteredLeaves009_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 521700906,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_8K-JPG.zip",
+     "fileName": "ScatteredLeaves009_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 21521856,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_1K-PNG.zip",
+     "fileName": "ScatteredLeaves009_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 79780606,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_2K-PNG.zip",
+     "fileName": "ScatteredLeaves009_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 305238921,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_4K-PNG.zip",
+     "fileName": "ScatteredLeaves009_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1174048809,
+     "link": "https://ambientcg.com/get?file=ScatteredLeaves009_8K-PNG.zip",
+     "fileName": "ScatteredLeaves009_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/ScatteredLeaves009.png"
+  },
+  {
+   "id": "Ground076",
+   "type": "Material",
+   "name": "Ground 076",
+   "category": "Ground",
+   "tags": [
+    "076",
+    "76",
+    "forest",
+    "ground",
+    "ground076",
+    "leaves",
+    "roots",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10097592,
+     "link": "https://ambientcg.com/get?file=Ground076_1K-JPG.zip",
+     "fileName": "Ground076_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 36756550,
+     "link": "https://ambientcg.com/get?file=Ground076_2K-JPG.zip",
+     "fileName": "Ground076_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 144141132,
+     "link": "https://ambientcg.com/get?file=Ground076_4K-JPG.zip",
+     "fileName": "Ground076_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 546609813,
+     "link": "https://ambientcg.com/get?file=Ground076_8K-JPG.zip",
+     "fileName": "Ground076_8K-JPG.zip"
+    },
+    {
+     "attribute": "12K-JPG",
+     "size": 1193615931,
+     "link": "https://ambientcg.com/get?file=Ground076_12K-JPG.zip",
+     "fileName": "Ground076_12K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 20757859,
+     "link": "https://ambientcg.com/get?file=Ground076_1K-PNG.zip",
+     "fileName": "Ground076_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 79234819,
+     "link": "https://ambientcg.com/get?file=Ground076_2K-PNG.zip",
+     "fileName": "Ground076_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 312791455,
+     "link": "https://ambientcg.com/get?file=Ground076_4K-PNG.zip",
+     "fileName": "Ground076_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1218572347,
+     "link": "https://ambientcg.com/get?file=Ground076_8K-PNG.zip",
+     "fileName": "Ground076_8K-PNG.zip"
+    },
+    {
+     "attribute": "12K-PNG",
+     "size": 2711728877,
+     "link": "https://ambientcg.com/get?file=Ground076_12K-PNG.zip",
+     "fileName": "Ground076_12K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground076.png"
+  },
+  {
+   "id": "Gravel042",
+   "type": "Material",
+   "name": "Gravel 042",
+   "category": "Gravel",
+   "tags": [
+    "42",
+    "gravel",
+    "ground",
+    "leaves",
+    "pebbles",
+    "shore",
+    "stone",
+    "stones"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10093776,
+     "link": "https://ambientcg.com/get?file=Gravel042_1K-JPG.zip",
+     "fileName": "Gravel042_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 34722097,
+     "link": "https://ambientcg.com/get?file=Gravel042_2K-JPG.zip",
+     "fileName": "Gravel042_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 124624023,
+     "link": "https://ambientcg.com/get?file=Gravel042_4K-JPG.zip",
+     "fileName": "Gravel042_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 432187152,
+     "link": "https://ambientcg.com/get?file=Gravel042_8K-JPG.zip",
+     "fileName": "Gravel042_8K-JPG.zip"
+    },
+    {
+     "attribute": "12K-JPG",
+     "size": 867237507,
+     "link": "https://ambientcg.com/get?file=Gravel042_12K-JPG.zip",
+     "fileName": "Gravel042_12K-JPG.zip"
+    },
+    {
+     "attribute": "16K-JPG",
+     "size": 1513721825,
+     "link": "https://ambientcg.com/get?file=Gravel042_16K-JPG.zip",
+     "fileName": "Gravel042_16K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19097297,
+     "link": "https://ambientcg.com/get?file=Gravel042_1K-PNG.zip",
+     "fileName": "Gravel042_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 70230311,
+     "link": "https://ambientcg.com/get?file=Gravel042_2K-PNG.zip",
+     "fileName": "Gravel042_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 267163979,
+     "link": "https://ambientcg.com/get?file=Gravel042_4K-PNG.zip",
+     "fileName": "Gravel042_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1017500461,
+     "link": "https://ambientcg.com/get?file=Gravel042_8K-PNG.zip",
+     "fileName": "Gravel042_8K-PNG.zip"
+    },
+    {
+     "attribute": "12K-PNG",
+     "size": 2207457765,
+     "link": "https://ambientcg.com/get?file=Gravel042_12K-PNG.zip",
+     "fileName": "Gravel042_12K-PNG.zip"
+    },
+    {
+     "attribute": "16K-PNG",
+     "size": 3847623043,
+     "link": "https://ambientcg.com/get?file=Gravel042_16K-PNG.zip",
+     "fileName": "Gravel042_16K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Gravel042.png"
+  },
+  {
+   "id": "Ground023",
+   "type": "Material",
+   "name": "Ground 023",
+   "category": "Ground",
+   "tags": [
+    "23",
+    "brown",
+    "dirt",
+    "forest",
+    "ground",
+    "leaves",
+    "mud",
+    "sticks"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10511615,
+     "link": "https://ambientcg.com/get?file=Ground023_1K-JPG.zip",
+     "fileName": "Ground023_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 35005586,
+     "link": "https://ambientcg.com/get?file=Ground023_2K-JPG.zip",
+     "fileName": "Ground023_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 111024392,
+     "link": "https://ambientcg.com/get?file=Ground023_4K-JPG.zip",
+     "fileName": "Ground023_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 350408897,
+     "link": "https://ambientcg.com/get?file=Ground023_8K-JPG.zip",
+     "fileName": "Ground023_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19128112,
+     "link": "https://ambientcg.com/get?file=Ground023_1K-PNG.zip",
+     "fileName": "Ground023_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69771993,
+     "link": "https://ambientcg.com/get?file=Ground023_2K-PNG.zip",
+     "fileName": "Ground023_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 258396478,
+     "link": "https://ambientcg.com/get?file=Ground023_4K-PNG.zip",
+     "fileName": "Ground023_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 955573238,
+     "link": "https://ambientcg.com/get?file=Ground023_8K-PNG.zip",
+     "fileName": "Ground023_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground023.png"
+  },
+  {
+   "id": "Ground070",
+   "type": "Material",
+   "name": "Ground 070",
+   "category": "Ground",
+   "tags": [
+    "70",
+    "autumn",
+    "brown",
+    "fall",
+    "forest",
+    "ground",
+    "leaves",
+    "roots"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9869016,
+     "link": "https://ambientcg.com/get?file=Ground070_1K-JPG.zip",
+     "fileName": "Ground070_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 36118684,
+     "link": "https://ambientcg.com/get?file=Ground070_2K-JPG.zip",
+     "fileName": "Ground070_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 137513502,
+     "link": "https://ambientcg.com/get?file=Ground070_4K-JPG.zip",
+     "fileName": "Ground070_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 537278065,
+     "link": "https://ambientcg.com/get?file=Ground070_8K-JPG.zip",
+     "fileName": "Ground070_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18816196,
+     "link": "https://ambientcg.com/get?file=Ground070_1K-PNG.zip",
+     "fileName": "Ground070_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 71245981,
+     "link": "https://ambientcg.com/get?file=Ground070_2K-PNG.zip",
+     "fileName": "Ground070_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 277484311,
+     "link": "https://ambientcg.com/get?file=Ground070_4K-PNG.zip",
+     "fileName": "Ground070_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1092947175,
+     "link": "https://ambientcg.com/get?file=Ground070_8K-PNG.zip",
+     "fileName": "Ground070_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground070.png"
+  },
+  {
+   "id": "Ground053",
+   "type": "Material",
+   "name": "Ground 053",
+   "category": "Ground",
+   "tags": [
+    "53",
+    "forest",
+    "ground",
+    "leaves",
+    "sand"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10554538,
+     "link": "https://ambientcg.com/get?file=Ground053_1K-JPG.zip",
+     "fileName": "Ground053_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 36855239,
+     "link": "https://ambientcg.com/get?file=Ground053_2K-JPG.zip",
+     "fileName": "Ground053_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 136327657,
+     "link": "https://ambientcg.com/get?file=Ground053_4K-JPG.zip",
+     "fileName": "Ground053_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 498464636,
+     "link": "https://ambientcg.com/get?file=Ground053_8K-JPG.zip",
+     "fileName": "Ground053_8K-JPG.zip"
+    },
+    {
+     "attribute": "12K-JPG",
+     "size": 1045963807,
+     "link": "https://ambientcg.com/get?file=Ground053_12K-JPG.zip",
+     "fileName": "Ground053_12K-JPG.zip"
+    },
+    {
+     "attribute": "16K-JPG",
+     "size": 1783375334,
+     "link": "https://ambientcg.com/get?file=Ground053_16K-JPG.zip",
+     "fileName": "Ground053_16K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19190946,
+     "link": "https://ambientcg.com/get?file=Ground053_1K-PNG.zip",
+     "fileName": "Ground053_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 71256159,
+     "link": "https://ambientcg.com/get?file=Ground053_2K-PNG.zip",
+     "fileName": "Ground053_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 275365801,
+     "link": "https://ambientcg.com/get?file=Ground053_4K-PNG.zip",
+     "fileName": "Ground053_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1062616802,
+     "link": "https://ambientcg.com/get?file=Ground053_8K-PNG.zip",
+     "fileName": "Ground053_8K-PNG.zip"
+    },
+    {
+     "attribute": "12K-PNG",
+     "size": 2317445046,
+     "link": "https://ambientcg.com/get?file=Ground053_12K-PNG.zip",
+     "fileName": "Ground053_12K-PNG.zip"
+    },
+    {
+     "attribute": "16K-PNG",
+     "size": 4001475953,
+     "link": "https://ambientcg.com/get?file=Ground053_16K-PNG.zip",
+     "fileName": "Ground053_16K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground053.png"
+  },
+  {
+   "id": "Ground042",
+   "type": "Material",
+   "name": "Ground 042",
+   "category": "Ground",
+   "tags": [
+    "42",
+    "brown",
+    "dirt",
+    "ground",
+    "leaves",
+    "mud"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10759806,
+     "link": "https://ambientcg.com/get?file=Ground042_1K-JPG.zip",
+     "fileName": "Ground042_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 38676625,
+     "link": "https://ambientcg.com/get?file=Ground042_2K-JPG.zip",
+     "fileName": "Ground042_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 145244939,
+     "link": "https://ambientcg.com/get?file=Ground042_4K-JPG.zip",
+     "fileName": "Ground042_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 528361661,
+     "link": "https://ambientcg.com/get?file=Ground042_8K-JPG.zip",
+     "fileName": "Ground042_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19529023,
+     "link": "https://ambientcg.com/get?file=Ground042_1K-PNG.zip",
+     "fileName": "Ground042_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 73169152,
+     "link": "https://ambientcg.com/get?file=Ground042_2K-PNG.zip",
+     "fileName": "Ground042_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 282519495,
+     "link": "https://ambientcg.com/get?file=Ground042_4K-PNG.zip",
+     "fileName": "Ground042_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1081397010,
+     "link": "https://ambientcg.com/get?file=Ground042_8K-PNG.zip",
+     "fileName": "Ground042_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground042.png"
+  },
+  {
+   "id": "Ground038",
+   "type": "Material",
+   "name": "Ground 038",
+   "category": "Ground",
+   "tags": [
+    "38",
+    "branches",
+    "dirt",
+    "forest",
+    "ground",
+    "leaves",
+    "sticks"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10326433,
+     "link": "https://ambientcg.com/get?file=Ground038_1K-JPG.zip",
+     "fileName": "Ground038_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 36987715,
+     "link": "https://ambientcg.com/get?file=Ground038_2K-JPG.zip",
+     "fileName": "Ground038_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 136780673,
+     "link": "https://ambientcg.com/get?file=Ground038_4K-JPG.zip",
+     "fileName": "Ground038_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 486242659,
+     "link": "https://ambientcg.com/get?file=Ground038_8K-JPG.zip",
+     "fileName": "Ground038_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19410428,
+     "link": "https://ambientcg.com/get?file=Ground038_1K-PNG.zip",
+     "fileName": "Ground038_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72519498,
+     "link": "https://ambientcg.com/get?file=Ground038_2K-PNG.zip",
+     "fileName": "Ground038_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 278948671,
+     "link": "https://ambientcg.com/get?file=Ground038_4K-PNG.zip",
+     "fileName": "Ground038_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1045259963,
+     "link": "https://ambientcg.com/get?file=Ground038_8K-PNG.zip",
+     "fileName": "Ground038_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground038.png"
+  },
+  {
+   "id": "Ground041",
+   "type": "Material",
+   "name": "Ground 041",
+   "category": "Ground",
+   "tags": [
+    "41",
+    "brown",
+    "dirt",
+    "ground",
+    "leaves",
+    "mud"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10712673,
+     "link": "https://ambientcg.com/get?file=Ground041_1K-JPG.zip",
+     "fileName": "Ground041_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 37471026,
+     "link": "https://ambientcg.com/get?file=Ground041_2K-JPG.zip",
+     "fileName": "Ground041_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 138703655,
+     "link": "https://ambientcg.com/get?file=Ground041_4K-JPG.zip",
+     "fileName": "Ground041_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 523385014,
+     "link": "https://ambientcg.com/get?file=Ground041_8K-JPG.zip",
+     "fileName": "Ground041_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19261474,
+     "link": "https://ambientcg.com/get?file=Ground041_1K-PNG.zip",
+     "fileName": "Ground041_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 71478970,
+     "link": "https://ambientcg.com/get?file=Ground041_2K-PNG.zip",
+     "fileName": "Ground041_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 275225601,
+     "link": "https://ambientcg.com/get?file=Ground041_4K-PNG.zip",
+     "fileName": "Ground041_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1071862020,
+     "link": "https://ambientcg.com/get?file=Ground041_8K-PNG.zip",
+     "fileName": "Ground041_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground041.png"
+  },
+  {
+   "id": "Ground035",
+   "type": "Material",
+   "name": "Ground 035",
+   "category": "Ground",
+   "tags": [
+    "35",
+    "beach",
+    "dirt",
+    "ground",
+    "leaves",
+    "light",
+    "pebbles",
+    "rocks",
+    "sand",
+    "water",
+    "white"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 7795475,
+     "link": "https://ambientcg.com/get?file=Ground035_1K-JPG.zip",
+     "fileName": "Ground035_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 28531363,
+     "link": "https://ambientcg.com/get?file=Ground035_2K-JPG.zip",
+     "fileName": "Ground035_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 122932892,
+     "link": "https://ambientcg.com/get?file=Ground035_4K-JPG.zip",
+     "fileName": "Ground035_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 575480637,
+     "link": "https://ambientcg.com/get?file=Ground035_8K-JPG.zip",
+     "fileName": "Ground035_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 17062636,
+     "link": "https://ambientcg.com/get?file=Ground035_1K-PNG.zip",
+     "fileName": "Ground035_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 65946372,
+     "link": "https://ambientcg.com/get?file=Ground035_2K-PNG.zip",
+     "fileName": "Ground035_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 271709235,
+     "link": "https://ambientcg.com/get?file=Ground035_4K-PNG.zip",
+     "fileName": "Ground035_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1134597755,
+     "link": "https://ambientcg.com/get?file=Ground035_8K-PNG.zip",
+     "fileName": "Ground035_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground035.png"
+  },
+  {
+   "id": "Ground040",
+   "type": "Material",
+   "name": "Ground 040",
+   "category": "Ground",
+   "tags": [
+    "40",
+    "brown",
+    "dirt",
+    "ground",
+    "leaves",
+    "mud"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10860898,
+     "link": "https://ambientcg.com/get?file=Ground040_1K-JPG.zip",
+     "fileName": "Ground040_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 38525759,
+     "link": "https://ambientcg.com/get?file=Ground040_2K-JPG.zip",
+     "fileName": "Ground040_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 143630790,
+     "link": "https://ambientcg.com/get?file=Ground040_4K-JPG.zip",
+     "fileName": "Ground040_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 532496369,
+     "link": "https://ambientcg.com/get?file=Ground040_8K-JPG.zip",
+     "fileName": "Ground040_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19472855,
+     "link": "https://ambientcg.com/get?file=Ground040_1K-PNG.zip",
+     "fileName": "Ground040_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72627539,
+     "link": "https://ambientcg.com/get?file=Ground040_2K-PNG.zip",
+     "fileName": "Ground040_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 280112640,
+     "link": "https://ambientcg.com/get?file=Ground040_4K-PNG.zip",
+     "fileName": "Ground040_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1081586236,
+     "link": "https://ambientcg.com/get?file=Ground040_8K-PNG.zip",
+     "fileName": "Ground040_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground040.png"
+  },
+  {
+   "id": "Ground020",
+   "type": "Material",
+   "name": "Ground 020",
+   "category": "Ground",
+   "tags": [
+    "20",
+    "dirt",
+    "forest",
+    "grass",
+    "ground",
+    "leaves"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9983261,
+     "link": "https://ambientcg.com/get?file=Ground020_1K-JPG.zip",
+     "fileName": "Ground020_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 35589422,
+     "link": "https://ambientcg.com/get?file=Ground020_2K-JPG.zip",
+     "fileName": "Ground020_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 132011823,
+     "link": "https://ambientcg.com/get?file=Ground020_4K-JPG.zip",
+     "fileName": "Ground020_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 474992767,
+     "link": "https://ambientcg.com/get?file=Ground020_8K-JPG.zip",
+     "fileName": "Ground020_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19283169,
+     "link": "https://ambientcg.com/get?file=Ground020_1K-PNG.zip",
+     "fileName": "Ground020_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72444215,
+     "link": "https://ambientcg.com/get?file=Ground020_2K-PNG.zip",
+     "fileName": "Ground020_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 280351520,
+     "link": "https://ambientcg.com/get?file=Ground020_4K-PNG.zip",
+     "fileName": "Ground020_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1079576967,
+     "link": "https://ambientcg.com/get?file=Ground020_8K-PNG.zip",
+     "fileName": "Ground020_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground020.png"
+  },
+  {
+   "id": "Ground028",
+   "type": "Material",
+   "name": "Ground 028",
+   "category": "Ground",
+   "tags": [
+    "28",
+    "autumn",
+    "brown",
+    "dead",
+    "dirt",
+    "fall",
+    "forest",
+    "grey",
+    "ground",
+    "leaves"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10141773,
+     "link": "https://ambientcg.com/get?file=Ground028_1K-JPG.zip",
+     "fileName": "Ground028_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 34634010,
+     "link": "https://ambientcg.com/get?file=Ground028_2K-JPG.zip",
+     "fileName": "Ground028_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 123538366,
+     "link": "https://ambientcg.com/get?file=Ground028_4K-JPG.zip",
+     "fileName": "Ground028_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 430830415,
+     "link": "https://ambientcg.com/get?file=Ground028_8K-JPG.zip",
+     "fileName": "Ground028_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18957990,
+     "link": "https://ambientcg.com/get?file=Ground028_1K-PNG.zip",
+     "fileName": "Ground028_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69977844,
+     "link": "https://ambientcg.com/get?file=Ground028_2K-PNG.zip",
+     "fileName": "Ground028_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 267316179,
+     "link": "https://ambientcg.com/get?file=Ground028_4K-PNG.zip",
+     "fileName": "Ground028_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1009988018,
+     "link": "https://ambientcg.com/get?file=Ground028_8K-PNG.zip",
+     "fileName": "Ground028_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground028.png"
+  },
+  {
+   "id": "Ground019",
+   "type": "Material",
+   "name": "Ground 019",
+   "category": "Ground",
+   "tags": [
+    "19",
+    "autumn",
+    "dirt",
+    "forest",
+    "ground",
+    "leaves",
+    "mud"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10220121,
+     "link": "https://ambientcg.com/get?file=Ground019_1K-JPG.zip",
+     "fileName": "Ground019_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 34363004,
+     "link": "https://ambientcg.com/get?file=Ground019_2K-JPG.zip",
+     "fileName": "Ground019_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 121834313,
+     "link": "https://ambientcg.com/get?file=Ground019_4K-JPG.zip",
+     "fileName": "Ground019_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 435499871,
+     "link": "https://ambientcg.com/get?file=Ground019_8K-JPG.zip",
+     "fileName": "Ground019_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18878453,
+     "link": "https://ambientcg.com/get?file=Ground019_1K-PNG.zip",
+     "fileName": "Ground019_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69309443,
+     "link": "https://ambientcg.com/get?file=Ground019_2K-PNG.zip",
+     "fileName": "Ground019_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 263900983,
+     "link": "https://ambientcg.com/get?file=Ground019_4K-PNG.zip",
+     "fileName": "Ground019_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 999834248,
+     "link": "https://ambientcg.com/get?file=Ground019_8K-PNG.zip",
+     "fileName": "Ground019_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground019.png"
+  },
+  {
+   "id": "Foliage001",
+   "type": "Atlas",
+   "name": "Foliage 001",
+   "category": "Foliage",
+   "tags": [
+    "1",
+    "foliage",
+    "grass",
+    "green",
+    "nature"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3899839,
+     "link": "https://ambientcg.com/get?file=Foliage001_1K-JPG.zip",
+     "fileName": "Foliage001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12221503,
+     "link": "https://ambientcg.com/get?file=Foliage001_2K-JPG.zip",
+     "fileName": "Foliage001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 50702557,
+     "link": "https://ambientcg.com/get?file=Foliage001_4K-JPG.zip",
+     "fileName": "Foliage001_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12475558,
+     "link": "https://ambientcg.com/get?file=Foliage001_1K-PNG.zip",
+     "fileName": "Foliage001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 46253500,
+     "link": "https://ambientcg.com/get?file=Foliage001_2K-PNG.zip",
+     "fileName": "Foliage001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 173422271,
+     "link": "https://ambientcg.com/get?file=Foliage001_4K-PNG.zip",
+     "fileName": "Foliage001_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage001.png"
+  },
+  {
+   "id": "Foliage006",
+   "type": "Atlas",
+   "name": "Foliage 006",
+   "category": "Foliage",
+   "tags": [
+    "6",
+    "atles",
+    "foliage",
+    "grass",
+    "strands"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2279998,
+     "link": "https://ambientcg.com/get?file=Foliage006_1K-JPG.zip",
+     "fileName": "Foliage006_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 4826118,
+     "link": "https://ambientcg.com/get?file=Foliage006_2K-JPG.zip",
+     "fileName": "Foliage006_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 14712706,
+     "link": "https://ambientcg.com/get?file=Foliage006_4K-JPG.zip",
+     "fileName": "Foliage006_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 60486384,
+     "link": "https://ambientcg.com/get?file=Foliage006_8K-JPG.zip",
+     "fileName": "Foliage006_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6131155,
+     "link": "https://ambientcg.com/get?file=Foliage006_1K-PNG.zip",
+     "fileName": "Foliage006_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 22452104,
+     "link": "https://ambientcg.com/get?file=Foliage006_2K-PNG.zip",
+     "fileName": "Foliage006_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 100188079,
+     "link": "https://ambientcg.com/get?file=Foliage006_4K-PNG.zip",
+     "fileName": "Foliage006_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 329166568,
+     "link": "https://ambientcg.com/get?file=Foliage006_8K-PNG.zip",
+     "fileName": "Foliage006_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage006.png"
+  },
+  {
+   "id": "Foliage008",
+   "type": "Atlas",
+   "name": "Foliage 008",
+   "category": "Foliage",
+   "tags": [
+    "8",
+    "blades",
+    "foliage",
+    "garden",
+    "grass",
+    "green",
+    "lawn"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2860409,
+     "link": "https://ambientcg.com/get?file=Foliage008_1K-JPG.zip",
+     "fileName": "Foliage008_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 6080028,
+     "link": "https://ambientcg.com/get?file=Foliage008_2K-JPG.zip",
+     "fileName": "Foliage008_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 16504669,
+     "link": "https://ambientcg.com/get?file=Foliage008_4K-JPG.zip",
+     "fileName": "Foliage008_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 6814258,
+     "link": "https://ambientcg.com/get?file=Foliage008_1K-PNG.zip",
+     "fileName": "Foliage008_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 22660774,
+     "link": "https://ambientcg.com/get?file=Foliage008_2K-PNG.zip",
+     "fileName": "Foliage008_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 64942904,
+     "link": "https://ambientcg.com/get?file=Foliage008_4K-PNG.zip",
+     "fileName": "Foliage008_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage008.png"
+  },
+  {
+   "id": "Foliage007",
+   "type": "Atlas",
+   "name": "Foliage 007",
+   "category": "Foliage",
+   "tags": [
+    "7",
+    "foliage",
+    "garden",
+    "grass",
+    "green"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 2705827,
+     "link": "https://ambientcg.com/get?file=Foliage007_1K-JPG.zip",
+     "fileName": "Foliage007_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 5780533,
+     "link": "https://ambientcg.com/get?file=Foliage007_2K-JPG.zip",
+     "fileName": "Foliage007_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 15719320,
+     "link": "https://ambientcg.com/get?file=Foliage007_4K-JPG.zip",
+     "fileName": "Foliage007_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 48086453,
+     "link": "https://ambientcg.com/get?file=Foliage007_8K-JPG.zip",
+     "fileName": "Foliage007_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 7425184,
+     "link": "https://ambientcg.com/get?file=Foliage007_1K-PNG.zip",
+     "fileName": "Foliage007_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 24127512,
+     "link": "https://ambientcg.com/get?file=Foliage007_2K-PNG.zip",
+     "fileName": "Foliage007_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 95290844,
+     "link": "https://ambientcg.com/get?file=Foliage007_4K-PNG.zip",
+     "fileName": "Foliage007_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 184955025,
+     "link": "https://ambientcg.com/get?file=Foliage007_8K-PNG.zip",
+     "fileName": "Foliage007_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage007.png"
+  },
+  {
+   "id": "Foliage003",
+   "type": "Atlas",
+   "name": "Foliage 003",
+   "category": "Foliage",
+   "tags": [
+    "3",
+    "foliage",
+    "grass",
+    "plants",
+    "weeds"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3211843,
+     "link": "https://ambientcg.com/get?file=Foliage003_1K-JPG.zip",
+     "fileName": "Foliage003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 9520978,
+     "link": "https://ambientcg.com/get?file=Foliage003_2K-JPG.zip",
+     "fileName": "Foliage003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 42345191,
+     "link": "https://ambientcg.com/get?file=Foliage003_4K-JPG.zip",
+     "fileName": "Foliage003_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 225366305,
+     "link": "https://ambientcg.com/get?file=Foliage003_8K-JPG.zip",
+     "fileName": "Foliage003_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 11427635,
+     "link": "https://ambientcg.com/get?file=Foliage003_1K-PNG.zip",
+     "fileName": "Foliage003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 43143631,
+     "link": "https://ambientcg.com/get?file=Foliage003_2K-PNG.zip",
+     "fileName": "Foliage003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 177834533,
+     "link": "https://ambientcg.com/get?file=Foliage003_4K-PNG.zip",
+     "fileName": "Foliage003_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 223787270,
+     "link": "https://ambientcg.com/get?file=Foliage003_8K-PNG.zip",
+     "fileName": "Foliage003_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage003.png"
+  },
+  {
+   "id": "Foliage002",
+   "type": "Atlas",
+   "name": "Foliage 002",
+   "category": "Foliage",
+   "tags": [
+    "2",
+    "foliage",
+    "grass",
+    "weed"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3189459,
+     "link": "https://ambientcg.com/get?file=Foliage002_1K-JPG.zip",
+     "fileName": "Foliage002_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 9235597,
+     "link": "https://ambientcg.com/get?file=Foliage002_2K-JPG.zip",
+     "fileName": "Foliage002_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 40908955,
+     "link": "https://ambientcg.com/get?file=Foliage002_4K-JPG.zip",
+     "fileName": "Foliage002_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 231041344,
+     "link": "https://ambientcg.com/get?file=Foliage002_8K-JPG.zip",
+     "fileName": "Foliage002_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 11739258,
+     "link": "https://ambientcg.com/get?file=Foliage002_1K-PNG.zip",
+     "fileName": "Foliage002_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 44162805,
+     "link": "https://ambientcg.com/get?file=Foliage002_2K-PNG.zip",
+     "fileName": "Foliage002_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 182726762,
+     "link": "https://ambientcg.com/get?file=Foliage002_4K-PNG.zip",
+     "fileName": "Foliage002_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 283575562,
+     "link": "https://ambientcg.com/get?file=Foliage002_8K-PNG.zip",
+     "fileName": "Foliage002_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage002.png"
+  },
+  {
+   "id": "Foliage004",
+   "type": "Atlas",
+   "name": "Foliage 004",
+   "category": "Foliage",
+   "tags": [
+    "4",
+    "foliage",
+    "grass",
+    "weeds"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 3132566,
+     "link": "https://ambientcg.com/get?file=Foliage004_1K-JPG.zip",
+     "fileName": "Foliage004_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 10237846,
+     "link": "https://ambientcg.com/get?file=Foliage004_2K-JPG.zip",
+     "fileName": "Foliage004_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 50801626,
+     "link": "https://ambientcg.com/get?file=Foliage004_4K-JPG.zip",
+     "fileName": "Foliage004_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 11620652,
+     "link": "https://ambientcg.com/get?file=Foliage004_1K-PNG.zip",
+     "fileName": "Foliage004_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 45247234,
+     "link": "https://ambientcg.com/get?file=Foliage004_2K-PNG.zip",
+     "fileName": "Foliage004_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 53293758,
+     "link": "https://ambientcg.com/get?file=Foliage004_4K-PNG.zip",
+     "fileName": "Foliage004_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage004.png"
+  },
+  {
+   "id": "Foliage005",
+   "type": "Atlas",
+   "name": "Foliage 005",
+   "category": "Foliage",
+   "tags": [
+    "5",
+    "foliage",
+    "grass",
+    "green",
+    "plant",
+    "plants"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 1489439,
+     "link": "https://ambientcg.com/get?file=Foliage005_1K-JPG.zip",
+     "fileName": "Foliage005_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 2278726,
+     "link": "https://ambientcg.com/get?file=Foliage005_2K-JPG.zip",
+     "fileName": "Foliage005_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 4861193,
+     "link": "https://ambientcg.com/get?file=Foliage005_4K-JPG.zip",
+     "fileName": "Foliage005_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 13378641,
+     "link": "https://ambientcg.com/get?file=Foliage005_8K-JPG.zip",
+     "fileName": "Foliage005_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 1953796,
+     "link": "https://ambientcg.com/get?file=Foliage005_1K-PNG.zip",
+     "fileName": "Foliage005_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 3961138,
+     "link": "https://ambientcg.com/get?file=Foliage005_2K-PNG.zip",
+     "fileName": "Foliage005_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 11171541,
+     "link": "https://ambientcg.com/get?file=Foliage005_4K-PNG.zip",
+     "fileName": "Foliage005_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 9997740,
+     "link": "https://ambientcg.com/get?file=Foliage005_8K-PNG.zip",
+     "fileName": "Foliage005_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Foliage005.png"
+  },
+  {
+   "id": "PineNeedles001",
+   "type": "Atlas",
+   "name": "Pine Needles 001",
+   "category": "Pine Needles",
+   "tags": [
+    "1",
+    "foliage",
+    "forest",
+    "needles",
+    "pine",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4105317,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_1K-JPG.zip",
+     "fileName": "PineNeedles001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 13677344,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_2K-JPG.zip",
+     "fileName": "PineNeedles001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 61521471,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_4K-JPG.zip",
+     "fileName": "PineNeedles001_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 337624607,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_8K-JPG.zip",
+     "fileName": "PineNeedles001_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 12895029,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_1K-PNG.zip",
+     "fileName": "PineNeedles001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 49471348,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_2K-PNG.zip",
+     "fileName": "PineNeedles001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 203646870,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_4K-PNG.zip",
+     "fileName": "PineNeedles001_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 257663708,
+     "link": "https://ambientcg.com/get?file=PineNeedles001_8K-PNG.zip",
+     "fileName": "PineNeedles001_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/PineNeedles001.png"
+  },
+  {
+   "id": "Bark016",
+   "type": "Material",
+   "name": "Bark 016",
+   "category": "Bark",
+   "tags": [
+    "016",
+    "16",
+    "bark",
+    "bark016",
+    "mossy"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9445720,
+     "link": "https://ambientcg.com/get?file=Bark016_1K-JPG.zip",
+     "fileName": "Bark016_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 30184849,
+     "link": "https://ambientcg.com/get?file=Bark016_2K-JPG.zip",
+     "fileName": "Bark016_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 99601417,
+     "link": "https://ambientcg.com/get?file=Bark016_4K-JPG.zip",
+     "fileName": "Bark016_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 335663880,
+     "link": "https://ambientcg.com/get?file=Bark016_8K-JPG.zip",
+     "fileName": "Bark016_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19772894,
+     "link": "https://ambientcg.com/get?file=Bark016_1K-PNG.zip",
+     "fileName": "Bark016_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 71644189,
+     "link": "https://ambientcg.com/get?file=Bark016_2K-PNG.zip",
+     "fileName": "Bark016_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 266712161,
+     "link": "https://ambientcg.com/get?file=Bark016_4K-PNG.zip",
+     "fileName": "Bark016_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 982247144,
+     "link": "https://ambientcg.com/get?file=Bark016_8K-PNG.zip",
+     "fileName": "Bark016_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark016.png"
+  },
+  {
+   "id": "Bark014",
+   "type": "Material",
+   "name": "Bark 014",
+   "category": "Bark",
+   "tags": [
+    "14",
+    "bark",
+    "brown",
+    "fir",
+    "forest",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 8700607,
+     "link": "https://ambientcg.com/get?file=Bark014_1K-JPG.zip",
+     "fileName": "Bark014_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 29750598,
+     "link": "https://ambientcg.com/get?file=Bark014_2K-JPG.zip",
+     "fileName": "Bark014_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 109951227,
+     "link": "https://ambientcg.com/get?file=Bark014_4K-JPG.zip",
+     "fileName": "Bark014_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 440144593,
+     "link": "https://ambientcg.com/get?file=Bark014_8K-JPG.zip",
+     "fileName": "Bark014_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 17756190,
+     "link": "https://ambientcg.com/get?file=Bark014_1K-PNG.zip",
+     "fileName": "Bark014_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 65596585,
+     "link": "https://ambientcg.com/get?file=Bark014_2K-PNG.zip",
+     "fileName": "Bark014_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 251926393,
+     "link": "https://ambientcg.com/get?file=Bark014_4K-PNG.zip",
+     "fileName": "Bark014_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 992649854,
+     "link": "https://ambientcg.com/get?file=Bark014_8K-PNG.zip",
+     "fileName": "Bark014_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark014.png"
+  },
+  {
+   "id": "Bark015",
+   "type": "Material",
+   "name": "Bark 015",
+   "category": "Bark",
+   "tags": [
+    "015",
+    "15",
+    "bark",
+    "beige",
+    "brown",
+    "damaged",
+    "forest",
+    "layered",
+    "natural",
+    "old",
+    "organic",
+    "outdoor",
+    "rough",
+    "rustic",
+    "striped",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9728825,
+     "link": "https://ambientcg.com/get?file=Bark015_1K-JPG.zip",
+     "fileName": "Bark015_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 33896591,
+     "link": "https://ambientcg.com/get?file=Bark015_2K-JPG.zip",
+     "fileName": "Bark015_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 122949263,
+     "link": "https://ambientcg.com/get?file=Bark015_4K-JPG.zip",
+     "fileName": "Bark015_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 444276858,
+     "link": "https://ambientcg.com/get?file=Bark015_8K-JPG.zip",
+     "fileName": "Bark015_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18739217,
+     "link": "https://ambientcg.com/get?file=Bark015_1K-PNG.zip",
+     "fileName": "Bark015_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69715674,
+     "link": "https://ambientcg.com/get?file=Bark015_2K-PNG.zip",
+     "fileName": "Bark015_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 267341725,
+     "link": "https://ambientcg.com/get?file=Bark015_4K-PNG.zip",
+     "fileName": "Bark015_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1025550854,
+     "link": "https://ambientcg.com/get?file=Bark015_8K-PNG.zip",
+     "fileName": "Bark015_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark015.png"
+  },
+  {
+   "id": "Bark012",
+   "type": "Material",
+   "name": "Bark 012",
+   "category": "Bark",
+   "tags": [
+    "12",
+    "bark",
+    "brown",
+    "oak",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10336310,
+     "link": "https://ambientcg.com/get?file=Bark012_1K-JPG.zip",
+     "fileName": "Bark012_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 33676387,
+     "link": "https://ambientcg.com/get?file=Bark012_2K-JPG.zip",
+     "fileName": "Bark012_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 108316890,
+     "link": "https://ambientcg.com/get?file=Bark012_4K-JPG.zip",
+     "fileName": "Bark012_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 342182981,
+     "link": "https://ambientcg.com/get?file=Bark012_8K-JPG.zip",
+     "fileName": "Bark012_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19153778,
+     "link": "https://ambientcg.com/get?file=Bark012_1K-PNG.zip",
+     "fileName": "Bark012_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69768713,
+     "link": "https://ambientcg.com/get?file=Bark012_2K-PNG.zip",
+     "fileName": "Bark012_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 257881170,
+     "link": "https://ambientcg.com/get?file=Bark012_4K-PNG.zip",
+     "fileName": "Bark012_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 932349252,
+     "link": "https://ambientcg.com/get?file=Bark012_8K-PNG.zip",
+     "fileName": "Bark012_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark012.png"
+  },
+  {
+   "id": "Bark001",
+   "type": "Material",
+   "name": "Bark 001",
+   "category": "Bark",
+   "tags": [
+    "1",
+    "bark",
+    "forest",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5744336,
+     "link": "https://ambientcg.com/get?file=Bark001_1K-JPG.zip",
+     "fileName": "Bark001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 18138376,
+     "link": "https://ambientcg.com/get?file=Bark001_2K-JPG.zip",
+     "fileName": "Bark001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 59717788,
+     "link": "https://ambientcg.com/get?file=Bark001_4K-JPG.zip",
+     "fileName": "Bark001_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 10212060,
+     "link": "https://ambientcg.com/get?file=Bark001_1K-PNG.zip",
+     "fileName": "Bark001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 35669404,
+     "link": "https://ambientcg.com/get?file=Bark001_2K-PNG.zip",
+     "fileName": "Bark001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 65731358,
+     "link": "https://ambientcg.com/get?file=Bark001_4K-PNG.zip",
+     "fileName": "Bark001_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark001.png"
+  },
+  {
+   "id": "Bark013",
+   "type": "Material",
+   "name": "Bark 013",
+   "category": "Bark",
+   "tags": [
+    "13",
+    "bark",
+    "green",
+    "mossy",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9635454,
+     "link": "https://ambientcg.com/get?file=Bark013_1K-JPG.zip",
+     "fileName": "Bark013_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 33526224,
+     "link": "https://ambientcg.com/get?file=Bark013_2K-JPG.zip",
+     "fileName": "Bark013_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 126368264,
+     "link": "https://ambientcg.com/get?file=Bark013_4K-JPG.zip",
+     "fileName": "Bark013_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 457866858,
+     "link": "https://ambientcg.com/get?file=Bark013_8K-JPG.zip",
+     "fileName": "Bark013_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18554930,
+     "link": "https://ambientcg.com/get?file=Bark013_1K-PNG.zip",
+     "fileName": "Bark013_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69110579,
+     "link": "https://ambientcg.com/get?file=Bark013_2K-PNG.zip",
+     "fileName": "Bark013_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 267331692,
+     "link": "https://ambientcg.com/get?file=Bark013_4K-PNG.zip",
+     "fileName": "Bark013_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1016453543,
+     "link": "https://ambientcg.com/get?file=Bark013_8K-PNG.zip",
+     "fileName": "Bark013_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark013.png"
+  },
+  {
+   "id": "Bark006",
+   "type": "Material",
+   "name": "Bark 006",
+   "category": "Bark",
+   "tags": [
+    "6",
+    "bark",
+    "brown",
+    "dark",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9549383,
+     "link": "https://ambientcg.com/get?file=Bark006_1K-JPG.zip",
+     "fileName": "Bark006_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 29185375,
+     "link": "https://ambientcg.com/get?file=Bark006_2K-JPG.zip",
+     "fileName": "Bark006_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 89310762,
+     "link": "https://ambientcg.com/get?file=Bark006_4K-JPG.zip",
+     "fileName": "Bark006_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 323506544,
+     "link": "https://ambientcg.com/get?file=Bark006_8K-JPG.zip",
+     "fileName": "Bark006_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18465290,
+     "link": "https://ambientcg.com/get?file=Bark006_1K-PNG.zip",
+     "fileName": "Bark006_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 66072916,
+     "link": "https://ambientcg.com/get?file=Bark006_2K-PNG.zip",
+     "fileName": "Bark006_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 240837176,
+     "link": "https://ambientcg.com/get?file=Bark006_4K-PNG.zip",
+     "fileName": "Bark006_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 586046394,
+     "link": "https://ambientcg.com/get?file=Bark006_8K-PNG.zip",
+     "fileName": "Bark006_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark006.png"
+  },
+  {
+   "id": "Bark007",
+   "type": "Material",
+   "name": "Bark 007",
+   "category": "Bark",
+   "tags": [
+    "7",
+    "bark",
+    "brown",
+    "light",
+    "rough",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10003533,
+     "link": "https://ambientcg.com/get?file=Bark007_1K-JPG.zip",
+     "fileName": "Bark007_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 31663646,
+     "link": "https://ambientcg.com/get?file=Bark007_2K-JPG.zip",
+     "fileName": "Bark007_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 101787731,
+     "link": "https://ambientcg.com/get?file=Bark007_4K-JPG.zip",
+     "fileName": "Bark007_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 340216595,
+     "link": "https://ambientcg.com/get?file=Bark007_8K-JPG.zip",
+     "fileName": "Bark007_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18875507,
+     "link": "https://ambientcg.com/get?file=Bark007_1K-PNG.zip",
+     "fileName": "Bark007_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 68299751,
+     "link": "https://ambientcg.com/get?file=Bark007_2K-PNG.zip",
+     "fileName": "Bark007_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 252517843,
+     "link": "https://ambientcg.com/get?file=Bark007_4K-PNG.zip",
+     "fileName": "Bark007_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 933932632,
+     "link": "https://ambientcg.com/get?file=Bark007_8K-PNG.zip",
+     "fileName": "Bark007_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark007.png"
+  },
+  {
+   "id": "Bark008",
+   "type": "Material",
+   "name": "Bark 008",
+   "category": "Bark",
+   "tags": [
+    "8",
+    "bark",
+    "brown",
+    "green",
+    "moss",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5581977,
+     "link": "https://ambientcg.com/get?file=Bark008_1K-JPG.zip",
+     "fileName": "Bark008_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 15550612,
+     "link": "https://ambientcg.com/get?file=Bark008_2K-JPG.zip",
+     "fileName": "Bark008_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 49279525,
+     "link": "https://ambientcg.com/get?file=Bark008_4K-JPG.zip",
+     "fileName": "Bark008_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 174160290,
+     "link": "https://ambientcg.com/get?file=Bark008_8K-JPG.zip",
+     "fileName": "Bark008_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 9948589,
+     "link": "https://ambientcg.com/get?file=Bark008_1K-PNG.zip",
+     "fileName": "Bark008_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 33783529,
+     "link": "https://ambientcg.com/get?file=Bark008_2K-PNG.zip",
+     "fileName": "Bark008_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 124199355,
+     "link": "https://ambientcg.com/get?file=Bark008_4K-PNG.zip",
+     "fileName": "Bark008_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 468070144,
+     "link": "https://ambientcg.com/get?file=Bark008_8K-PNG.zip",
+     "fileName": "Bark008_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark008.png"
+  },
+  {
+   "id": "Bark004",
+   "type": "Material",
+   "name": "Bark 004",
+   "category": "Bark",
+   "tags": [
+    "4",
+    "bark",
+    "forest",
+    "light",
+    "smooth",
+    "tree"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9360504,
+     "link": "https://ambientcg.com/get?file=Bark004_1K-JPG.zip",
+     "fileName": "Bark004_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 28326950,
+     "link": "https://ambientcg.com/get?file=Bark004_2K-JPG.zip",
+     "fileName": "Bark004_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 89276126,
+     "link": "https://ambientcg.com/get?file=Bark004_4K-JPG.zip",
+     "fileName": "Bark004_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 348012735,
+     "link": "https://ambientcg.com/get?file=Bark004_8K-JPG.zip",
+     "fileName": "Bark004_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 10180346,
+     "link": "https://ambientcg.com/get?file=Bark004_1K-PNG.zip",
+     "fileName": "Bark004_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 34174683,
+     "link": "https://ambientcg.com/get?file=Bark004_2K-PNG.zip",
+     "fileName": "Bark004_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 122819356,
+     "link": "https://ambientcg.com/get?file=Bark004_4K-PNG.zip",
+     "fileName": "Bark004_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 243079079,
+     "link": "https://ambientcg.com/get?file=Bark004_8K-PNG.zip",
+     "fileName": "Bark004_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark004.png"
+  },
+  {
+   "id": "Bark009",
+   "type": "Material",
+   "name": "Bark 009",
+   "category": "Bark",
+   "tags": [
+    "9",
+    "bark",
+    "smooth"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 8749639,
+     "link": "https://ambientcg.com/get?file=Bark009_1K-JPG.zip",
+     "fileName": "Bark009_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 29790483,
+     "link": "https://ambientcg.com/get?file=Bark009_2K-JPG.zip",
+     "fileName": "Bark009_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 100918622,
+     "link": "https://ambientcg.com/get?file=Bark009_4K-JPG.zip",
+     "fileName": "Bark009_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 345516247,
+     "link": "https://ambientcg.com/get?file=Bark009_8K-JPG.zip",
+     "fileName": "Bark009_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 17584922,
+     "link": "https://ambientcg.com/get?file=Bark009_1K-PNG.zip",
+     "fileName": "Bark009_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 64941267,
+     "link": "https://ambientcg.com/get?file=Bark009_2K-PNG.zip",
+     "fileName": "Bark009_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 242046184,
+     "link": "https://ambientcg.com/get?file=Bark009_4K-PNG.zip",
+     "fileName": "Bark009_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 768121442,
+     "link": "https://ambientcg.com/get?file=Bark009_8K-PNG.zip",
+     "fileName": "Bark009_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark009.png"
+  },
+  {
+   "id": "Bark011",
+   "type": "Material",
+   "name": "Bark 011",
+   "category": "Bark",
+   "tags": [
+    "11",
+    "bark",
+    "green",
+    "grey",
+    "moss"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 5562769,
+     "link": "https://ambientcg.com/get?file=Bark011_1K-JPG.zip",
+     "fileName": "Bark011_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 16511483,
+     "link": "https://ambientcg.com/get?file=Bark011_2K-JPG.zip",
+     "fileName": "Bark011_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 53020601,
+     "link": "https://ambientcg.com/get?file=Bark011_4K-JPG.zip",
+     "fileName": "Bark011_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 189197483,
+     "link": "https://ambientcg.com/get?file=Bark011_8K-JPG.zip",
+     "fileName": "Bark011_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 9847499,
+     "link": "https://ambientcg.com/get?file=Bark011_1K-PNG.zip",
+     "fileName": "Bark011_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 34143696,
+     "link": "https://ambientcg.com/get?file=Bark011_2K-PNG.zip",
+     "fileName": "Bark011_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 126285644,
+     "link": "https://ambientcg.com/get?file=Bark011_4K-PNG.zip",
+     "fileName": "Bark011_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 445222467,
+     "link": "https://ambientcg.com/get?file=Bark011_8K-PNG.zip",
+     "fileName": "Bark011_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark011.png"
+  },
+  {
+   "id": "Bark002",
+   "type": "Material",
+   "name": "Bark 002",
+   "category": "Bark",
+   "tags": [
+    "2",
+    "bark",
+    "dark",
+    "smooth",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9557694,
+     "link": "https://ambientcg.com/get?file=Bark002_1K-JPG.zip",
+     "fileName": "Bark002_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 29026498,
+     "link": "https://ambientcg.com/get?file=Bark002_2K-JPG.zip",
+     "fileName": "Bark002_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 91231328,
+     "link": "https://ambientcg.com/get?file=Bark002_4K-JPG.zip",
+     "fileName": "Bark002_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18396942,
+     "link": "https://ambientcg.com/get?file=Bark002_1K-PNG.zip",
+     "fileName": "Bark002_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 65398875,
+     "link": "https://ambientcg.com/get?file=Bark002_2K-PNG.zip",
+     "fileName": "Bark002_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 240393495,
+     "link": "https://ambientcg.com/get?file=Bark002_4K-PNG.zip",
+     "fileName": "Bark002_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark002.png"
+  },
+  {
+   "id": "Bark003",
+   "type": "Material",
+   "name": "Bark 003",
+   "category": "Bark",
+   "tags": [
+    "3",
+    "bark",
+    "dark",
+    "smooth",
+    "tree",
+    "wood"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9517498,
+     "link": "https://ambientcg.com/get?file=Bark003_1K-JPG.zip",
+     "fileName": "Bark003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 29711192,
+     "link": "https://ambientcg.com/get?file=Bark003_2K-JPG.zip",
+     "fileName": "Bark003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 100050746,
+     "link": "https://ambientcg.com/get?file=Bark003_4K-JPG.zip",
+     "fileName": "Bark003_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 419344369,
+     "link": "https://ambientcg.com/get?file=Bark003_8K-JPG.zip",
+     "fileName": "Bark003_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18036276,
+     "link": "https://ambientcg.com/get?file=Bark003_1K-PNG.zip",
+     "fileName": "Bark003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 65404428,
+     "link": "https://ambientcg.com/get?file=Bark003_2K-PNG.zip",
+     "fileName": "Bark003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 245536102,
+     "link": "https://ambientcg.com/get?file=Bark003_4K-PNG.zip",
+     "fileName": "Bark003_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 368790416,
+     "link": "https://ambientcg.com/get?file=Bark003_8K-PNG.zip",
+     "fileName": "Bark003_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark003.png"
+  },
+  {
+   "id": "Bark010",
+   "type": "Material",
+   "name": "Bark 010",
+   "category": "Bark",
+   "tags": [
+    "10",
+    "bark",
+    "brown",
+    "green",
+    "rough"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 7679398,
+     "link": "https://ambientcg.com/get?file=Bark010_1K-JPG.zip",
+     "fileName": "Bark010_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 26007790,
+     "link": "https://ambientcg.com/get?file=Bark010_2K-JPG.zip",
+     "fileName": "Bark010_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 98547630,
+     "link": "https://ambientcg.com/get?file=Bark010_4K-JPG.zip",
+     "fileName": "Bark010_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 440871204,
+     "link": "https://ambientcg.com/get?file=Bark010_8K-JPG.zip",
+     "fileName": "Bark010_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 16802764,
+     "link": "https://ambientcg.com/get?file=Bark010_1K-PNG.zip",
+     "fileName": "Bark010_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 62449835,
+     "link": "https://ambientcg.com/get?file=Bark010_2K-PNG.zip",
+     "fileName": "Bark010_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 243168226,
+     "link": "https://ambientcg.com/get?file=Bark010_4K-PNG.zip",
+     "fileName": "Bark010_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 487908685,
+     "link": "https://ambientcg.com/get?file=Bark010_8K-PNG.zip",
+     "fileName": "Bark010_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark010.png"
+  },
+  {
+   "id": "Bark005",
+   "type": "Material",
+   "name": "Bark 005",
+   "category": "Bark",
+   "tags": [
+    "5",
+    "bark",
+    "light",
+    "smooth"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 4295962,
+     "link": "https://ambientcg.com/get?file=Bark005_1K-JPG.zip",
+     "fileName": "Bark005_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 12299180,
+     "link": "https://ambientcg.com/get?file=Bark005_2K-JPG.zip",
+     "fileName": "Bark005_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 41387594,
+     "link": "https://ambientcg.com/get?file=Bark005_4K-JPG.zip",
+     "fileName": "Bark005_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 175308044,
+     "link": "https://ambientcg.com/get?file=Bark005_8K-JPG.zip",
+     "fileName": "Bark005_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 8746920,
+     "link": "https://ambientcg.com/get?file=Bark005_1K-PNG.zip",
+     "fileName": "Bark005_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 30187035,
+     "link": "https://ambientcg.com/get?file=Bark005_2K-PNG.zip",
+     "fileName": "Bark005_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 113143984,
+     "link": "https://ambientcg.com/get?file=Bark005_4K-PNG.zip",
+     "fileName": "Bark005_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 440192457,
+     "link": "https://ambientcg.com/get?file=Bark005_8K-PNG.zip",
+     "fileName": "Bark005_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Bark005.png"
+  },
+  {
+   "id": "Grass005",
+   "type": "Material",
+   "name": "Grass 005",
+   "category": "Grass",
+   "tags": [
+    "5",
+    "clean",
+    "grass",
+    "green",
+    "lawn",
+    "short"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10442657,
+     "link": "https://ambientcg.com/get?file=Grass005_1K-JPG.zip",
+     "fileName": "Grass005_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 39523019,
+     "link": "https://ambientcg.com/get?file=Grass005_2K-JPG.zip",
+     "fileName": "Grass005_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 157029833,
+     "link": "https://ambientcg.com/get?file=Grass005_4K-JPG.zip",
+     "fileName": "Grass005_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 650370891,
+     "link": "https://ambientcg.com/get?file=Grass005_8K-JPG.zip",
+     "fileName": "Grass005_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19315715,
+     "link": "https://ambientcg.com/get?file=Grass005_1K-PNG.zip",
+     "fileName": "Grass005_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 73828852,
+     "link": "https://ambientcg.com/get?file=Grass005_2K-PNG.zip",
+     "fileName": "Grass005_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 289746975,
+     "link": "https://ambientcg.com/get?file=Grass005_4K-PNG.zip",
+     "fileName": "Grass005_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1113527418,
+     "link": "https://ambientcg.com/get?file=Grass005_8K-PNG.zip",
+     "fileName": "Grass005_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass005.png"
+  },
+  {
+   "id": "Grass004",
+   "type": "Material",
+   "name": "Grass 004",
+   "category": "Grass",
+   "tags": [
+    "004",
+    "4",
+    "dense",
+    "garden",
+    "grass",
+    "grass004",
+    "green",
+    "ground",
+    "lawn",
+    "lush",
+    "natural",
+    "park",
+    "short",
+    "soft",
+    "suburban"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 11003149,
+     "link": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip",
+     "fileName": "Grass004_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 39900302,
+     "link": "https://ambientcg.com/get?file=Grass004_2K-JPG.zip",
+     "fileName": "Grass004_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 151897993,
+     "link": "https://ambientcg.com/get?file=Grass004_4K-JPG.zip",
+     "fileName": "Grass004_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 591693405,
+     "link": "https://ambientcg.com/get?file=Grass004_8K-JPG.zip",
+     "fileName": "Grass004_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19597533,
+     "link": "https://ambientcg.com/get?file=Grass004_1K-PNG.zip",
+     "fileName": "Grass004_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 73253261,
+     "link": "https://ambientcg.com/get?file=Grass004_2K-PNG.zip",
+     "fileName": "Grass004_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 278909442,
+     "link": "https://ambientcg.com/get?file=Grass004_4K-PNG.zip",
+     "fileName": "Grass004_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 987942546,
+     "link": "https://ambientcg.com/get?file=Grass004_8K-PNG.zip",
+     "fileName": "Grass004_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass004.png"
+  },
+  {
+   "id": "Grass001",
+   "type": "Material",
+   "name": "Grass 001",
+   "category": "Grass",
+   "tags": [
+    "001",
+    "1",
+    "cover",
+    "dark",
+    "dense",
+    "fresh",
+    "garden",
+    "grass",
+    "grass001",
+    "green",
+    "ground",
+    "lawn",
+    "natural",
+    "park",
+    "short",
+    "soft"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10710313,
+     "link": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+     "fileName": "Grass001_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 38930280,
+     "link": "https://ambientcg.com/get?file=Grass001_2K-JPG.zip",
+     "fileName": "Grass001_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 148824729,
+     "link": "https://ambientcg.com/get?file=Grass001_4K-JPG.zip",
+     "fileName": "Grass001_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 583290774,
+     "link": "https://ambientcg.com/get?file=Grass001_8K-JPG.zip",
+     "fileName": "Grass001_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19229149,
+     "link": "https://ambientcg.com/get?file=Grass001_1K-PNG.zip",
+     "fileName": "Grass001_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72206077,
+     "link": "https://ambientcg.com/get?file=Grass001_2K-PNG.zip",
+     "fileName": "Grass001_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 276813431,
+     "link": "https://ambientcg.com/get?file=Grass001_4K-PNG.zip",
+     "fileName": "Grass001_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 995264599,
+     "link": "https://ambientcg.com/get?file=Grass001_8K-PNG.zip",
+     "fileName": "Grass001_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass001.png"
+  },
+  {
+   "id": "Ground037",
+   "type": "Material",
+   "name": "Ground 037",
+   "category": "Ground",
+   "tags": [
+    "037",
+    "37",
+    "damp",
+    "earth",
+    "forest",
+    "grass",
+    "green",
+    "ground",
+    "moss",
+    "natural",
+    "overgrown",
+    "rough",
+    "woodland"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10574958,
+     "link": "https://ambientcg.com/get?file=Ground037_1K-JPG.zip",
+     "fileName": "Ground037_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 37874033,
+     "link": "https://ambientcg.com/get?file=Ground037_2K-JPG.zip",
+     "fileName": "Ground037_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 139672777,
+     "link": "https://ambientcg.com/get?file=Ground037_4K-JPG.zip",
+     "fileName": "Ground037_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 507043675,
+     "link": "https://ambientcg.com/get?file=Ground037_8K-JPG.zip",
+     "fileName": "Ground037_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19321308,
+     "link": "https://ambientcg.com/get?file=Ground037_1K-PNG.zip",
+     "fileName": "Ground037_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72439572,
+     "link": "https://ambientcg.com/get?file=Ground037_2K-PNG.zip",
+     "fileName": "Ground037_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 279834917,
+     "link": "https://ambientcg.com/get?file=Ground037_4K-PNG.zip",
+     "fileName": "Ground037_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1054960265,
+     "link": "https://ambientcg.com/get?file=Ground037_8K-PNG.zip",
+     "fileName": "Ground037_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground037.png"
+  },
+  {
+   "id": "Snow015",
+   "type": "Material",
+   "name": "Snow 015",
+   "category": "Snow",
+   "tags": [
+    "015",
+    "15",
+    "brown",
+    "cold",
+    "dirty",
+    "frozen",
+    "grass",
+    "green",
+    "ground",
+    "icy",
+    "melting",
+    "natural",
+    "outdoor",
+    "rough",
+    "snow",
+    "wet",
+    "white",
+    "winter"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9787035,
+     "link": "https://ambientcg.com/get?file=Snow015_1K-JPG.zip",
+     "fileName": "Snow015_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 34446340,
+     "link": "https://ambientcg.com/get?file=Snow015_2K-JPG.zip",
+     "fileName": "Snow015_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 128834427,
+     "link": "https://ambientcg.com/get?file=Snow015_4K-JPG.zip",
+     "fileName": "Snow015_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 492148481,
+     "link": "https://ambientcg.com/get?file=Snow015_8K-JPG.zip",
+     "fileName": "Snow015_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 20452501,
+     "link": "https://ambientcg.com/get?file=Snow015_1K-PNG.zip",
+     "fileName": "Snow015_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 76678065,
+     "link": "https://ambientcg.com/get?file=Snow015_2K-PNG.zip",
+     "fileName": "Snow015_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 296701240,
+     "link": "https://ambientcg.com/get?file=Snow015_4K-PNG.zip",
+     "fileName": "Snow015_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1154222627,
+     "link": "https://ambientcg.com/get?file=Snow015_8K-PNG.zip",
+     "fileName": "Snow015_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Snow015.png"
+  },
+  {
+   "id": "Grass008",
+   "type": "Material",
+   "name": "Grass 008",
+   "category": "Grass",
+   "tags": [
+    "8",
+    "grass",
+    "lawn"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10048006,
+     "link": "https://ambientcg.com/get?file=Grass008_1K-JPG.zip",
+     "fileName": "Grass008_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 38917154,
+     "link": "https://ambientcg.com/get?file=Grass008_2K-JPG.zip",
+     "fileName": "Grass008_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 160876314,
+     "link": "https://ambientcg.com/get?file=Grass008_4K-JPG.zip",
+     "fileName": "Grass008_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 694426585,
+     "link": "https://ambientcg.com/get?file=Grass008_8K-JPG.zip",
+     "fileName": "Grass008_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19075048,
+     "link": "https://ambientcg.com/get?file=Grass008_1K-PNG.zip",
+     "fileName": "Grass008_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 73650693,
+     "link": "https://ambientcg.com/get?file=Grass008_2K-PNG.zip",
+     "fileName": "Grass008_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 293912678,
+     "link": "https://ambientcg.com/get?file=Grass008_4K-PNG.zip",
+     "fileName": "Grass008_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1172365610,
+     "link": "https://ambientcg.com/get?file=Grass008_8K-PNG.zip",
+     "fileName": "Grass008_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass008.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI043",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 043",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "43",
+    "day",
+    "environment",
+    "grass",
+    "green",
+    "hdri",
+    "lawn",
+    "park",
+    "spring",
+    "summer"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3836267,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI043_1K.zip",
+     "fileName": "DayEnvironmentHDRI043_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 10759433,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI043_2K.zip",
+     "fileName": "DayEnvironmentHDRI043_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 38047635,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI043_4K.zip",
+     "fileName": "DayEnvironmentHDRI043_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 143822079,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI043_8K.zip",
+     "fileName": "DayEnvironmentHDRI043_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 308235884,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI043_12K.zip",
+     "fileName": "DayEnvironmentHDRI043_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 541480635,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI043_16K.zip",
+     "fileName": "DayEnvironmentHDRI043_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI043.png"
+  },
+  {
+   "id": "Grass006",
+   "type": "Material",
+   "name": "Grass 006",
+   "category": "Grass",
+   "tags": [
+    "6",
+    "grass",
+    "lawn"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10402007,
+     "link": "https://ambientcg.com/get?file=Grass006_1K-JPG.zip",
+     "fileName": "Grass006_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 37859872,
+     "link": "https://ambientcg.com/get?file=Grass006_2K-JPG.zip",
+     "fileName": "Grass006_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 146133840,
+     "link": "https://ambientcg.com/get?file=Grass006_4K-JPG.zip",
+     "fileName": "Grass006_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 593853491,
+     "link": "https://ambientcg.com/get?file=Grass006_8K-JPG.zip",
+     "fileName": "Grass006_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19075760,
+     "link": "https://ambientcg.com/get?file=Grass006_1K-PNG.zip",
+     "fileName": "Grass006_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 71779618,
+     "link": "https://ambientcg.com/get?file=Grass006_2K-PNG.zip",
+     "fileName": "Grass006_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 278112723,
+     "link": "https://ambientcg.com/get?file=Grass006_4K-PNG.zip",
+     "fileName": "Grass006_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1054204656,
+     "link": "https://ambientcg.com/get?file=Grass006_8K-PNG.zip",
+     "fileName": "Grass006_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass006.png"
+  },
+  {
+   "id": "Grass007",
+   "type": "Material",
+   "name": "Grass 007",
+   "category": "Grass",
+   "tags": [
+    "7",
+    "grass",
+    "lawn",
+    "moss",
+    "weeds"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10168661,
+     "link": "https://ambientcg.com/get?file=Grass007_1K-JPG.zip",
+     "fileName": "Grass007_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 36116983,
+     "link": "https://ambientcg.com/get?file=Grass007_2K-JPG.zip",
+     "fileName": "Grass007_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 136155173,
+     "link": "https://ambientcg.com/get?file=Grass007_4K-JPG.zip",
+     "fileName": "Grass007_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 543100965,
+     "link": "https://ambientcg.com/get?file=Grass007_8K-JPG.zip",
+     "fileName": "Grass007_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18756443,
+     "link": "https://ambientcg.com/get?file=Grass007_1K-PNG.zip",
+     "fileName": "Grass007_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 69839094,
+     "link": "https://ambientcg.com/get?file=Grass007_2K-PNG.zip",
+     "fileName": "Grass007_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 268243385,
+     "link": "https://ambientcg.com/get?file=Grass007_4K-PNG.zip",
+     "fileName": "Grass007_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1017102053,
+     "link": "https://ambientcg.com/get?file=Grass007_8K-PNG.zip",
+     "fileName": "Grass007_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass007.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI108",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 108",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "108",
+    "afternoon",
+    "bright",
+    "calm",
+    "clear",
+    "day",
+    "dayenvironmenthdri108",
+    "direct",
+    "environment",
+    "field",
+    "grass",
+    "green",
+    "hdri",
+    "meadow",
+    "open",
+    "park",
+    "spring",
+    "sunny",
+    "trees"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3917893,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI108_1K.zip",
+     "fileName": "DayEnvironmentHDRI108_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 10583931,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI108_2K.zip",
+     "fileName": "DayEnvironmentHDRI108_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 37685707,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI108_4K.zip",
+     "fileName": "DayEnvironmentHDRI108_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 145546037,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI108_8K.zip",
+     "fileName": "DayEnvironmentHDRI108_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 314807131,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI108_12K.zip",
+     "fileName": "DayEnvironmentHDRI108_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 562877150,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI108_16K.zip",
+     "fileName": "DayEnvironmentHDRI108_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI108.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI057",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 057",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "57",
+    "city",
+    "day",
+    "environment",
+    "garden",
+    "grass",
+    "green",
+    "hdri",
+    "park",
+    "sun",
+    "sunny",
+    "tower",
+    "urban"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3641292,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI057_1K.zip",
+     "fileName": "DayEnvironmentHDRI057_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 10097492,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI057_2K.zip",
+     "fileName": "DayEnvironmentHDRI057_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 36006562,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI057_4K.zip",
+     "fileName": "DayEnvironmentHDRI057_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 138761406,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI057_8K.zip",
+     "fileName": "DayEnvironmentHDRI057_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 299965556,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI057_12K.zip",
+     "fileName": "DayEnvironmentHDRI057_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 535212532,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI057_16K.zip",
+     "fileName": "DayEnvironmentHDRI057_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI057.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI098",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 098",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "098",
+    "98",
+    "bright",
+    "calm",
+    "clear",
+    "day",
+    "diffused",
+    "environment",
+    "grass",
+    "green",
+    "hdri",
+    "natural",
+    "noon",
+    "open space",
+    "outdoors",
+    "park",
+    "shadow",
+    "summer",
+    "sunlight",
+    "sunny",
+    "trees",
+    "urban",
+    "vegetation"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3941573,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI098_1K.zip",
+     "fileName": "DayEnvironmentHDRI098_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 11065253,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI098_2K.zip",
+     "fileName": "DayEnvironmentHDRI098_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 39141696,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI098_4K.zip",
+     "fileName": "DayEnvironmentHDRI098_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 148554354,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI098_8K.zip",
+     "fileName": "DayEnvironmentHDRI098_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 319315304,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI098_12K.zip",
+     "fileName": "DayEnvironmentHDRI098_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 563652311,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI098_16K.zip",
+     "fileName": "DayEnvironmentHDRI098_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI098.png"
+  },
+  {
+   "id": "Grass003",
+   "type": "Material",
+   "name": "Grass 003",
+   "category": "Grass",
+   "tags": [
+    "3",
+    "grass",
+    "green",
+    "ground"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10727999,
+     "link": "https://ambientcg.com/get?file=Grass003_1K-JPG.zip",
+     "fileName": "Grass003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 38990849,
+     "link": "https://ambientcg.com/get?file=Grass003_2K-JPG.zip",
+     "fileName": "Grass003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 148688298,
+     "link": "https://ambientcg.com/get?file=Grass003_4K-JPG.zip",
+     "fileName": "Grass003_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 579651683,
+     "link": "https://ambientcg.com/get?file=Grass003_8K-JPG.zip",
+     "fileName": "Grass003_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19279900,
+     "link": "https://ambientcg.com/get?file=Grass003_1K-PNG.zip",
+     "fileName": "Grass003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72229299,
+     "link": "https://ambientcg.com/get?file=Grass003_2K-PNG.zip",
+     "fileName": "Grass003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 275311457,
+     "link": "https://ambientcg.com/get?file=Grass003_4K-PNG.zip",
+     "fileName": "Grass003_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 977159981,
+     "link": "https://ambientcg.com/get?file=Grass003_8K-PNG.zip",
+     "fileName": "Grass003_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass003.png"
+  },
+  {
+   "id": "DaySkyHDRI065A",
+   "type": "HDRI",
+   "name": "Day Sky HDRI 065 A",
+   "category": "Day Sky HDRI",
+   "tags": [
+    "065",
+    "65",
+    "afternoon",
+    "bright",
+    "calm",
+    "cloudy",
+    "countryside",
+    "day",
+    "dayskyhdri065a",
+    "fair",
+    "grass",
+    "green",
+    "hdri",
+    "hills",
+    "meadow",
+    "partly",
+    "rolling",
+    "sky",
+    "soft",
+    "summer",
+    "trees",
+    "weather"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 4055605,
+     "link": "https://ambientcg.com/get?file=DaySkyHDRI065A_1K.zip",
+     "fileName": "DaySkyHDRI065A_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 10881797,
+     "link": "https://ambientcg.com/get?file=DaySkyHDRI065A_2K.zip",
+     "fileName": "DaySkyHDRI065A_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 37635641,
+     "link": "https://ambientcg.com/get?file=DaySkyHDRI065A_4K.zip",
+     "fileName": "DaySkyHDRI065A_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 141305966,
+     "link": "https://ambientcg.com/get?file=DaySkyHDRI065A_8K.zip",
+     "fileName": "DaySkyHDRI065A_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 302735383,
+     "link": "https://ambientcg.com/get?file=DaySkyHDRI065A_12K.zip",
+     "fileName": "DaySkyHDRI065A_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 536312096,
+     "link": "https://ambientcg.com/get?file=DaySkyHDRI065A_16K.zip",
+     "fileName": "DaySkyHDRI065A_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DaySkyHDRI065A.png"
+  },
+  {
+   "id": "Grass002",
+   "type": "Material",
+   "name": "Grass 002",
+   "category": "Grass",
+   "tags": [
+    "2",
+    "grass",
+    "green",
+    "ground"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10641927,
+     "link": "https://ambientcg.com/get?file=Grass002_1K-JPG.zip",
+     "fileName": "Grass002_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 38599292,
+     "link": "https://ambientcg.com/get?file=Grass002_2K-JPG.zip",
+     "fileName": "Grass002_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 147166700,
+     "link": "https://ambientcg.com/get?file=Grass002_4K-JPG.zip",
+     "fileName": "Grass002_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 574243688,
+     "link": "https://ambientcg.com/get?file=Grass002_8K-JPG.zip",
+     "fileName": "Grass002_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19218319,
+     "link": "https://ambientcg.com/get?file=Grass002_1K-PNG.zip",
+     "fileName": "Grass002_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 72005039,
+     "link": "https://ambientcg.com/get?file=Grass002_2K-PNG.zip",
+     "fileName": "Grass002_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 275073169,
+     "link": "https://ambientcg.com/get?file=Grass002_4K-PNG.zip",
+     "fileName": "Grass002_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 983708643,
+     "link": "https://ambientcg.com/get?file=Grass002_8K-PNG.zip",
+     "fileName": "Grass002_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Grass002.png"
+  },
+  {
+   "id": "Ground075",
+   "type": "Material",
+   "name": "Ground 075",
+   "category": "Ground",
+   "tags": [
+    "75",
+    "floor",
+    "frames",
+    "grass",
+    "ground",
+    "moss",
+    "parking",
+    "pattern",
+    "reinforced"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10066007,
+     "link": "https://ambientcg.com/get?file=Ground075_1K-JPG.zip",
+     "fileName": "Ground075_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 35971254,
+     "link": "https://ambientcg.com/get?file=Ground075_2K-JPG.zip",
+     "fileName": "Ground075_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 133201226,
+     "link": "https://ambientcg.com/get?file=Ground075_4K-JPG.zip",
+     "fileName": "Ground075_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 486703747,
+     "link": "https://ambientcg.com/get?file=Ground075_8K-JPG.zip",
+     "fileName": "Ground075_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18896237,
+     "link": "https://ambientcg.com/get?file=Ground075_1K-PNG.zip",
+     "fileName": "Ground075_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 70626238,
+     "link": "https://ambientcg.com/get?file=Ground075_2K-PNG.zip",
+     "fileName": "Ground075_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 273049270,
+     "link": "https://ambientcg.com/get?file=Ground075_4K-PNG.zip",
+     "fileName": "Ground075_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 1042440816,
+     "link": "https://ambientcg.com/get?file=Ground075_8K-PNG.zip",
+     "fileName": "Ground075_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground075.png"
+  },
+  {
+   "id": "Ground003",
+   "type": "Material",
+   "name": "Ground 003",
+   "category": "Ground",
+   "tags": [
+    "3",
+    "dirt",
+    "grass",
+    "green",
+    "ground"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9900163,
+     "link": "https://ambientcg.com/get?file=Ground003_1K-JPG.zip",
+     "fileName": "Ground003_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 33039085,
+     "link": "https://ambientcg.com/get?file=Ground003_2K-JPG.zip",
+     "fileName": "Ground003_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 113138322,
+     "link": "https://ambientcg.com/get?file=Ground003_4K-JPG.zip",
+     "fileName": "Ground003_4K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 18608777,
+     "link": "https://ambientcg.com/get?file=Ground003_1K-PNG.zip",
+     "fileName": "Ground003_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 68272267,
+     "link": "https://ambientcg.com/get?file=Ground003_2K-PNG.zip",
+     "fileName": "Ground003_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 181345535,
+     "link": "https://ambientcg.com/get?file=Ground003_4K-PNG.zip",
+     "fileName": "Ground003_4K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground003.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI091",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 091",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "091",
+    "91",
+    "bright",
+    "calm",
+    "clear",
+    "day",
+    "diffused",
+    "environment",
+    "forest",
+    "grass",
+    "green",
+    "hdri",
+    "morning",
+    "natural",
+    "outdoors",
+    "park",
+    "pathway",
+    "serene",
+    "soft",
+    "summer",
+    "sunny",
+    "tree",
+    "trees",
+    "vegetation"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 4146522,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI091_1K.zip",
+     "fileName": "DayEnvironmentHDRI091_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 11865095,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI091_2K.zip",
+     "fileName": "DayEnvironmentHDRI091_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 42235941,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI091_4K.zip",
+     "fileName": "DayEnvironmentHDRI091_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 158697476,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI091_8K.zip",
+     "fileName": "DayEnvironmentHDRI091_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 338783390,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI091_12K.zip",
+     "fileName": "DayEnvironmentHDRI091_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 590862402,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI091_16K.zip",
+     "fileName": "DayEnvironmentHDRI091_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI091.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI105",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 105",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "105",
+    "afternoon",
+    "bright",
+    "calm",
+    "clear",
+    "day",
+    "daylight",
+    "direct",
+    "environment",
+    "grass",
+    "hdri",
+    "meadow",
+    "open",
+    "outdoors",
+    "park",
+    "rural",
+    "summer",
+    "sunny",
+    "trees",
+    "vegetation"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3605869,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI105_1K.zip",
+     "fileName": "DayEnvironmentHDRI105_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 9945756,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI105_2K.zip",
+     "fileName": "DayEnvironmentHDRI105_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 35586576,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI105_4K.zip",
+     "fileName": "DayEnvironmentHDRI105_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 137736761,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI105_8K.zip",
+     "fileName": "DayEnvironmentHDRI105_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 297948553,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI105_12K.zip",
+     "fileName": "DayEnvironmentHDRI105_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 533863069,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI105_16K.zip",
+     "fileName": "DayEnvironmentHDRI105_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI105.png"
+  },
+  {
+   "id": "GrassSubstance002",
+   "type": "Substance",
+   "name": "Grass Substance 002",
+   "category": "Grass Substance",
+   "tags": [
+    "2",
+    "grass",
+    "lawn",
+    "substance"
+   ],
+   "downloads": [
+    {
+     "attribute": "COMPILED",
+     "size": 10724780,
+     "link": "https://ambientcg.com/get?file=GrassSubstance002_COMPILED.sbsar",
+     "fileName": "GrassSubstance002_COMPILED.sbsar"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/GrassSubstance002.png"
+  },
+  {
+   "id": "DayEnvironmentHDRI060",
+   "type": "HDRI",
+   "name": "Day Environment HDRI 060",
+   "category": "Day Environment HDRI",
+   "tags": [
+    "60",
+    "clear",
+    "day",
+    "environment",
+    "grass",
+    "hdri",
+    "hill",
+    "meadow",
+    "mountain",
+    "sunny",
+    "tower"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3915867,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI060_1K.zip",
+     "fileName": "DayEnvironmentHDRI060_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 10971628,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI060_2K.zip",
+     "fileName": "DayEnvironmentHDRI060_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 38736136,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI060_4K.zip",
+     "fileName": "DayEnvironmentHDRI060_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 145700050,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI060_8K.zip",
+     "fileName": "DayEnvironmentHDRI060_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 310890076,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI060_12K.zip",
+     "fileName": "DayEnvironmentHDRI060_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 541480054,
+     "link": "https://ambientcg.com/get?file=DayEnvironmentHDRI060_16K.zip",
+     "fileName": "DayEnvironmentHDRI060_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/DayEnvironmentHDRI060.png"
+  },
+  {
+   "id": "MorningSkyHDRI010A",
+   "type": "HDRI",
+   "name": "Morning Sky HDRI 010 A",
+   "category": "Morning Sky HDRI",
+   "tags": [
+    "010",
+    "10",
+    "calm",
+    "clear",
+    "cloudy",
+    "cool",
+    "dawn",
+    "early",
+    "field",
+    "grass",
+    "hdri",
+    "horizon",
+    "morning",
+    "natural",
+    "open",
+    "outdoors",
+    "partly",
+    "rural",
+    "serene",
+    "sky",
+    "soft",
+    "sunrise"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K",
+     "size": 3383587,
+     "link": "https://ambientcg.com/get?file=MorningSkyHDRI010A_1K.zip",
+     "fileName": "MorningSkyHDRI010A_1K.zip"
+    },
+    {
+     "attribute": "2K",
+     "size": 9250955,
+     "link": "https://ambientcg.com/get?file=MorningSkyHDRI010A_2K.zip",
+     "fileName": "MorningSkyHDRI010A_2K.zip"
+    },
+    {
+     "attribute": "4K",
+     "size": 32571839,
+     "link": "https://ambientcg.com/get?file=MorningSkyHDRI010A_4K.zip",
+     "fileName": "MorningSkyHDRI010A_4K.zip"
+    },
+    {
+     "attribute": "8K",
+     "size": 123261253,
+     "link": "https://ambientcg.com/get?file=MorningSkyHDRI010A_8K.zip",
+     "fileName": "MorningSkyHDRI010A_8K.zip"
+    },
+    {
+     "attribute": "12K",
+     "size": 264019248,
+     "link": "https://ambientcg.com/get?file=MorningSkyHDRI010A_12K.zip",
+     "fileName": "MorningSkyHDRI010A_12K.zip"
+    },
+    {
+     "attribute": "16K",
+     "size": 466419100,
+     "link": "https://ambientcg.com/get?file=MorningSkyHDRI010A_16K.zip",
+     "fileName": "MorningSkyHDRI010A_16K.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/MorningSkyHDRI010A.png"
+  },
+  {
+   "id": "Ground030",
+   "type": "Material",
+   "name": "Ground 030",
+   "category": "Ground",
+   "tags": [
+    "30",
+    "dirt",
+    "grass",
+    "ground",
+    "path",
+    "pathway",
+    "pebbles"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 9236229,
+     "link": "https://ambientcg.com/get?file=Ground030_1K-JPG.zip",
+     "fileName": "Ground030_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 33140759,
+     "link": "https://ambientcg.com/get?file=Ground030_2K-JPG.zip",
+     "fileName": "Ground030_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 125346951,
+     "link": "https://ambientcg.com/get?file=Ground030_4K-JPG.zip",
+     "fileName": "Ground030_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 453231419,
+     "link": "https://ambientcg.com/get?file=Ground030_8K-JPG.zip",
+     "fileName": "Ground030_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 17973237,
+     "link": "https://ambientcg.com/get?file=Ground030_1K-PNG.zip",
+     "fileName": "Ground030_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 67924917,
+     "link": "https://ambientcg.com/get?file=Ground030_2K-PNG.zip",
+     "fileName": "Ground030_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 265764521,
+     "link": "https://ambientcg.com/get?file=Ground030_4K-PNG.zip",
+     "fileName": "Ground030_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 978677287,
+     "link": "https://ambientcg.com/get?file=Ground030_8K-PNG.zip",
+     "fileName": "Ground030_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground030.png"
+  },
+  {
+   "id": "GrassSubstance001",
+   "type": "Substance",
+   "name": "Grass Substance 001",
+   "category": "Grass Substance",
+   "tags": [
+    "1",
+    "grass",
+    "green",
+    "ground",
+    "substance"
+   ],
+   "downloads": [
+    {
+     "attribute": "COMPILED",
+     "size": 8546165,
+     "link": "https://ambientcg.com/get?file=GrassSubstance001_COMPILED.sbsar",
+     "fileName": "GrassSubstance001_COMPILED.sbsar"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/GrassSubstance001.png"
+  },
+  {
+   "id": "Ground013",
+   "type": "Material",
+   "name": "Ground 013",
+   "category": "Ground",
+   "tags": [
+    "13",
+    "dirt",
+    "grass",
+    "green",
+    "ground"
+   ],
+   "downloads": [
+    {
+     "attribute": "1K-JPG",
+     "size": 10412773,
+     "link": "https://ambientcg.com/get?file=Ground013_1K-JPG.zip",
+     "fileName": "Ground013_1K-JPG.zip"
+    },
+    {
+     "attribute": "2K-JPG",
+     "size": 35069713,
+     "link": "https://ambientcg.com/get?file=Ground013_2K-JPG.zip",
+     "fileName": "Ground013_2K-JPG.zip"
+    },
+    {
+     "attribute": "4K-JPG",
+     "size": 118889817,
+     "link": "https://ambientcg.com/get?file=Ground013_4K-JPG.zip",
+     "fileName": "Ground013_4K-JPG.zip"
+    },
+    {
+     "attribute": "8K-JPG",
+     "size": 449259783,
+     "link": "https://ambientcg.com/get?file=Ground013_8K-JPG.zip",
+     "fileName": "Ground013_8K-JPG.zip"
+    },
+    {
+     "attribute": "1K-PNG",
+     "size": 19128697,
+     "link": "https://ambientcg.com/get?file=Ground013_1K-PNG.zip",
+     "fileName": "Ground013_1K-PNG.zip"
+    },
+    {
+     "attribute": "2K-PNG",
+     "size": 70692228,
+     "link": "https://ambientcg.com/get?file=Ground013_2K-PNG.zip",
+     "fileName": "Ground013_2K-PNG.zip"
+    },
+    {
+     "attribute": "4K-PNG",
+     "size": 265423358,
+     "link": "https://ambientcg.com/get?file=Ground013_4K-PNG.zip",
+     "fileName": "Ground013_4K-PNG.zip"
+    },
+    {
+     "attribute": "8K-PNG",
+     "size": 512476288,
+     "link": "https://ambientcg.com/get?file=Ground013_8K-PNG.zip",
+     "fileName": "Ground013_8K-PNG.zip"
+    }
+   ],
+   "preview": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground013.png"
+  }
+ ],
+ "errors": {}
+}

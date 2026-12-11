@@ -7,10 +7,12 @@ import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from "node:fs";
 
-const fetchResult = JSON.parse(readFileSync(".lab-cache/fetch-result.json", "utf8"));
-const hdri = fetchResult.assets.find((a: { kind: string }) => a.kind === "hdri");
+// Stage 2.4: HDR_SRC / HDR_ID / CONVERT_RESULT convert another HDRI (the formal pure sky) the same way
+const hdri = process.env.HDR_ID
+  ? { polyhavenId: process.env.HDR_ID }
+  : JSON.parse(readFileSync(".lab-cache/fetch-result.json", "utf8")).assets.find((a: { kind: string }) => a.kind === "hdri");
 if (!hdri) throw new Error("no hdri in fetch-result");
-const src = hdri.files.find((f: { role: string }) => f.role === "hdr-source").cachePath as string;
+const src = (process.env.HDR_SRC ?? hdri.files.find((f: { role: string }) => f.role === "hdr-source").cachePath) as string;
 copyFileSync(src, "dist-tools/input.hdr");
 
 const server = spawn("npx", ["vite", "preview", "--config", "vite.tools.config.ts"], { stdio: ["ignore", "pipe", "pipe"] });
@@ -50,7 +52,7 @@ try {
     console.log(`OK ${path} ${r.bytes} bytes in ${Math.round(r.ms)} ms`);
   }
   const result = { convertedAt: new Date().toISOString(), tool: `Babylon.js ${babylon} HDRCubeTexture → EnvironmentTextureTools.CreateEnvTextureAsync (PNG RGBD)`, browser: `Chromium ${browser.version()} (SwiftShader)`, source: src, outputs, errors };
-  writeFileSync(".lab-cache/convert-result.json", JSON.stringify(result, null, 2));
+  writeFileSync(process.env.CONVERT_RESULT ?? ".lab-cache/convert-result.json", JSON.stringify(result, null, 2));
   await browser.close();
   code = errors.length ? 1 : 0;
   if (errors.length) console.error(errors.join("\n"));

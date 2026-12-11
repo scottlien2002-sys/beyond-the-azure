@@ -28,6 +28,9 @@ export interface TexRequest {
   levels?: number;
   /** encoded file size from the asset manifest (used when Resource Timing is unavailable) */
   fileBytes?: number;
+  /** the user samples with its own UVs (shader plugin): share any resident copy of the same file
+   * whatever its uScale / vScale (avoids a second GPU copy of the same texture) */
+  anyScale?: boolean;
 }
 
 interface Entry {
@@ -42,6 +45,8 @@ interface Entry {
 }
 
 export interface TextureRecord {
+  /** this entry's Texture shares a GPU texture already listed by another entry (gpuBytes = 0) */
+  sharedGpu: boolean;
   /** URL actually loaded (the fallback image when usedFallback) */
   url: string;
   /** URL originally requested */
@@ -147,7 +152,8 @@ export class TextureCache {
 
   acquire(r: TexRequest): Texture {
     const key = cacheKey(r);
-    const hit = this.map.get(key);
+    let hit = this.map.get(key);
+    if (!hit && r.anyScale) for (const e of this.map.values()) if (e.req.url === r.url && e.req.kind === r.kind) hit = e;
     if (hit) {
       hit.refs++;
       this.hits++;
@@ -229,6 +235,9 @@ export class TextureCache {
   /** Per-texture record with the GPU format actually reported after upload. */
   records(): TextureRecord[] {
     const out: TextureRecord[] = [];
+    // Babylon's engine cache hands the same InternalTexture to Texture objects with the same URL
+    // and options (e.g. one file used at two uScale values): count that GPU memory once
+    const seenIt = new Set<unknown>();
     for (const e of this.map.values()) {
       const url = e.usedFallback ? e.req.fallbackUrl! : e.req.url;
       const container = containerOf(url);
@@ -253,7 +262,10 @@ export class TextureCache {
         downloadSource = "manifest";
       }
       const loadMs = e.loadedAt !== null ? e.loadedAt - e.requestedAt : null;
+      const sharedGpu = !!it && seenIt.has(it);
+      if (it) seenIt.add(it);
       out.push({
+        sharedGpu,
         url,
         requestUrl: e.req.url,
         kind: e.req.kind,
@@ -269,7 +281,7 @@ export class TextureCache {
         compressed: f.compressed,
         rawFormat: it?.format ?? null,
         rawType: it?.type ?? null,
-        gpuBytes: w && h ? estimateBytes(w, h, f, levels) : 0,
+        gpuBytes: w && h && !sharedGpu ? estimateBytes(w, h, f, levels) : 0,
         downloadBytes,
         downloadSource,
         networkMs,
