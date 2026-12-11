@@ -105,9 +105,14 @@ Tripo 產出物的商業使用權依使用者的 Tripo 帳號方案與當時服�
 | 樹皮 Bark012 | 1024×1024 | albedo 1282 KB、normal 1277 KB、roughness 1028 KB | 平鋪 |
 | 樹皮 Bark016 | 1024×1024 | albedo 1303 KB、normal 1280 KB、roughness 1024 KB | 平鋪 |
 
-### 岩石與樹樁
+### 岩石與樹樁（Poly Haven 掃描，CC0 1.0）
 
-PENDING：`public/assets/forest/rocks.json` 尚未產生（CI fetch-rocks.py）。
+| 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 原始三角形 | 拆件 | LOD0／1／2 三角形（每件） | 貼圖 | 原始 glTF |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) | Kless Gyzen | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 63,127 | 6 | 2400/600/144；2400/600/204；2400/600/144；2400/600/144；1600/400/96；1600/400/96 | 1k：albedo 826 KB、normal 829 KB、orm 509 KB | rock_moss_set_01_1k.gltf c36675aca9c6<br>textures/rock_moss_set_01_nor_gl_1k.jpg eb4aad3f207f<br>rock_moss_set_01.bin de8360e61758<br>textures/rock_moss_set_01_rough_1k.jpg 4d6ec46623ab<br>textures/rock_moss_set_01_diff_1k.jpg 40cea65d8aa4 |
+| [Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02) | Kless Gyzen | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 57,647 | 7 | 1600/400/96；1600/400/96；1600/400/96；1600/400/96；1600/400/96；1599/399/95；1600/400/96 | 1k：albedo 950 KB、normal 976 KB、orm 670 KB | rock_moss_set_02_1k.gltf c3b992a7622e<br>textures/rock_moss_set_02_nor_gl_1k.jpg dd2503789089<br>textures/rock_moss_set_02_diff_1k.jpg 91dd2cc77d51<br>textures/rock_moss_set_02_rough_1k.jpg 12252219a98a<br>rock_moss_set_02.bin 2df9d8eaaca4 |
+| [Boulder 01](https://polyhaven.com/a/boulder_01) | Rico Cilliers | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 66,122 | 1 | 1600/400/96 | 1k：albedo 1272 KB、normal 1272 KB、orm 911 KB | boulder_01_1k.gltf 51487934db89<br>textures/boulder_01_arm_1k.jpg c57187c5746b<br>textures/boulder_01_diff_1k.jpg c38f0e918f6d<br>boulder_01.bin 7f5b06503d62<br>textures/boulder_01_nor_gl_1k.jpg 0810cf6e89d8 |
+| [Tree Stump 01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | 41,046 | 1 | 1599/400/96 | 1k：albedo 1250 KB、normal 1267 KB、orm 922 KB | tree_stump_01_1k.gltf 9c66ba87d693<br>tree_stump_01.bin b4d9ca70b3c9<br>textures/tree_stump_01_diff_1k.jpg 781ebe420ac4<br>textures/tree_stump_01_nor_gl_1k.jpg 425117514b03<br>textures/tree_stump_01_arm_1k.jpg d845cd6ab452 |
 
 ### 正式天空（Poly Haven，CC0 1.0）
 
