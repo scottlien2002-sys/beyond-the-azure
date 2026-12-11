@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:06:42.928Z",
+  "generatedAt": "2026-12-11T14:52:43.521Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收",
   "world": {
     "hash": "8c2eadec",
@@ -20,7 +20,7 @@
       "rock_face_03",
       "grey_stone_path"
     ],
-    "lastBuildMs": 3348.5,
+    "lastBuildMs": 3356.2999999998137,
     "error": null,
     "skyActive": true,
     "landscapeTriangles": 17920,
@@ -38,8 +38,8 @@
       "visibleGround": 288,
       "treeTriangles": 39030,
       "groundTriangles": 2874,
-      "updates": 9,
-      "lastUpdateMs": 5,
+      "updates": 8,
+      "lastUpdateMs": 6,
       "groundVisited": 3613,
       "groundByKind": {
         "grassTuft": 273,
@@ -103,7 +103,7 @@
         "shaft": 28
       },
       "colliders": 11,
-      "wheelAngle": 2.874635999999997,
+      "wheelAngle": 3.084885,
       "wheelOmega": 0.27,
       "particles": {
         "systems": 3,
@@ -132,7 +132,7 @@
     "back": {
       "drawCalls": 150,
       "activeMeshes": 91,
-      "activeIndices": 647265,
+      "activeIndices": 628833,
       "textures": 93,
       "materials": 96
     }
@@ -223,8 +223,8 @@
     "visibleGround": 486,
     "treeTriangles": 47014,
     "groundTriangles": 10736,
-    "updates": 527,
-    "lastUpdateMs": 7.400000000372529,
+    "updates": 544,
+    "lastUpdateMs": 8.600000001490116,
     "groundVisited": 7033,
     "groundByKind": {
       "grassTuft": 324,
@@ -954,7 +954,7 @@
   ],
   "triBreakdown": {
     "fDense": {
-      "total": 264089,
+      "total": 257945,
       "terrain": 90112,
       "skybox": 2704,
       "landscape": 17920,
@@ -1047,7 +1047,7 @@
       }
     },
     "fClearing": {
-      "total": 213538,
+      "total": 207394,
       "terrain": 32768,
       "skybox": 2704,
       "landscape": 17920,
@@ -1155,7 +1155,7 @@
       "meshes": 3,
       "triangles": 2048,
       "particleSystems": 7,
-      "particlesAlive": 217,
+      "particlesAlive": 212,
       "particleCapacity": 490,
       "octaves": 2,
       "tier": "medium",
@@ -1197,7 +1197,7 @@
       "body": "race"
     },
     "dry": null,
-    "alive": 182,
+    "alive": 222,
     "aliveOut": 0
   },
   "structures": {
@@ -1215,11 +1215,11 @@
         "shaft": 28
       },
       "colliders": 11,
-      "wheelAngle": 3.2214633153684034,
+      "wheelAngle": 2.7403428712626337,
       "wheelOmega": 0.27,
       "particles": {
         "systems": 3,
-        "alive": 22
+        "alive": 27
       },
       "shafts": true,
       "entrance": {
@@ -1231,579 +1231,8 @@
     },
     "deck": 4.499325425964135,
     "off": null,
-    "a0": 3.2214633153684034,
-    "a1": 2.7
-  },
-  "forestSelfTest": {
-    "version": "Stage 1.6 c96605e16536ddca9cb13a3a2c9c4af325d4ed2d",
-    "mode": "world",
-    "startedAt": "2026-12-11T12:28:07.142Z",
-    "durationSec": 232.4965,
-    "device": {
-      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
-      "dpr": 1,
-      "screen": "400×185",
-      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)（WebGL2）"
-    },
-    "samples": [
-      {
-        "label": "route:fRoad",
-        "seconds": 4.524599999999627,
-        "frames": 2,
-        "avgFps": 0.4420280245767946,
-        "onePercentLowFps": 0.2961032808242535,
-        "maxFrameMs": 3377.2000000011176,
-        "drawCalls": 165,
-        "activeMeshes": 113,
-        "triangles": 207395,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 106（LOD 7/36/63）／地被 486／水 2k 三角形・粒子 173／建築粒子 73"
-      },
-      {
-        "label": "route:fDense",
-        "seconds": 0.007299999998882413,
-        "frames": 1,
-        "avgFps": 136.98630139083483,
-        "onePercentLowFps": 136.98630139083483,
-        "maxFrameMs": 7.299999998882413,
-        "drawCalls": 149,
-        "activeMeshes": 107,
-        "triangles": 265617,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 164（LOD 10/67/87）／地被 702／水 2k 三角形・粒子 181／建築粒子 78"
-      },
-      {
-        "label": "route:fOpen",
-        "seconds": 2.4269000000003724,
-        "frames": 1,
-        "avgFps": 0.4120482920597662,
-        "onePercentLowFps": 0.4120482920597662,
-        "maxFrameMs": 2426.9000000003725,
-        "drawCalls": 163,
-        "activeMeshes": 126,
-        "triangles": 340187,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 219（LOD 19/37/163）／地被 740／水 2k 三角形・粒子 175／建築粒子 72"
-      },
-      {
-        "label": "route:wStream",
-        "seconds": 2.3265999999996274,
-        "frames": 1,
-        "avgFps": 0.42981174245687276,
-        "onePercentLowFps": 0.42981174245687276,
-        "maxFrameMs": 2326.5999999996275,
-        "drawCalls": 172,
-        "activeMeshes": 112,
-        "triangles": 194512,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 100（LOD 3/37/60）／地被 506／水 2k 三角形・粒子 173／建築粒子 73"
-      },
-      {
-        "label": "route:wWater",
-        "seconds": 4.583400000000372,
-        "frames": 4,
-        "avgFps": 0.8727145786969662,
-        "onePercentLowFps": 0.8659508139932065,
-        "maxFrameMs": 1154.800000000745,
-        "drawCalls": 60,
-        "activeMeshes": 25,
-        "triangles": 84352,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 2（LOD 1/1/0）／地被 10／水 2k 三角形・粒子 173／建築粒子 76"
-      },
-      {
-        "label": "route:wBridge",
-        "seconds": 3.5287000000011175,
-        "frames": 3,
-        "avgFps": 0.850171451242398,
-        "onePercentLowFps": 0.4300150505267684,
-        "maxFrameMs": 2325.5,
-        "drawCalls": 164,
-        "activeMeshes": 104,
-        "triangles": 200320,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 86（LOD 3/41/42）／地被 563／水 2k 三角形・粒子 176／建築粒子 72"
-      },
-      {
-        "label": "route:wBridgeDeck",
-        "seconds": 2.7766999999992548,
-        "frames": 2,
-        "avgFps": 0.7202794684339455,
-        "onePercentLowFps": 0.7169486664760548,
-        "maxFrameMs": 1394.7999999988824,
-        "drawCalls": 175,
-        "activeMeshes": 116,
-        "triangles": 236018,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 158（LOD 4/47/107）／地被 474／水 2k 三角形・粒子 171／建築粒子 76"
-      },
-      {
-        "label": "route:wMill",
-        "seconds": 4.411799999998882,
-        "frames": 11,
-        "avgFps": 2.49331338682687,
-        "onePercentLowFps": 0.6901311249137336,
-        "maxFrameMs": 1449,
-        "drawCalls": 167,
-        "activeMeshes": 111,
-        "triangles": 204331,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 134（LOD 2/41/91）／地被 347／水 2k 三角形・粒子 189／建築粒子 70"
-      },
-      {
-        "label": "route:wWheel",
-        "seconds": 3.36510000000149,
-        "frames": 4,
-        "avgFps": 1.1886719562563457,
-        "onePercentLowFps": 0.8894423196649802,
-        "maxFrameMs": 1124.300000000745,
-        "drawCalls": 167,
-        "activeMeshes": 109,
-        "triangles": 256484,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 136（LOD 7/58/71）／地被 555／水 2k 三角形・粒子 172／建築粒子 77"
-      },
-      {
-        "label": "route:wCastle",
-        "seconds": 4.132599999999628,
-        "frames": 4,
-        "avgFps": 0.9679136621014278,
-        "onePercentLowFps": 0.9456264775413712,
-        "maxFrameMs": 1057.5,
-        "drawCalls": 63,
-        "activeMeshes": 34,
-        "triangles": 110924,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 36（LOD 3/33/0）／地被 4／水 2k 三角形・粒子 169／建築粒子 73"
-      },
-      {
-        "label": "route:wFall",
-        "seconds": 3.113699999999255,
-        "frames": 3,
-        "avgFps": 0.96348395799233,
-        "onePercentLowFps": 0.48227634434530986,
-        "maxFrameMs": 2073.5,
-        "drawCalls": 49,
-        "activeMeshes": 29,
-        "triangles": 88754,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 9（LOD 8/1/0）／地被 205／水 2k 三角形・粒子 181／建築粒子 78"
-      },
-      {
-        "label": "route:fOverview",
-        "seconds": 3.4622000000011175,
-        "frames": 4,
-        "avgFps": 1.1553347582458289,
-        "onePercentLowFps": 0.8637816360015848,
-        "maxFrameMs": 1157.7000000011176,
-        "drawCalls": 128,
-        "activeMeshes": 95,
-        "triangles": 168767,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 281（LOD 0/12/269）／地被 288／水 2k 三角形・粒子 173／建築粒子 76"
-      },
-      {
-        "label": "tier:medium",
-        "seconds": 8.535700000001118,
-        "frames": 21,
-        "avgFps": 2.460255163606646,
-        "onePercentLowFps": 0.9526531389910787,
-        "maxFrameMs": 1049.7000000011176,
-        "drawCalls": 170,
-        "activeMeshes": 113,
-        "triangles": 212555,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 106（LOD 7/36/63）／地被 486／水 2k 三角形・粒子 180／建築粒子 76"
-      },
-      {
-        "label": "tier:low",
-        "seconds": 7.879099999999627,
-        "frames": 6,
-        "avgFps": 0.7615082940945391,
-        "onePercentLowFps": 0.4453549478933972,
-        "maxFrameMs": 2245.4000000003725,
-        "drawCalls": 156,
-        "activeMeshes": 105,
-        "triangles": 172751,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 106（LOD 5/18/83）／地被 271／水 2k 三角形・粒子 89／建築粒子 41"
-      },
-      {
-        "label": "tier:high",
-        "seconds": 8.012300000000746,
-        "frames": 7,
-        "avgFps": 0.8736567527425769,
-        "onePercentLowFps": 0.4407616361070485,
-        "maxFrameMs": 2268.800000000745,
-        "drawCalls": 223,
-        "activeMeshes": 113,
-        "triangles": 274547,
-        "gpuMB": 137.3531951904297,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 106（LOD 7/36/63）／地被 486／水 2k 三角形・粒子 215／建築粒子 83"
-      },
-      {
-        "label": "tier:medium",
-        "seconds": 8.578900000000372,
-        "frames": 12,
-        "avgFps": 1.3987807294640897,
-        "onePercentLowFps": 0.5506001541677044,
-        "maxFrameMs": 1816.2000000011176,
-        "drawCalls": 170,
-        "activeMeshes": 113,
-        "triangles": 212555,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 106（LOD 7/36/63）／地被 486／水 2k 三角形・粒子 178／建築粒子 73"
-      },
-      {
-        "label": "tour:medium",
-        "seconds": 18.122300000000745,
-        "frames": 12,
-        "avgFps": 0.6621676056570913,
-        "onePercentLowFps": 0.5826147751112026,
-        "maxFrameMs": 1716.3999999985099,
-        "drawCalls": 181,
-        "activeMeshes": 120,
-        "triangles": 312159,
-        "gpuMB": 125.35319519042969,
-        "renderSize": "400×185",
-        "extra": "ASTC 4×4 RGBA×66／樹 181（LOD 0/44/137）／地被 296／水 2k 三角形・粒子 172／建築粒子 74"
-      }
-    ],
-    "steps": [
-      {
-        "id": "prep",
-        "label": "進入正式地圖並預熱",
-        "ok": true,
-        "detail": "GPU（估算）125.4 MB；貼圖 66",
-        "ms": 2002.199999999255
-      },
-      {
-        "id": "route-fRoad",
-        "label": "區域 FPS：石板主道路（REF-001 視點）",
-        "ok": false,
-        "detail": "0.4 FPS／1% Low 0.3／165 DC／207k 三角形／ASTC 4×4 RGBA×66／樹 106（LOD 7/36/63）／地被 486／水 2k 三角形・粒子 173／建築粒子 73",
-        "ms": 7404.5
-      },
-      {
-        "id": "route-fDense",
-        "label": "區域 FPS：密林",
-        "ok": false,
-        "detail": "137.0 FPS／1% Low 137.0／149 DC／266k 三角形／ASTC 4×4 RGBA×66／樹 164（LOD 10/67/87）／地被 702／水 2k 三角形・粒子 181／建築粒子 78",
-        "ms": 7422
-      },
-      {
-        "id": "route-fOpen",
-        "label": "區域 FPS：疏林",
-        "ok": false,
-        "detail": "0.4 FPS／1% Low 0.4／163 DC／340k 三角形／ASTC 4×4 RGBA×66／樹 219（LOD 19/37/163）／地被 740／水 2k 三角形・粒子 175／建築粒子 72",
-        "ms": 7403.9000000003725
-      },
-      {
-        "id": "route-wStream",
-        "label": "區域 FPS：溪流近景（上游望）",
-        "ok": false,
-        "detail": "0.4 FPS／1% Low 0.4／172 DC／195k 三角形／ASTC 4×4 RGBA×66／樹 100（LOD 3/37/60）／地被 506／水 2k 三角形・粒子 173／建築粒子 73",
-        "ms": 7401.4000000003725
-      },
-      {
-        "id": "route-wWater",
-        "label": "區域 FPS：水面近景",
-        "ok": false,
-        "detail": "0.9 FPS／1% Low 0.9／60 DC／84k 三角形／ASTC 4×4 RGBA×66／樹 2（LOD 1/1/0）／地被 10／水 2k 三角形・粒子 173／建築粒子 76",
-        "ms": 7402.299999998882
-      },
-      {
-        "id": "route-wBridge",
-        "label": "區域 FPS：石橋正面（下游望）",
-        "ok": false,
-        "detail": "0.9 FPS／1% Low 0.4／164 DC／200k 三角形／ASTC 4×4 RGBA×66／樹 86（LOD 3/41/42）／地被 563／水 2k 三角形・粒子 176／建築粒子 72",
-        "ms": 7401.5
-      },
-      {
-        "id": "route-wBridgeDeck",
-        "label": "區域 FPS：橋面",
-        "ok": false,
-        "detail": "0.7 FPS／1% Low 0.7／175 DC／236k 三角形／ASTC 4×4 RGBA×66／樹 158（LOD 4/47/107）／地被 474／水 2k 三角形・粒子 171／建築粒子 76",
-        "ms": 7401.4000000003725
-      },
-      {
-        "id": "route-wMill",
-        "label": "區域 FPS：水車屋全景",
-        "ok": true,
-        "detail": "2.5 FPS／1% Low 0.7／167 DC／204k 三角形／ASTC 4×4 RGBA×66／樹 134（LOD 2/41/91）／地被 347／水 2k 三角形・粒子 189／建築粒子 70",
-        "ms": 7402.0999999996275
-      },
-      {
-        "id": "route-wWheel",
-        "label": "區域 FPS：水車與水面",
-        "ok": false,
-        "detail": "1.2 FPS／1% Low 0.9／167 DC／256k 三角形／ASTC 4×4 RGBA×66／樹 136（LOD 7/58/71）／地被 555／水 2k 三角形・粒子 172／建築粒子 77",
-        "ms": 7401.199999999255
-      },
-      {
-        "id": "route-wCastle",
-        "label": "區域 FPS：城堡與瀑布遠景（高處）",
-        "ok": false,
-        "detail": "1.0 FPS／1% Low 0.9／63 DC／111k 三角形／ASTC 4×4 RGBA×66／樹 36（LOD 3/33/0）／地被 4／水 2k 三角形・粒子 169／建築粒子 73",
-        "ms": 7401.39999999851
-      },
-      {
-        "id": "route-wFall",
-        "label": "區域 FPS：北側小瀑布",
-        "ok": false,
-        "detail": "1.0 FPS／1% Low 0.5／49 DC／89k 三角形／ASTC 4×4 RGBA×66／樹 9（LOD 8/1/0）／地被 205／水 2k 三角形・粒子 181／建築粒子 78",
-        "ms": 7408.0999999996275
-      },
-      {
-        "id": "route-fOverview",
-        "label": "區域 FPS：地圖全景",
-        "ok": false,
-        "detail": "1.2 FPS／1% Low 0.9／128 DC／169k 三角形／ASTC 4×4 RGBA×66／樹 281（LOD 0/12/269）／地被 288／水 2k 三角形・粒子 173／建築粒子 76",
-        "ms": 7408
-      },
-      {
-        "id": "fps-medium-12",
-        "label": "FPS 取樣（medium）",
-        "ok": true,
-        "detail": "2.5 FPS／1% Low 1.0／最長 1050 ms／170 draw calls／400×185／GPU 125.4 MB",
-        "ms": 11192.900000000373
-      },
-      {
-        "id": "fps-low-13",
-        "label": "FPS 取樣（low）",
-        "ok": true,
-        "detail": "0.8 FPS／1% Low 0.4／最長 2245 ms／156 draw calls／400×185／GPU 125.4 MB",
-        "ms": 11705.599999999627
-      },
-      {
-        "id": "fps-high-14",
-        "label": "FPS 取樣（high）",
-        "ok": true,
-        "detail": "0.9 FPS／1% Low 0.4／最長 2269 ms／223 draw calls／400×185／GPU 137.4 MB",
-        "ms": 12469.800000000745
-      },
-      {
-        "id": "fps-medium-15",
-        "label": "FPS 取樣（medium）",
-        "ok": true,
-        "detail": "1.4 FPS／1% Low 0.6／最長 1816 ms／170 draw calls／400×185／GPU 125.4 MB",
-        "ms": 11420.5
-      },
-      {
-        "id": "tour",
-        "label": "鏡頭巡航（森林 360° 環繞＋推拉）",
-        "ok": true,
-        "detail": "0.7 FPS／1% Low 0.6／最長 1716 ms",
-        "ms": 20002.300000000745
-      },
-      {
-        "id": "sw-quality",
-        "label": "畫質切換 ×6",
-        "ok": true,
-        "detail": "最長 3334 ms／平均 1435 ms；新增錯誤 0",
-        "ms": 8611.099999999627
-      },
-      {
-        "id": "sw-shadow",
-        "label": "陰影切換 ×6",
-        "ok": true,
-        "detail": "最長 2810 ms／平均 1909 ms；新增錯誤 0",
-        "ms": 11452.300000000745
-      },
-      {
-        "id": "sw-material",
-        "label": "材質切換（KTX2↔原始 JPG） ×6",
-        "ok": true,
-        "detail": "最長 19734 ms／平均 5979 ms；新增錯誤 0",
-        "ms": 35874.89999999851
-      },
-      {
-        "id": "sw-background",
-        "label": "背景／前景切換 ×6",
-        "ok": true,
-        "detail": "最長 308 ms／平均 303 ms；新增錯誤 0",
-        "ms": 1820.199999999255
-      },
-      {
-        "id": "sw-resize",
-        "label": "Resize 事件（模擬旋轉路徑） ×6",
-        "ok": true,
-        "detail": "最長 124 ms／平均 122 ms；新增錯誤 0",
-        "ms": 732.8000000007451
-      },
-      {
-        "id": "ctx",
-        "label": "Context Lost 恢復 ×3",
-        "ok": true,
-        "detail": "恢復 3/3；未恢復 0",
-        "ms": 13175.699999999255
-      },
-      {
-        "id": "restore",
-        "label": "恢復初始設定並檢查資源",
-        "ok": true,
-        "detail": "GPU 125.4 → 125.4 MB；貼圖 66 → 66",
-        "ms": 3170
-      }
-    ],
-    "totals": {
-      "jsErrors": 0,
-      "rejections": 0,
-      "nonFinite": 0,
-      "naturalLost": 1,
-      "testLost": 5,
-      "testRecovered": 5,
-      "unrecovered": 0
-    },
-    "lifecycle": {
-      "engineInits": 1,
-      "sceneInits": 1,
-      "renderLoops": 1
-    },
-    "memory": {
-      "startMB": 125.35319519042969,
-      "endMB": 125.35319519042969,
-      "peakMB": 137.3531951904297,
-      "textureEntriesStart": 66,
-      "textureEntriesEnd": 66
-    },
-    "verdict": {
-      "ok": false,
-      "failed": [
-        "route-fRoad",
-        "route-fDense",
-        "route-fOpen",
-        "route-wStream",
-        "route-wWater",
-        "route-wBridge",
-        "route-wBridgeDeck",
-        "route-wWheel",
-        "route-wCastle",
-        "route-wFall",
-        "route-fOverview"
-      ],
-      "note": "工程自測（裝置上實測 FPS 與穩定性）；美術品質仍需人工目視驗收"
-    },
-    "performance": [
-      {
-        "tier": "route:fRoad",
-        "avgFps": 0.4420280245767946,
-        "onePercentLowFps": 0.2961032808242535,
-        "ok": false
-      },
-      {
-        "tier": "route:fDense",
-        "avgFps": 136.98630139083483,
-        "onePercentLowFps": 136.98630139083483,
-        "ok": true
-      },
-      {
-        "tier": "route:fOpen",
-        "avgFps": 0.4120482920597662,
-        "onePercentLowFps": 0.4120482920597662,
-        "ok": false
-      },
-      {
-        "tier": "route:wStream",
-        "avgFps": 0.42981174245687276,
-        "onePercentLowFps": 0.42981174245687276,
-        "ok": false
-      },
-      {
-        "tier": "route:wWater",
-        "avgFps": 0.8727145786969662,
-        "onePercentLowFps": 0.8659508139932065,
-        "ok": false
-      },
-      {
-        "tier": "route:wBridge",
-        "avgFps": 0.850171451242398,
-        "onePercentLowFps": 0.4300150505267684,
-        "ok": false
-      },
-      {
-        "tier": "route:wBridgeDeck",
-        "avgFps": 0.7202794684339455,
-        "onePercentLowFps": 0.7169486664760548,
-        "ok": false
-      },
-      {
-        "tier": "route:wMill",
-        "avgFps": 2.49331338682687,
-        "onePercentLowFps": 0.6901311249137336,
-        "ok": false
-      },
-      {
-        "tier": "route:wWheel",
-        "avgFps": 1.1886719562563457,
-        "onePercentLowFps": 0.8894423196649802,
-        "ok": false
-      },
-      {
-        "tier": "route:wCastle",
-        "avgFps": 0.9679136621014278,
-        "onePercentLowFps": 0.9456264775413712,
-        "ok": false
-      },
-      {
-        "tier": "route:wFall",
-        "avgFps": 0.96348395799233,
-        "onePercentLowFps": 0.48227634434530986,
-        "ok": false
-      },
-      {
-        "tier": "route:fOverview",
-        "avgFps": 1.1553347582458289,
-        "onePercentLowFps": 0.8637816360015848,
-        "ok": false
-      },
-      {
-        "tier": "tier:medium",
-        "avgFps": 2.460255163606646,
-        "onePercentLowFps": 0.9526531389910787,
-        "ok": false
-      },
-      {
-        "tier": "tier:low",
-        "avgFps": 0.7615082940945391,
-        "onePercentLowFps": 0.4453549478933972,
-        "ok": false
-      },
-      {
-        "tier": "tier:high",
-        "avgFps": 0.8736567527425769,
-        "onePercentLowFps": 0.4407616361070485,
-        "ok": false
-      },
-      {
-        "tier": "tier:medium",
-        "avgFps": 1.3987807294640897,
-        "onePercentLowFps": 0.5506001541677044,
-        "ok": false
-      },
-      {
-        "tier": "tour:medium",
-        "avgFps": 0.6621676056570913,
-        "onePercentLowFps": 0.5826147751112026,
-        "ok": false
-      }
-    ]
+    "a0": 2.7,
+    "a1": 3.24
   },
   "checks": [
     {
@@ -1818,7 +1247,7 @@
       "name": "進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3349 ms"
+      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3356 ms"
     },
     {
       "id": "F03",
@@ -1832,14 +1261,14 @@
       "name": "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "fOverview mean 85 hf 21.9；fSpawn mean 105 hf 13.1；fRoad mean 86 hf 17.5；fTrail mean 85 hf 15.8；fDense mean 113 hf 18.9；fOpen mean 81 hf 16.7；fClearing mean 105 hf 19.4；fHills mean 110 hf 21.0；fRocks mean 93 hf 18.6；fStream mean 65 hf 10.5；wStream mean 110 hf 10.1；wWater mean 90 hf 8.6；wFall mean 121 hf 11.4；wBridge mean 102 hf 12.3；wBridgeSide mean 111 hf 19.2；wBridgeDeck mean 82 hf 12.8；wMill mean 91 hf 15.0；wWheel mean 86 hf 14.8；wCastle mean 75 hf 13.8"
+      "detail": "fOverview mean 85 hf 21.9；fSpawn mean 105 hf 13.1；fRoad mean 86 hf 17.5；fTrail mean 85 hf 15.8；fDense mean 113 hf 18.8；fOpen mean 80 hf 16.8；fClearing mean 105 hf 19.4；fHills mean 110 hf 21.0；fRocks mean 93 hf 18.7；fStream mean 65 hf 10.6；wStream mean 110 hf 9.8；wWater mean 87 hf 8.4；wFall mean 120 hf 11.7；wBridge mean 102 hf 12.4；wBridgeSide mean 112 hf 19.1；wBridgeDeck mean 82 hf 12.8；wMill mean 91 hf 15.0；wWheel mean 86 hf 14.8；wCastle mean 75 hf 13.8"
     },
     {
       "id": "F05",
       "name": "LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "全景 DC 128／三角形 168767；REF 視點 LOD0 2、LOD1 7；回頭 剔除 10／16、DC 150、三角形 215755"
+      "detail": "全景 DC 128／三角形 168767；REF 視點 LOD0 2、LOD1 7；回頭 剔除 10／16、DC 150、三角形 209611"
     },
     {
       "id": "F06",
@@ -1860,28 +1289,28 @@
       "name": "Context Lost 恢復 3 次後畫面一致",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "mean|Δ| 0.744/0.740/0.744"
+      "detail": "mean|Δ| 0.737/0.739/0.739"
     },
     {
       "id": "F09",
       "name": "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "8 方向平均亮度 76/65/86/82/84/79/88/82"
+      "detail": "8 方向平均亮度 76/73/86/82/84/79/87/82"
     },
     {
       "id": "F11",
       "name": "植被：樹木與地被載入、依距離分 LOD、視錐外剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "樹 330（可見 106：LOD0 7／LOD1 36／LOD2 63，剔除 224）；地被 19395（可見 486）；樹三角形 47014、地被 10736；更新 7.4 ms；thin instance 未生效網格 0/51"
+      "detail": "樹 330（可見 106：LOD0 7／LOD1 36／LOD2 63，剔除 224）；地被 19395（可見 486）；樹三角形 47014、地被 10736；更新 8.6 ms；thin instance 未生效網格 0/51"
     },
     {
       "id": "F12",
       "name": "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "fDense DC 147／三角形 264089（terrain 90k、tree:lod1 46k、rock 35k、tree:lod0 24k、landscape 18k、tree:lod2 10k、mill 8k；岩石 34699、地被 14158）；fRoad DC 168／三角形 210915（terrain 74k、rock 25k、tree:lod1 22k、landscape 18k、tree:lod0 18k、mill 9k、tree:lod2 7k；岩石 24741、地被 10736）；fOverview DC 128／三角形 168767（terrain 131k、rock 50k、tree:lod2 31k、landscape 18k、mill 11k、tree:lod1 8k、far 7k；岩石 50073、地被 2874）；fClearing DC 116／三角形 213538（tree:lod1 41k、terrain 33k、tree:lod0 27k、landscape 18k、rock 12k、far 7k、fence 5k；岩石 12468、地被 14126）"
+      "detail": "fDense DC 147／三角形 257945（terrain 90k、tree:lod1 46k、rock 35k、tree:lod0 24k、landscape 18k、tree:lod2 10k、mill 8k；岩石 34699、地被 14158）；fRoad DC 168／三角形 210915（terrain 74k、rock 25k、tree:lod1 22k、landscape 18k、tree:lod0 18k、mill 9k、tree:lod2 7k；岩石 24741、地被 10736）；fOverview DC 128／三角形 168767（terrain 131k、rock 50k、tree:lod2 31k、landscape 18k、mill 11k、tree:lod1 8k、far 7k；岩石 50073、地被 2874）；fClearing DC 116／三角形 207394（tree:lod1 41k、terrain 33k、tree:lod0 27k、landscape 18k、rock 12k、far 7k、fence 5k；岩石 12468、地被 14126）"
     },
     {
       "id": "F16",
@@ -1895,28 +1324,28 @@
       "name": "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "特寫 7：亮度 97/84/74/60/103/105/98；畫質：low：DC 160／173k tris／樹 LOD 5/18/83／地被 271；medium：DC 169／211k tris／樹 LOD 7/36/63／地被 486；high：DC 223／275k tris／樹 LOD 7/36/63／地被 486"
+      "detail": "特寫 7：亮度 97/84/72/60/103/105/98；畫質：low：DC 160／173k tris／樹 LOD 5/18/83／地被 271；medium：DC 169／211k tris／樹 LOD 7/36/63／地被 486；high：DC 223／275k tris／樹 LOD 7/36/63／地被 486"
     },
     {
       "id": "F18",
       "name": "資源共用：展示區與森林共用同一份岩石 GPU 貼圖；離開展示區（釋放）後森林仍完整可用",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "exception: TypeError: Cannot read properties of undefined (reading 'js')"
+      "pass": true,
+      "detail": "同時駐留：rock_face_03 記錄 4（共用 2、GPU 實體 2）；釋放展示區後：4 筆皆已載入 true；森林貼圖就緒 true；畫面亮度 91；JS 錯誤 0"
     },
     {
       "id": "F19",
       "name": "溪流水體：水面、引水渠、北側小瀑布、水花／水霧；查詢介面；離開森林時粒子停止",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "水體網格 3、三角形 2048；落差 0.49 m／0.57 m／0.35 m；漣漪 2 階；粒子 182/490（離開後 0）；溪中流向 (-0.10, -1.00)、引水渠 race"
+      "detail": "水體網格 3、三角形 2048；落差 0.49 m／0.57 m／0.35 m；漣漪 2 階；粒子 222/490（離開後 0）；溪中流向 (-0.10, -1.00)、引水渠 race"
     },
     {
       "id": "F20",
       "name": "石橋、水車屋、遠景城堡與瀑布、護欄旗幟光束：建立、貼圖、碰撞、水車轉向、橋面查詢",
       "kind": "browser-sim",
-      "pass": false,
-      "detail": "已建立（CC0 PBR 貼圖）；網格 36；三角形 bridge 3264、mill 11356、far 3338、fence 1822、banner 360、shaft 28；碰撞體 11；橋面高 4.50；水車 ω 0.270 rad/s（底部隨水流向東）、角度 3.22→2.70；入口 (19.9, -7.6)"
+      "pass": true,
+      "detail": "已建立（CC0 PBR 貼圖）；網格 36；三角形 bridge 3264、mill 11356、far 3338、fence 1822、banner 360、shaft 28；碰撞體 11；橋面高 4.50；水車 ω 0.270 rad/s（底部隨水流向東）、角度 2.70→3.24；入口 (19.9, -7.6)"
     },
     {
       "id": "F21",
@@ -1940,13 +1369,6 @@
       "detail": "fDense ✓、fOpen ✓、fClearing ✓、fHills ✓、fRocks ✓、fTrail ✓"
     },
     {
-      "id": "F15",
-      "name": "全世界路線一鍵自測（快速模式）：路線 12 區完成、無錯誤、資源回到基準",
-      "kind": "browser-sim",
-      "pass": false,
-      "detail": "路線 12 區：fRoad 0.4FPS 165DC 207k、fDense 137.0FPS 149DC 266k、fOpen 0.4FPS 163DC 340k、wStream 0.4FPS 172DC 195k、wWater 0.9FPS 60DC 84k、wBridge 0.9FPS 164DC 200k、wBridgeDeck 0.7FPS 175DC 236k、wMill 2.5FPS 167DC 204k、wWheel 1.2FPS 167DC 256k、wCastle 1.0FPS 63DC 111k、wFall 1.0FPS 49DC 89k、fOverview 1.2FPS 128DC 169k；未通過 route-fRoad,route-fDense,route-fOpen,route-wStream,route-wWater,route-wBridge,route-wBridgeDeck,route-wWheel,route-wCastle,route-wFall,route-fOverview（SwiftShader 模擬，FPS 不代表 iPhone）"
-    },
-    {
       "id": "F10",
       "name": "無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop",
       "kind": "browser-sim",
@@ -1954,7 +1376,7 @@
       "detail": "page 0 console 0 js 0 rej 0 nan 0"
     }
   ],
-  "passed": 18,
-  "total": 21,
-  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+  "passed": 20,
+  "total": 20,
+  "serverLog": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
 }

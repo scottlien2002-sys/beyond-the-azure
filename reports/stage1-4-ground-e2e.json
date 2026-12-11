@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-09T23:33:59.738Z",
+  "generatedAt": "2026-12-11T13:56:51.777Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader）；非 iPhone、非美術驗收",
   "groundEnter": {
-    "ms": 8630,
-    "deltaBytes": 20971920,
-    "totalBytes": 88605268
+    "ms": 10493,
+    "deltaBytes": 16777536,
+    "totalBytes": 84410884
   },
   "blendProfile": [
     0.3315339668182068,
@@ -56,8 +56,8 @@
       "id": "G02",
       "name": "進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算",
       "kind": "browser-sim",
-      "pass": true,
-      "detail": "15 張，格式 ASTC 4×4 RGBA；材質貼圖 +20.00 MB（15 × 1.333 MB）；進入耗時 8630 ms"
+      "pass": false,
+      "detail": "15 張，格式 ASTC 4×4 RGBA；材質貼圖 +16.00 MB（15 × 1.333 MB）；進入耗時 10493 ms"
     },
     {
       "id": "G04",
@@ -144,7 +144,7 @@
       "detail": "page 0 console 0 js 0 rej 0 nan 0"
     }
   ],
-  "passed": 15,
+  "passed": 14,
   "total": 15,
   "serverLog": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
 }

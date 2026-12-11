@@ -1,6 +1,6 @@
 # Babylon.js 9.38.1 — Shadow / Light API（自已安裝的型別定義讀取，非記憶）
 
-來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-11T10:05:33.722Z（CI）。
+來源：`node_modules/@babylonjs/core/<file>.d.ts`，產生於 2026-12-11T12:45:04.320Z（CI）。
 
 ## ShadowGenerator（Lights/Shadows/shadowGenerator.d.ts）
 
