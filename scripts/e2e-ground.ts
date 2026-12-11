@@ -76,9 +76,12 @@ try {
     const ground = recs.filter((r) => r.url.includes("/ground-ktx2/"));
     const mem = await lab(page, "memory()");
     const delta = mem.materialTextureBytes - before.mem.materialTextureBytes;
-    const expect = 15 * (ground[0] ? ground[0].gpuBytes : 0);
+    // Stage 2-R1: byte-identical files (same SHA-256 in lab-assets.json) reuse the lab's GPU texture → no new bytes
+    const shared = ground.filter((r) => r.sharedGpu).length;
+    const unit = ground.find((r) => !r.sharedGpu)?.gpuBytes ?? 0;
+    const expect = (15 - shared) * unit;
     const ok = ground.length === 15 && ground.every((r) => r.container === "KTX2" && r.loaded && !r.usedFallback && r.compressed) && delta === expect;
-    S.check("G02", "進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算", ok, `${ground.length} 張，格式 ${[...new Set(ground.map((r) => r.gpuFormat))].join(",")}；材質貼圖 +${MB(delta).toFixed(2)} MB（15 × ${MB(ground[0]?.gpuBytes ?? 0).toFixed(3)} MB）；進入耗時 ${ms} ms`);
+    S.check("G02", "進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算", ok, `${ground.length} 張，格式 ${[...new Set(ground.map((r) => r.gpuFormat))].join(",")}；材質貼圖 +${MB(delta).toFixed(2)} MB（(15 − 共用 ${shared}) × ${MB(unit).toFixed(3)} MB）；進入耗時 ${ms} ms`);
     result.groundEnter = { ms, deltaBytes: delta, totalBytes: mem.totalBytes };
   });
 
