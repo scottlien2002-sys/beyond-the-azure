@@ -1,10 +1,10 @@
 # CI summary
-- commit: 0ff3e9d05616ec0efc2cdaceb4bbb20596123f71
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48733101844
-- date: 2026-12-11T09:55:47Z
+- commit: c96605e16536ddca9cb13a3a2c9c4af325d4ed2d
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48760202997
+- date: 2026-12-11T12:32:25Z
 - lockfile created this run: false
 
-- suites: foliage,structures,forest
+- suites: forest,forestst
 | step | outcome |
 |---|---|
 | npm ci | success |
