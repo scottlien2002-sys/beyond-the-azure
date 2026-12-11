@@ -19,10 +19,11 @@ export const CASTLE_SITE = {
 /** unit vector from the castle site towards the forest (the cliff face) */
 export const TO_FOREST: [number, number] = [-Math.sin(bearing), -Math.cos(bearing)];
 
+export const CASTLE_SCALE = 1.5;
 const STONE: RGB = [0.86, 0.85, 0.82];
 const ROOF: RGB = [0.33, 0.38, 0.48];
-const ROCK: RGB = [0.5, 0.5, 0.48];
-const ROCK_DARK: RGB = [0.36, 0.36, 0.35];
+const ROCK: RGB = [0.36, 0.35, 0.32];
+const ROCK_DARK: RGB = [0.25, 0.25, 0.24];
 const GRASS: RGB = [0.24, 0.32, 0.16];
 
 /** crag height at a polar offset from the site (r metres, angle a from +X) */
@@ -42,15 +43,16 @@ export function buildCrag(angles = 48, rings = 16): MeshKit {
   const R = (i: number) => (CASTLE_SITE.radius + 140) * (i / rings) ** 0.8;
   const P = (i: number, j: number): V3 => {
     const a = (j / angles) * Math.PI * 2, r = R(i);
-    const jitter = i > 0 && i < rings ? (rng(i * 97 + j)() - 0.5) * 6 : 0;
-    return [CASTLE_SITE.x + Math.cos(a) * (r + jitter), cragHeight(r, a) + (i > 0 && i < rings ? (rng(i * 131 + j)() - 0.5) * 5 : 0), CASTLE_SITE.z + Math.sin(a) * (r + jitter)];
+    // gentle jitter only (strong jitter on the cliff read as crystal spikes from the forest)
+    const jitter = i > 0 && i < rings ? (rng(i * 97 + j)() - 0.5) * 3 : 0;
+    return [CASTLE_SITE.x + Math.cos(a) * (r + jitter), cragHeight(r, a) + (i > 0 && i < rings ? (rng(i * 131 + j)() - 0.5) * 2 : 0), CASTLE_SITE.z + Math.sin(a) * (r + jitter)];
   };
   for (let i = 0; i < rings; i++)
     for (let j = 0; j < angles; j++) {
       const a = P(i, j), b = P(i, j + 1), c = P(i + 1, j + 1), d = P(i + 1, j);
       // colour: grassy plateau, grey cliff with darker streaks
       const steep = Math.abs(a[1] - d[1]) / Math.max(1, R(i + 1) - R(i));
-      const col: RGB = steep > 1.2 ? (rng(i * 7 + j)() < 0.35 ? ROCK_DARK : ROCK) : steep > 0.5 ? [0.42, 0.43, 0.38] : GRASS;
+      const col: RGB = steep > 1.2 ? (rng(i * 7 + j)() < 0.35 ? ROCK_DARK : ROCK) : steep > 0.5 ? [0.3, 0.33, 0.25] : GRASS;
       // seen from above / outside: ring i inner → i+1 outer, angle increasing counter-clockwise
       k.quad(a, b, c, d, col);
     }
@@ -129,6 +131,14 @@ export function buildCastle(lod: 0 | 1 = 0): MeshKit {
   tower(k, ...L(-12, -18), y0, 5.5, 34, 18, seg, rnd);
   tower(k, ...L(-14, 20), y0, 5, 30, 16, seg, rnd);
   tower(k, ...L(-30, 0), y0, 6.5, 44, 24, seg, rnd);
+  // Stage 3 art review: at 1.5 km the silhouette was ~20 px high — scale the whole castle 1.5× about
+  // its footprint centre (uniform scale keeps the normals valid)
+  const S = CASTLE_SCALE;
+  for (let i = 0; i < k.positions.length; i += 3) {
+    k.positions[i] = cx + (k.positions[i]! - cx) * S;
+    k.positions[i + 1] = y0 + (k.positions[i + 1]! - y0) * S;
+    k.positions[i + 2] = cz + (k.positions[i + 2]! - cz) * S;
+  }
   return k;
 }
 

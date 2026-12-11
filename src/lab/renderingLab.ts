@@ -190,6 +190,15 @@ export class RenderingLab {
         c.beta = Math.max(0.15, c.beta - 0.04);
         c.getViewMatrix(true); // recompute position for the next test
       }
+      // Stage 3: never orbit into the mill house, the wheel or the bridge parapets — pull the camera in
+      const st = this.forest.structures;
+      if (st)
+        for (let i = 0; i < 24 && c.radius > 1.2; i++) {
+          const p = c.position;
+          if (!st.blocks(p.x, p.y, p.z)) break;
+          c.radius = Math.max(1.2, c.radius * 0.88);
+          c.getViewMatrix(true);
+        }
     });
     this.quality = new QualityManager(scene, shadows, this.color, this.cache);
     this.quality.setVegetationDetail = (d) => this.forest.setDetail(d);
@@ -239,6 +248,7 @@ export class RenderingLab {
       const r = await fetch(`${this.baseUrl}assets/lab/lab-assets.json`);
       if (!r.ok) throw new Error(`lab-assets.json HTTP ${r.status}`);
       this.manifest = (await r.json()) as LabManifest;
+      this.cache.registerManifest(this.manifest, this.baseUrl);
     } catch (e) {
       this.error = `外部資產清單無法載入：${String(e)}`;
       throw e;
@@ -340,7 +350,10 @@ export class RenderingLab {
     // Stage 2.4: the forest shows its formal sky (pure-sky HDRI + aerial perspective)
     if (area === "forest" || prev === "forest") {
       const labSky = this.scene.getMeshByName("env:skybox") as Mesh | null;
+      // Stage 3.6: the lab HDRI is not shown in the formal map — release it there, reload on the way out
+      if (area !== "forest") this.env?.resume();
       this.forest.activateSky(area === "forest", () => this.env?.apply(), labSky);
+      if (area === "forest" && this.forest.skyReady()) this.env?.suspend();
     }
     if (area === "ground") this.ground.setVariation(this.ground.variationEnabled);
     this.shadows.setActiveGroup(area);
@@ -348,7 +361,7 @@ export class RenderingLab {
 
   /** busy while an area or texture set is being (re)built — tests wait on this */
   busy(): boolean {
-    return this.switching || this.groundBuilding || this.residency.loading();
+    return this.switching || this.groundBuilding || this.residency.loading() || (this.env !== null && this.env !== undefined && !this.env.isReady());
   }
 
   /**

@@ -30,7 +30,7 @@ export interface WaterInfo {
 }
 
 /** shallow / deep colours (linear) — clear water over the dark stone bed, teal in the pools */
-export const WATER_LOOK: WaterLook = { octaves: 2, normalStrength: 1, foamStrength: 1, shallow: [0.16, 0.22, 0.2], deep: [0.03, 0.09, 0.1] };
+export const WATER_LOOK: WaterLook = { octaves: 2, normalStrength: 1, foamStrength: 1, shallow: [0.15, 0.25, 0.23], deep: [0.03, 0.1, 0.11] };
 
 export class ForestWater {
   readonly meshes: Mesh[] = [];
@@ -62,7 +62,7 @@ export class ForestWater {
       m.setVerticesData("btaWaterUV", w.waterUV, false, 4);
       const mat = new PBRMaterial(`${name}:mat`, this.scene);
       mat.metallic = 0;
-      mat.roughness = 0.07;
+      mat.roughness = 0.11;
       mat.albedoColor.set(1, 1, 1);
       mat.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHABLEND;
       mat.backFaceCulling = !twoSided;
@@ -161,7 +161,11 @@ export class ForestWater {
   setActive(on: boolean): void {
     for (const s of this.systems) {
       if (on && !s.ps.isStarted()) s.ps.start();
-      if (!on && s.ps.isStarted()) s.ps.stop();
+      if (!on) {
+        // stop emitting and drop live particles so nothing lingers over another area
+        if (s.ps.isStarted()) s.ps.stop();
+        s.ps.reset();
+      }
     }
   }
 

@@ -155,6 +155,32 @@ export class TextureCache {
     return tex;
   }
 
+  /** url → content hash (SHA-256 from the asset manifests): byte-identical files at two paths share one GPU texture */
+  private readonly content = new Map<string, string>();
+
+  /** register every {path, sha256} pair found in an asset manifest (paths relative to baseUrl) */
+  registerManifest(json: unknown, baseUrl: string): number {
+    let n = 0;
+    const walk = (v: unknown): void => {
+      if (!v || typeof v !== "object") return;
+      if (Array.isArray(v)) return v.forEach(walk);
+      const o = v as Record<string, unknown>;
+      if (typeof o.path === "string" && typeof o.sha256 === "string" && /\.ktx2$/.test(o.path)) {
+        this.content.set(`${baseUrl}${o.path}`, o.sha256);
+        n++;
+      }
+      for (const x of Object.values(o)) walk(x);
+    };
+    walk(json);
+    return n;
+  }
+
+  private sameContent(a: string, b: string): boolean {
+    if (a === b) return true;
+    const h = this.content.get(a);
+    return !!h && h === this.content.get(b);
+  }
+
   acquire(r: TexRequest): Texture {
     const key = cacheKey(r);
     const hit = this.map.get(key);
@@ -164,9 +190,10 @@ export class TextureCache {
       return hit.tex;
     }
     // Stage 2-R1: the same file at another tiling → alias Texture sharing the parent's GPU texture
-    // (the Stage 2 audit found rock_face_03 uploaded twice: showcase uScale 3 vs forest uScale 1)
+    // (the Stage 2 audit found rock_face_03 uploaded twice: lab-ktx2 and ground-ktx2 hold the same bytes,
+    // and the same file was requested at different tilings) — matched by URL or by manifest SHA-256
     for (const e of this.map.values())
-      if (!e.parent && e.req.url === r.url && e.req.kind === r.kind) return this.alias(e, r, key);
+      if (!e.parent && e.req.kind === r.kind && this.sameContent(e.req.url, r.url)) return this.alias(e, r, key);
     const entry: Entry = { key, req: r, tex: null as unknown as Texture, refs: 1, requestedAt: performance.now(), loadedAt: null, error: null, usedFallback: false };
     entry.tex = this.create(r.url, r, entry, (msg) => this.fail(entry, msg));
     this.map.set(key, entry);

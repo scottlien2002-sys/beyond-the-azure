@@ -129,6 +129,7 @@ export class EmeraldForest {
     groundManifest ??= fetch(`${this.baseUrl}assets/ground/ground-assets.json`).then((r) => (r.ok ? (r.json() as Promise<LabManifest>) : null));
     const m = await groundManifest;
     if (!m) throw new Error("ground-assets.json 無法載入");
+    this.cache.registerManifest(m, this.baseUrl);
     const slots: [string, keyof typeof GROUND_SLOT_TINT][] = [
       ["GRD-GRASS", "grass"],
       ["GRD-DIRT", "dirt"],
@@ -372,6 +373,11 @@ export class EmeraldForest {
     this.landscape = m;
     this.landscapeTriangles = idx.length / 3;
     this.register(m, false);
+  }
+
+  /** the formal sky is loaded (the lab HDRI may then be released while the forest is shown) */
+  skyReady(): boolean {
+    return !!this.skyIbl && !!this.skybox;
   }
 
   /** Formal sky + aerial perspective while the forest is shown (restoreLab re-applies the test HDRI). */

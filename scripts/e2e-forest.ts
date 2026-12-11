@@ -322,6 +322,7 @@ try {
     }
     writeFileSync(`${shotDir}/cmp_stage3_views.png`, await sheet(page, views, "Stage 3 觀察點（SwiftShader 實際渲染，640×296，非 iPhone）", 3));
     await page.setViewportSize({ width: 400, height: 185 });
+    const insideHits: string[] = [];
     for (const id of ["wStream", "wBridge", "wMill"]) {
       await zone(id);
       const dirs: { png: Buffer; caption: string }[] = [];
@@ -330,14 +331,16 @@ try {
         await settle(page);
         const png = await shot(page);
         const s = await regionStats(page, png, [0, 0, 1, 1]);
-        ok &&= s.mean > 15 && s.mean < 240;
-        dirs.push({ png, caption: `${id} ${k * 45}°` });
+        const inside = await lab(page, "cameraInStructure()");
+        if (inside) insideHits.push(`${id} ${k * 45}°`);
+        ok &&= s.mean > 15 && s.mean < 240 && !inside;
+        dirs.push({ png, caption: `${id} ${k * 45}°${inside ? "（鏡頭在建築內）" : ""}` });
       }
       writeFileSync(`${shotDir}/dirs3_${id}.png`, await sheet(page, dirs, `Stage 3 ${FOREST_VIEWS.find((v) => v.id === id)?.label} 8 方向`, 4));
     }
     await page.setViewportSize({ width: 640, height: 296 });
     await lab(page, "hideMinimap(false)");
-    S.check("F21", "Stage 3 美術檢查：9 個新觀察點 + 溪流／石橋／水車屋各 8 方向（實際渲染）", ok, `觀察點 ${ids.length}、8 方向 3 組；見 cmp_stage3_views.png、dirs3_*.png`, "render-evidence");
+    S.check("F21", "Stage 3 美術檢查：9 個新觀察點 + 溪流／石橋／水車屋各 8 方向（實際渲染）", ok, `觀察點 ${ids.length}、8 方向 3 組；鏡頭進入建築 ${insideHits.length ? insideHits.join("、") : "0"}；見 cmp_stage3_views.png、dirs3_*.png`, "render-evidence");
   });
 
   await S.guard("F13", "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示", async () => {
@@ -384,17 +387,17 @@ try {
     S.check("F14", "主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）", ok, st.join("、"), "render-evidence");
   });
 
-  if (RUN_SELFTEST) await S.guard("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", async () => {
+  if (RUN_SELFTEST) await S.guard("F15", "全世界路線一鍵自測（快速模式）：路線 12 區完成、無錯誤、資源回到基準", async () => {
     // same code path as on iPhone; smaller viewport for SwiftShader throughput
     await page.setViewportSize({ width: 400, height: 185 });
     await settle(page);
     const t0 = Date.now();
-    await ev(page, "(window.__BTA__.lab.selfTest('forest'), true)");
+    await ev(page, "(window.__BTA__.lab.selfTest('world'), true)");
     let r: any = null;
     for (let i = 0; i < 60 * 60 * 2; i++) {
       await sleep(500);
       const p: string = await lab(page, "selfTestProgress()");
-      if (i % 60 === 0) console.log(`  forest self-test: ${p}`);
+      if (i % 60 === 0) console.log(`  world self-test: ${p}`);
       r = await lab(page, "selfTestLast()");
       if (r && Date.parse(r.startedAt) >= t0 - 5000 && p.startsWith("自測完成")) break;
     }
@@ -402,7 +405,7 @@ try {
     result.forestSelfTest = r;
     const route = (r?.samples ?? []).filter((x: any) => x.label.startsWith("route:"));
     const failed: string[] = r?.verdict?.failed ?? ["no result"];
-    S.check("F15", "森林一鍵自測（快速模式）：路線 9 區完成、無錯誤、資源回到基準", !!r && route.length === 9 && failed.length === 0, r ? `路線 ${route.length} 區：${route.map((x: any) => `${x.label.slice(6)} ${x.avgFps.toFixed(1)}FPS ${x.drawCalls}DC ${Math.round((x.triangles ?? 0) / 1000)}k`).join("、")}；未通過 ${failed.join(",") || "無"}（SwiftShader 模擬，FPS 不代表 iPhone）` : "無結果");
+    S.check("F15", "全世界路線一鍵自測（快速模式）：路線 12 區完成、無錯誤、資源回到基準", !!r && route.length === 12 && failed.length === 0, r ? `路線 ${route.length} 區：${route.map((x: any) => `${x.label.slice(6)} ${x.avgFps.toFixed(1)}FPS ${x.drawCalls}DC ${Math.round((x.triangles ?? 0) / 1000)}k`).join("、")}；未通過 ${failed.join(",") || "無"}（SwiftShader 模擬，FPS 不代表 iPhone）` : "無結果");
   });
 
   await S.guard("F10", "無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop", async () => {

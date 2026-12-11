@@ -45,8 +45,11 @@ export interface EnvInfo {
 }
 
 export class EnvironmentLighting {
-  readonly ibl: CubeTexture;
-  readonly background: CubeTexture;
+  ibl: CubeTexture;
+  background: CubeTexture;
+  /** Stage 3.6: the lab HDRI is released while the formal map shows its own sky (≈21 MB GPU) */
+  suspended = false;
+  private skyMat: BackgroundMaterial | null = null;
   private skybox: Mesh | null = null;
   private readonly t0 = performance.now();
   private iblLoadMs: number | null = null;
@@ -84,6 +87,7 @@ export class EnvironmentLighting {
     skyMat.useRGBColor = false;
     skyMat.primaryColor = Color3.White();
     sky.material = skyMat;
+    this.skyMat = skyMat;
     sky.infiniteDistance = true;
     sky.isPickable = false;
     sky.applyFog = false;
@@ -115,7 +119,33 @@ export class EnvironmentLighting {
     this.apply();
   }
 
+  /** release the lab HDRI GPU textures (the caller owns scene.environmentTexture meanwhile) */
+  suspend(): void {
+    if (this.suspended) return;
+    this.suspended = true;
+    if (this.skyMat) this.skyMat.reflectionTexture = null;
+    this.skybox?.setEnabled(false);
+    if (this.scene.environmentTexture === this.ibl) this.scene.environmentTexture = null;
+    this.ibl.dispose();
+    this.background.dispose();
+  }
+
+  /** reload the lab HDRI (same files; re-applies the state when loaded) */
+  resume(): void {
+    if (!this.suspended) return;
+    this.suspended = false;
+    this.ibl = CubeTexture.CreateFromPrefilteredData(this.iblUrl, this.scene);
+    this.ibl.name = "env:ibl";
+    this.ibl.onLoadObservable.addOnce(() => this.apply());
+    this.background = CubeTexture.CreateFromPrefilteredData(this.bgUrl, this.scene);
+    this.background.name = "env:bg";
+    this.background.coordinatesMode = Texture.SKYBOX_MODE;
+    if (this.skyMat) this.skyMat.reflectionTexture = this.background;
+    this.apply();
+  }
+
   apply(): void {
+    if (this.suspended) return;
     const s = this.state;
     const rad = (s.rotationDeg * Math.PI) / 180;
     this.ibl.rotationY = rad;
@@ -152,6 +182,7 @@ export class EnvironmentLighting {
   }
 
   isReady(): boolean {
+    if (this.suspended) return true;
     return this.ibl.isReady() && this.background.isReady();
   }
 

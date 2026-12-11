@@ -107,9 +107,10 @@ float btaN(vec2 p) {
 // ripple height in (along, across) metres; flow advects it along +along
 float btaRipple(vec2 p, float t, float speed, float oct) {
   vec2 q = p - vec2(t * speed, 0.0);
-  float h = btaN(q * vec2(1.3, 2.1)) * 0.55;
-  if (oct > 1.5) h += btaN(q * vec2(3.1, 4.3) + vec2(t * 0.35, 1.7)) * 0.3;
-  if (oct > 2.5) h += btaN(q * vec2(7.9, 9.7) - vec2(t * 0.6, 3.1)) * 0.15;
+  // broad, flow-stretched swells first; finer octaves only on higher tiers (no sub-pixel sparkle)
+  float h = btaN(q * vec2(0.55, 1.1)) * 0.6;
+  if (oct > 1.5) h += btaN(q * vec2(1.4, 2.3) + vec2(t * 0.25, 1.7)) * 0.28;
+  if (oct > 2.5) h += btaN(q * vec2(3.2, 4.6) - vec2(t * 0.4, 3.1)) * 0.12;
   return h;
 }
 #endif`,
@@ -120,22 +121,24 @@ float btaRipple(vec2 p, float t, float speed, float oct) {
   vec2 flow = normalize(vBtaW.zw + vec2(1e-5));
   vec2 p = vBtaUV.xy;
   float speed = vBtaUV.z, fall = vBtaUV.w;
-  float e = 0.06;
+  float e = 0.12;
   float h0 = btaRipple(p, t, speed, oct);
   float hx = btaRipple(p + vec2(e, 0.0), t, speed, oct);
   float hy = btaRipple(p + vec2(0.0, e), t, speed, oct);
   vec2 g = vec2(hx - h0, hy - h0) / e * btaWaterA.z * (fall > 0.5 ? 0.4 : 1.0);
   // along → flow direction, across → its left normal (world xz)
   vec2 gw = g.x * flow + g.y * vec2(-flow.y, flow.x);
-  normalW = normalize(normalW + vec3(-gw.x, 0.0, -gw.y) * 0.35);
+  normalW = normalize(normalW + vec3(-gw.x, 0.0, -gw.y) * 0.22);
   // foam: drop lips / rapids / fall (advected streaks) + a thin shore line
-  float streak = btaN(vec2(p.x * 0.9 - t * speed * 1.2, p.y * 3.0)) * 0.6 + btaN(vec2(p.x * 2.7 - t * speed * 1.6, p.y * 6.0)) * 0.4;
+  // streaks stretched along the flow and advected at the water speed (fall: long vertical ribbons)
+  float sa = fall > 0.5 ? 0.25 : 0.45;
+  float streak = btaN(vec2((p.x - t * speed) * sa, p.y * 4.5)) * 0.6 + btaN(vec2((p.x - t * speed * 1.15) * sa * 2.6, p.y * 9.0)) * 0.4;
   float shore = (1.0 - smoothstep(0.015, 0.09, depth)) * smoothstep(0.35, 0.75, btaN(p * 4.0 + t * 0.2));
   float foam = clamp(smoothstep(0.35, 0.85, streak + foamIn * 0.55 - 0.25) * foamIn + shore * 0.5, 0.0, 1.0) * btaWaterA.w;
   vec3 col = mix(btaWaterS.rgb, btaWaterD.rgb, smoothstep(0.05, 1.1, depth));
   surfaceAlbedo = mix(col, vec3(0.86, 0.9, 0.92), foam);
   // shallow water shows the bed; deep pools and foam are opaque
-  alpha = clamp(mix(0.2, 0.86, smoothstep(0.03, 1.1, depth)) + foam * 0.8, 0.0, 0.97);
+  alpha = clamp(mix(0.36, 0.9, smoothstep(0.03, 0.9, depth)) + foam * 0.8, 0.0, 0.97);
   alpha *= smoothstep(0.0, 0.025, depth) * (1.0 - fall) + fall;
 }
 #endif`,

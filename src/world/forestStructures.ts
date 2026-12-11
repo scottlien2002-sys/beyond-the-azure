@@ -300,22 +300,22 @@ export class ForestStructures {
   }
 
   private buildShafts(): void {
-    // soft vertical gradient (top bright → bottom transparent), additive, unlit
-    const N = 64, px = new Uint8Array(4 * N * 4);
+    // soft 2D falloff (no hard card edges): sin² across, rising then fading along the beam; additive, unlit
+    const N = 64, M = 32, px = new Uint8Array(4 * N * M);
     for (let j = 0; j < N; j++)
-      for (let i = 0; i < 4; i++) {
-        const v = j / (N - 1);
-        const a = Math.round(255 * Math.sin(v * Math.PI) ** 1.5 * (0.35 + 0.65 * v));
-        px.set([255, 236, 196, a], (j * 4 + i) * 4);
+      for (let i = 0; i < M; i++) {
+        const v = j / (N - 1), u = i / (M - 1);
+        const a = Math.round(255 * Math.sin(v * Math.PI) ** 1.5 * (0.35 + 0.65 * v) * Math.sin(u * Math.PI) ** 2);
+        px.set([a, Math.round(a * 0.93), Math.round(a * 0.78), a], (j * M + i) * 4);
       }
-    const grad = RawTexture.CreateRGBATexture(px, 4, N, this.scene, false, false, Texture.BILINEAR_SAMPLINGMODE);
+    const grad = RawTexture.CreateRGBATexture(px, M, N, this.scene, false, false, Texture.BILINEAR_SAMPLINGMODE);
     grad.wrapU = grad.wrapV = Texture.CLAMP_ADDRESSMODE;
     this.owned.push(grad);
     const mat = new StandardMaterial("forest:shafts:mat", this.scene);
     mat.disableLighting = true;
     mat.emissiveTexture = grad;
     mat.opacityTexture = grad;
-    mat.emissiveColor = new Color3(0.32, 0.29, 0.22);
+    mat.emissiveColor = new Color3(0.16, 0.145, 0.11);
     mat.alphaMode = Constants.ALPHA_ADD;
     mat.backFaceCulling = false;
     mat.disableDepthWrite = true;
@@ -422,12 +422,12 @@ export class ForestStructures {
     mist.direction2 = new Vector3(1, 4, 1);
     mist.minLifeTime = 4;
     mist.maxLifeTime = 7;
-    mist.minSize = 18;
-    mist.maxSize = 34;
+    mist.minSize = 9;
+    mist.maxSize = 18;
     mist.minEmitPower = 0.5;
     mist.maxEmitPower = 1;
-    mist.color1 = new Color4(0.92, 0.95, 0.98, 0.22);
-    mist.color2 = new Color4(0.9, 0.93, 0.97, 0.14);
+    mist.color1 = new Color4(0.9, 0.93, 0.96, 0.12);
+    mist.color2 = new Color4(0.88, 0.92, 0.95, 0.08);
     mist.colorDead = new Color4(0.9, 0.93, 0.97, 0);
     mist.emitRate = 4;
     mist.start();
@@ -445,7 +445,11 @@ export class ForestStructures {
   setActive(on: boolean): void {
     for (const s of this.systems) {
       if (on && !s.ps.isStarted()) s.ps.start();
-      if (!on && s.ps.isStarted()) s.ps.stop();
+      if (!on) {
+        // stop emitting and drop live particles so nothing lingers over another area
+        if (s.ps.isStarted()) s.ps.stop();
+        s.ps.reset();
+      }
     }
   }
 
@@ -462,6 +466,19 @@ export class ForestStructures {
       }
     const k = this.acquired.indexOf(o);
     if (k >= 0) this.acquired[k] = n;
+  }
+
+  /** true if a point is inside (or within `pad` m of) a building / bridge collider — camera clearance */
+  blocks(x: number, y: number, z: number, pad = 0.35): boolean {
+    const all = [...(this.bridge?.colliders ?? []), ...(this.mill?.colliders ?? [])];
+    for (const b of all) {
+      const dx = x - b.c[0], dy = y - b.c[1], dz = z - b.c[2];
+      const c = Math.cos(b.yaw), s = Math.sin(b.yaw);
+      // inverse of MeshKit.box: world = (lx·c + lz·s, ly, −lx·s + lz·c)
+      const lx = dx * c - dz * s, lz = dx * s + dz * c;
+      if (Math.abs(lx) < b.h[0] + pad && Math.abs(dy) < b.h[1] + pad && Math.abs(lz) < b.h[2] + pad) return true;
+    }
+    return false;
   }
 
   /** walkable bridge deck height (null outside the deck) */
