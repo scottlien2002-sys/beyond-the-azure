@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:14:26.514Z",
+  "generatedAt": "2026-12-10T22:10:19.163Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收",
   "world": {
     "hash": "e6cc0ca8",
@@ -20,7 +20,7 @@
       "rock_face_03",
       "grey_stone_path"
     ],
-    "lastBuildMs": 2752,
+    "lastBuildMs": 3520.7000000000116,
     "error": null,
     "skyActive": true,
     "landscapeTriangles": 17920,
@@ -38,8 +38,8 @@
       "visibleGround": 287,
       "treeTriangles": 65438,
       "groundTriangles": 2870,
-      "updates": 6,
-      "lastUpdateMs": 4.400000000023283
+      "updates": 11,
+      "lastUpdateMs": 4.7999999999883585
     },
     "rocks": {
       "placements": 535,
@@ -172,8 +172,8 @@
     "visibleGround": 380,
     "treeTriangles": 60582,
     "groundTriangles": 8556,
-    "updates": 447,
-    "lastUpdateMs": 4
+    "updates": 421,
+    "lastUpdateMs": 6.199999999720603
   },
   "vegDebug": [
     {
@@ -921,7 +921,7 @@
       "name": "進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 2752 ms"
+      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3521 ms"
     },
     {
       "id": "F03",
@@ -935,7 +935,7 @@
       "name": "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "fOverview mean 79 hf 20.8；fSpawn mean 103 hf 11.8；fRoad mean 87 hf 16.1；fTrail mean 85 hf 15.1；fDense mean 113 hf 17.8；fOpen mean 84 hf 17.1；fClearing mean 102 hf 18.8；fHills mean 110 hf 19.6；fRocks mean 94 hf 18.7；fStream mean 99 hf 11.3"
+      "detail": "fOverview mean 79 hf 20.8；fSpawn mean 103 hf 11.8；fRoad mean 87 hf 16.1；fTrail mean 85 hf 15.0；fDense mean 112 hf 17.7；fOpen mean 84 hf 16.9；fClearing mean 102 hf 18.6；fHills mean 110 hf 19.6；fRocks mean 93 hf 18.8；fStream mean 99 hf 11.3"
     },
     {
       "id": "F05",
@@ -970,14 +970,14 @@
       "name": "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "8 方向平均亮度 76/76/86/82/84/79/85/81"
+      "detail": "8 方向平均亮度 76/75/86/82/84/79/87/82"
     },
     {
       "id": "F11",
       "name": "植被：樹木與地被載入、依距離分 LOD、視錐外剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "樹 330（可見 106：LOD0 9／LOD1 54／LOD2 43，剔除 224）；地被 10787（可見 380）；樹三角形 60582、地被 8556；更新 4.0 ms；thin instance 未生效網格 0/51"
+      "detail": "樹 330（可見 106：LOD0 9／LOD1 54／LOD2 43，剔除 224）；地被 10787（可見 380）；樹三角形 60582、地被 8556；更新 6.2 ms；thin instance 未生效網格 0/51"
     },
     {
       "id": "F12",
@@ -998,7 +998,7 @@
       "name": "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "特寫 7：亮度 97/85/74/60/101/92/95；畫質：low：DC 116／173k tris／樹 LOD 7/28/71／地被 191；medium：DC 123／223k tris／樹 LOD 9/54/43／地被 380；high：DC 169／322k tris／樹 LOD 11/60/35／地被 452"
+      "detail": "特寫 7：亮度 97/84/74/60/102/105/98；畫質：low：DC 116／173k tris／樹 LOD 7/28/71／地被 191；medium：DC 123／223k tris／樹 LOD 9/54/43／地被 380；high：DC 165／290k tris／樹 LOD 9/54/43／地被 380"
     },
     {
       "id": "F13",

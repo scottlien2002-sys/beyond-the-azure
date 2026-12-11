@@ -1,16 +1,16 @@
 PASS  F01 [browser-sim] 世界資料：烘焙檔與固定 Seed 重算一致（hash、尺寸、SHA-256）  — logic
-PASS  F02 [browser-sim] 進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤  — 區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 2752 ms
+PASS  F02 [browser-sim] 進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤  — 區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3521 ms
 PASS  F03 [browser-sim] 執行期高度查詢與烘焙地形一致（道路中心 50 點）  — 最大差 0.00000 m
-PASS  F04 [render-evidence] 固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）  — fOverview mean 79 hf 20.8；fSpawn mean 103 hf 11.8；fRoad mean 87 hf 16.1；fTrail mean 85 hf 15.1；fDense mean 113 hf 17.8；fOpen mean 84 hf 17.1；fClearing mean 102 hf 18.8；fHills mean 110 hf 19.6；fRocks mean 94 hf 18.7；fStream mean 99 hf 11.3
+PASS  F04 [render-evidence] 固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）  — fOverview mean 79 hf 20.8；fSpawn mean 103 hf 11.8；fRoad mean 87 hf 16.1；fTrail mean 85 hf 15.0；fDense mean 112 hf 17.7；fOpen mean 84 hf 16.9；fClearing mean 102 hf 18.6；fHills mean 110 hf 19.6；fRocks mean 93 hf 18.8；fStream mean 99 hf 11.3
 PASS  F05 [browser-sim] LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除  — 全景 DC 95／三角形 203281；REF 視點 LOD0 5、LOD1 4；回頭 剔除 10／16、DC 118、三角形 232180
 PASS  F06 [browser-sim] 預算：Draw Calls ≤ 250、可見三角形 ≤ 300k、GPU 估算  — DC 95；三角形 203281；GPU（估算）124.5 MB（材質 56.0）；分類：compressedTextures 56.0、uncompressedTextures 16.0、environment 40.5、shadowTargets 12.0、postTargets 0.0、framebuffer 6.5、geometry 23.4、cpu 153.3、other 0.0；重複計算 2
 PASS  F07 [browser-sim] 區域駐留：進出正式地圖 5 次後網格、材質、貼圖回到基準  — 網格 247→247；材質 76→76；貼圖 68→68；快取 43→43
 PASS  F08 [render-evidence] Context Lost 恢復 3 次後畫面一致  — mean|Δ| 0.751/0.751/0.751
-PASS  F09 [render-evidence] 360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）  — 8 方向平均亮度 76/76/86/82/84/79/85/81
-PASS  F11 [browser-sim] 植被：樹木與地被載入、依距離分 LOD、視錐外剔除  — 樹 330（可見 106：LOD0 9／LOD1 54／LOD2 43，剔除 224）；地被 10787（可見 380）；樹三角形 60582、地被 8556；更新 4.0 ms；thin instance 未生效網格 0/51
+PASS  F09 [render-evidence] 360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）  — 8 方向平均亮度 76/75/86/82/84/79/87/82
+PASS  F11 [browser-sim] 植被：樹木與地被載入、依距離分 LOD、視錐外剔除  — 樹 330（可見 106：LOD0 9／LOD1 54／LOD2 43，剔除 224）；地被 10787（可見 380）；樹三角形 60582、地被 8556；更新 6.2 ms；thin instance 未生效網格 0/51
 PASS  F12 [browser-sim] 正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k  — fDense DC 129／三角形 297577（樹 97110、地被 10638、岩石 33249、地形 LOD0 區塊 4）；fRoad DC 123／三角形 222960（樹 60582、地被 8556、岩石 19034、地形 LOD0 區塊 5）；fOverview DC 93／三角形 202241（樹 65438、地被 2870、岩石 41633、地形 LOD0 區塊 0）；fClearing DC 100／三角形 245042（樹 80268、地被 11654、岩石 14596、地形 LOD0 區塊 3）
 PASS  F16 [render-evidence] 岩石與樹樁：掃描資產載入、3 級 LOD、剔除、接地（不浮空）  — 擺放 535；掃描件 15；可見 96（LOD 6/24/66），剔除 439；三角形 27824；蕨類 0（可見 0）；接地由單元測試 V-06 驗證
-PASS  F17 [render-evidence] 美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）  — 特寫 7：亮度 97/85/74/60/101/92/95；畫質：low：DC 116／173k tris／樹 LOD 7/28/71／地被 191；medium：DC 123／223k tris／樹 LOD 9/54/43／地被 380；high：DC 169／322k tris／樹 LOD 11/60/35／地被 452
+PASS  F17 [render-evidence] 美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）  — 特寫 7：亮度 97/84/74/60/102/105/98；畫質：low：DC 116／173k tris／樹 LOD 7/28/71／地被 191；medium：DC 123／223k tris／樹 LOD 9/54/43／地被 380；high：DC 165／290k tris／樹 LOD 9/54/43／地被 380
 PASS  F13 [browser-sim] 自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示  — 移動 6/6；最小離地 0.80 m；森林中小地圖 顯示、離開後 隱藏
 PASS  F14 [render-evidence] 主要區域 8 方向實際渲染（密林、疏林、空地、丘陵、岩石、泥土支線；不挑角度）  — fDense ✓、fOpen ✓、fClearing ✓、fHills ✓、fRocks ✓、fTrail ✓
 PASS  F10 [browser-sim] 無 JS Error、Promise Rejection、NaN；單一 Engine／Scene／Render Loop  — page 0 console 0 js 0 rej 0 nan 0
