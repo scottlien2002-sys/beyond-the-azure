@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## [Stage 2.6 驗收結案] — 2026-12-11
+- 使用者 iPhone 目視 12/12 PASS；接受現有樹木，取消樹木重製；iPhone 自測數值 PENDING。備份 `backup/stage2-6-visual-accepted`（6130b84）。
+
 ## [Stage 2 — 翡翠森林 Emerald Forest 2.1–2.6] — 2026-12-11（自主開發模式，等待使用者整合驗收）
 ### 2.1 地形與布局
 - 150×150 m 固定 Seed 地形（離線烘焙＋hash／SHA-256）、高度／坡度／區域查詢；石板主道路與泥土支線（坡度上限、填挖方）；溪床、石橋、水車、城堡與瀑布視線只做預留。俯視圖與區域圖：`reports/stage2/map_*.png`。

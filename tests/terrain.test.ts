@@ -58,7 +58,16 @@ test("T-06 landmarks: spawn upland, giant-tree hill, level pads for Stage 3 stru
   assert.ok(q.heightAt(s.x, s.z) > 4.5 && q.heightAt(s.x, s.z) < 9 && q.slopeDeg(s.x, s.z) < 5);
   const ring = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => q.heightAt(g.x + 20 * Math.cos(k), g.z + 20 * Math.sin(k)));
   assert.ok(q.heightAt(g.x, g.z) - Math.min(...ring) > 2, "hill stands above its surroundings");
-  for (const [px, pz] of PADS) assert.ok(q.slopeDeg(px, pz) < 6, `pad ${px},${pz} slope ${q.slopeDeg(px, pz).toFixed(1)}`);
+  // Stage 3.1: the wheel pad became the mill race (the wheel sits in the channel) — checked in T-09
+  for (const [px, pz] of PADS.filter(([px, pz]) => !(px === 19.5 && pz === -4.5))) assert.ok(q.slopeDeg(px, pz) < 6, `pad ${px},${pz} slope ${q.slopeDeg(px, pz).toFixed(1)}`);
+});
+
+test("T-09 mill race: flat bed under the wheel, ~2 m stone-wall cut either side, road kept over the culvert", () => {
+  const bed = q.heightAt(19.5, -3.8);
+  assert.ok(Math.abs(q.heightAt(18.5, -3.8) - bed) < 0.08 && Math.abs(q.heightAt(20.5, -3.82) - bed) < 0.08, "flat under the wheel");
+  assert.ok(q.heightAt(19.5, -5.5) - bed > 1.2 && q.heightAt(19.5, -2.1) - bed > 1.2, "walls");
+  // where the race passes under the road, the road surface is untouched
+  for (const [x, z] of [[24.1, -4.3], [24.4, -4.6]] as [number, number][]) assert.ok(q.heightAt(x, z) > bed + 1.0, `road over culvert at ${x},${z}`);
 });
 
 test("T-07 small waterfall: 5–9 m drop from the north cliff to the pool", () => {

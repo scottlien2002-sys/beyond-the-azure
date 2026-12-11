@@ -945,7 +945,7 @@ if (!report.pass) {
           setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean; samples?: number }) => b.lab.color.setPost(p),
           colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
           qualityInfo: () => b.lab.quality.info(),
-          forestInfo: () => ({ ...b.lab.forest.info(), state: b.lab.residency.state("forest"), active: b.lab.activeArea === "forest", error: b.lab.areaErrors.forest ?? null }),
+          forestInfo: () => ({ ...b.lab.forest.info(), texturesReady: b.lab.forest.built && b.lab.forest.texturesReady(), state: b.lab.residency.state("forest"), active: b.lab.activeArea === "forest", error: b.lab.areaErrors.forest ?? null }),
           // per terrain chunk: the LOD mesh rendered this frame, or "culled"
           forestLods: () => {
             const active = new Set(b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length));
@@ -974,6 +974,21 @@ if (!report.pass) {
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
           activeMeshNames: () => b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length).map((m) => m.name),
           forestGoto: (x: number, z: number) => b.lab.forestGoto(x, z),
+          /** visible triangles by mesh family (active meshes × thin instances) — Stage 2-R1 budget work */
+          activeTriBreakdown: () => {
+            const out: Record<string, number> = {};
+            for (const m of b.scene.getActiveMeshes().data) {
+              if (!m) continue;
+              const parts = m.name.split(":");
+              const fam = parts[0] === "forest" ? `${parts[1]}${parts[1] === "tree" ? ":" + (parts[4] ?? "") : ""}` : parts[0]!;
+              const inst = (m as unknown as { thinInstanceCount?: number }).thinInstanceCount || 1;
+              out[fam] = (out[fam] ?? 0) + Math.round((m.getTotalIndices() * inst) / 3);
+            }
+            return out;
+          },
+          textureRecords: () => b.lab.cache.records().map((r) => ({ url: r.requestUrl.split("/").pop(), shared: r.sharedGpu, bytes: r.gpuBytes, loaded: r.loaded })),
+          waterAt: (x: number, z: number) => b.lab.forest.water?.query.waterAt(x, z) ?? null,
+          bridgeDeckAt: (x: number, z: number) => b.lab.forest.structures?.deckHeightAt(x, z) ?? null,
           windFreeze: (t: number | null) => {
             WindPlugin.frozen = t;
             return WindPlugin.frozen;

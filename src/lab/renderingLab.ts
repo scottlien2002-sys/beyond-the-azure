@@ -193,6 +193,7 @@ export class RenderingLab {
     });
     this.quality = new QualityManager(scene, shadows, this.color, this.cache);
     this.quality.setVegetationDetail = (d) => this.forest.setDetail(d);
+    this.quality.setWorldTier = (t) => this.forest.setWorldTier(t);
     // shader prewarm: compile each mesh's material (incl. shadow-receiving defines) before it is shown
     this.residency = new AreaResidency(async (m) => {
       const mesh = m as unknown as Mesh;

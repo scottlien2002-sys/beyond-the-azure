@@ -15,7 +15,7 @@ const outDir = process.argv[3] ?? "reports/stage2";
 const shotDir = `${outDir}/screens`;
 // F15 (in-game forest self-test) takes 1–2 h under SwiftShader: opt-in (FOREST_SELFTEST=1)
 const RUN_SELFTEST = process.env.FOREST_SELFTEST === "1";
-const TOTAL = RUN_SELFTEST ? 17 : 16;
+const TOTAL = RUN_SELFTEST ? 21 : 20;
 const S = new Suite();
 const server = startServer();
 const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收" };
@@ -178,7 +178,10 @@ try {
       const tri = Math.round(c.activeIndices / 3);
       const fv = await lab(page, "forestInfo()");
       const v = fv.vegetation, r = fv.rocks;
-      st.push(`${z} DC ${c.drawCalls}／三角形 ${tri}（樹 ${v?.treeTriangles ?? "—"}、地被 ${v?.groundTriangles ?? "—"}、岩石 ${r?.triangles ?? "—"}、地形 LOD0 區塊 ${(await lab(page, "forestLods()")).filter((n: string) => !n.includes(":lod1") && n !== "culled").length}）`);
+      const bd: Record<string, number> = await lab(page, "activeTriBreakdown()");
+      ((result.triBreakdown ??= {}) as Record<string, unknown>)[z] = { total: tri, ...bd, ground: v?.groundByKind };
+      const top = Object.entries(bd).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k, n]) => `${k} ${Math.round(n / 1000)}k`).join("、");
+      st.push(`${z} DC ${c.drawCalls}／三角形 ${tri}（${top}；岩石 ${r?.triangles ?? "—"}、地被 ${v?.groundTriangles ?? "—"}）`);
       ok &&= c.drawCalls <= 250 && tri <= 300000;
     }
     S.check("F12", "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k", ok, st.join("；"));
@@ -236,6 +239,105 @@ try {
     await lab(page, "setTier('medium')");
     writeFileSync(`${shotDir}/cmp_forest_tiers.png`, await sheet(page, tiers, "Stage 2 低／中／高畫質（石板路視點，SwiftShader）", 3));
     S.check("F17", "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）", st.length === 7 && st.every((m) => m > 15 && m < 240) && tiers.length === 3, `特寫 ${st.length}：亮度 ${st.map((m) => m.toFixed(0)).join("/")}；畫質：${tiers.map((t) => t.caption).join("；")}`, "render-evidence");
+  });
+
+  await S.guard("F18", "資源共用：展示區與森林共用同一份岩石 GPU 貼圖；離開展示區（釋放）後森林仍完整可用", async () => {
+    const isRock = (u: string) => /rock_face_03_(albedo|normal)/.test(u);
+    await lab(page, "zone('showcase')");
+    for (let i = 0; i < 1200; i++) {
+      if ((await lab(page, "showcaseInfo()")).ready) break;
+      await sleep(100);
+    }
+    await sleep(1500);
+    await zone("fRocks");
+    await settle(page);
+    const both: any[] = (await lab(page, "textureRecords()")).filter((r: any) => isRock(r.url));
+    const shared = both.filter((r) => r.shared).length;
+    const gpuCopies = both.filter((r) => r.bytes > 0).length;
+    // leave the showcase for a lab zone → its area is released; the forest keeps its alias (+1 ref)
+    await lab(page, "zone('overview')");
+    await sleep(1500);
+    const after: any[] = (await lab(page, "textureRecords()")).filter((r: any) => isRock(r.url));
+    await zone("fRocks");
+    await settle(page);
+    const png = await shot(page);
+    const st = await regionStats(page, png, [0, 0.45, 1, 1]);
+    const ready = await lab(page, "forestInfo().texturesReady");
+    const errs = (await snap(page)).errors;
+    result.textureSharing = { both, after };
+    S.check("F18", "資源共用：展示區與森林共用同一份岩石 GPU 貼圖；離開展示區（釋放）後森林仍完整可用", both.length >= 4 && shared >= 2 && gpuCopies === 2 && after.length >= 2 && after.every((r) => r.loaded) && ready && st.mean > 15 && errs.js === 0, `同時駐留：rock_face_03 記錄 ${both.length}（共用 ${shared}、GPU 實體 ${gpuCopies}）；釋放展示區後：${after.length} 筆皆已載入 ${after.every((r) => r.loaded)}；森林貼圖就緒 ${ready}；畫面亮度 ${st.mean.toFixed(0)}`);
+  });
+
+  await S.guard("F19", "溪流水體：水面、引水渠、北側小瀑布、水花／水霧；查詢介面；離開森林時粒子停止", async () => {
+    await zone("wWater");
+    await settle(page);
+    const f = await lab(page, "forestInfo()");
+    const wi = f.water;
+    const centre = await lab(page, "waterAt(28.4, -12)");
+    const race = await lab(page, "waterAt(17.4, -3.8)");
+    const dry = await lab(page, "waterAt(10, 20)");
+    await sleep(1500);
+    const alive = (await lab(page, "forestInfo()")).water?.particlesAlive ?? 0;
+    const png = await shot(page, `${shotDir}/water_close.png`);
+    const st = await regionStats(page, png, [0, 0.3, 1, 1]);
+    await lab(page, "zone('overview')");
+    await sleep(2500);
+    const aliveOut = (await lab(page, "forestInfo()")).water?.particlesAlive ?? -1;
+    result.water = { info: wi, centre, race, dry, alive, aliveOut };
+    S.check("F19", "溪流水體：水面、引水渠、北側小瀑布、水花／水霧；查詢介面；離開森林時粒子停止", !!wi && wi.meshes === 3 && wi.drops.length === 3 && wi.drops.every((d: any) => d.height >= 0.3) && centre && centre.flow[1] < -0.9 && race?.body === "race" && dry === null && alive > 0 && aliveOut === 0 && st.mean > 15, wi ? `水體網格 ${wi.meshes}、三角形 ${wi.triangles}；落差 ${wi.drops.map((d: any) => d.height.toFixed(2) + " m").join("／")}；漣漪 ${wi.octaves} 階；粒子 ${alive}/${wi.particleCapacity}（離開後 ${aliveOut}）；溪中流向 (${centre?.flow.map((v: number) => v.toFixed(2)).join(", ")})、引水渠 ${race?.body}` : "無水體");
+  });
+
+  await S.guard("F20", "石橋、水車屋、遠景城堡與瀑布、護欄旗幟光束：建立、貼圖、碰撞、水車轉向、橋面查詢", async () => {
+    await zone("wBridge");
+    await settle(page);
+    const f = await lab(page, "forestInfo()");
+    const si = f.structures;
+    const deck = await lab(page, "bridgeDeckAt(27.75, 4.5)");
+    const off = await lab(page, "bridgeDeckAt(27.75 + 3, 4.5 - 6)");
+    await lab(page, "windFreeze(10)");
+    const a0 = (await lab(page, "forestInfo()")).structures?.wheelAngle;
+    await sleep(300);
+    await lab(page, "windFreeze(12)");
+    await sleep(300);
+    const a1 = (await lab(page, "forestInfo()")).structures?.wheelAngle;
+    await lab(page, "windFreeze(null)");
+    result.structures = { info: si, deck, off, a0, a1 };
+    const turnedPositive = a1 - a0 > 0 || a1 - a0 < -Math.PI;
+    S.check("F20", "石橋、水車屋、遠景城堡與瀑布、護欄旗幟光束：建立、貼圖、碰撞、水車轉向、橋面查詢", !!si && si.built && si.colliders >= 9 && deck > 3.5 && off === null && turnedPositive && si.wheelOmega > 0, si ? `${si.status}；網格 ${si.meshes}；三角形 ${Object.entries(si.triangles).map(([k, n]) => `${k} ${n}`).join("、")}；碰撞體 ${si.colliders}；橋面高 ${deck?.toFixed(2)}；水車 ω ${si.wheelOmega.toFixed(3)} rad/s（底部隨水流向東）、角度 ${a0?.toFixed(2)}→${a1?.toFixed(2)}；入口 (${si.entrance.x.toFixed(1)}, ${si.entrance.z.toFixed(1)})` : "未建立");
+  });
+
+  await S.guard("F21", "Stage 3 美術檢查：9 個新觀察點 + 溪流／石橋／水車屋各 8 方向（實際渲染）", async () => {
+    await lab(page, "hideMinimap(true)");
+    const views: { png: Buffer; caption: string }[] = [];
+    const ids = ["wStream", "wWater", "wFall", "wBridge", "wBridgeSide", "wBridgeDeck", "wMill", "wWheel", "wCastle", "fRoad"];
+    let ok = true;
+    for (const id of ids) {
+      await zone(id);
+      await sleep(400);
+      await settle(page);
+      const png = await shot(page, `${shotDir}/stage3_${id}.png`);
+      const s = await regionStats(page, png, [0, 0, 1, 1]);
+      ok &&= s.mean > 15 && s.mean < 235;
+      views.push({ png, caption: `${FOREST_VIEWS.find((v) => v.id === id)?.label}（亮度 ${s.mean.toFixed(0)}）` });
+    }
+    writeFileSync(`${shotDir}/cmp_stage3_views.png`, await sheet(page, views, "Stage 3 觀察點（SwiftShader 實際渲染，640×296，非 iPhone）", 3));
+    await page.setViewportSize({ width: 400, height: 185 });
+    for (const id of ["wStream", "wBridge", "wMill"]) {
+      await zone(id);
+      const dirs: { png: Buffer; caption: string }[] = [];
+      for (let k = 0; k < 8; k++) {
+        if (k) await lab(page, `rotateCamera(${Math.PI / 4})`);
+        await settle(page);
+        const png = await shot(page);
+        const s = await regionStats(page, png, [0, 0, 1, 1]);
+        ok &&= s.mean > 15 && s.mean < 240;
+        dirs.push({ png, caption: `${id} ${k * 45}°` });
+      }
+      writeFileSync(`${shotDir}/dirs3_${id}.png`, await sheet(page, dirs, `Stage 3 ${FOREST_VIEWS.find((v) => v.id === id)?.label} 8 方向`, 4));
+    }
+    await page.setViewportSize({ width: 640, height: 296 });
+    await lab(page, "hideMinimap(false)");
+    S.check("F21", "Stage 3 美術檢查：9 個新觀察點 + 溪流／石橋／水車屋各 8 方向（實際渲染）", ok, `觀察點 ${ids.length}、8 方向 3 組；見 cmp_stage3_views.png、dirs3_*.png`, "render-evidence");
   });
 
   await S.guard("F13", "自由探索：小地圖點擊移動 6 處、8 方向旋轉，鏡頭不穿入地形、小地圖顯示", async () => {

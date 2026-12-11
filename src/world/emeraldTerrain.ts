@@ -37,6 +37,16 @@ export const STREAM: readonly P2[] = [
   [32, 65], [31, 56], [30, 46], [28, 34], [28.5, 22], [29, 13], [28, 4], [29.5, -4], [28, -20], [24, -40], [21, -58], [20, -78],
 ];
 
+/**
+ * Stage 3.1 mill race (引水渠): a stone-walled channel along the mill house's north wall, through
+ * the undershot wheel, under the stone road (culvert) and into the stream just below the bridge.
+ * Water levels (m) at the two ends; the bed sits RACE_DEPTH below the water.
+ */
+export const MILL_RACE: readonly P2[] = [[12.2, -3.8], [17.0, -3.8], [22.0, -3.9], [25.6, -4.9], [27.6, -6.0]];
+export const RACE_HALF = 0.75;
+export const RACE_LEVEL = { start: 2.55, end: 1.86 } as const;
+export const RACE_DEPTH = 0.5;
+
 export const LANDMARKS = {
   spawn: { x: -55, z: -55, label: "出生區", h: 6 },
   giantTree: { x: -30, z: 24, label: "巨型古樹（Stage 3 資產，位置預留）", h: 8 },
@@ -256,6 +266,27 @@ export function buildTerrain(seed: number = MAP.seed): Terrain {
         const t = (1 - smoothstep(r, r + f, d)) * keep;
         const idx = j * res + i;
         H[idx] = H[idx]! * (1 - t) + target * t;
+      }
+  }
+
+  // --- Stage 3.1: mill race channel (stone walls are part of the mill model); the road stays on
+  // top where it crosses (culvert), so cells under the road core + 0.5 m are not cut ---
+  {
+    const segLen = MILL_RACE.slice(1).map((p, k) => Math.hypot(p[0] - MILL_RACE[k]![0], p[1] - MILL_RACE[k]![1]));
+    const total = segLen.reduce((a, b) => a + b, 0);
+    for (let j = 0; j < res; j++)
+      for (let i = 0; i < res; i++) {
+        const x = X(i), z = X(j);
+        const pd = polyDistance(x, z, MILL_RACE);
+        if (pd.d > RACE_HALF + 0.45) continue;
+        if (polyDistance(x, z, MAIN_ROAD).d < MAIN_ROAD_HALF + 0.5) continue;
+        const along = segLen.slice(0, pd.seg).reduce((a, b) => a + b, 0) + segLen[pd.seg]! * pd.t;
+        const level = RACE_LEVEL.start + (RACE_LEVEL.end - RACE_LEVEL.start) * (along / total);
+        const bed = level - RACE_DEPTH;
+        const idx = j * res + i;
+        // near-vertical cut: bed inside, a 0.45 m ramp at the wall line (covered by the stone walls)
+        const w = smoothstep(RACE_HALF, RACE_HALF + 0.45, pd.d);
+        H[idx] = Math.min(H[idx]!, bed * (1 - w) + H[idx]! * w);
       }
   }
 

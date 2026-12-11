@@ -225,7 +225,7 @@ export class ForestRocks {
         continue;
       }
       // larger rocks keep detail further away
-      const dist = Vector3.Distance(cp, c) / Math.max(0.6, Math.min(2.5, p.size));
+      const dist = Vector3.Distance(cp, c) / Math.max(0.6, Math.min(1.6, p.size)); // Stage 2-R1: big rocks keep LOD0 to ~19 m (was 30)
       const ls = this.detail.lodScale;
       const li = dist < ROCK_LOD_DIST.lod0 * ls ? 0 : dist < ROCK_LOD_DIST.lod1 * ls ? 1 : 2;
       const L = piece.lods[Math.min(li, piece.lods.length - 1)]!;
