@@ -33,7 +33,7 @@ import { scatterBankRocks } from "./propsGeom.ts";
 import type { Observer } from "@babylonjs/core/Misc/observable";
 
 export const TERRAIN_CHUNKS = 4;
-export const TERRAIN_LOD_DISTANCE = 45; // Stage 2-R1 budget (was 60)
+export const TERRAIN_LOD_DISTANCE = 36; // Stage 3.6 budget: fOpen measured 340k visible triangles at 45 m (was 60 → 45 → 36)
 
 export interface WorldMeta {
   seed: number;

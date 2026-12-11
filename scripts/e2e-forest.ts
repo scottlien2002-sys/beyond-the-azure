@@ -263,9 +263,9 @@ try {
     const png = await shot(page);
     const st = await regionStats(page, png, [0, 0.45, 1, 1]);
     const ready = await lab(page, "forestInfo().texturesReady");
-    const errs = (await snap(page)).errors;
+    const jsErr = (await snap(page)).totals.jsErrors;
     result.textureSharing = { both, after };
-    S.check("F18", "資源共用：展示區與森林共用同一份岩石 GPU 貼圖；離開展示區（釋放）後森林仍完整可用", both.length >= 4 && shared >= 2 && gpuCopies === 2 && after.length >= 2 && after.every((r) => r.loaded) && ready && st.mean > 15 && errs.js === 0, `同時駐留：rock_face_03 記錄 ${both.length}（共用 ${shared}、GPU 實體 ${gpuCopies}）；釋放展示區後：${after.length} 筆皆已載入 ${after.every((r) => r.loaded)}；森林貼圖就緒 ${ready}；畫面亮度 ${st.mean.toFixed(0)}`);
+    S.check("F18", "資源共用：展示區與森林共用同一份岩石 GPU 貼圖；離開展示區（釋放）後森林仍完整可用", both.length >= 4 && shared >= 2 && gpuCopies === 2 && after.length >= 2 && after.every((r) => r.loaded) && ready && st.mean > 15 && jsErr === 0, `同時駐留：rock_face_03 記錄 ${both.length}（共用 ${shared}、GPU 實體 ${gpuCopies}）；釋放展示區後：${after.length} 筆皆已載入 ${after.every((r) => r.loaded)}；森林貼圖就緒 ${ready}；畫面亮度 ${st.mean.toFixed(0)}；JS 錯誤 ${jsErr}`);
   });
 
   await S.guard("F19", "溪流水體：水面、引水渠、北側小瀑布、水花／水霧；查詢介面；離開森林時粒子停止", async () => {
@@ -294,12 +294,22 @@ try {
     const si = f.structures;
     const deck = await lab(page, "bridgeDeckAt(27.75, 4.5)");
     const off = await lab(page, "bridgeDeckAt(27.75 + 3, 4.5 - 6)");
-    await lab(page, "windFreeze(10)");
-    const a0 = (await lab(page, "forestInfo()")).structures?.wheelAngle;
-    await sleep(300);
-    await lab(page, "windFreeze(12)");
-    await sleep(300);
-    const a1 = (await lab(page, "forestInfo()")).structures?.wheelAngle;
+    // the wheel angle is applied in the next frame's onBeforeRender (SwiftShader may render < 1 FPS):
+    // wait until the rendered angle matches ω·t for each frozen time
+    const TWO_PI = Math.PI * 2;
+    const angleAt = async (t: number) => {
+      await lab(page, `windFreeze(${t})`);
+      const want = (si.wheelOmega * t) % TWO_PI;
+      let a = NaN;
+      for (let i = 0; i < 300; i++) {
+        a = (await lab(page, "forestInfo()")).structures?.wheelAngle;
+        if (Math.abs(a - want) < 1e-3) break;
+        await sleep(100);
+      }
+      return a;
+    };
+    const a0 = await angleAt(10);
+    const a1 = await angleAt(12);
     await lab(page, "windFreeze(null)");
     result.structures = { info: si, deck, off, a0, a1 };
     const turnedPositive = a1 - a0 > 0 || a1 - a0 < -Math.PI;
