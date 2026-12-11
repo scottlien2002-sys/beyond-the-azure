@@ -57,7 +57,7 @@ export interface SelfTestResult {
 
 export const FPS_BUDGET = { avgMin: 45, onePercentLowMin: 30 } as const;
 
-export type SelfTestMode = "quick" | "full" | "long" | "forest" | "forestLong";
+export type SelfTestMode = "quick" | "full" | "long" | "forest" | "forestLong" | "world" | "worldLong";
 
 export interface AreaPlan {
   /** zone the self-test starts from / returns to ("showcase" or a forest viewpoint) */
@@ -106,6 +106,10 @@ export const SELF_TEST_PLAN = {
   forest: { settleSec: 2, sampleSec: 10, tourSec: 20, switches: 6, contextLoss: 3, longMin: 0 },
   /** Stage 2 forest route + 10 min long run over the route, ~15 min on device */
   forestLong: { settleSec: 2.5, sampleSec: 12, tourSec: 30, switches: 10, contextLoss: 5, longMin: 10 },
+  /** Stage 3 full-world route (forest entrance → dense forest → road → stream → bridge → mill → castle view → high load), ~5 min */
+  world: { settleSec: 2, sampleSec: 9, tourSec: 20, switches: 6, contextLoss: 3, longMin: 0 },
+  /** Stage 3 full-world route + 10 min long run, ~15 min */
+  worldLong: { settleSec: 2.5, sampleSec: 12, tourSec: 30, switches: 10, contextLoss: 5, longMin: 10 },
 } as const;
 
 export class SelfTest {
@@ -368,6 +372,9 @@ export function selfTestText(r: SelfTestResult): string {
   L.push(`蒼穹之境 自測報告 ${r.version}（${r.mode}，${r.durationSec.toFixed(0)} 秒）`);
   L.push(`裝置：${r.device.userAgent}`);
   L.push(`DPR ${r.device.dpr}／螢幕 ${r.device.screen}／GPU ${r.device.gpu}`);
+  const sim = /swiftshader|llvmpipe|headless/i.test(`${r.device.gpu} ${r.device.userAgent}`);
+  const iphone = /iPhone/.test(r.device.userAgent);
+  L.push(`資料來源：${sim ? "CI／瀏覽器模擬（SwiftShader，不代表 iPhone 效能）" : iphone ? "iPhone 實機" : "其他實體裝置（非 iPhone）"}`);
   L.push(`工程結果：${r.verdict.ok ? "PASS" : `未通過：${r.verdict.failed.join(", ")}`}`);
   L.push(`效能（預算 平均 ≥ ${FPS_BUDGET.avgMin} FPS、1% Low ≥ ${FPS_BUDGET.onePercentLowMin}）：${(r.performance ?? []).map((p) => `${p.tier} ${p.ok ? "達標" : "未達標"}`).join("／") || "—"}`);
   L.push("— FPS（裝置實測）—");

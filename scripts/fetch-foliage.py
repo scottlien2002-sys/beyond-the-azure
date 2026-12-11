@@ -281,6 +281,82 @@ def main():
         c.paste(s, x, 512 - h * sc / 2 + 4, rnd.uniform(-14, 14), sc, rnd.uniform(0.7, 1.05))
     cards.append(write_card("grass", c, 0.4))
 
+    # ---- Stage 2-R1: fern frond (pinnate, scanned LeafSet024 leaves as pinnules) — 512×1024 ----
+    # appended AFTER the accepted cards so their random sequence (and pixels) stay identical
+    rf = random.Random(20261211)
+    sp = sprites(src["LeafSet024"])
+    c = Card(512, 1024)
+    n_seg = 40
+    rachis = []
+    for i in range(n_seg + 1):
+        t = i / n_seg
+        # gentle arch: the frond leans to one side and droops at the tip
+        rachis.append((256 + 70 * math.sin(t * 1.4) - 40 * t * t, 1015 - t * 960))
+    c.twig(rachis, 5, (64, 78, 40, 255))
+    for i in range(3, n_seg - 1):
+        t = i / n_seg
+        x, y = rachis[i]
+        nx, ny = rachis[i + 1]
+        ang = math.degrees(math.atan2(-(ny - y), nx - x))  # rachis direction
+        length = 230 * math.sin(math.pi * min(1.0, t * 1.08)) ** 0.8 * (1.0 - 0.25 * t)
+        for side in (-1, 1):
+            # each pinna: a row of shrinking pinnules along a line ~70° off the rachis
+            pa = math.radians(ang + side * rf.uniform(62, 78))
+            steps = max(2, int(length / 22))
+            for k in range(steps):
+                u = (k + 0.6) / steps
+                px = x + math.cos(pa) * length * u
+                py = y - math.sin(pa) * length * u + u * u * 18
+                spr = sp[rf.randint(0, max(0, min(len(sp), 9) - 1))]
+                rgba, nrm = spr
+                sq = (rgba.resize((max(2, int(rgba.size[0] * 0.42)), rgba.size[1])), nrm.resize((max(2, int(nrm.size[0] * 0.42)), nrm.size[1])) if nrm else None)
+                c.paste(sq, px, py, math.degrees(pa) - 90 + rf.uniform(-12, 12), 0.085 * (1.1 - 0.6 * u) * (1.0 - 0.35 * t), rf.uniform(0.78, 1.02))
+    cards.append(write_card("fern", c, 0.42))
+
+    # ---- Stage 2-R1: wildflower clumps — white / yellow / pale violet (512×512) ----
+    # stems + grass strands from the Foliage scans; flower heads painted per petal with shading
+    def flower_card(name, petal, centre, seed, n_heads):
+        fr = random.Random(seed)
+        c = Card(512, 512)
+        for i in range(16):
+            s = strands[fr.randint(0, len(strands) - 1)]
+            rgba = s[0]
+            if rgba.size[0] > rgba.size[1]:
+                s = (rgba.rotate(90, expand=True), s[1].rotate(90, expand=True) if s[1] else None)
+            h = s[0].size[1]
+            sc = fr.uniform(0.35, 0.7) * 420 / max(1, h)
+            c.paste(s, fr.uniform(40, 472), 512 - h * sc / 2 + 4, fr.uniform(-12, 12), sc, fr.uniform(0.7, 0.95))
+        d = ImageDraw.Draw(c.col)
+        dm = ImageDraw.Draw(c.mask)
+        for i in range(n_heads):
+            bx = fr.uniform(60, 452)
+            top = fr.uniform(110, 330)
+            sway = fr.uniform(-30, 30)
+            stem = [(bx + sway * (k / 6) ** 2, 512 - (512 - top) * k / 6) for k in range(7)]
+            for a, b in zip(stem, stem[1:]):
+                d.line([a, b], fill=(70, 98, 44, 255), width=3)
+                dm.line([a, b], fill=255, width=3)
+            cx, cy = stem[-1]
+            r = fr.uniform(13, 22)
+            npet = fr.choice((5, 5, 6, 8))
+            rot = fr.uniform(0, math.pi)
+            for k in range(npet):
+                a = rot + k * 2 * math.pi / npet
+                px, py = cx + math.cos(a) * r * 0.62, cy + math.sin(a) * r * 0.62 * 0.8
+                pr = r * 0.5
+                shade = fr.uniform(0.86, 1.0)
+                col = tuple(int(v * shade) for v in petal)
+                d.ellipse([px - pr, py - pr * 0.72, px + pr, py + pr * 0.72], fill=col + (255,))
+                # darker vein towards the centre for a petal read at a distance
+                d.line([(cx, cy), (px, py)], fill=tuple(int(v * 0.8) for v in petal) + (255,), width=1)
+                dm.ellipse([px - pr, py - pr * 0.72, px + pr, py + pr * 0.72], fill=255)
+            d.ellipse([cx - r * 0.3, cy - r * 0.26, cx + r * 0.3, cy + r * 0.26], fill=centre + (255,))
+        return write_card(name, c, 0.45)
+
+    cards.append(flower_card("flowersWhite", (236, 234, 224), (214, 170, 40), 31, 22))
+    cards.append(flower_card("flowersYellow", (238, 196, 52), (176, 112, 24), 32, 22))
+    cards.append(flower_card("flowersViolet", (176, 150, 214), (226, 196, 80), 33, 18))
+
     # ---- bark (tiling) ----
     bark = []
     for bid in ("Bark014", "Bark012", "Bark016"):

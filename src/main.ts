@@ -481,7 +481,7 @@ if (!report.pass) {
   };
   async function runSelfTest(mode: SelfTestMode): Promise<SelfTestResult | null> {
     if (!boot || !selfTest || selfTest.running) return null;
-    stArea = mode === "forest" || mode === "forestLong" ? "forest" : "showcase";
+    stArea = mode === "forest" || mode === "forestLong" || mode === "world" || mode === "worldLong" ? "forest" : "showcase";
     showSelfTest(null, "準備中");
     try {
       const r = await selfTest.run(mode, (p) => showSelfTest(null, p));
@@ -847,9 +847,14 @@ if (!report.pass) {
         gpu: () => { const st = b.status(); return `${st.caps.glRenderer ?? "?"}（WebGL${st.caps.webGLVersion}）`; },
         zone: (id) => b.lab.setZone(id as never),
         areaPlan: (mode) => {
-          if (mode !== "forest" && mode !== "forestLong") return { homeZone: "showcase" };
+          const world = mode === "world" || mode === "worldLong";
+          if (mode !== "forest" && mode !== "forestLong" && !world) return { homeZone: "showcase" };
           stArea = "forest";
-          const ids = ["fRoad", "fDense", "fOpen", "fClearing", "fHills", "fRocks", "fStream", "fTrail", "fOverview"];
+          // Stage 3 world route: forest entrance, dense forest, stone road, stream, bridge, mill, castle / great-fall view,
+          // and the high-load composite (water + bridge + mill + vegetation in one frame)
+          const ids = world
+            ? ["fRoad", "fDense", "fOpen", "wStream", "wWater", "wBridge", "wBridgeDeck", "wMill", "wWheel", "wCastle", "wFall", "fOverview"]
+            : ["fRoad", "fDense", "fOpen", "fClearing", "fHills", "fRocks", "fStream", "fTrail", "fOverview"];
           return {
             homeZone: "fRoad",
             route: ids.map((id) => ({ id, label: FOREST_VIEWS.find((v) => v.id === id)?.label ?? id })),
@@ -860,8 +865,9 @@ if (!report.pass) {
         areaReady: () => (stArea === "forest" ? b.lab.residency.state("forest") === "resident" && b.lab.activeArea === "forest" && b.lab.forest.texturesReady() : b.lab.residency.state("showcase") === "resident" && b.lab.activeArea === "showcase"),
         extra: () => {
           if (b.lab.activeArea !== "forest") return "";
-          const v = b.lab.forest.info().vegetation;
-          return `${texFormatSummary(b)}${v ? `／樹 ${v.visibleTrees}（LOD ${v.lod.join("/")}）／地被 ${v.visibleGround}` : ""}`;
+          const fi = b.lab.forest.info();
+          const v = fi.vegetation, w = fi.water, st = fi.structures;
+          return `${texFormatSummary(b)}${v ? `／樹 ${v.visibleTrees}（LOD ${v.lod.join("/")}）／地被 ${v.visibleGround}` : ""}${w ? `／水 ${Math.round(w.triangles / 1000)}k 三角形・粒子 ${w.particlesAlive}` : ""}${st ? `／建築粒子 ${st.particles.alive}` : ""}`;
         },
         busy: () => b.lab.busy() || b.lab.quality.isBusy() || b.lab.shadows.info().ready === false,
         setTier: (t) => b.lab.quality.apply(t),
@@ -945,7 +951,7 @@ if (!report.pass) {
           setPost: (p: { fxaa?: boolean; bloomAllowed?: boolean; samples?: number }) => b.lab.color.setPost(p),
           colorHud: () => Object.fromEntries(colorRows(b).map((r) => [r.k, r.value])),
           qualityInfo: () => b.lab.quality.info(),
-          forestInfo: () => ({ ...b.lab.forest.info(), state: b.lab.residency.state("forest"), active: b.lab.activeArea === "forest", error: b.lab.areaErrors.forest ?? null }),
+          forestInfo: () => ({ ...b.lab.forest.info(), texturesReady: b.lab.forest.built && b.lab.forest.texturesReady(), state: b.lab.residency.state("forest"), active: b.lab.activeArea === "forest", error: b.lab.areaErrors.forest ?? null }),
           // per terrain chunk: the LOD mesh rendered this frame, or "culled"
           forestLods: () => {
             const active = new Set(b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length));
@@ -974,6 +980,21 @@ if (!report.pass) {
           camera: () => ({ alpha: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { alpha: number }).alpha : null, radius: b.scene.activeCamera ? (b.scene.activeCamera as unknown as { radius: number }).radius : null }),
           activeMeshNames: () => b.scene.getActiveMeshes().data.slice(0, b.scene.getActiveMeshes().length).map((m) => m.name),
           forestGoto: (x: number, z: number) => b.lab.forestGoto(x, z),
+          /** visible triangles by mesh family (active meshes × thin instances) — Stage 2-R1 budget work */
+          activeTriBreakdown: () => {
+            const out: Record<string, number> = {};
+            for (const m of b.scene.getActiveMeshes().data) {
+              if (!m) continue;
+              const parts = m.name.split(":");
+              const fam = parts[0] === "forest" ? `${parts[1]}${parts[1] === "tree" ? ":" + (parts[4] ?? "") : ""}` : parts[0]!;
+              const inst = (m as unknown as { thinInstanceCount?: number }).thinInstanceCount || 1;
+              out[fam] = (out[fam] ?? 0) + Math.round((m.getTotalIndices() * inst) / 3);
+            }
+            return out;
+          },
+          textureRecords: () => b.lab.cache.records().map((r) => ({ url: r.requestUrl.split("/").pop(), shared: r.sharedGpu, bytes: r.gpuBytes, loaded: r.loaded })),
+          waterAt: (x: number, z: number) => b.lab.forest.water?.query.waterAt(x, z) ?? null,
+          bridgeDeckAt: (x: number, z: number) => b.lab.forest.structures?.deckHeightAt(x, z) ?? null,
           windFreeze: (t: number | null) => {
             WindPlugin.frozen = t;
             return WindPlugin.frozen;
@@ -995,6 +1016,10 @@ if (!report.pass) {
             miniHiddenForShots = h;
             mini.style.display = h ? "none" : mini.style.display;
             return h;
+          },
+          cameraInStructure: () => {
+            const p = b.scene.activeCamera!.globalPosition;
+            return b.lab.forest.structures?.blocks(p.x, p.y, p.z, 0) ?? false;
           },
           cameraClearance: () => {
             const c = b.scene.activeCamera!;

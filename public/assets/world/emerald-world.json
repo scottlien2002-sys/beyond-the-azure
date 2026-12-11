@@ -5,24 +5,24 @@
   "sizeM": 150,
   "heightRes": 257,
   "cellM": 0.5859375,
-  "terrainHash": "e6cc0ca8",
+  "terrainHash": "8c2eadec",
   "splatRes": 1024,
   "splatChannels": "R grass, G forest dirt, B rock; stone road = 1 − R − G − B",
   "files": {
     "heights": {
       "path": "assets/world/emerald-heights.bin",
       "bytes": 264196,
-      "sha256": "49f8c572f4a726b1ba3673b2cf7712be17a82b1bf3f5b590b0cce8ac9740aa21"
+      "sha256": "792fcf836ea8548326557623e9f9a48a6c4d575cd67f2d53bb523cd57f186939"
     },
     "splat": {
       "path": "assets/world/emerald-splat.png",
-      "bytes": 1241511,
-      "sha256": "34765b81d72fadc3c986be93733ea9fdbdd42f6235a17307dece43bde5db8153"
+      "bytes": 1242808,
+      "sha256": "9d40732565339bb546357fb5051349b0633ada352e2552524f0022fa56af4e4f"
     },
     "plants": {
       "path": "assets/world/emerald-plants.bin",
       "bytes": 434592,
-      "sha256": "1a3cc39668e68590fd8b9a98754ca66f205b6cc72788d8d08815b18ff040643d",
+      "sha256": "6b46f75849602acc6a575c2c0d738f3ff8039185442962f7ba1421d4a7011645",
       "trees": 330,
       "ground": 17778,
       "layout": "6 × float32 per plant: kind, x, y, z, rotY, scale + variant × 10"

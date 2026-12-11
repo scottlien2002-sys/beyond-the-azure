@@ -156,7 +156,12 @@ try {
     // ground textures stay resident while the showcase is shown, so no re-download is expected at all
     const ktx = [...counts.entries()].filter(([u]) => u.includes("/ground-ktx2/"));
     const dup = ktx.filter(([, n]) => n > 1);
-    S.check("X10", "區域切換無重複載入（地表↔展示：同一貼圖只請求一次；清單只請求一次）", manifest === 1 && ktx.length === 15 && dup.length === 0, `ground-assets.json ×${manifest}；地表 KTX2 ${ktx.length} 個 URL，重複 ${dup.length}${dup.length ? "：" + dup.map(([u, n]) => `${u.split("/").pop()}×${n}`).join(",") : ""}`);
+    // Stage 2-R1: ground files byte-identical to a lab file (same SHA-256) are served from the lab's GPU texture
+    // and never downloaded — the expected URL count is 15 minus those
+    const sha = (p: string) => { const out = new Map<string, string>(); const walk = (v: any) => { if (v && typeof v === "object") { if (typeof v.path === "string" && typeof v.sha256 === "string" && v.path.endsWith(".ktx2")) out.set(v.path, v.sha256); for (const x of Object.values(v)) walk(x); } }; walk(JSON.parse(readFileSync(p, "utf8"))); return out; };
+    const labSha = new Set(sha("public/assets/lab/lab-assets.json").values());
+    const identical = [...sha("public/assets/ground/ground-assets.json").values()].filter((h) => labSha.has(h)).length;
+    S.check("X10", "區域切換無重複載入（地表↔展示：同一貼圖只請求一次；清單只請求一次）", manifest === 1 && ktx.length === 15 - identical && dup.length === 0, `ground-assets.json ×${manifest}；地表 KTX2 ${ktx.length} 個 URL（應為 15 − 與 Lab 相同內容 ${identical}），重複 ${dup.length}${dup.length ? "：" + dup.map(([u, n]) => `${u.split("/").pop()}×${n}`).join(",") : ""}`);
   });
 
   // ---------- X06–X09 in-game self-test (same code as on iPhone) ----------

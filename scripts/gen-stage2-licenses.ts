@@ -39,6 +39,21 @@ if (existsSync("public/assets/forest/rocks.json")) {
   L.push("", "### 岩石與樹樁", "", "PENDING：`public/assets/forest/rocks.json` 尚未產生（CI fetch-rocks.py）。");
 }
 
+if (existsSync("public/assets/structures/structures.json")) {
+  const St = J("public/assets/structures/structures.json");
+  L.push("", "### Stage 3 建築材質（Poly Haven 貼圖，CC0 1.0）", "");
+  L.push("| 用途 | 資產 | 作者 | 授權 | 商業使用 | 修改 | 署名 | 實際尺寸 | KTX2 | 原始檔 SHA-256 |", "|---|---|---|---|---|---|---|---|---|---|");
+  const ROLE: Record<string, string> = { stone: "石橋砌石", rubble: "水車屋石基／水渠牆", wood: "木構件／欄杆／水車／圍籬", plaster: "水車屋灰泥牆", roof: "石板瓦屋頂" };
+  for (const [role, a] of Object.entries<any>(St.materials)) {
+    if (a.licence !== "CC0 1.0" || !a.commercialUse || !a.modification || !Object.keys(a.files ?? {}).length) problems.push(`structure ${role}`);
+    L.push(`| ${ROLE[role] ?? role} | [${a.name}](${a.source}) | ${a.authors.join("、")} | CC0 1.0（[條款](https://polyhaven.com/license)） | 允許 | 允許 | 不需要 | ${a.sizeM} m | ${["albedo", "normal", "orm"].filter((k) => a[k]).map((k) => `${k} ${KB(a[k].bytes)}`).join("、")} | ${Object.entries<any>(a.files).map(([k, f]) => `${k} ${String(f.sha256).slice(0, 12)}`).join("<br>")} |`);
+  }
+} else {
+  L.push("", "### Stage 3 建築材質", "", "PENDING：`public/assets/structures/structures.json` 尚未產生（CI fetch-structures.py）；建築以頂點色呈現。");
+}
+L.push("", "### Stage 3 原創幾何與程序資產", "");
+L.push("石橋（bridgeGeom）、水車屋與水車（millGeom）、遠景城堡／岩壁／大瀑布（castleGeom）、繩欄／旗幟／光束／岸石（propsGeom）、溪流水面與水材質（emeraldWater／waterMaterial）、旗幟紋章（八角星，原創 DynamicTexture）、羊齒與野花卡（fetch-foliage.py 以 ambientCG CC0 葉片合成／手繪程序花瓣）全部為本專案程式原創，無外部授權限制；未購買素材、未使用 Tripo。");
+
 const sky = J("public/assets/sky/sky-assets.json");
 const s = sky.sky;
 if (s.license !== "CC0 1.0" || !s.sha256) problems.push("sky");

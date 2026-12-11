@@ -9,7 +9,7 @@
 import { makeNoise } from "../lab/groundLayout.ts";
 import { MAP, MAIN_ROAD, MAIN_ROAD_HALF, TRAILS, TRAIL_HALF, STREAM, PADS, LANDMARKS, polyDistance, regionAt, type TerrainQuery, type Region } from "./emeraldTerrain.ts";
 import type { Species } from "./treeGen.ts";
-import { FOREST_VIEWS, alphaForBearing } from "./emeraldViews.ts";
+import { FOREST_VIEWS, STAGE2_VIEW_IDS, alphaForBearing } from "./emeraldViews.ts";
 
 export type PlantKind = Species | "grassTuft" | "fern" | "shrub" | "flowers";
 export const TREE_VARIANTS = 2;
@@ -58,7 +58,7 @@ export function clearance(x: number, z: number): number {
  * Fixed art viewpoints (Stage 2.6) must not start inside a tree crown or a bush: the sight line from
  * each close viewpoint's target to its camera position (ArcRotate pose) is kept clear.
  */
-const VIEW_SEGMENTS: [number, number, number, number][] = FOREST_VIEWS.filter((v) => v.r <= 20).map((v) => {
+const VIEW_SEGMENTS: [number, number, number, number][] = FOREST_VIEWS.filter((v) => v.r <= 20 && STAGE2_VIEW_IDS.includes(v.id)).map((v) => {
   const a = alphaForBearing(v.bearingDeg);
   const h = v.r * Math.sin(v.beta);
   return [v.x, v.z, v.x + Math.cos(a) * h, v.z + Math.sin(a) * h];
@@ -252,6 +252,87 @@ export function scatterRocks(q: TerrainQuery, trees: Plant[], seed: number = MAP
       if (u < 0.025) place("rockS", x, z, 0.2 + r() * 0.3);
       else if (u < 0.03) place("rockM", x, z, 0.6 + r() * 0.6);
     }
+  }
+  return out;
+}
+
+/**
+ * Stage 2-R1 — wildflowers and bank / rock ferns (runtime, deterministic; the accepted ground
+ * layout in emerald-plants.bin is untouched). Flower variant: 0 white, 1 yellow, 2 pale violet.
+ * Placed where REF-001 shows them: stone-road and trail edges, around rocks, clearings and the
+ * stream banks (outside the water reserve).
+ */
+export const FLOWER_SHARE = { white: 0.45, yellow: 0.4, violet: 0.15 } as const;
+export function scatterFlowers(q: TerrainQuery, trees: Plant[], rocks: RockPlacement[], seed: number = MAP.seed): Plant[] {
+  const r = rng(seed + 404);
+  const out: Plant[] = [];
+  const nf = makeNoise(seed + 45);
+  const colour = () => {
+    const u = r();
+    return u < FLOWER_SHARE.white ? 0 : u < FLOWER_SHARE.white + FLOWER_SHARE.yellow ? 1 : 2;
+  };
+  const ok = (x: number, z: number) => {
+    if (Math.abs(x) > MAP.half - 1.5 || Math.abs(z) > MAP.half - 1.5) return false;
+    if (polyDistance(x, z, MAIN_ROAD).d < MAIN_ROAD_HALF + 0.35) return false;
+    for (const t of TRAILS) if (polyDistance(x, z, t).d < TRAIL_HALF + 0.25) return false;
+    if (polyDistance(x, z, STREAM).d < 3.4) return false; // water + wet bed (Stage 3.1)
+    // Stage 3 building / bridge footprints stay clear (spawn and giant-tree pads may bloom)
+    if (PADS.slice(0, 4).some(([px, pz, pr]) => Math.hypot(x - px, z - pz) < pr)) return false;
+    if (q.slopeDeg(x, z) > 30) return false;
+    if (trees.some((t) => Math.abs(t.x - x) < 0.6 && Math.abs(t.z - z) < 0.6)) return false;
+    if (rocks.some((k) => Math.hypot(k.x - x, k.z - z) < k.size * 0.5 + 0.1)) return false;
+    return viewCorridorDist(x, z) >= 1.2;
+  };
+  const push = (kind: PlantKind, x: number, z: number, variant: number) => {
+    if (!ok(x, z)) return;
+    out.push({ kind, x, y: q.heightAt(x, z) - 0.02, z, rot: r() * Math.PI * 2, scale: 0.75 + r() * 0.5, variant });
+  };
+  // 1) road / trail edges: patches every few metres (both sides)
+  for (const path of [MAIN_ROAD, ...TRAILS]) {
+    const half = path === MAIN_ROAD ? MAIN_ROAD_HALF : TRAIL_HALF;
+    for (let i = 0; i < path.length - 1; i++) {
+      const [ax, az] = path[i]!, [bx, bz] = path[i + 1]!;
+      const len = Math.hypot(bx - ax, bz - az);
+      const nx = -(bz - az) / len, nz = (bx - ax) / len;
+      for (let d = 0; d < len; d += 1.6) {
+        if (nf((ax + (bx - ax) * (d / len)) / 8, (az + (bz - az) * (d / len)) / 8) < 0.42) continue;
+        const side = r() < 0.5 ? -1 : 1;
+        const off = half + 0.5 + r() * 2.2;
+        const c = colour();
+        const cx = ax + (bx - ax) * (d / len) + nx * side * off, cz = az + (bz - az) * (d / len) + nz * side * off;
+        for (let k = 0; k < 2 + Math.floor(r() * 3); k++) push("flowers", cx + (r() - 0.5) * 1.6, cz + (r() - 0.5) * 1.6, c);
+      }
+    }
+  }
+  // 2) around rocks: flowers and ferns tucked against the stone
+  for (const k of rocks) {
+    if (k.cls === "rockS" && r() > 0.3) continue;
+    const n = k.cls === "rockL" ? 5 : 2;
+    for (let i = 0; i < n; i++) {
+      const a = r() * Math.PI * 2, d = k.size * 0.5 + 0.25 + r() * 0.8;
+      push(r() < 0.45 ? "fern" : "flowers", k.x + Math.cos(a) * d, k.z + Math.sin(a) * d, colour());
+    }
+  }
+  // 3) stream banks: ferns with some flowers, 3.5–7 m from the centre line
+  for (let i = 0; i < STREAM.length - 1; i++) {
+    const [ax, az] = STREAM[i]!, [bx, bz] = STREAM[i + 1]!;
+    const len = Math.hypot(bx - ax, bz - az);
+    const nx = -(bz - az) / len, nz = (bx - ax) / len;
+    for (let d = 0; d < len; d += 1.1) {
+      const side = r() < 0.5 ? -1 : 1;
+      const off = 3.6 + r() * 3.4;
+      const x = ax + (bx - ax) * (d / len) + nx * side * off, z = az + (bz - az) * (d / len) + nz * side * off;
+      push(r() < 0.6 ? "fern" : "flowers", x, z, colour());
+    }
+  }
+  // 4) clearings and open forest: loose drifts
+  for (let k = 0; k < 2600; k++) {
+    const x = (r() * 2 - 1) * (MAP.half - 2), z = (r() * 2 - 1) * (MAP.half - 2);
+    const region = regionAt(q, x, z, seed);
+    if (region !== "clearing" && region !== "openForest") continue;
+    if (nf(x / 10, z / 10) < 0.55) continue;
+    const c = colour();
+    for (let i = 0; i < 3; i++) push("flowers", x + (r() - 0.5) * 2, z + (r() - 0.5) * 2, c);
   }
   return out;
 }

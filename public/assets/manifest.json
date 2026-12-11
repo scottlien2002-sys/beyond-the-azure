@@ -262,10 +262,11 @@
       "source": "licensed",
       "candidateSource": "待選（CC0）",
       "licenseStatus": "pending",
-      "delivery": "planned",
+      "delivery": "delivered",
       "artReview": "PENDING",
       "priority": 12,
-      "neededBy": "Stage 2"
+      "neededBy": "Stage 2",
+      "notes": "Stage 2-R1：ambientCG CC0 葉片合成羽狀葉卡（fetch-foliage.py）"
     },
     {
       "id": "VEG-BSH-001",
@@ -306,10 +307,11 @@
       "source": "licensed",
       "candidateSource": "待選（CC0）",
       "licenseStatus": "pending",
-      "delivery": "planned",
+      "delivery": "delivered",
       "artReview": "PENDING",
       "priority": 14,
-      "neededBy": "Stage 2"
+      "neededBy": "Stage 2",
+      "notes": "Stage 2-R1：白／黃／淡紫花卡（fetch-foliage.py）"
     },
     {
       "id": "BLD-BRG-001",
@@ -326,12 +328,13 @@
       "collision": "簡化 Mesh 碰撞（橋面+護欄）",
       "acceptance": "單拱結構、木護欄、青苔分布符合 REF-001；碰撞可行走且護欄阻擋；iPhone 目視驗收",
       "perfBudget": "≤ 3 draw calls（含護欄）",
-      "source": "tripo",
+      "source": "procedural",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 15,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.2：Claude 程序幾何（bridgeGeom.ts）＋Poly Haven CC0 medieval_blocks_03／weathered_planks 貼圖（授權見 ASSET_LICENSES §7）；石材 1,542／橋面 60／木 600 三角形，LOD1 合併小塊"
     },
     {
       "id": "BLD-MIL-001",
@@ -348,12 +351,13 @@
       "collision": "Box 組合碰撞",
       "acceptance": "水車葉片實際接觸水面（溪流或引水渠），轉動方向與水流一致；窗燈使用 Emissive 貼圖（VFX-LGT-001）；煙囪位置提供煙霧掛點（VFX-SMK-001）；iPhone 目視驗收",
       "perfBudget": "≤ 6 draw calls（建築 + 水車 + 窗燈）",
-      "source": "tripo",
+      "source": "procedural",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 16,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.3：Claude 程序幾何（millGeom.ts）＋Poly Haven CC0 rustic_stone_wall／white_plaster_02／roof_slates_02／weathered_planks；水車獨立樞軸"
     },
     {
       "id": "VFX-LGT-001",
@@ -372,10 +376,11 @@
       "perfBudget": "0 額外 draw call、0 額外即時光源",
       "source": "claude-shader",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 17,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.3：暖色自發光窗材質，無動態光源"
     },
     {
       "id": "VFX-SMK-001",
@@ -394,10 +399,11 @@
       "perfBudget": "每支煙囪 ≤ 30 粒子；全部 ≤ 1 draw call",
       "source": "claude-shader",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 18,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.3：單一煙囪粒子 ≤ 60（程序點貼圖），隨全域風向"
     },
     {
       "id": "ENV-TRE-001",
@@ -437,10 +443,11 @@
       "perfBudget": "木樁與繩索各 1 組 Thin Instances，合計 ≤ 2 draw calls",
       "source": "procedural",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 20,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.5：propsGeom 木樁＋懸鏈線繩索（共用木材貼圖）"
     },
     {
       "id": "ENV-BNR-001",
@@ -459,10 +466,11 @@
       "perfBudget": "全部旗幟 ≤ 2 draw calls",
       "source": "procedural",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 21,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.5：原創八角星紋章（DynamicTexture），WindPlugin 風動"
     },
     {
       "id": "REN-GOD-001",
@@ -481,10 +489,11 @@
       "perfBudget": "全部光束 ≤ 1 draw call、≤ 12 面片；禁用全螢幕體積光",
       "source": "claude-shader",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 22,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.5：7 束 2D 柔邊加成面片，低畫質關閉"
     },
     {
       "id": "ENV-CST-001",
@@ -500,12 +509,13 @@
       "lod": "單一遠景 LOD（另附更低階 8k）",
       "collision": "無",
       "acceptance": "從出生區道路與石橋前視點皆可見；剪影符合 REF-001；空氣透視混合 20–30% 天空色；無碰撞、不投射即時陰影",
-      "source": "tripo",
+      "source": "procedural",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 23,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.4：Claude 程序幾何（castleGeom.ts）頂點色遠景，1.5× 尺度"
     },
     {
       "id": "ENV-MTN-001",
@@ -545,10 +555,11 @@
       "perfBudget": "≤ 3 draw calls；水霧面片 ≤ 8",
       "source": "claude-shader",
       "licenseStatus": "not-required",
-      "delivery": "planned",
+      "delivery": "integrated",
       "artReview": "PENDING",
       "priority": 25,
-      "neededBy": "Stage 3"
+      "neededBy": "Stage 3",
+      "notes": "Stage 3.4：沿岩壁條帶網格＋水材質＋少量水霧粒子"
     },
     {
       "id": "CHR-HM-001",

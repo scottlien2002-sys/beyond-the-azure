@@ -1,0 +1,293 @@
+{
+ "generatedAt": "2026-12-11T07:05:15Z",
+ "generatedBy": "scripts/fetch-structures.py",
+ "licence": "CC0 1.0",
+ "materials": {
+  "stone": {
+   "id": "medieval_blocks_03",
+   "name": "Medieval Blocks 03",
+   "source": "https://polyhaven.com/a/medieval_blocks_03",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "commercialUse": true,
+   "modification": true,
+   "attribution": false,
+   "sizeM": 2.0,
+   "files": {
+    "albedo": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_diff_1k.jpg",
+     "sha256": "3852b4a60e0f62d2914c895f884df8d58d8d12d788851d814859dae05b7620cf",
+     "bytes": 954113
+    },
+    "normal": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_nor_gl_1k.jpg",
+     "sha256": "52350ed4b577c9fd6b03effda069181ca0ed39ee99d88b912685266f6270c943",
+     "bytes": 1352681
+    },
+    "orm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_arm_1k.jpg",
+     "sha256": "23da19a147a3425ddff969b32f6a4502600e785e06c9a0398d4f1ffc20b676db",
+     "bytes": 569201
+    }
+   },
+   "albedo": {
+    "ktx2": "assets/structures/stone_albedo.ktx2",
+    "fallback": "assets/structures/stone_albedo.jpg",
+    "bytes": 1228336,
+    "levels": 11,
+    "sha256": "4b0b5000e82888e0fdbd5530860c4195a36356c02537b3f5c7b2a778e13f3ca0",
+    "width": 1024,
+    "height": 1024
+   },
+   "normal": {
+    "ktx2": "assets/structures/stone_normal.ktx2",
+    "fallback": "assets/structures/stone_normal.png",
+    "bytes": 1302893,
+    "levels": 11,
+    "sha256": "3d7e2cc41ad261254614f28e7d721c6e26e42929b99452425f96b7181056a98e",
+    "width": 1024,
+    "height": 1024
+   },
+   "orm": {
+    "ktx2": "assets/structures/stone_orm.ktx2",
+    "fallback": "assets/structures/stone_orm.png",
+    "bytes": 1038346,
+    "levels": 11,
+    "sha256": "dfdd392f1e23120c205633fa2507e5b8c03c41ba66f39a06d5aa5d4fe89db4f7",
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  "rubble": {
+   "id": "rustic_stone_wall",
+   "name": "Rustic Stone Wall",
+   "source": "https://polyhaven.com/a/rustic_stone_wall",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "licence": "CC0 1.0",
+   "commercialUse": true,
+   "modification": true,
+   "attribution": false,
+   "sizeM": 1.52,
+   "files": {
+    "albedo": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall/rustic_stone_wall_diff_1k.jpg",
+     "sha256": "6e9ab9ab9a406f9d47efcf9224d09f06b3b22e88053d8eb6d0e8a78cf4ec66d9",
+     "bytes": 849830
+    },
+    "normal": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall/rustic_stone_wall_nor_gl_1k.jpg",
+     "sha256": "c5af47086405e28c6979a88b23b46533d6eec33323560ed4dcabfe3bed50cf41",
+     "bytes": 1206685
+    },
+    "orm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall/rustic_stone_wall_arm_1k.jpg",
+     "sha256": "a53a8722effb6c2af13caa2e821b9f55927f08d69b8e1f0bce10d5d6d34c2ac1",
+     "bytes": 723204
+    }
+   },
+   "albedo": {
+    "ktx2": "assets/structures/rubble_albedo.ktx2",
+    "fallback": "assets/structures/rubble_albedo.jpg",
+    "bytes": 1230305,
+    "levels": 11,
+    "sha256": "9850b33f7002b184ec93c9320eda38442c290d8ff3cd7430915370ba120e01e7",
+    "width": 1024,
+    "height": 1024
+   },
+   "normal": {
+    "ktx2": "assets/structures/rubble_normal.ktx2",
+    "fallback": "assets/structures/rubble_normal.png",
+    "bytes": 1306649,
+    "levels": 11,
+    "sha256": "c5c14e219430099c11d159156996c951743076cb1bbe06effebf874b81690927",
+    "width": 1024,
+    "height": 1024
+   },
+   "orm": {
+    "ktx2": "assets/structures/rubble_orm.ktx2",
+    "fallback": "assets/structures/rubble_orm.png",
+    "bytes": 1195839,
+    "levels": 11,
+    "sha256": "b24c6c7196c99a4a8b97be9ab4d29c5215614af0ed10db272268a8c5d897bc84",
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  "wood": {
+   "id": "weathered_planks",
+   "name": "Weathered Planks",
+   "source": "https://polyhaven.com/a/weathered_planks",
+   "authors": [
+    "Dario Barresi",
+    "Dimitrios Savva"
+   ],
+   "licence": "CC0 1.0",
+   "commercialUse": true,
+   "modification": true,
+   "attribution": false,
+   "sizeM": 2.0,
+   "files": {
+    "albedo": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_diff_1k.jpg",
+     "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349",
+     "bytes": 599581
+    },
+    "normal": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_nor_gl_1k.jpg",
+     "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25",
+     "bytes": 681552
+    },
+    "orm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_arm_1k.jpg",
+     "sha256": "f0d81d945dbb267ed8b411af4db55141ae52b87313403667dd06aead9532fbef",
+     "bytes": 528272
+    }
+   },
+   "albedo": {
+    "ktx2": "assets/structures/wood_albedo.ktx2",
+    "fallback": "assets/structures/wood_albedo.jpg",
+    "bytes": 1146786,
+    "levels": 11,
+    "sha256": "0f9be836335321b87a81b31e774fc420d52fd099c506e341f1c24f045f3a7838",
+    "width": 1024,
+    "height": 1024
+   },
+   "normal": {
+    "ktx2": "assets/structures/wood_normal.ktx2",
+    "fallback": "assets/structures/wood_normal.png",
+    "bytes": 1102139,
+    "levels": 11,
+    "sha256": "a912cfb23d66bfb8b3f335fe17664e4e4c7136abaf28fc1233a6eb6ebcfe942a",
+    "width": 1024,
+    "height": 1024
+   },
+   "orm": {
+    "ktx2": "assets/structures/wood_orm.ktx2",
+    "fallback": "assets/structures/wood_orm.png",
+    "bytes": 1033279,
+    "levels": 11,
+    "sha256": "d1e5468e27474eb84cbd28c48d2209db23b67b3518bfff4ad33bd999360007e4",
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  "plaster": {
+   "id": "white_plaster_02",
+   "name": "White Plaster 02",
+   "source": "https://polyhaven.com/a/white_plaster_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "commercialUse": true,
+   "modification": true,
+   "attribution": false,
+   "sizeM": 1.0,
+   "files": {
+    "albedo": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg",
+     "sha256": "a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23",
+     "bytes": 527219
+    },
+    "normal": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg",
+     "sha256": "eb572ca3630d5bfde72e2601b1f02412da23ca005cd19384dced8690be4cb783",
+     "bytes": 652310
+    },
+    "orm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_arm_1k.jpg",
+     "sha256": "2bb1115821715dfd8bbd1c5a294a5bb43b97d5c46b1aa8aa8f744bcaf5eeeb10",
+     "bytes": 191017
+    }
+   },
+   "albedo": {
+    "ktx2": "assets/structures/plaster_albedo.ktx2",
+    "fallback": "assets/structures/plaster_albedo.jpg",
+    "bytes": 1140112,
+    "levels": 11,
+    "sha256": "1de1cadf121a263b6622c1906f24f2e75326a5565402af3e8b19ba066f5d36b2",
+    "width": 1024,
+    "height": 1024
+   },
+   "normal": {
+    "ktx2": "assets/structures/plaster_normal.ktx2",
+    "fallback": "assets/structures/plaster_normal.png",
+    "bytes": 1193293,
+    "levels": 11,
+    "sha256": "50e6788094e6102ed7be046b18c7b9380cb6317cf9a477cd29c4b49ed964620c",
+    "width": 1024,
+    "height": 1024
+   },
+   "orm": {
+    "ktx2": "assets/structures/plaster_orm.ktx2",
+    "fallback": "assets/structures/plaster_orm.png",
+    "bytes": 1204076,
+    "levels": 11,
+    "sha256": "0c59dde844099f2ff980e75931673826467be3ec37f4daf6071b85fb277b753a",
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  "roof": {
+   "id": "roof_slates_02",
+   "name": "Roof Slates 02",
+   "source": "https://polyhaven.com/a/roof_slates_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0",
+   "commercialUse": true,
+   "modification": true,
+   "attribution": false,
+   "sizeM": 3.0,
+   "files": {
+    "albedo": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_diff_1k.jpg",
+     "sha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867",
+     "bytes": 515626
+    },
+    "normal": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_nor_gl_1k.jpg",
+     "sha256": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf",
+     "bytes": 763206
+    },
+    "orm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_arm_1k.jpg",
+     "sha256": "a43d670bb04a70d32502e8b976b0cb97dd975ccab04b8a612ac6543f2b89ad2a",
+     "bytes": 224234
+    }
+   },
+   "albedo": {
+    "ktx2": "assets/structures/roof_albedo.ktx2",
+    "fallback": "assets/structures/roof_albedo.jpg",
+    "bytes": 1262590,
+    "levels": 11,
+    "sha256": "c916b1a74a7bb707a65134dfa794ae6c1897ee0834c8be0378ae843c898dcabd",
+    "width": 1024,
+    "height": 1024
+   },
+   "normal": {
+    "ktx2": "assets/structures/roof_normal.ktx2",
+    "fallback": "assets/structures/roof_normal.png",
+    "bytes": 1263102,
+    "levels": 11,
+    "sha256": "51677e7bef6f2ce082ade8a9d95e0168c4832402a8ffeb36ba1db256f3edf71b",
+    "width": 1024,
+    "height": 1024
+   },
+   "orm": {
+    "ktx2": "assets/structures/roof_orm.ktx2",
+    "fallback": "assets/structures/roof_orm.png",
+    "bytes": 1182977,
+    "levels": 11,
+    "sha256": "8a5dfa724602ab79173f0f550e845a43529b66eddb6592c8569ee8e7114f9d26",
+    "width": 1024,
+    "height": 1024
+   }
+  }
+ }
+}

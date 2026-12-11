@@ -95,3 +95,27 @@ test("V-08 fixed art viewpoints: no tree within 5.5 m, no bush / fern within 1.6
   assert.ok(g.filter((p) => p.kind === "shrub" || p.kind === "fern").every((p) => viewCorridorDist(p.x, p.z) >= 1.6));
   assert.ok(trees.length > 300, `trees ${trees.length}`);
 });
+
+test("V-09 wildflowers / bank ferns: off paths, water, building pads and rocks; colour mix; reproducible", async () => {
+  const { buildTerrain, TerrainQuery, MAIN_ROAD, MAIN_ROAD_HALF, STREAM, TRAILS, TRAIL_HALF, PADS, polyDistance } = await import("../src/world/emeraldTerrain.ts");
+  const { scatterTrees, scatterRocks, scatterFlowers } = await import("../src/world/emeraldScatter.ts");
+  const q = new TerrainQuery(buildTerrain());
+  const trees = scatterTrees(q);
+  const rocks = scatterRocks(q, trees);
+  const t0 = performance.now();
+  const f = scatterFlowers(q, trees, rocks);
+  const ms = performance.now() - t0;
+  const fl = f.filter((p) => p.kind === "flowers"), fe = f.filter((p) => p.kind === "fern");
+  assert.ok(fl.length > 600 && fe.length > 150, `flowers ${fl.length} ferns ${fe.length}`);
+  for (const p of f) {
+    assert.ok(polyDistance(p.x, p.z, MAIN_ROAD).d >= MAIN_ROAD_HALF + 0.35);
+    assert.ok(TRAILS.every((t) => polyDistance(p.x, p.z, t).d >= TRAIL_HALF + 0.25));
+    assert.ok(polyDistance(p.x, p.z, STREAM).d >= 3.4);
+    assert.ok(PADS.slice(0, 4).every(([px, pz, pr]) => Math.hypot(p.x - px, p.z - pz) >= pr));
+    assert.ok(Math.abs(p.y - (q.heightAt(p.x, p.z) - 0.02)) < 1e-4 && Number.isFinite(p.y));
+  }
+  const share = [0, 1, 2].map((v) => fl.filter((p) => p.variant === v).length / fl.length);
+  assert.ok(share[0]! > 0.3 && share[1]! > 0.25 && share[2]! > 0.07 && share[2]! < 0.25, share.join("/"));
+  assert.deepEqual(scatterFlowers(q, trees, rocks), f);
+  assert.ok(ms < 3000, `${ms.toFixed(0)} ms`);
+});

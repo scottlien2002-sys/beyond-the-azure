@@ -78,6 +78,7 @@ export class GroundKit {
         return m;
       });
     this.manifest = await manifestPromise;
+    if (this.manifest) this.factory.cache.registerManifest(this.manifest, this.baseUrl);
     return this.manifest;
   }
 

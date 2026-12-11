@@ -27,11 +27,14 @@ import { TREE_VARIANTS, type Plant } from "./emeraldScatter.ts";
 import { WindPlugin, type WindProfile } from "./windMaterial.ts";
 export { WindPlugin };
 
-export const LOD_DIST = { lod0: 30, lod1: 85 } as const;
+export const LOD_DIST = { lod0: 24, lod1: 70 } as const; // Stage 2-R1 budget (was 30 / 85)
 /** Stage 2 art pass: the scanned leaves read lime / cartoon-bright on cards without crown AO →
  * darker, less saturated albedo multipliers (semi-realistic target, ART_DIRECTION) */
-export const LEAF_TINT: Record<string, [number, number, number]> = { broadleaf: [0.7, 0.74, 0.6], oak: [0.66, 0.7, 0.56], conifer: [0.82, 0.86, 0.8], grass: [0.74, 0.76, 0.58] };
-export const GROUND_RADIUS = { grassTuft: 38, shrub: 34 } as const;
+export const LEAF_TINT: Record<string, [number, number, number]> = { broadleaf: [0.7, 0.74, 0.6], oak: [0.66, 0.7, 0.56], conifer: [0.82, 0.86, 0.8], grass: [0.74, 0.76, 0.58], fern: [0.62, 0.74, 0.52] };
+export const GROUND_RADIUS = { grassTuft: 38, shrub: 34, fern: 24, flowers: 28 } as const;
+/** ground-cover spatial grid cell (m): the per-update loop only visits cells inside the radius */
+export const GROUND_CELL = 10;
+type GroundKey = "grassTuft" | "shrub" | "shrubFar" | "fern" | "flowers0" | "flowers1" | "flowers2";
 /** shrubs switch to a sparser card set beyond this distance (m) */
 export const SHRUB_NEAR = 14;
 
@@ -63,6 +66,9 @@ export interface VegetationInfo {
   visibleGround: number;
   treeTriangles: number;
   groundTriangles: number;
+  /** ground plants examined in the last update (spatial grid) */
+  groundVisited?: number;
+  groundByKind?: Record<string, number>;
   updates: number;
   lastUpdateMs: number;
 }
@@ -70,7 +76,10 @@ export interface VegetationInfo {
 export class ForestVegetation {
   readonly meshes: Mesh[] = [];
   private readonly buckets: Bucket[] = [];
-  private readonly ground: { mesh: Mesh; kind: "grassTuft" | "shrub"; far: boolean; tris: number; matrices: Float32Array; count: number }[] = [];
+  private readonly ground: { mesh: Mesh; kind: GroundKey; far: boolean; tris: number; matrices: Float32Array; count: number }[] = [];
+  private readonly groundByKey = new Map<GroundKey, (typeof this.ground)[number]>();
+  /** spatial grid of ground plants (Stage 2-R1) */
+  private groundGrid = new Map<number, Plant[]>();
   private readonly materials: PBRMaterial[] = [];
   private readonly acquired: Texture[] = [];
   private trees: Plant[] = [];
@@ -191,6 +200,56 @@ export class ForestVegetation {
       const mf = this.mesh("forest:shrubFar", posFar, g.normals, g.uvs, g.wind, farIdx, leafMat("oak"), false);
       this.ground.push({ mesh: mf, kind: "shrub", far: true, tris: farIdx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
     }
+    // Stage 2-R1 ferns: 6 arching fronds (3 segments each) on the composed fern-frond card
+    if (A.cards.some((c) => c.name === "fern")) {
+      const fernMat = this.material("forest:fern", this.tex(card("fern").files.albedo, "color"), this.tex(card("fern").files.normal, "normal"), { cutoff: card("fern").cutoff, roughness: 0.8, wind: WIND_GRASS, tint: LEAF_TINT.fern! });
+      const pos: number[] = [], nor: number[] = [], uv: number[] = [], wind: number[] = [], idx: number[] = [];
+      const FR = 6, SEG = 3, L = 0.95, W = 0.3;
+      for (let f = 0; f < FR; f++) {
+        const a = (f / FR) * Math.PI * 2 + (f % 2) * 0.3;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const tilt = 0.75 + (f % 3) * 0.12; // rise angle of the frond base (rad)
+        const b0 = pos.length / 3;
+        for (let k = 0; k <= SEG; k++) {
+          const t = k / SEG;
+          // arch: rises then droops at the tip
+          const ang = tilt - t * 1.25;
+          const reach = L * t;
+          const px = ca * reach * 0.92, pz = sa * reach * 0.92;
+          const py = Math.sin(tilt) * L * t - t * t * 0.42 + 0.02;
+          const wx = -sa * W * 0.5, wz = ca * W * 0.5;
+          pos.push(px - wx, Math.max(0.02, py), pz - wz, px + wx, Math.max(0.02, py), pz + wz);
+          const ny = Math.cos(ang) * 0.6 + 0.4;
+          nor.push(ca * 0.3, ny, sa * 0.3, ca * 0.3, ny, sa * 0.3);
+          uv.push(0, t, 1, t);
+          wind.push(t, f * 0.17, t * 0.7, 0, t, f * 0.17, t * 0.7, 0);
+        }
+        for (let k = 0; k < SEG; k++) {
+          const i0 = b0 + k * 2;
+          idx.push(i0, i0 + 1, i0 + 3, i0, i0 + 3, i0 + 2);
+        }
+      }
+      const m = this.mesh("forest:fern", pos, nor, uv, wind, idx, fernMat, false);
+      this.ground.push({ mesh: m, kind: "fern", far: false, tris: idx.length / 3, matrices: new Float32Array(16 * 512), count: 0 });
+    }
+    // Stage 2-R1 wildflowers: two crossed cards per clump, one material per colour
+    for (const [v, name] of [[0, "flowersWhite"], [1, "flowersYellow"], [2, "flowersViolet"]] as const) {
+      if (!A.cards.some((c) => c.name === name)) continue;
+      const mat = this.material(`forest:${name}`, this.tex(card(name).files.albedo, "color"), this.tex(card(name).files.normal, "normal"), { cutoff: card(name).cutoff, roughness: 0.75, wind: WIND_GRASS });
+      const pos: number[] = [], nor: number[] = [], uv: number[] = [], wind: number[] = [], idx: number[] = [];
+      for (let k = 0; k < 2; k++) {
+        const a = (k / 2) * Math.PI + 0.4, c = Math.cos(a) * 0.32, s = Math.sin(a) * 0.32, h = 0.5;
+        const b = pos.length / 3;
+        pos.push(-c, 0, -s, c, 0, s, c, h, s, -c, h, -s);
+        for (let i = 0; i < 4; i++) nor.push(0, 1, 0);
+        uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+        wind.push(0, k * 0.4, 0, 0, 0, k * 0.4, 0, 0, 1, k * 0.4, 1, 0, 1, k * 0.4, 1, 0);
+        idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      }
+      const m = this.mesh(`forest:${name}`, pos, nor, uv, wind, idx, mat, false);
+      this.ground.push({ mesh: m, kind: `flowers${v}`, far: false, tris: idx.length / 3, matrices: new Float32Array(16 * 256), count: 0 });
+    }
+    for (const g of this.ground) this.groundByKey.set(g.far ? "shrubFar" : g.kind, g);
     // TextureCache may swap a failed KTX2 for its PNG / JPG fallback
     this.cache.onReplaced((oldTex, newTex) => {
       for (const mat of this.materials) {
@@ -201,7 +260,14 @@ export class ForestVegetation {
       if (k >= 0) this.acquired[k] = newTex;
     });
     this.trees = trees;
-    this.groundPlants = ground.filter((p) => p.kind === "grassTuft" || p.kind === "shrub");
+    this.groundPlants = ground.filter((p) => p.kind === "grassTuft" || p.kind === "shrub" || (p.kind === "fern" && this.groundByKey.has("fern")) || (p.kind === "flowers" && this.groundByKey.has(`flowers${p.variant % 3}` as GroundKey)));
+    this.groundGrid.clear();
+    for (const gp of this.groundPlants) {
+      const k = this.cellKey(Math.floor(gp.x / GROUND_CELL), Math.floor(gp.z / GROUND_CELL));
+      const list = this.groundGrid.get(k);
+      if (list) list.push(gp);
+      else this.groundGrid.set(k, [gp]);
+    }
     this.info.trees = trees.length;
     this.info.ground = this.groundPlants.length;
     this.info.meshes = this.meshes.length;
@@ -288,12 +354,21 @@ export class ForestVegetation {
     // ground cover around the camera (radius per kind, scale fade over the last 6 m)
     let gVis = 0, gTris = 0;
     for (const g of this.ground) g.count = 0;
-    for (const gp of this.groundPlants) {
-      const rad = GROUND_RADIUS[gp.kind as "grassTuft" | "shrub"] * this.detail.groundRadiusScale;
+    const maxR = Math.max(...Object.values(GROUND_RADIUS)) * this.detail.groundRadiusScale;
+    const cx0 = Math.floor((p.x - maxR) / GROUND_CELL), cx1 = Math.floor((p.x + maxR) / GROUND_CELL);
+    const cz0 = Math.floor((p.z - maxR) / GROUND_CELL), cz1 = Math.floor((p.z + maxR) / GROUND_CELL);
+    let gVisited = 0;
+    for (let gx = cx0; gx <= cx1; gx++)
+      for (let gz = cz0; gz <= cz1; gz++)
+    for (const gp of this.groundGrid.get(this.cellKey(gx, gz)) ?? []) {
+      gVisited++;
+      const rad = GROUND_RADIUS[gp.kind as keyof typeof GROUND_RADIUS] * this.detail.groundRadiusScale;
       const dist = Math.hypot(gp.x - p.x, gp.z - p.z);
-      const far = gp.kind === "shrub" && dist > SHRUB_NEAR * this.detail.lodScale;
-      const g = this.ground.find((x) => x.kind === gp.kind && x.far === far)!;
       if (dist > rad) continue;
+      const far = gp.kind === "shrub" && dist > SHRUB_NEAR * this.detail.lodScale;
+      const key: GroundKey = gp.kind === "shrub" ? (far ? "shrubFar" : "shrub") : gp.kind === "flowers" ? (`flowers${gp.variant % 3}` as GroundKey) : (gp.kind as GroundKey);
+      const g = this.groundByKey.get(key);
+      if (!g) continue;
       c.set(gp.x, gp.y + 0.4, gp.z);
       let inside = true;
       for (const pl of planes) if (pl.dotCoordinate(c) < -1.5) {
@@ -322,7 +397,11 @@ export class ForestVegetation {
       g.mesh.thinInstanceCount = g.count;
       g.mesh.isVisible = g.count > 0;
     }
-    this.info = { ...this.info, visibleTrees: lodCount[0] + lodCount[1] + lodCount[2], lod: lodCount, culled, visibleGround: gVis, treeTriangles: tris, groundTriangles: gTris, updates: this.info.updates + 1, lastUpdateMs: performance.now() - t0 };
+    this.info = { ...this.info, visibleTrees: lodCount[0] + lodCount[1] + lodCount[2], lod: lodCount, culled, visibleGround: gVis, treeTriangles: tris, groundTriangles: gTris, groundVisited: gVisited, groundByKind: Object.fromEntries(this.ground.map((g) => [g.far ? "shrubFar" : g.kind, g.count])), updates: this.info.updates + 1, lastUpdateMs: performance.now() - t0 };
+  }
+
+  private cellKey(x: number, z: number): number {
+    return (x + 1000) * 4096 + (z + 1000);
   }
 
   release(): void {

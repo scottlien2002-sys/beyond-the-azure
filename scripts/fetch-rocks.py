@@ -40,7 +40,7 @@ ASSETS = {
     "rock_moss_set_02": ("1k", "mossRock"),
     "boulder_01": ("1k", "boulder"),
     "tree_stump_01": ("1k", "stump"),
-    "fern_02": ("1k", "fern"),
+    # fern_02 removed (Stage 2-R1): its glTF says MASK but ships no alpha; ferns are cards now
 }
 # per-kind LOD0 budget override and LOD ratios (ferns are ground cover: many instances, alpha cards)
 FERN_LOD0, FERN_RATIO = 700, (1.0, 0.32, 0.1)

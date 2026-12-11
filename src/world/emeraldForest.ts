@@ -15,7 +15,7 @@ import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
 import type { LabManifest } from "../assets/labAssets.ts";
 import { GROUND_SLOT_TINT } from "../lab/groundLayout.ts";
 import { TerrainPlugin, type TerrainLayer } from "./terrainMaterial.ts";
-import { MAP, TerrainQuery, type Terrain } from "./emeraldTerrain.ts";
+import { MAP, TerrainQuery, MILL_RACE, RACE_HALF, polyDistance, type Terrain } from "./emeraldTerrain.ts";
 import { ForestVegetation, type VegetationInfo } from "./forestVegetation.ts";
 import { LANDSCAPE, ringPoint, landscapeHeight, landscapeColor } from "./emeraldLandscape.ts";
 import { CubeTexture } from "@babylonjs/core/Materials/Textures/cubeTexture";
@@ -23,12 +23,17 @@ import { BackgroundMaterial } from "@babylonjs/core/Materials/Background/backgro
 import { MeshBuilder } from "@babylonjs/core/Meshes/meshBuilder";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { Scene as SceneClass } from "@babylonjs/core/scene";
-import { unpackPlants, scatterRocks } from "./emeraldScatter.ts";
+import { unpackPlants, scatterRocks, scatterFlowers } from "./emeraldScatter.ts";
 import { ForestRocks, type RockInfo, type RockManifest } from "./forestRocks.ts";
+import { ForestWater, type WaterInfo } from "./forestWater.ts";
+import { ForestStructures, type StructuresInfo } from "./forestStructures.ts";
+import { WaterQuery } from "./emeraldWater.ts";
+import { bridgeFrame } from "./bridgeGeom.ts";
+import { scatterBankRocks } from "./propsGeom.ts";
 import type { Observer } from "@babylonjs/core/Misc/observable";
 
 export const TERRAIN_CHUNKS = 4;
-export const TERRAIN_LOD_DISTANCE = 60;
+export const TERRAIN_LOD_DISTANCE = 36; // Stage 3.6 budget: fOpen measured 340k visible triangles at 45 m (was 60 → 45 → 36)
 
 export interface WorldMeta {
   seed: number;
@@ -55,6 +60,8 @@ export interface ForestInfo {
   vegetation: VegetationInfo | null;
   rocks: RockInfo | null;
   rocksStatus: string;
+  water: WaterInfo | null;
+  structures: StructuresInfo | null;
 }
 
 /** sky dome radius (m): > landscape outer radius (3000), < forest camera far plane (3500) */
@@ -81,6 +88,8 @@ export class EmeraldForest {
   private layerNames: string[] = [];
   vegetation: ForestVegetation | null = null;
   rocks: ForestRocks | null = null;
+  water: ForestWater | null = null;
+  structures: ForestStructures | null = null;
   private rocksStatus = "未建立";
   private rockObs: Observer<Scene> | null = null;
   /** Stage 2.4 formal sky (pure-sky HDRI: IBL + background) and distant landscape */
@@ -99,7 +108,10 @@ export class EmeraldForest {
     private readonly unregister: (m: Mesh) => void,
   ) {
     // TextureCache may swap a failed KTX2 for its fallback image (one listener for the area's life)
-    cache.onReplaced((o, n) => this.rocks?.replaceTexture(o, n));
+    cache.onReplaced((o, n) => {
+      this.rocks?.replaceTexture(o, n);
+      this.structures?.replaceTexture(o, n);
+    });
   }
 
   private async loadWorld(): Promise<{ meta: WorldMeta; heights: Float32Array }> {
@@ -117,6 +129,7 @@ export class EmeraldForest {
     groundManifest ??= fetch(`${this.baseUrl}assets/ground/ground-assets.json`).then((r) => (r.ok ? (r.json() as Promise<LabManifest>) : null));
     const m = await groundManifest;
     if (!m) throw new Error("ground-assets.json 無法載入");
+    this.cache.registerManifest(m, this.baseUrl);
     const slots: [string, keyof typeof GROUND_SLOT_TINT][] = [
       ["GRD-GRASS", "grass"],
       ["GRD-DIRT", "dirt"],
@@ -129,7 +142,7 @@ export class EmeraldForest {
       if (!a) throw new Error(`${id} missing`);
       this.layerNames.push(a.polyhavenId);
       const f = (role: string) => a.files.find((x) => x.role === role)!;
-      const req = (role: string, kind: TexRequest["kind"]): TexRequest => ({ url: `${this.baseUrl}${f(role).ktx2?.path ?? f(role).committedPath}`, kind, fallbackUrl: `${this.baseUrl}${f(role).committedPath}`, levels: f(role).ktx2?.levels ?? 1, fileBytes: f(role).ktx2?.bytes ?? f(role).bytes, anyScale: true });
+      const req = (role: string, kind: TexRequest["kind"]): TexRequest => ({ url: `${this.baseUrl}${f(role).ktx2?.path ?? f(role).committedPath}`, kind, fallbackUrl: `${this.baseUrl}${f(role).committedPath}`, levels: f(role).ktx2?.levels ?? 1, fileBytes: f(role).ktx2?.bytes ?? f(role).bytes });
       const albedo = this.cache.acquire(req("albedo", "color"));
       const normal = this.cache.acquire(req("normal", "normal"));
       this.acquired.push(albedo, normal);
@@ -230,7 +243,12 @@ export class EmeraldForest {
     const trees = plants.filter((p) => p.kind !== "grassTuft" && p.kind !== "fern" && p.kind !== "shrub" && p.kind !== "flowers");
     this.vegetation = new ForestVegetation(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
     this.vegetation.detail = { ...this.detail };
-    await this.vegetation.build(trees, plants.filter((p) => !trees.includes(p)));
+    // Stage 2-R1: wildflowers + bank / rock ferns (deterministic, runtime) on top of the baked cover
+    const rockPlacements = scatterRocks(this.query!, trees);
+    const extra = scatterFlowers(this.query!, trees, rockPlacements);
+    // Stage 3.1: nothing grows in the water or the mill race (the baked cover predates the race cut)
+    const dry = (p: { x: number; z: number }) => polyDistance(p.x, p.z, MILL_RACE).d > RACE_HALF + 0.6;
+    await this.vegetation.build(trees, [...plants.filter((p) => !trees.includes(p)), ...extra].filter(dry));
     // Stage 2.3 rocks / stumps (deterministic placement at runtime, scanned CC0 pieces)
     // (a static host may answer a missing file with its HTML fallback page → parse, don't trust 200)
     const rk = await fetch(`${this.baseUrl}assets/forest/rocks.json`).catch(() => null);
@@ -245,7 +263,9 @@ export class EmeraldForest {
     if (rockManifest) {
       this.rocks = new ForestRocks(this.scene, this.cache, this.baseUrl, this.register, this.unregister);
       this.rocks.detail = { ...this.detail };
-      await this.rocks.build(rockManifest, scatterRocks(this.query!, trees), plants.filter((p) => p.kind === "fern"));
+      // Stage 3.5: mossy bank stones and lip stones along the stream
+      const wq = new WaterQuery(this.query!);
+      await this.rocks.build(rockManifest, [...rockPlacements, ...scatterBankRocks(this.query!, wq, bridgeFrame(this.query!, wq))]);
       this.rockObs = this.scene.onBeforeRenderObservable.add(() => {
         const cam = this.scene.activeCamera;
         if (cam && this.rocks) this.rocks.maybeUpdate(cam, performance.now());
@@ -255,6 +275,16 @@ export class EmeraldForest {
       this.rocksStatus = "缺少 rocks.json（資產尚未產生）";
       console.warn("[forest] rocks.json missing — rocks not built");
     }
+    // Stage 3.1 water (stream, mill race, north fall) + splash / mist
+    this.water = new ForestWater(this.scene, this.query!, this.register, this.unregister);
+    this.water.build();
+    this.water.setTier(this.worldTier);
+    this.water.setActive(this.skyActive);
+    // Stage 3.2–3.5 bridge, mill, castle, fences, banners, shafts, smoke (deck shares the path layer)
+    this.structures = new ForestStructures(this.scene, this.cache, this.baseUrl, this.query!, this.water.query, this.register, this.unregister, layers[3] ? { albedo: layers[3].albedo, normal: layers[3].normal } : null);
+    await this.structures.build();
+    this.structures.setTier(this.worldTier);
+    this.structures.setActive(this.skyActive);
     this.built = true;
     this.builds++;
     this.lastBuildMs = performance.now() - t0;
@@ -345,8 +375,15 @@ export class EmeraldForest {
     this.register(m, false);
   }
 
+  /** the formal sky is loaded (the lab HDRI may then be released while the forest is shown) */
+  skyReady(): boolean {
+    return !!this.skyIbl && !!this.skybox;
+  }
+
   /** Formal sky + aerial perspective while the forest is shown (restoreLab re-applies the test HDRI). */
   activateSky(on: boolean, restoreLab: () => void, labSkybox: Mesh | null): void {
+    this.water?.setActive(on);
+    this.structures?.setActive(on);
     if (!this.skyIbl || !this.skybox) return;
     this.skyActive = on;
     this.skybox.setEnabled(on);
@@ -363,12 +400,12 @@ export class EmeraldForest {
   }
 
   texturesReady(): boolean {
-    return (this.vegetation?.texturesReady() ?? false) && (this.rocks?.texturesReady() ?? true) && this.acquired.every((t) => this.cache.isReady(t));
+    return (this.vegetation?.texturesReady() ?? false) && (this.rocks?.texturesReady() ?? true) && (this.structures?.texturesReady() ?? true) && this.acquired.every((t) => this.cache.isReady(t));
   }
 
   /** every mesh including LOD levels (shader prewarm / release) */
   allMeshes(): Mesh[] {
-    return [...this.meshes, ...this.lodMeshes, ...(this.vegetation?.meshes ?? []), ...(this.rocks?.meshes ?? [])];
+    return [...this.meshes, ...this.lodMeshes, ...(this.vegetation?.meshes ?? []), ...(this.rocks?.meshes ?? []), ...(this.water?.meshes ?? []), ...(this.structures?.meshes ?? [])];
   }
 
   release(): void {
@@ -379,6 +416,10 @@ export class EmeraldForest {
     this.rockObs = null;
     this.rocks?.release();
     this.rocks = null;
+    this.structures?.release();
+    this.structures = null;
+    this.water?.release();
+    this.water = null;
     if (this.skyActive) this.scene.fogMode = SceneClass.FOGMODE_NONE;
     this.skyActive = false;
     this.skybox?.material?.dispose();
@@ -409,6 +450,13 @@ export class EmeraldForest {
     this.releases++;
   }
 
+  private worldTier: "low" | "medium" | "high" = "medium";
+  setWorldTier(t: "low" | "medium" | "high"): void {
+    this.worldTier = t;
+    this.water?.setTier(t);
+    this.structures?.setTier(t);
+  }
+
   /** quality-tier vegetation detail; forces a re-bucket on the next frame */
   private detail = { lodScale: 1, groundRadiusScale: 1 };
   setDetail(d: { lodScale: number; groundRadiusScale: number }): void {
@@ -425,6 +473,6 @@ export class EmeraldForest {
 
   info(): ForestInfo {
     const tris = this.meshes.reduce((t, m) => t + m.getTotalIndices() / 3, 0);
-    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, skyActive: this.skyActive, landscapeTriangles: this.landscapeTriangles, vegetation: this.vegetation ? { ...this.vegetation.info } : null, rocks: this.rocks ? { ...this.rocks.info } : null, rocksStatus: this.rocksStatus };
+    return { built: this.built, builds: this.builds, releases: this.releases, chunks: this.meshes.length, lodMeshes: this.lodMeshes.length, terrainTriangles: tris, terrainHash: this.meta?.terrainHash ?? null, layers: [...this.layerNames], lastBuildMs: this.lastBuildMs, error: this.error, skyActive: this.skyActive, landscapeTriangles: this.landscapeTriangles, vegetation: this.vegetation ? { ...this.vegetation.info } : null, rocks: this.rocks ? { ...this.rocks.info } : null, rocksStatus: this.rocksStatus, water: this.water ? this.water.info() : null, structures: this.structures ? this.structures.info() : null };
   }
 }

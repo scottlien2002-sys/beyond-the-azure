@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:44:27.419Z",
+  "generatedAt": "2026-12-11T13:06:58.073Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader）。非 iPhone、非美術驗收；frame time 為 CPU 軟體渲染，只供相對比較。",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
@@ -378,17 +378,17 @@
         "shadowDrawCalls": 21,
         "lightDepthRange": 11.42702631120784,
         "biasWorldEstimate": 0.02285405262241568,
-        "lastSwitchMs": 431.60000000009313,
-        "lastSwitchCompileMs": 216.69999999995343,
+        "lastSwitchMs": 441.60000000009313,
+        "lastSwitchCompileMs": 209.5,
         "rebuilds": 3,
         "disposedGenerators": 2,
         "ready": true,
         "redFallbacks": []
       },
       "switch": {
-        "ms": 431.60000000009313,
+        "ms": 441.60000000009313,
         "rebuilt": true,
-        "compileMs": 216.69999999995343
+        "compileMs": 209.5
       },
       "drawCalls": 35,
       "edges": {
@@ -431,17 +431,17 @@
         "shadowDrawCalls": 21,
         "lightDepthRange": 11.42702631120784,
         "biasWorldEstimate": 0.02285405262241568,
-        "lastSwitchMs": 56.799999999813735,
-        "lastSwitchCompileMs": 11.800000000046566,
+        "lastSwitchMs": 88.5,
+        "lastSwitchCompileMs": 8.900000000139698,
         "rebuilds": 4,
         "disposedGenerators": 3,
         "ready": true,
         "redFallbacks": []
       },
       "switch": {
-        "ms": 56.799999999813735,
+        "ms": 88.5,
         "rebuilt": true,
-        "compileMs": 11.800000000046566
+        "compileMs": 8.900000000139698
       },
       "drawCalls": 35,
       "edges": {
@@ -484,17 +484,17 @@
         "shadowDrawCalls": 21,
         "lightDepthRange": 11.42702631120784,
         "biasWorldEstimate": 0.02285405262241568,
-        "lastSwitchMs": 372.19999999995343,
-        "lastSwitchCompileMs": 182.3000000002794,
+        "lastSwitchMs": 369.60000000009313,
+        "lastSwitchCompileMs": 193.20000000018626,
         "rebuilds": 5,
         "disposedGenerators": 4,
         "ready": true,
         "redFallbacks": []
       },
       "switch": {
-        "ms": 372.19999999995343,
+        "ms": 369.60000000009313,
         "rebuilt": true,
-        "compileMs": 182.3000000002794
+        "compileMs": 193.20000000018626
       },
       "drawCalls": 35,
       "edges": {
@@ -545,17 +545,17 @@
         "shadowDrawCalls": 147,
         "lightDepthRange": null,
         "biasWorldEstimate": null,
-        "lastSwitchMs": 470.5,
-        "lastSwitchCompileMs": 244.30000000051223,
+        "lastSwitchMs": 488.69999999995343,
+        "lastSwitchCompileMs": 240.19999999995343,
         "rebuilds": 6,
         "disposedGenerators": 5,
         "ready": true,
         "redFallbacks": []
       },
       "switch": {
-        "ms": 470.5,
+        "ms": 488.69999999995343,
         "rebuilt": true,
-        "compileMs": 244.30000000051223
+        "compileMs": 240.19999999995343
       },
       "drawCalls": 161,
       "edges": {
@@ -669,9 +669,9 @@
     {
       "key": "off",
       "zone": "sEdge",
-      "switchMs": 15.399999999906868,
+      "switchMs": 15.099999999627471,
       "compileMs": 0,
-      "frameMsSwiftShader": 313.875,
+      "frameMsSwiftShader": 358.7142857142857,
       "drawCalls": 14,
       "shadowDrawCalls": 0,
       "casters": 0,
@@ -682,9 +682,9 @@
     {
       "key": "off",
       "zone": "sRange",
-      "switchMs": 15.399999999906868,
+      "switchMs": 15.099999999627471,
       "compileMs": 0,
-      "frameMsSwiftShader": 501.8,
+      "frameMsSwiftShader": 359,
       "drawCalls": 18,
       "shadowDrawCalls": 0,
       "casters": 0,
@@ -695,168 +695,8 @@
     {
       "key": "hard-1024",
       "zone": "sEdge",
-      "switchMs": 535,
-      "compileMs": 236.70000000018626,
-      "frameMsSwiftShader": 167.53333333333333,
-      "drawCalls": 35,
-      "shadowDrawCalls": 21,
-      "casters": 21,
-      "rtBytes": 12582912,
-      "totalGpuBytes": 57846648,
-      "rt": [
-        "sun_shadowMap:RGBA16F:1024",
-        "engine:DepthStencil:DEPTH32F:1024"
-      ]
-    },
-    {
-      "key": "hard-1024",
-      "zone": "sRange",
-      "switchMs": 535,
-      "compileMs": 236.70000000018626,
-      "frameMsSwiftShader": 359.2857142857143,
-      "drawCalls": 50,
-      "shadowDrawCalls": 32,
-      "casters": 32,
-      "rtBytes": 12582912,
-      "totalGpuBytes": 57846648,
-      "rt": [
-        "sun_shadowMap:RGBA16F:1024",
-        "engine:DepthStencil:DEPTH32F:1024"
-      ]
-    },
-    {
-      "key": "pcf-512",
-      "zone": "sEdge",
-      "switchMs": 299.10000000009313,
-      "compileMs": 0,
-      "frameMsSwiftShader": 209.33333333333334,
-      "drawCalls": 35,
-      "shadowDrawCalls": 21,
-      "casters": 21,
-      "rtBytes": 3145728,
-      "totalGpuBytes": 48409464,
-      "rt": [
-        "sun_shadowMap:RGBA16F:512",
-        "engine:DepthStencil:DEPTH32F:512"
-      ]
-    },
-    {
-      "key": "pcf-512",
-      "zone": "sRange",
-      "switchMs": 299.10000000009313,
-      "compileMs": 0,
-      "frameMsSwiftShader": 279.22222222222223,
-      "drawCalls": 50,
-      "shadowDrawCalls": 32,
-      "casters": 32,
-      "rtBytes": 3145728,
-      "totalGpuBytes": 48409464,
-      "rt": [
-        "sun_shadowMap:RGBA16F:512",
-        "engine:DepthStencil:DEPTH32F:512"
-      ]
-    },
-    {
-      "key": "pcf-1024",
-      "zone": "sEdge",
-      "switchMs": 425.79999999981374,
-      "compileMs": 0,
-      "frameMsSwiftShader": 251.2,
-      "drawCalls": 35,
-      "shadowDrawCalls": 21,
-      "casters": 21,
-      "rtBytes": 12582912,
-      "totalGpuBytes": 57846648,
-      "rt": [
-        "sun_shadowMap:RGBA16F:1024",
-        "engine:DepthStencil:DEPTH32F:1024"
-      ]
-    },
-    {
-      "key": "pcf-1024",
-      "zone": "sRange",
-      "switchMs": 425.79999999981374,
-      "compileMs": 0,
-      "frameMsSwiftShader": 313.875,
-      "drawCalls": 50,
-      "shadowDrawCalls": 32,
-      "casters": 32,
-      "rtBytes": 12582912,
-      "totalGpuBytes": 57846648,
-      "rt": [
-        "sun_shadowMap:RGBA16F:1024",
-        "engine:DepthStencil:DEPTH32F:1024"
-      ]
-    },
-    {
-      "key": "pcf-1024-r",
-      "zone": "sEdge",
-      "switchMs": 1546.7000000001863,
-      "compileMs": 0,
-      "frameMsSwiftShader": 250.8,
-      "drawCalls": 35,
-      "shadowDrawCalls": 21,
-      "casters": 21,
-      "rtBytes": 6291456,
-      "totalGpuBytes": 51555192,
-      "rt": [
-        "sun_shadowMap:R16F:1024",
-        "engine:DepthStencil:DEPTH32F:1024"
-      ]
-    },
-    {
-      "key": "pcf-1024-r",
-      "zone": "sRange",
-      "switchMs": 1546.7000000001863,
-      "compileMs": 0,
-      "frameMsSwiftShader": 228.27272727272728,
-      "drawCalls": 50,
-      "shadowDrawCalls": 32,
-      "casters": 32,
-      "rtBytes": 6291456,
-      "totalGpuBytes": 51555192,
-      "rt": [
-        "sun_shadowMap:R16F:1024",
-        "engine:DepthStencil:DEPTH32F:1024"
-      ]
-    },
-    {
-      "key": "pcf-2048",
-      "zone": "sEdge",
-      "switchMs": 149.89999999990687,
-      "compileMs": 0,
-      "frameMsSwiftShader": 313.75,
-      "drawCalls": 35,
-      "shadowDrawCalls": 21,
-      "casters": 21,
-      "rtBytes": 50331648,
-      "totalGpuBytes": 95595384,
-      "rt": [
-        "sun_shadowMap:RGBA16F:2048",
-        "engine:DepthStencil:DEPTH32F:2048"
-      ]
-    },
-    {
-      "key": "pcf-2048",
-      "zone": "sRange",
-      "switchMs": 149.89999999990687,
-      "compileMs": 0,
-      "frameMsSwiftShader": 418.8333333333333,
-      "drawCalls": 50,
-      "shadowDrawCalls": 32,
-      "casters": 32,
-      "rtBytes": 50331648,
-      "totalGpuBytes": 95595384,
-      "rt": [
-        "sun_shadowMap:RGBA16F:2048",
-        "engine:DepthStencil:DEPTH32F:2048"
-      ]
-    },
-    {
-      "key": "pcss-1024",
-      "zone": "sEdge",
-      "switchMs": 298.79999999981374,
-      "compileMs": 0,
+      "switchMs": 609.7999999998137,
+      "compileMs": 397.70000000018626,
       "frameMsSwiftShader": 179.35714285714286,
       "drawCalls": 35,
       "shadowDrawCalls": 21,
@@ -869,11 +709,171 @@
       ]
     },
     {
+      "key": "hard-1024",
+      "zone": "sRange",
+      "switchMs": 609.7999999998137,
+      "compileMs": 397.70000000018626,
+      "frameMsSwiftShader": 314.375,
+      "drawCalls": 50,
+      "shadowDrawCalls": 32,
+      "casters": 32,
+      "rtBytes": 12582912,
+      "totalGpuBytes": 57846648,
+      "rt": [
+        "sun_shadowMap:RGBA16F:1024",
+        "engine:DepthStencil:DEPTH32F:1024"
+      ]
+    },
+    {
+      "key": "pcf-512",
+      "zone": "sEdge",
+      "switchMs": 49.89999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 251.7,
+      "drawCalls": 35,
+      "shadowDrawCalls": 21,
+      "casters": 21,
+      "rtBytes": 3145728,
+      "totalGpuBytes": 48409464,
+      "rt": [
+        "sun_shadowMap:RGBA16F:512",
+        "engine:DepthStencil:DEPTH32F:512"
+      ]
+    },
+    {
+      "key": "pcf-512",
+      "zone": "sRange",
+      "switchMs": 49.89999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 228.0909090909091,
+      "drawCalls": 50,
+      "shadowDrawCalls": 32,
+      "casters": 32,
+      "rtBytes": 3145728,
+      "totalGpuBytes": 48409464,
+      "rt": [
+        "sun_shadowMap:RGBA16F:512",
+        "engine:DepthStencil:DEPTH32F:512"
+      ]
+    },
+    {
+      "key": "pcf-1024",
+      "zone": "sEdge",
+      "switchMs": 455.89999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 209.5,
+      "drawCalls": 35,
+      "shadowDrawCalls": 21,
+      "casters": 21,
+      "rtBytes": 12582912,
+      "totalGpuBytes": 57846648,
+      "rt": [
+        "sun_shadowMap:RGBA16F:1024",
+        "engine:DepthStencil:DEPTH32F:1024"
+      ]
+    },
+    {
+      "key": "pcf-1024",
+      "zone": "sRange",
+      "switchMs": 455.89999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 278.8888888888889,
+      "drawCalls": 50,
+      "shadowDrawCalls": 32,
+      "casters": 32,
+      "rtBytes": 12582912,
+      "totalGpuBytes": 57846648,
+      "rt": [
+        "sun_shadowMap:RGBA16F:1024",
+        "engine:DepthStencil:DEPTH32F:1024"
+      ]
+    },
+    {
+      "key": "pcf-1024-r",
+      "zone": "sEdge",
+      "switchMs": 1594.5,
+      "compileMs": 0,
+      "frameMsSwiftShader": 208.91666666666666,
+      "drawCalls": 35,
+      "shadowDrawCalls": 21,
+      "casters": 21,
+      "rtBytes": 6291456,
+      "totalGpuBytes": 51555192,
+      "rt": [
+        "sun_shadowMap:R16F:1024",
+        "engine:DepthStencil:DEPTH32F:1024"
+      ]
+    },
+    {
+      "key": "pcf-1024-r",
+      "zone": "sRange",
+      "switchMs": 1594.5,
+      "compileMs": 0,
+      "frameMsSwiftShader": 313.875,
+      "drawCalls": 50,
+      "shadowDrawCalls": 32,
+      "casters": 32,
+      "rtBytes": 6291456,
+      "totalGpuBytes": 51555192,
+      "rt": [
+        "sun_shadowMap:R16F:1024",
+        "engine:DepthStencil:DEPTH32F:1024"
+      ]
+    },
+    {
+      "key": "pcf-2048",
+      "zone": "sEdge",
+      "switchMs": 278,
+      "compileMs": 0,
+      "frameMsSwiftShader": 279.1111111111111,
+      "drawCalls": 35,
+      "shadowDrawCalls": 21,
+      "casters": 21,
+      "rtBytes": 50331648,
+      "totalGpuBytes": 95595384,
+      "rt": [
+        "sun_shadowMap:RGBA16F:2048",
+        "engine:DepthStencil:DEPTH32F:2048"
+      ]
+    },
+    {
+      "key": "pcf-2048",
+      "zone": "sRange",
+      "switchMs": 278,
+      "compileMs": 0,
+      "frameMsSwiftShader": 279.1111111111111,
+      "drawCalls": 50,
+      "shadowDrawCalls": 32,
+      "casters": 32,
+      "rtBytes": 50331648,
+      "totalGpuBytes": 95595384,
+      "rt": [
+        "sun_shadowMap:RGBA16F:2048",
+        "engine:DepthStencil:DEPTH32F:2048"
+      ]
+    },
+    {
+      "key": "pcss-1024",
+      "zone": "sEdge",
+      "switchMs": 99.89999999990687,
+      "compileMs": 0,
+      "frameMsSwiftShader": 251.1,
+      "drawCalls": 35,
+      "shadowDrawCalls": 21,
+      "casters": 21,
+      "rtBytes": 12582912,
+      "totalGpuBytes": 57846648,
+      "rt": [
+        "sun_shadowMap:RGBA16F:1024",
+        "engine:DepthStencil:DEPTH32F:1024"
+      ]
+    },
+    {
       "key": "pcss-1024",
       "zone": "sRange",
-      "switchMs": 298.79999999981374,
+      "switchMs": 99.89999999990687,
       "compileMs": 0,
-      "frameMsSwiftShader": 627.5,
+      "frameMsSwiftShader": 628,
       "drawCalls": 50,
       "shadowDrawCalls": 32,
       "casters": 32,
@@ -887,9 +887,9 @@
     {
       "key": "csm2-pcf-1024",
       "zone": "sEdge",
-      "switchMs": 1811.8999999999069,
-      "compileMs": 1270.8000000002794,
-      "frameMsSwiftShader": 502.2,
+      "switchMs": 1314.6999999997206,
+      "compileMs": 762.7000000001863,
+      "frameMsSwiftShader": 628,
       "drawCalls": 112,
       "shadowDrawCalls": 98,
       "casters": 49,
@@ -903,9 +903,9 @@
     {
       "key": "csm2-pcf-1024",
       "zone": "sRange",
-      "switchMs": 1811.8999999999069,
-      "compileMs": 1270.8000000002794,
-      "frameMsSwiftShader": 627.5,
+      "switchMs": 1314.6999999997206,
+      "compileMs": 762.7000000001863,
+      "frameMsSwiftShader": 228.54545454545453,
       "drawCalls": 116,
       "shadowDrawCalls": 98,
       "casters": 49,
@@ -919,9 +919,9 @@
     {
       "key": "csm3-pcf-1024",
       "zone": "sEdge",
-      "switchMs": 476.5,
+      "switchMs": 157.29999999981374,
       "compileMs": 0,
-      "frameMsSwiftShader": 278.8888888888889,
+      "frameMsSwiftShader": 279,
       "drawCalls": 161,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -935,9 +935,9 @@
     {
       "key": "csm3-pcf-1024",
       "zone": "sRange",
-      "switchMs": 476.5,
+      "switchMs": 157.29999999981374,
       "compileMs": 0,
-      "frameMsSwiftShader": 313.625,
+      "frameMsSwiftShader": 358.7142857142857,
       "drawCalls": 165,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -951,9 +951,9 @@
     {
       "key": "csm3-pcf-1024-r",
       "zone": "sEdge",
-      "switchMs": 1023.5,
+      "switchMs": 1681.5,
       "compileMs": 0,
-      "frameMsSwiftShader": 227.9090909090909,
+      "frameMsSwiftShader": 209.08333333333334,
       "drawCalls": 161,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -967,9 +967,9 @@
     {
       "key": "csm3-pcf-1024-r",
       "zone": "sRange",
-      "switchMs": 1023.5,
+      "switchMs": 1681.5,
       "compileMs": 0,
-      "frameMsSwiftShader": 358.57142857142856,
+      "frameMsSwiftShader": 279.1111111111111,
       "drawCalls": 165,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -983,9 +983,9 @@
     {
       "key": "csm2-pcf-1024-r",
       "zone": "sEdge",
-      "switchMs": 1393.5,
+      "switchMs": 2540.2000000001863,
       "compileMs": 0,
-      "frameMsSwiftShader": 228.63636363636363,
+      "frameMsSwiftShader": 313.75,
       "drawCalls": 112,
       "shadowDrawCalls": 98,
       "casters": 49,
@@ -999,9 +999,9 @@
     {
       "key": "csm2-pcf-1024-r",
       "zone": "sRange",
-      "switchMs": 1393.5,
+      "switchMs": 2540.2000000001863,
       "compileMs": 0,
-      "frameMsSwiftShader": 358.7142857142857,
+      "frameMsSwiftShader": 228.1818181818182,
       "drawCalls": 116,
       "shadowDrawCalls": 98,
       "casters": 49,
@@ -1015,9 +1015,9 @@
     {
       "key": "csm3-pcss-1024",
       "zone": "sEdge",
-      "switchMs": 1875.7000000001863,
-      "compileMs": 1378.4000000003725,
-      "frameMsSwiftShader": 313.625,
+      "switchMs": 1297.7999999998137,
+      "compileMs": 751.7999999998137,
+      "frameMsSwiftShader": 278.44444444444446,
       "drawCalls": 161,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -1031,9 +1031,9 @@
     {
       "key": "csm3-pcss-1024",
       "zone": "sRange",
-      "switchMs": 1875.7000000001863,
-      "compileMs": 1378.4000000003725,
-      "frameMsSwiftShader": 627,
+      "switchMs": 1297.7999999998137,
+      "compileMs": 751.7999999998137,
+      "frameMsSwiftShader": 837,
       "drawCalls": 165,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -1047,9 +1047,9 @@
     {
       "key": "csm3-pcf-2048",
       "zone": "sEdge",
-      "switchMs": 1162.6999999997206,
-      "compileMs": 415.1999999997206,
-      "frameMsSwiftShader": 627.5,
+      "switchMs": 2150.2999999998137,
+      "compileMs": 1309.1999999997206,
+      "frameMsSwiftShader": 1255,
       "drawCalls": 161,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -1063,9 +1063,9 @@
     {
       "key": "csm3-pcf-2048",
       "zone": "sRange",
-      "switchMs": 1162.6999999997206,
-      "compileMs": 415.1999999997206,
-      "frameMsSwiftShader": 2514,
+      "switchMs": 2150.2999999998137,
+      "compileMs": 1309.1999999997206,
+      "frameMsSwiftShader": 1257,
       "drawCalls": 165,
       "shadowDrawCalls": 147,
       "casters": 49,
@@ -1093,9 +1093,9 @@
     "sh.bias": "0.002 / 0.03（約 2.3 cm，Estimated）",
     "sh.quality": "medium",
     "sh.compile": "0 ms",
-    "sh.switch": "388 ms（重建 54 次／釋放 48 個）",
+    "sh.switch": "907 ms（重建 54 次／釋放 48 個）",
     "sh.passTime": "Unavailable（WebGL 無 GPU 計時器）",
-    "sh.perMode": "影:off/日:afternoon 3.8 FPS 264.2 ms；影:hard-1024/日:afternoon 4.3 FPS 231.7 ms；影:pcss-1024/日:afternoon 2.4 FPS 422.7 ms；影:csm3-pcf-1024/日:afternoon 3.6 FPS 278.1 ms；影:csm2-pcf-1024/日:afternoon 3.7 FPS 269.5 ms；影:pcf-512/日:afternoon 3.8 FPS 264.4 ms；影:pcf-2048/日:afternoon 3.6 FPS 277.1 ms；影:pcf-1024-r/日:afternoon 3.3 FPS 305.1 ms；影:csm3-pcf-1024-r/日:afternoon 3.4 FPS 292.8 ms；影:csm2-pcf-1024-r/日:afternoon 3.1 FPS 321.6 ms；影:csm3-pcss-1024/日:afternoon 2.5 FPS 397.1 ms；影:csm3-pcf-2048/日:afternoon 1.3 FPS 798.0 ms"
+    "sh.perMode": "pcf-1024 39.3 FPS 25.5 ms；影:off/日:afternoon 4.2 FPS 237.8 ms；影:hard-1024/日:afternoon 4.6 FPS 218.9 ms；影:pcss-1024/日:afternoon 2.1 FPS 467.0 ms；影:csm3-pcf-1024/日:afternoon 3.6 FPS 280.2 ms；影:csm2-pcf-1024/日:afternoon 3.9 FPS 256.6 ms；影:pcf-512/日:afternoon 3.5 FPS 288.2 ms；影:pcf-2048/日:afternoon 3.4 FPS 293.0 ms；影:pcf-1024-r/日:afternoon 3.8 FPS 260.2 ms；影:csm3-pcf-1024-r/日:afternoon 3.7 FPS 271.9 ms；影:csm2-pcf-1024-r/日:afternoon 3.1 FPS 321.4 ms；影:csm3-pcss-1024/日:afternoon 1.8 FPS 542.8 ms；影:csm3-pcf-2048/日:afternoon 1.3 FPS 746.0 ms"
   },
   "consoleErrors": [],
   "pageErrors": [],
@@ -1408,7 +1408,7 @@
       "name": "Hard Shadow 正常",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 49.1 px；切換 432 ms"
+      "detail": "generator ShadowGenerator；陰影像素 24.5%；邊緣寬 柱 18.9 px／懸空板 49.1 px；切換 442 ms"
     },
     {
       "id": "S07",
@@ -1492,7 +1492,7 @@
       "name": "連續切換陰影模式 20 次",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "20 次；切換時間 最短 168 / 最長 1041 ms "
+      "detail": "20 次；切換時間 最短 6 / 最長 1023 ms "
     },
     {
       "id": "S19",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:12:38Z",
+  "generatedAt": "2026-12-11T07:05:14Z",
   "generatedBy": "scripts/fetch-foliage.py (deterministic seed 20261210)",
   "sources": {
     "LeafSet024": {
@@ -271,6 +271,114 @@
           "pngBytes": 315845,
           "sha256": "7b9753fae564f7408cab69051222816c2462aff6d8bedd89fd426abc448776da",
           "levels": 11
+        }
+      }
+    },
+    {
+      "name": "fern",
+      "size": [
+        512,
+        1024
+      ],
+      "alphaCoverage": 0.1838,
+      "cutoff": 0.42,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/fern/fern_albedo.ktx2",
+          "png": "assets/forest/cards/fern/fern_albedo.png",
+          "ktx2Bytes": 243756,
+          "pngBytes": 392579,
+          "sha256": "8b95d5075e55c49a1803c29f5729563c64fa849ab35f9cfcf68946b3825c8283",
+          "levels": 11
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/fern/fern_normal.ktx2",
+          "png": "assets/forest/cards/fern/fern_normal.png",
+          "ktx2Bytes": 170645,
+          "pngBytes": 214616,
+          "sha256": "767c7554df8dae4a9b81c04361f69f791be1bd93595584b54e5b774e613994b8",
+          "levels": 11
+        }
+      }
+    },
+    {
+      "name": "flowersWhite",
+      "size": [
+        512,
+        512
+      ],
+      "alphaCoverage": 0.1885,
+      "cutoff": 0.45,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/flowersWhite/flowersWhite_albedo.ktx2",
+          "png": "assets/forest/cards/flowersWhite/flowersWhite_albedo.png",
+          "ktx2Bytes": 100203,
+          "pngBytes": 111120,
+          "sha256": "549153a9c64ff52582877e0cd2f62b80678ef4da65d992d4ab4eee85957749e8",
+          "levels": 10
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/flowersWhite/flowersWhite_normal.ktx2",
+          "png": "assets/forest/cards/flowersWhite/flowersWhite_normal.png",
+          "ktx2Bytes": 43608,
+          "pngBytes": 43269,
+          "sha256": "79bd08207221fe657b147eeb3ef59d1719ebc68ce2056d1df75666550651ecc0",
+          "levels": 10
+        }
+      }
+    },
+    {
+      "name": "flowersYellow",
+      "size": [
+        512,
+        512
+      ],
+      "alphaCoverage": 0.186,
+      "cutoff": 0.45,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/flowersYellow/flowersYellow_albedo.ktx2",
+          "png": "assets/forest/cards/flowersYellow/flowersYellow_albedo.png",
+          "ktx2Bytes": 98492,
+          "pngBytes": 113408,
+          "sha256": "33cb7503cd93322bfbdd88a8c0d0dee04738c85373f7532051184fa7ad96ece4",
+          "levels": 10
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/flowersYellow/flowersYellow_normal.ktx2",
+          "png": "assets/forest/cards/flowersYellow/flowersYellow_normal.png",
+          "ktx2Bytes": 43274,
+          "pngBytes": 43593,
+          "sha256": "4f680ac9e54e7c5c77a1e2b5d7e4075f2b9e96553f26d57af040368c9e9537ac",
+          "levels": 10
+        }
+      }
+    },
+    {
+      "name": "flowersViolet",
+      "size": [
+        512,
+        512
+      ],
+      "alphaCoverage": 0.174,
+      "cutoff": 0.45,
+      "files": {
+        "albedo": {
+          "ktx2": "assets/forest/cards/flowersViolet/flowersViolet_albedo.ktx2",
+          "png": "assets/forest/cards/flowersViolet/flowersViolet_albedo.png",
+          "ktx2Bytes": 97027,
+          "pngBytes": 108626,
+          "sha256": "eb1584bf972723a64319f4d493240da69a7cf4c075e3369822941cadae43189e",
+          "levels": 10
+        },
+        "normal": {
+          "ktx2": "assets/forest/cards/flowersViolet/flowersViolet_normal.ktx2",
+          "png": "assets/forest/cards/flowersViolet/flowersViolet_normal.png",
+          "ktx2Bytes": 46390,
+          "pngBytes": 45522,
+          "sha256": "005f41c3e6c95b1abc5883fcbdfa1e825cc2b5f2ccc88ecdaa2652c54d35c965",
+          "levels": 10
         }
       }
     }

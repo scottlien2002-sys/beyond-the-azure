@@ -6,13 +6,16 @@
  * a sticker; trails get a ragged grass verge.
  */
 import { makeNoise, smoothstep } from "../lab/groundLayout.ts";
+/** west bridge-head approach (the road's bend onto the deck end) */
+export const BRIDGE_APPROACH: readonly (readonly [number, number])[] = [[25.4, 1.2], [22.5, 2.5], [27.0, 4.3]];
 import { MAP, MAIN_ROAD, MAIN_ROAD_HALF, TRAILS, TRAIL_HALF, STREAM, polyDistance, type TerrainQuery } from "./emeraldTerrain.ts";
 
 export const SPLAT_RES = 1024; // 14.6 cm per texel over 150 m
 
 export function splatWeights(q: TerrainQuery, x: number, z: number, seed: number = MAP.seed): [number, number, number, number] {
   const n1 = makeNoise(seed + 31), n2 = makeNoise(seed + 32);
-  const road = polyDistance(x, z, MAIN_ROAD).d;
+  // Stage 3.2: the stone road bends onto the west bridge head (pad) — paved approach
+  const road = Math.min(polyDistance(x, z, MAIN_ROAD).d, polyDistance(x, z, BRIDGE_APPROACH).d);
   const trail = Math.min(...TRAILS.map((t) => polyDistance(x, z, t).d));
   const stream = polyDistance(x, z, STREAM).d;
   const slope = q.slopeDeg(x, z);

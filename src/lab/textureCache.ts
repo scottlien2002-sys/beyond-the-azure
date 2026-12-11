@@ -42,7 +42,12 @@ interface Entry {
   loadedAt: number | null;
   error: string | null;
   usedFallback: boolean;
+  /** alias: same file at another uScale / vScale — shares the parent's GPU texture (refcounted) */
+  parent?: Entry;
+  aliases?: Set<Entry>;
 }
+
+type InternalHolder = { _texture: { incrementReferences(): void; dispose(): void } | null };
 
 export interface TextureRecord {
   /** this entry's Texture shares a GPU texture already listed by another entry (gpuBytes = 0) */
@@ -150,15 +155,45 @@ export class TextureCache {
     return tex;
   }
 
+  /** url → content hash (SHA-256 from the asset manifests): byte-identical files at two paths share one GPU texture */
+  private readonly content = new Map<string, string>();
+
+  /** register every {path, sha256} pair found in an asset manifest (paths relative to baseUrl) */
+  registerManifest(json: unknown, baseUrl: string): number {
+    let n = 0;
+    const walk = (v: unknown): void => {
+      if (!v || typeof v !== "object") return;
+      if (Array.isArray(v)) return v.forEach(walk);
+      const o = v as Record<string, unknown>;
+      if (typeof o.path === "string" && typeof o.sha256 === "string" && /\.ktx2$/.test(o.path)) {
+        this.content.set(`${baseUrl}${o.path}`, o.sha256);
+        n++;
+      }
+      for (const x of Object.values(o)) walk(x);
+    };
+    walk(json);
+    return n;
+  }
+
+  private sameContent(a: string, b: string): boolean {
+    if (a === b) return true;
+    const h = this.content.get(a);
+    return !!h && h === this.content.get(b);
+  }
+
   acquire(r: TexRequest): Texture {
     const key = cacheKey(r);
-    let hit = this.map.get(key);
-    if (!hit && r.anyScale) for (const e of this.map.values()) if (e.req.url === r.url && e.req.kind === r.kind) hit = e;
+    const hit = this.map.get(key);
     if (hit) {
       hit.refs++;
       this.hits++;
       return hit.tex;
     }
+    // Stage 2-R1: the same file at another tiling → alias Texture sharing the parent's GPU texture
+    // (the Stage 2 audit found rock_face_03 uploaded twice: lab-ktx2 and ground-ktx2 hold the same bytes,
+    // and the same file was requested at different tilings) — matched by URL or by manifest SHA-256
+    for (const e of this.map.values())
+      if (!e.parent && e.req.kind === r.kind && this.sameContent(e.req.url, r.url)) return this.alias(e, r, key);
     const entry: Entry = { key, req: r, tex: null as unknown as Texture, refs: 1, requestedAt: performance.now(), loadedAt: null, error: null, usedFallback: false };
     entry.tex = this.create(r.url, r, entry, (msg) => this.fail(entry, msg));
     this.map.set(key, entry);
@@ -166,6 +201,37 @@ export class TextureCache {
     this.created++;
     return entry.tex;
   }
+
+  private alias(parent: Entry, r: TexRequest, key: string): Texture {
+    parent.refs++; // the alias keeps its parent alive
+    const tex = new Texture(null, this.scene);
+    tex.gammaSpace = parent.tex.gammaSpace;
+    tex.uScale = r.uScale ?? 1;
+    tex.vScale = r.vScale ?? 1;
+    tex.wrapU = Texture.WRAP_ADDRESSMODE;
+    tex.wrapV = Texture.WRAP_ADDRESSMODE;
+    tex.anisotropicFilteringLevel = this.anisotropy;
+    tex.name = `${parent.tex.name}@${tex.uScale}x${tex.vScale}`;
+    this.link(tex, parent.tex);
+    const entry: Entry = { key, req: r, tex, refs: 1, requestedAt: performance.now(), loadedAt: parent.loadedAt, error: null, usedFallback: parent.usedFallback, parent };
+    (parent.aliases ??= new Set()).add(entry);
+    this.map.set(key, entry);
+    this.byTex.set(tex, entry);
+    this.hits++;
+    this.aliasesCreated++;
+    return tex;
+  }
+
+  /** point an alias at its parent's InternalTexture (+1 GPU reference) */
+  private link(alias: Texture, parent: Texture): void {
+    const a = alias as unknown as InternalHolder;
+    const it = (parent as unknown as InternalHolder)._texture;
+    a._texture?.dispose();
+    a._texture = it;
+    it?.incrementReferences();
+  }
+
+  aliasesCreated = 0;
 
   private fail(entry: Entry, reason: string): void {
     if (entry.usedFallback) {
@@ -190,6 +256,11 @@ export class TextureCache {
     this.byTex.set(neu, entry);
     this.fallbacks++;
     for (const l of this.replaceListeners) l(old, neu);
+    // aliases keep their Texture object; only their GPU texture follows the parent's fallback
+    for (const a of entry.aliases ?? []) {
+      this.link(a.tex, neu);
+      a.usedFallback = true;
+    }
     old.dispose();
     this.disposed++;
     this.created++;
@@ -203,8 +274,12 @@ export class TextureCache {
     if (e.refs <= 0) {
       this.map.delete(e.key);
       this.byTex.delete(tex);
-      tex.dispose();
+      tex.dispose(); // an alias only drops its +1 on the shared GPU texture
       this.disposed++;
+      if (e.parent) {
+        e.parent.aliases?.delete(e);
+        this.release(e.parent.tex);
+      }
     }
   }
 
@@ -223,7 +298,9 @@ export class TextureCache {
   }
 
   isReady(tex: Texture): boolean {
-    const e = this.byTex.get(tex);
+    let e = this.byTex.get(tex);
+    if (e?.parent) e = e.parent;
+    if (e) tex = e.tex;
     return !!e && (e.loadedAt !== null || tex.isReady()) && !(e.error && !e.usedFallback);
   }
 
@@ -239,6 +316,7 @@ export class TextureCache {
     // and options (e.g. one file used at two uScale values): count that GPU memory once
     const seenIt = new Set<unknown>();
     for (const e of this.map.values()) {
+      if (e.parent) e.loadedAt = e.parent.loadedAt;
       const url = e.usedFallback ? e.req.fallbackUrl! : e.req.url;
       const container = containerOf(url);
       const it = e.tex.getInternalTexture();
