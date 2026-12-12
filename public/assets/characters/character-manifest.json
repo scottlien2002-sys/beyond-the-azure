@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generatedBy": "tools/asset-pipeline/encode_ktx2.py",
- "ktx2": true,
+ "ktx2": false,
  "character": {
   "textures": {
    "albedo": {
