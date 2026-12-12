@@ -390,8 +390,8 @@ def build_cape(B, P_caps):
     top, w, d = cape_binding(B, X, V)
     nr, nc = X.shape[:2]
     # pin / attraction weight per row: collar + upper back fixed, freedom grows towards the hem
-    pin = np.array([1.0, 1.0, 0.55, 0.22, 0.10] + [0.045] * (nr - 5))
-    pin[5:] = np.linspace(0.045, 0.012, nr - 5)
+    pin = np.array([1.0, 1.0, 0.55, 0.22, 0.09] + [0.03] * (nr - 5))
+    pin[5:] = np.linspace(0.03, 0.006, nr - 5)
     alb, nor, orm, tstats = cape_texture()
     prefix = os.path.join(PUB, "equipment", "EQP-001")
     alb.save(prefix + "_albedo.jpg", quality=92)

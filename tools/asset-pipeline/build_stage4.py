@@ -262,7 +262,7 @@ def build_character():
     dev = []
     for li, lod in enumerate(lods):
         top, wt, d = transfer_skin(high["P"], high["F"], J, W, nj, lod["P"], lod["N"])
-        mi = w.mesh(f"CHR-001_LOD{li}", {"P": lod["P"] * S, "N": lod["N"], "UV": lod["UV"], "T": lod["T"], "F": lod["F"], "J": top, "W": wt}, 0)
+        mi = w.mesh(f"CHR-001_LOD{li}", {"P": lod["P"] * S, "N": lod["N"], "UV": lod["UV"], "F": lod["F"], "J": top, "W": wt}, 0)
         w.j["nodes"].append({"name": f"CHR-001_LOD{li}", "mesh": mi, "skin": 0})
         mesh_nodes.append(len(w.j["nodes"]) - 1)
         dv = deviation(high, lod)
@@ -456,7 +456,7 @@ def build_weapon(which):
     w.j["materials"].append({"name": fn, "pbrMetallicRoughness": {"metallicFactor": 1, "roughnessFactor": 1}})
     kids = []
     for li, lod in enumerate(lods):
-        mi = w.mesh(f"{fn}_LOD{li}", lod, 0)
+        mi = w.mesh(f"{fn}_LOD{li}", {k: lod[k] for k in ("P", "N", "UV", "F")}, 0)
         w.j["nodes"].append({"name": f"{fn}_LOD{li}", "mesh": mi})
         kids.append(len(w.j["nodes"]) - 1)
         stats["lods"][li]["deviationM"] = deviation(high, lod)
