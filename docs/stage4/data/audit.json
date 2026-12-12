@@ -1,0 +1,808 @@
+{
+ "tool": "tools/asset-pipeline/audit.py (numpy glTF parser; Blender not used)",
+ "assets": [
+  {
+   "file": "characters/CHR-001_Adventurer_MASTER.glb",
+   "bytes": 17141904,
+   "sha256": "9846dc014dd70f15628e8462911b991a1dde2cee3a8e0be69db3902e5245e029",
+   "container": "GLB v2",
+   "gltfVersion": "2.0",
+   "generator": "Tripo",
+   "aigcLabel": true,
+   "extensionsUsed": [],
+   "scenes": 1,
+   "nodes": 1,
+   "meshes": 1,
+   "primitives": 1,
+   "materials": 1,
+   "textures": 3,
+   "skins": 0,
+   "animations": 0,
+   "vertices": 70072,
+   "triangles": 91563,
+   "attributes": [
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ],
+   "hasTangents": false,
+   "bbox": [
+    [
+     -0.2238,
+     0.0,
+     -0.0928
+    ],
+    [
+     0.2238,
+     0.9769,
+     0.0928
+    ]
+   ],
+   "size": [
+    0.4476,
+    0.9769,
+    0.1856
+   ],
+   "originAtFeet": true,
+   "centredXZ": true,
+   "finite": true,
+   "normals": {
+    "unitLengthError": 1.4152154581559273e-07,
+    "zero": 0
+   },
+   "degenerateTriangles": 0,
+   "facesAgainstVertexNormals": 20,
+   "weldedVertices": 45816,
+   "duplicatePositions": 24256,
+   "edges": {
+    "boundary": 69,
+    "nonManifold": 6,
+    "total": 137374
+   },
+   "geometryComponents": 5,
+   "uv": {
+    "min": [
+     0.0013,
+     0.0042
+    ],
+    "max": [
+     0.9987,
+     0.9987
+    ],
+    "charts": 2246,
+    "inUnitSquare": true,
+    "zeroAreaTriangles": 0,
+    "coverage": 0.474
+   },
+   "material": {
+    "name": "tripo_mat_bfd78e58-4230-4548-8b74-265b6160ab18",
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "factors": {}
+   },
+   "images": [
+    {
+     "name": "Normal",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1282687
+    },
+    {
+     "name": "Color",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1587673
+    },
+    {
+     "name": "CHR-001_Adventurer_MASTER_glb_metallic-CHR-001_Adventurer_MASTER_glb_roughness",
+     "mime": "image/png",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 10928275
+    }
+   ],
+   "metalRough": {
+    "roughnessP5P50P95": [
+     0.365,
+     0.529,
+     0.757
+    ],
+    "metallicP50P95P99": [
+     0.027,
+     0.463,
+     0.886
+    ],
+    "metallicAbove0.5": 0.0472
+   },
+   "principalAxis": [
+    -0.001,
+    1.0,
+    -0.012
+   ],
+   "principalAxisTiltFromYDeg": 0.7
+  },
+  {
+   "file": "characters/CHR-001_Adventurer_RIG.glb",
+   "bytes": 18646064,
+   "sha256": "7b878a78d0128601de7f59d96782de004c2f0e27a92eb7bbdde9baa24bc1f09d",
+   "container": "GLB v2",
+   "gltfVersion": "2.0",
+   "generator": "Tripo",
+   "aigcLabel": true,
+   "extensionsUsed": [],
+   "scenes": 1,
+   "nodes": 80,
+   "meshes": 1,
+   "primitives": 1,
+   "materials": 1,
+   "textures": 3,
+   "skins": 1,
+   "animations": 1,
+   "vertices": 70072,
+   "triangles": 91563,
+   "attributes": [
+    "JOINTS_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "WEIGHTS_0"
+   ],
+   "hasTangents": false,
+   "bbox": [
+    [
+     -0.2238,
+     0.0,
+     -0.0928
+    ],
+    [
+     0.2238,
+     0.9769,
+     0.0928
+    ]
+   ],
+   "size": [
+    0.4476,
+    0.9769,
+    0.1856
+   ],
+   "originAtFeet": true,
+   "centredXZ": true,
+   "finite": true,
+   "normals": {
+    "unitLengthError": 1.174765615896689e-07,
+    "zero": 0
+   },
+   "degenerateTriangles": 0,
+   "facesAgainstVertexNormals": 20,
+   "weldedVertices": 45816,
+   "duplicatePositions": 24256,
+   "edges": {
+    "boundary": 69,
+    "nonManifold": 6,
+    "total": 137374
+   },
+   "geometryComponents": 5,
+   "uv": {
+    "min": [
+     0.0013,
+     0.0042
+    ],
+    "max": [
+     0.9987,
+     0.9987
+    ],
+    "charts": 2246,
+    "inUnitSquare": true,
+    "zeroAreaTriangles": 0,
+    "coverage": 0.474
+   },
+   "material": {
+    "name": "tripo_mat_3421a8be-9c7a-4e46-b85f-ba5e3a0dddab",
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "factors": {}
+   },
+   "images": [
+    {
+     "name": "Normal",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1282687
+    },
+    {
+     "name": "Color",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1587673
+    },
+    {
+     "name": "CHR-001_Adventurer_RIG_glb_metallic-CHR-001_Adventurer_RIG_glb_roughness",
+     "mime": "image/png",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 10928275
+    }
+   ],
+   "metalRough": {
+    "roughnessP5P50P95": [
+     0.365,
+     0.529,
+     0.757
+    ],
+    "metallicP50P95P99": [
+     0.027,
+     0.463,
+     0.886
+    ],
+    "metallicAbove0.5": 0.0472
+   },
+   "principalAxis": [
+    -0.001,
+    1.0,
+    -0.012
+   ],
+   "principalAxisTiltFromYDeg": 0.7,
+   "skin": {
+    "joints": 78,
+    "roots": 1,
+    "rootName": "BoneRoot",
+    "hasInverseBindMatrices": true,
+    "bindTimesInverseBindMaxError": 3.513180157899143e-07,
+    "restSkinningError": 2.7110088152149103e-07,
+    "weightSum": [
+     0.9999998696148396,
+     1.0000001192092896
+    ],
+    "influencesMax": 4,
+    "influencesMean": 2.38,
+    "unweightedVertices": 0,
+    "jointsWithWeights": 51,
+    "jointsWithoutWeights": [
+     "BoneRoot",
+     "Hip",
+     "L_CalfTwist01",
+     "L_CalfTwist02",
+     "L_KneeShareBone",
+     "L_ThighTwist01",
+     "L_ThighTwist02",
+     "R_KneeShareBone",
+     "R_CalfTwist01",
+     "R_CalfTwist02",
+     "R_ThighTwist01",
+     "R_ThighTwist02",
+     "NeckTwist01",
+     "NeckTwist02",
+     "FacialBone",
+     "R_Eye",
+     "L_Eye",
+     "L_ForearmTwist01",
+     "L_ForearmTwist02",
+     "L_ElbowShareBone",
+     "L_UpperarmTwist01",
+     "L_UpperarmTwist02",
+     "R_ElbowShareBone",
+     "R_ForearmTwist01",
+     "R_ForearmTwist02",
+     "R_UpperarmTwist01",
+     "R_UpperarmTwist02"
+    ],
+    "restScaleMaxDeviation": 3.5762786865234375e-07,
+    "requiredBonesMissing": [],
+    "twistAndHelperBones": [
+     "BoneRoot",
+     "L_CalfTwist01",
+     "L_CalfTwist02",
+     "L_KneeShareBone",
+     "L_ThighTwist01",
+     "L_ThighTwist02",
+     "R_KneeShareBone",
+     "R_CalfTwist01",
+     "R_CalfTwist02",
+     "R_ThighTwist01",
+     "R_ThighTwist02",
+     "NeckTwist01",
+     "NeckTwist02",
+     "FacialBone",
+     "R_Eye",
+     "L_Eye",
+     "L_ForearmTwist01",
+     "L_ForearmTwist02",
+     "L_ElbowShareBone",
+     "L_UpperarmTwist01",
+     "L_UpperarmTwist02",
+     "R_ElbowShareBone",
+     "R_ForearmTwist01",
+     "R_ForearmTwist02",
+     "R_UpperarmTwist01",
+     "R_UpperarmTwist02"
+    ],
+    "boneLengthsModelUnits": [
+     {
+      "bone": "Upperarm",
+      "left": 0.1305,
+      "right": 0.1305
+     },
+     {
+      "bone": "Forearm",
+      "left": 0.1233,
+      "right": 0.123
+     },
+     {
+      "bone": "Thigh",
+      "left": 0.2263,
+      "right": 0.2263
+     },
+     {
+      "bone": "Calf",
+      "left": 0.2533,
+      "right": 0.2533
+     }
+    ],
+    "fingerWeightsFarFromHands": {
+     "vertices": 4731,
+     "maxWeight": 0.295,
+     "side": "right"
+    }
+   },
+   "animation": {
+    "name": "walk.001",
+    "channels": 234,
+    "samplers": 234,
+    "keys": 57,
+    "start": 0.041667,
+    "end": 2.375,
+    "duration": 2.3333,
+    "fps": 24.0,
+    "interpolation": [
+     "LINEAR",
+     "STEP"
+    ],
+    "rotatingJoints": [
+     "BoneRoot",
+     "Head",
+     "Hip",
+     "L_Calf",
+     "L_Clavicle",
+     "L_Foot",
+     "L_Forearm",
+     "L_Hand",
+     "L_Thigh",
+     "L_ToeBase",
+     "L_Upperarm",
+     "NeckTwist01",
+     "R_Calf",
+     "R_Clavicle",
+     "R_Foot",
+     "R_Forearm",
+     "R_Hand",
+     "R_Thigh",
+     "R_ToeBase",
+     "R_Upperarm",
+     "Spine01",
+     "Spine02",
+     "Waist"
+    ],
+    "translatingJoints": [
+     "Hip"
+    ],
+    "maxScaleDeviation": 4.76837158203125e-07,
+    "rootMotionModelUnits": [
+     -0.0,
+     0.0,
+     1.5834
+    ],
+    "rootMotionAxis": "+Z (forward)",
+    "lateralDriftModelUnits": -0.0,
+    "loopRotationError": 0.000371,
+    "loopHipHeightError": 1e-05,
+    "footPlants": 4,
+    "rawFootSlideModelUnits": 0.0752,
+    "rawFootSlidePerUnitTravelled": 0.0475,
+    "boneLengthChangeMax": 1.580361,
+    "fingerBleedDragMaxModelUnits": 0.0437,
+    "nan": false
+   }
+  },
+  {
+   "file": "equipment/EQP-001_Star_Cape_MASTER.glb",
+   "bytes": 16761000,
+   "sha256": "b6645ba39f67cd8365a644c467e43af176a07f059d51cebd2f7cdce86661fa24",
+   "container": "GLB v2",
+   "gltfVersion": "2.0",
+   "generator": "Tripo",
+   "aigcLabel": true,
+   "extensionsUsed": [],
+   "scenes": 1,
+   "nodes": 1,
+   "meshes": 1,
+   "primitives": 1,
+   "materials": 1,
+   "textures": 3,
+   "skins": 0,
+   "animations": 0,
+   "vertices": 72162,
+   "triangles": 96816,
+   "attributes": [
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ],
+   "hasTangents": false,
+   "bbox": [
+    [
+     -0.3261,
+     0.0,
+     -0.189
+    ],
+    [
+     0.3261,
+     0.9723,
+     0.189
+    ]
+   ],
+   "size": [
+    0.6521,
+    0.9723,
+    0.3779
+   ],
+   "originAtFeet": true,
+   "centredXZ": true,
+   "finite": true,
+   "normals": {
+    "unitLengthError": 1.4225636224551863e-07,
+    "zero": 0
+   },
+   "degenerateTriangles": 0,
+   "facesAgainstVertexNormals": 13,
+   "weldedVertices": 48459,
+   "duplicatePositions": 23703,
+   "edges": {
+    "boundary": 124,
+    "nonManifold": 1,
+    "total": 145285
+   },
+   "geometryComponents": 6,
+   "uv": {
+    "min": [
+     0.0011,
+     0.0022
+    ],
+    "max": [
+     0.9989,
+     0.9989
+    ],
+    "charts": 1726,
+    "inUnitSquare": true,
+    "zeroAreaTriangles": 0,
+    "coverage": 0.482
+   },
+   "material": {
+    "name": "tripo_mat_4a88a782-7e01-4630-8c22-aa10e89f44f5",
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "factors": {}
+   },
+   "images": [
+    {
+     "name": "Normal",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 910632
+    },
+    {
+     "name": "Color",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1330664
+    },
+    {
+     "name": "EQP-001_Star_Cape_MASTER_glb_metallic-EQP-001_Star_Cape_MASTER_glb_roughness",
+     "mime": "image/png",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 11046517
+    }
+   ],
+   "metalRough": {
+    "roughnessP5P50P95": [
+     0.843,
+     0.965,
+     0.984
+    ],
+    "metallicP50P95P99": [
+     0.145,
+     0.212,
+     0.275
+    ],
+    "metallicAbove0.5": 0.0035
+   },
+   "principalAxis": [
+    -0.016,
+    0.996,
+    0.084
+   ],
+   "principalAxisTiltFromYDeg": 4.9
+  },
+  {
+   "file": "weapons/WPN-001_Azure_Sword_MASTER.glb",
+   "bytes": 17735704,
+   "sha256": "51b854f2239c59ab5be40a98f0c8d42f6bbefe3694e613e53e604c973e2710f9",
+   "container": "GLB v2",
+   "gltfVersion": "2.0",
+   "generator": "Tripo",
+   "aigcLabel": true,
+   "extensionsUsed": [],
+   "scenes": 1,
+   "nodes": 1,
+   "meshes": 1,
+   "primitives": 1,
+   "materials": 1,
+   "textures": 3,
+   "skins": 0,
+   "animations": 0,
+   "vertices": 60803,
+   "triangles": 89030,
+   "attributes": [
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ],
+   "hasTangents": false,
+   "bbox": [
+    [
+     -0.4765,
+     0.0,
+     -0.0711
+    ],
+    [
+     0.4765,
+     0.9991,
+     0.0711
+    ]
+   ],
+   "size": [
+    0.953,
+    0.9991,
+    0.1421
+   ],
+   "originAtFeet": true,
+   "centredXZ": true,
+   "finite": true,
+   "normals": {
+    "unitLengthError": 1.4834107608940883e-07,
+    "zero": 0
+   },
+   "degenerateTriangles": 0,
+   "facesAgainstVertexNormals": 6,
+   "weldedVertices": 44517,
+   "duplicatePositions": 16286,
+   "edges": {
+    "boundary": 0,
+    "nonManifold": 0,
+    "total": 133545
+   },
+   "geometryComponents": 1,
+   "uv": {
+    "min": [
+     0.0007,
+     0.0007
+    ],
+    "max": [
+     0.9993,
+     0.9993
+    ],
+    "charts": 972,
+    "inUnitSquare": true,
+    "zeroAreaTriangles": 0,
+    "coverage": 0.389
+   },
+   "material": {
+    "name": "tripo_mat_ad570bb1-5730-48dc-b2b8-a96cbb105e47",
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "factors": {}
+   },
+   "images": [
+    {
+     "name": "Normal",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 2039283
+    },
+    {
+     "name": "Color",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1515105
+    },
+    {
+     "name": "WPN-001_Azure_Sword_MASTER_glb_metallic-WPN-001_Azure_Sword_MASTER_glb_roughness",
+     "mime": "image/png",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 11699223
+    }
+   ],
+   "metalRough": {
+    "roughnessP5P50P95": [
+     0.129,
+     0.345,
+     0.796
+    ],
+    "metallicP50P95P99": [
+     0.6,
+     0.973,
+     1.0
+    ],
+    "metallicAbove0.5": 0.5946
+   },
+   "principalAxis": [
+    -0.694,
+    -0.72,
+    0.0
+   ],
+   "principalAxisTiltFromYDeg": 44.0
+  },
+  {
+   "file": "weapons/WPN-002_Azure_Scabbard_MASTER.glb",
+   "bytes": 15322320,
+   "sha256": "05bfcffbb03adc3213c9a561f16822429e87957f00d6f508b2c0d702b176cbe5",
+   "container": "GLB v2",
+   "gltfVersion": "2.0",
+   "generator": "Tripo",
+   "aigcLabel": true,
+   "extensionsUsed": [],
+   "scenes": 1,
+   "nodes": 1,
+   "meshes": 1,
+   "primitives": 1,
+   "materials": 1,
+   "textures": 3,
+   "skins": 0,
+   "animations": 0,
+   "vertices": 64412,
+   "triangles": 92064,
+   "attributes": [
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0"
+   ],
+   "hasTangents": false,
+   "bbox": [
+    [
+     -0.366,
+     0.0,
+     -0.2648
+    ],
+    [
+     0.366,
+     0.9979,
+     0.2648
+    ]
+   ],
+   "size": [
+    0.7321,
+    0.9979,
+    0.5296
+   ],
+   "originAtFeet": true,
+   "centredXZ": true,
+   "finite": true,
+   "normals": {
+    "unitLengthError": 1.4080083743372995e-07,
+    "zero": 0
+   },
+   "degenerateTriangles": 0,
+   "facesAgainstVertexNormals": 19,
+   "weldedVertices": 46025,
+   "duplicatePositions": 18387,
+   "edges": {
+    "boundary": 6,
+    "nonManifold": 0,
+    "total": 138099
+   },
+   "geometryComponents": 1,
+   "uv": {
+    "min": [
+     0.0011,
+     0.0011
+    ],
+    "max": [
+     0.9949,
+     0.9989
+    ],
+    "charts": 1432,
+    "inUnitSquare": true,
+    "zeroAreaTriangles": 0,
+    "coverage": 0.566
+   },
+   "material": {
+    "name": "tripo_mat_52127f7f-3929-41ae-818a-16d18b3d41d5",
+    "doubleSided": true,
+    "alphaMode": "OPAQUE",
+    "factors": {}
+   },
+   "images": [
+    {
+     "name": "Normal",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1762487
+    },
+    {
+     "name": "Color",
+     "mime": "image/jpeg",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 1481359
+    },
+    {
+     "name": "WPN-002_Azure_Scabbard_MASTER_glb_metallic-WPN-002_Azure_Scabbard_MASTER_glb_roughness",
+     "mime": "image/png",
+     "size": [
+      4096,
+      4096
+     ],
+     "bytes": 9462693
+    }
+   ],
+   "metalRough": {
+    "roughnessP5P50P95": [
+     0.173,
+     0.271,
+     0.298
+    ],
+    "metallicP50P95P99": [
+     0.035,
+     0.643,
+     0.82
+    ],
+    "metallicAbove0.5": 0.0896
+   },
+   "principalAxis": [
+    0.532,
+    0.764,
+    -0.365
+   ],
+   "principalAxisTiltFromYDeg": 40.1
+  }
+ ],
+ "masterAndRigShareGeometry": true
+}

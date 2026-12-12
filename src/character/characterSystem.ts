@@ -108,7 +108,7 @@ export class CharacterSystem {
   animOverride: AnimOverride = "auto";
   animSpeed = 1;
   private dbg = { skeleton: false, wire: false, sockets: false, proxies: false, capeGrid: false, normalMap: true };
-  private dbgNodes: { skel?: LinesMesh; grid?: LinesMesh; sockets: Mesh[]; proxies: Mesh[] } = { sockets: [], proxies: [] };
+  private dbgNodes: { skel: LinesMesh | null; grid: LinesMesh | null; sockets: Mesh[]; proxies: Mesh[] } = { skel: null, grid: null, sockets: [], proxies: [] };
   private t = { anim: 0, cape: 0, total: 0 };
   private nonFinite = 0;
   private savedCam: { alpha: number; beta: number; radius: number; target: Vector3; lower: number | null } | null = null;
@@ -488,8 +488,8 @@ export class CharacterSystem {
     if (k === "wire") for (const m of this.materials) m.wireframe = on;
     if (k === "normalMap") for (const m of this.materials) m.bumpTexture = on ? (this.normalTex.get(m) ?? null) : null;
     if (!on) {
-      if (k === "skeleton") { this.dbgNodes.skel?.dispose(); this.dbgNodes.skel = undefined; }
-      if (k === "capeGrid") { this.dbgNodes.grid?.dispose(); this.dbgNodes.grid = undefined; }
+      if (k === "skeleton") { this.dbgNodes.skel?.dispose(); this.dbgNodes.skel = null; }
+      if (k === "capeGrid") { this.dbgNodes.grid?.dispose(); this.dbgNodes.grid = null; }
       if (k === "sockets") { this.dbgNodes.sockets.forEach((m) => m.dispose()); this.dbgNodes.sockets = []; }
       if (k === "proxies") { this.dbgNodes.proxies.forEach((m) => m.dispose()); this.dbgNodes.proxies = []; }
     }
