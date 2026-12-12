@@ -239,9 +239,10 @@ export class CharacterController {
 
 // ---------------------------------------------------------------- follow camera
 export const CAM = {
-  /** vertical field of view (rad) — 0.8 rad = 45.8°; ≈ 85° horizontal on a 19.5:9 landscape iPhone */
-  fovY: 0.8,
-  dist: 4.2,
+  /** field of view in degrees, measured HORIZONTALLY in landscape (the main platform): 70° horizontal ≈ 36° vertical
+   * on a 19.5:9 iPhone. In portrait the same value is applied vertically. */
+  fovDeg: 70,
+  dist: 4.8,
   minDist: 0.9,
   maxDist: 5.0,
   targetHeight: 1.42,

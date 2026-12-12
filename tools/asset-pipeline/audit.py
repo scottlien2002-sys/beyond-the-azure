@@ -130,7 +130,7 @@ def audit(path):
         for t in times[::4]:
             Wt = rig.world(*rig.sample(ch, t))
             for k in range(len(names)):
-                if rig.parent[k] >= 0:
+                if rig.parent[k] >= 0 and k != hip:  # the hips carry the root motion
                     a = np.linalg.norm(Wt[k][:3, 3] - Wt[rig.parent[k]][:3, 3])
                     b0 = np.linalg.norm(W0[k][:3, 3] - W0[rig.parent[k]][:3, 3])
                     stretch = max(stretch, abs(a - b0))

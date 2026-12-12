@@ -59,6 +59,7 @@ export interface PlayMode {
   openCharLab(on: boolean): void;
   /** test hooks */
   stick(x: number, y: number): void;
+  setRun(on: boolean): void;
   hudState(): { play: boolean; charLab: boolean; debug: boolean; stickVisible: boolean; buttons: string[]; run: boolean; status: string };
 }
 
@@ -281,7 +282,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   const pre = el("pre");
   labEl.appendChild(pre);
   let charLab = false;
-  const stage = () => { const i = ch.info(); host.lookAt(i.pos[0], i.pos[1] + 1.0, i.pos[2], 3.4); };
+  const stage = () => { const i = ch.info(); host.lookAt(i.pos[0], i.pos[1] + 1.0, i.pos[2], 3.4); ch.orbitFrom(0.5); };
   const tryLab = () => {
     if (!charLab) return;
     if (host.forestReady() && ch.loaded) { ch.labStage = true; stage(); }
@@ -316,6 +317,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     playing: () => ch.playing,
     openCharLab,
     stick: setStick,
+    setRun: (on: boolean) => { run = on; sync(); },
     hudState: () => ({ play: body.classList.contains("bta-play"), charLab, debug: body.classList.contains("bta-debug"), stickVisible: getComputedStyle(hud).display !== "none", buttons: [bSword.textContent ?? "", bRun.textContent ?? ""], run, status: status.textContent ?? "" }),
   };
 }

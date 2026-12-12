@@ -59,7 +59,7 @@ export interface CharacterInfo {
   swordParent: string;
   anim: { phase: number; weights: Record<string, number>; slidePerM: number; reachError: number; swordReachError: number; pelvisOffset: number; footIK: boolean; override: AnimOverride; speedScale: number };
   cape: { tier: CapeTierId; physics: boolean; stretch: number; penetration: number; meanSpeed: number; resets: number; nanResets: number; teleportResets: number; steps: number; hemBackM: number; windScale: number };
-  camera: { dist: number; pitchDeg: number; yawDeg: number; hit: string; fovYDeg: number; fovXDeg: number };
+  camera: { dist: number; pitchDeg: number; yawDeg: number; hit: string; fovYDeg: number; fovXDeg: number; fovDefinition: string };
   timeMs: { anim: number; cape: number; total: number };
   texturesReady: boolean;
   nonFinite: number;
@@ -68,6 +68,14 @@ export interface CharacterInfo {
 }
 
 const CORE = /upperBack|midBack|lowerBack|pelvis|thigh|calf|pauldron|scabbard/;
+
+/** LOD set that casts the shadows (see applyLod) */
+const SHADOW_LOD = 2;
+const MAIN_LAYER = 0x0fffffff;
+const SHADOW_ONLY_LAYER = 0x10000000;
+// Camera.FOVMODE_VERTICAL_FIXED / FOVMODE_HORIZONTAL_FIXED
+const FOV_VERTICAL_FIXED = 0;
+const FOV_HORIZONTAL_FIXED = 1;
 
 export class CharacterSystem {
   loaded = false;
@@ -130,13 +138,16 @@ export class CharacterSystem {
   private tex(f: TexMeta, kind: TexRequest["kind"]): Texture {
     const req: TexRequest = { url: `${this.baseUrl}${f.ktx2 ?? f.fallback}`, kind, fallbackUrl: `${this.baseUrl}${f.fallback}` };
     if (f.ktx2 && f.levels !== undefined) req.levels = f.levels;
+    // KTX2 (compressed) data cannot be flipped at upload, PNG / JPG fallbacks are (invertY). The mesh UVs follow the
+    // flipped (v up) convention, so the compressed textures are sampled through a v-mirroring texture matrix.
+    if (f.ktx2) req.vScale = -1;
     if (f.bytes !== undefined) req.fileBytes = f.bytes;
     const t = this.cache.acquire(req);
     this.acquired.push(t);
     return t;
   }
 
-  private material(name: string, t: Record<"albedo" | "normal" | "orm", TexMeta>): PBRMaterial {
+  private material(name: string, t: Record<"albedo" | "normal" | "orm", TexMeta>, gltfTangents = true): PBRMaterial {
     const m = new PBRMaterial(`char:${name}`, this.scene);
     m.albedoTexture = this.tex(t.albedo, "color");
     const n = this.tex(t.normal, "normal");
@@ -148,6 +159,9 @@ export class CharacterSystem {
     m.useMetallnessFromMetallicTextureBlue = true;
     m.metallic = 1;
     m.roughness = 1;
+    // GLB meshes carry glTF vertex tangents and sit under the loader's mirrored root: same normal-map handedness
+    // setting the Babylon glTF loader applies in a left-handed scene
+    if (gltfTangents) m.invertNormalMapX = true;
     // the Tripo sources are double-sided; the meshes sit under a mirrored loader root
     m.backFaceCulling = false;
     this.materials.push(m);
@@ -202,12 +216,12 @@ export class CharacterSystem {
     const mat = this.material("adventurer", M.character.textures);
     this.lods = [0, 1, 2].map((i) => ch.meshes.find((m) => m.name.includes(`LOD${i}`))!).filter(Boolean);
     if (this.lods.length !== 3) throw new Error("character GLB: LOD meshes not found");
-    for (const m of this.lods) {
+    for (const [li, m] of this.lods.entries()) {
       m.material = mat;
       // the bind-pose bounds are widened so strides, the sword arm and slopes never get the mesh frustum-culled
       const bb = m.getBoundingInfo().boundingBox;
       m.buildBoundingInfo(bb.minimum.subtract(new Vector3(0.7, 0.3, 0.9)), bb.maximum.add(new Vector3(0.7, 0.3, 0.9)));
-      this.add(m, true);
+      this.add(m, li === SHADOW_LOD);
     }
     // --- sword / scabbard: geometry re-parented under holders that live in model space (under the loader root)
     const equip = async (name: string, spec: CharacterManifest["sword"]) => {
@@ -217,10 +231,10 @@ export class CharacterSystem {
       holder.rotationQuaternion = Quaternion.Identity();
       const m = this.material(name, spec.textures);
       const lods = [0, 1, 2].map((i) => g.meshes.find((x) => x.name.includes(`LOD${i}`))!).filter(Boolean);
-      for (const x of lods) {
+      for (const [li, x] of lods.entries()) {
         x.parent = holder;
         x.material = m;
-        this.add(x, true);
+        this.add(x, li === SHADOW_LOD);
       }
       g.root.dispose(true, false);
       return { holder, lods };
@@ -234,7 +248,7 @@ export class CharacterSystem {
     this.cape = new CapeSim(capeJ);
     this.capeBind = capeJ.rest.map((p, i) => new SkinnedPoint(this.skel!, p, capeJ.bindJoints[i]!, capeJ.bindWeights[i]!));
     this.capeTargets = new Float64Array(this.cape.n * 3);
-    const cmat = this.material("cape", M.cape.textures);
+    const cmat = this.material("cape", M.cape.textures, false);
     cmat.backFaceCulling = false;
     for (const sub of [3, 2, 1]) {
       const data = capeMesh(capeJ, sub);
@@ -248,7 +262,7 @@ export class CharacterSystem {
       mesh.material = cmat;
       mesh.isPickable = false;
       mesh.buildBoundingInfo(new Vector3(-1.8, -0.4, -1.8), new Vector3(1.8, 2.4, 1.8));
-      this.add(mesh, true);
+      this.add(mesh, 3 - sub === SHADOW_LOD);
       this.capeMeshes.push({ data, mesh });
     }
     this.respawn();
@@ -273,7 +287,27 @@ export class CharacterSystem {
     return this.acquired.every((t) => this.cache.isReady(t));
   }
 
+  /** play camera field of view: CAM.fovDeg measured horizontally in landscape (vertically in portrait) */
+  playFovDeg: number = CAM.fovDeg;
+  private savedFov: { fov: number; mode: number } | null = null;
+  private applyPlayFov(): void {
+    const c = this.camera, e = this.scene.getEngine();
+    const landscape = e.getRenderWidth() >= e.getRenderHeight();
+    c.fovMode = landscape ? FOV_HORIZONTAL_FIXED : FOV_VERTICAL_FIXED;
+    c.fov = (this.playFovDeg * Math.PI) / 180;
+  }
+
+  /** Character Lab: put the orbit camera at an angle measured from the character's front (0 = front, π/2 = its left, π = back) */
+  orbitFrom(rel: number): number {
+    const a = Math.PI / 2 - (this.controller?.s.yaw ?? 0) + rel;
+    this.camera.inertialAlphaOffset = 0;
+    this.camera.alpha = a;
+    return a;
+  }
+
   replaceTexture(o: Texture, n: Texture): void {
+    // the replacement is the PNG / JPG fallback (flipped at upload): no v mirroring
+    if (this.acquired.includes(o)) n.vScale = 1;
     for (const m of this.materials) {
       if (m.albedoTexture === o) m.albedoTexture = n;
       if (m.bumpTexture === o) m.bumpTexture = n;
@@ -319,6 +353,7 @@ export class CharacterSystem {
     const c = this.camera;
     if (on) {
       this.savedCam = { alpha: c.alpha, beta: c.beta, radius: c.radius, target: c.target.clone(), lower: c.lowerRadiusLimit };
+      this.savedFov = { fov: c.fov, mode: c.fovMode };
       c.detachControl();
       c.lowerRadiusLimit = 0.4;
       c.inertialAlphaOffset = c.inertialBetaOffset = c.inertialRadiusOffset = 0;
@@ -330,6 +365,7 @@ export class CharacterSystem {
         c.setTarget(this.savedCam.target);
         c.alpha = this.savedCam.alpha; c.beta = this.savedCam.beta; c.radius = this.savedCam.radius;
       }
+      if (this.savedFov) { c.fov = this.savedFov.fov; c.fovMode = this.savedFov.mode; }
       this.input.x = this.input.y = 0;
     }
   }
@@ -355,7 +391,14 @@ export class CharacterSystem {
     // LOD2 only through the Character Lab switch
     const lod = this.lodMode === "auto" ? (this.capeTier === "low" ? 1 : 0) : this.lodMode;
     this.lod = lod;
-    const show = (arr: Mesh[] | { mesh: Mesh }[], i: number) => arr.forEach((m, k) => ("mesh" in m ? m.mesh : m).setEnabled(this.active && k === i));
+    // shadows are always cast by the LOD2 set (the only registered casters): when another LOD is on screen the LOD2
+    // meshes stay enabled for the shadow pass and are masked out of the main camera
+    const show = (arr: Mesh[] | { mesh: Mesh }[], i: number) =>
+      arr.forEach((m, k) => {
+        const mesh = "mesh" in m ? m.mesh : m;
+        mesh.setEnabled(this.active && (k === i || k === SHADOW_LOD));
+        mesh.layerMask = k === i ? MAIN_LAYER : SHADOW_ONLY_LAYER;
+      });
     show(this.lods, lod);
     show(this.swordLods, lod);
     show(this.scabLods, lod);
@@ -466,12 +509,19 @@ export class CharacterSystem {
     cm.mesh.position.set(origin[0], origin[1], origin[2]);
     cm.mesh.updateVerticesData(VertexBuffer.PositionKind, cm.data.positions, false, false);
     cm.mesh.updateVerticesData(VertexBuffer.NormalKind, cm.data.normals, false, false);
+    const sm = this.capeMeshes[SHADOW_LOD];
+    if (sm && sm !== cm) {
+      fillCapeMesh(sm.data, this.capeJson!, cape.pos, this.capeOut, origin);
+      sm.mesh.position.set(origin[0], origin[1], origin[2]);
+      sm.mesh.updateVerticesData(VertexBuffer.PositionKind, sm.data.positions, false, false);
+    }
     this.t.cape = performance.now() - tc;
     // ---------------- camera
     if (this.playing) {
       const f = this.follow!;
       f.update(dt, cs);
       const c = this.camera, s = f.s;
+      this.applyPlayFov();
       const ox = s.px - s.tx, oy = s.py - s.ty, oz = s.pz - s.tz, r = Math.hypot(ox, oy, oz) || 1;
       c.target.set(s.tx, s.ty, s.tz);
       c.radius = r;
@@ -611,16 +661,21 @@ export class CharacterSystem {
     const cs = this.controller?.s, an = this.anim, cape = this.cape, f = this.follow?.s;
     const tri = (arr: Mesh[]) => (arr[this.lod] ? Math.round(arr[this.lod]!.getTotalIndices() / 3) : 0);
     const ct = this.capeMeshes[this.lod]?.data.triangles ?? 0;
-    const triangles = { character: tri(this.lods), cape: ct, sword: tri(this.swordLods), scabbard: tri(this.scabLods), total: 0 };
+    const triangles = { character: tri(this.lods), cape: ct, sword: tri(this.swordLods), scabbard: tri(this.scabLods), total: 0, shadowPass: 0 };
     triangles.total = triangles.character + triangles.cape + triangles.sword + triangles.scabbard;
+    const st = (arr: Mesh[]) => (arr[SHADOW_LOD] ? Math.round(arr[SHADOW_LOD]!.getTotalIndices() / 3) : 0);
+    triangles.shadowPass = st(this.lods) + st(this.swordLods) + st(this.scabLods) + (this.capeMeshes[SHADOW_LOD]?.data.triangles ?? 0);
+    const eng = this.scene.getEngine();
+    const aspect = eng.getRenderWidth() / Math.max(1, eng.getRenderHeight());
+    const horiz = this.camera.fovMode === FOV_HORIZONTAL_FIXED;
+    const fovY = horiz ? 2 * Math.atan(Math.tan(this.camera.fov / 2) / aspect) : this.camera.fov;
+    const fovX = horiz ? this.camera.fov : 2 * Math.atan(Math.tan(this.camera.fov / 2) * aspect);
     let hem = 0;
     if (cape && cs && this.capeJson) {
       const i = (this.capeJson.rows - 1) * this.capeJson.cols + Math.floor(this.capeJson.cols / 2);
       const m = planarFrame(cs.x, cs.z, cs.yaw).toModel(cape.pos[i * 3]!, cape.pos[i * 3 + 2]!);
       hem = -m[1];
     }
-    const eng = this.scene.getEngine();
-    const aspect = eng.getRenderWidth() / Math.max(1, eng.getRenderHeight());
     const det = this.modelRoot ? (this.modelRoot.getWorldMatrix() as Matrix).determinant() : 0;
     return {
       loaded: this.loaded,
@@ -640,7 +695,7 @@ export class CharacterSystem {
       swordParent: this.wpose.parent,
       anim: { phase: an?.state.phase ?? 0, weights: { ...(an?.state.weights ?? {}) }, slidePerM: an && an.state.travelled > 0.5 ? an.state.slide / an.state.travelled : 0, reachError: an?.state.reachError ?? 0, swordReachError: an?.state.swordReachError ?? 0, pelvisOffset: an?.state.pelvisOffset ?? 0, footIK: an?.ikEnabled ?? false, override: this.animOverride, speedScale: this.animSpeed },
       cape: { tier: this.capeTier, physics: cape?.enabled ?? false, stretch: cape?.stats.maxStretch ?? 0, penetration: cape?.stats.maxPenetration ?? 0, meanSpeed: cape?.stats.meanSpeed ?? 0, resets: cape?.stats.resets ?? 0, nanResets: cape?.stats.nanResets ?? 0, teleportResets: cape?.stats.teleportResets ?? 0, steps: cape?.stats.steps ?? 0, hemBackM: hem, windScale: cape?.windScale ?? 1 },
-      camera: { dist: f?.dist ?? 0, pitchDeg: ((f?.pitch ?? 0) * 180) / Math.PI, yawDeg: ((f?.yaw ?? 0) * 180) / Math.PI, hit: f?.hit ?? "", fovYDeg: (this.camera.fov * 180) / Math.PI, fovXDeg: (2 * Math.atan(Math.tan(this.camera.fov / 2) * aspect) * 180) / Math.PI },
+      camera: { dist: f?.dist ?? 0, pitchDeg: ((f?.pitch ?? 0) * 180) / Math.PI, yawDeg: ((f?.yaw ?? 0) * 180) / Math.PI, hit: f?.hit ?? "", fovYDeg: (fovY * 180) / Math.PI, fovXDeg: (fovX * 180) / Math.PI, fovDefinition: horiz ? "horizontal" : "vertical" },
       timeMs: { ...this.t },
       texturesReady: this.texturesReady(),
       nonFinite: this.nonFinite,

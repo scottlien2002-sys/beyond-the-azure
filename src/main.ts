@@ -927,8 +927,16 @@ if (!report.pass) {
           stick: (x: number, y: number) => play.stick(x, y),
           hud: () => play.hudState(),
           info: () => b.lab.character.info(),
-          run: (on: boolean) => { b.lab.character.input.run = on; },
-          input: (x: number, y: number, run: boolean) => { const i = b.lab.character.input; i.x = x; i.y = y; i.run = run; },
+          run: (on: boolean) => play.setRun(on),
+          input: (x: number, y: number, run: boolean) => { const i = b.lab.character.input; i.x = x; i.y = y; play.setRun(run); },
+          fov: (deg: number) => { b.lab.character.playFovDeg = deg; },
+          orbitFrom: (rel: number, beta: number, radius: number) => {
+            const c = b.scene.activeCamera as unknown as { beta: number; radius: number; inertialBetaOffset: number; inertialRadiusOffset: number };
+            c.inertialBetaOffset = c.inertialRadiusOffset = 0;
+            c.beta = beta; c.radius = radius;
+            return b.lab.character.orbitFrom(rel);
+          },
+          forestDetail: (lodScale: number, groundRadiusScale: number) => b.lab.forest.setDetail({ lodScale, groundRadiusScale }),
           weapon: () => b.lab.character.toggleWeapon(),
           teleport: (x: number, z: number, yawDeg: number) => b.lab.character.teleport(x, z, yawDeg),
           respawn: () => b.lab.character.respawn(),

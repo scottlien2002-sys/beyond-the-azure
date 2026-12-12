@@ -39,7 +39,7 @@ test("A-01 asset import: optimised GLBs parse, LOD triangle budgets hold, no emb
     const g = glb(f);
     g.json.meshes.forEach((m: any, i: number) => assert.ok(g.json.accessors[m.primitives[0].indices].count / 3 <= lim[i]!, `${f} LOD${i}`));
   }
-  assert.ok(capeJ.lods.lod0!.triangles <= 5400 && capeJ.lods.lod2!.triangles <= 800);
+  assert.ok(capeJ.lods.lod0!.triangles <= 4000 && capeJ.lods.lod1!.triangles <= 2000 && capeJ.lods.lod2!.triangles <= 800);
   for (const f of ["characters/CHR-001_Adventurer_MASTER.glb", "characters/CHR-001_Adventurer_RIG.glb", "equipment/EQP-001_Star_Cape_MASTER.glb", "weapons/WPN-001_Azure_Sword_MASTER.glb", "weapons/WPN-002_Azure_Scabbard_MASTER.glb"]) assert.ok(existsSync(`assets-source/${f}`), f);
 });
 
@@ -471,6 +471,7 @@ test("A-20 camera collision: follows smoothly, pulls in front of terrain / trees
   for (let i = 0; i < 300; i++) cam2.update(1 / 60, ch.s);
   assert.ok(Math.abs(cam2.s.dist - CAM.dist) < 0.02 && Math.abs(cam2.s.ty - CAM.targetHeight) < 0.01);
   assert.ok(CAM.dist >= 3.5 && CAM.dist <= 5);
+  assert.ok(CAM.fovDeg >= 60 && CAM.fovDeg <= 70);
   // looking up from below: camera would go under the ground → clamped above it
   cam2.rotate(0, -2);
   for (let i = 0; i < 200; i++) cam2.update(1 / 60, ch.s);

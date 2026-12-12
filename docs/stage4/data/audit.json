@@ -414,7 +414,7 @@
     "footPlants": 4,
     "rawFootSlideModelUnits": 0.0752,
     "rawFootSlidePerUnitTravelled": 0.0475,
-    "boneLengthChangeMax": 1.580361,
+    "boneLengthChangeMax": 0.0,
     "fingerBleedDragMaxModelUnits": 0.0437,
     "nan": false
    }
