@@ -33,7 +33,7 @@
     "src/world/emeraldScatter.ts",
     "src/world/treeGen.ts",
     "src/world/emeraldLandscape.ts",
-    "src/world/emeraldWater.ts", "src/world/propsGeom.ts", "src/world/castleGeom.ts", "src/world/millGeom.ts", "src/world/bridgeGeom.ts", "src/world/meshKit.ts",
+    "src/world/emeraldWater.ts", "src/character/mathx.ts", "src/character/skeleton.ts", "src/character/locomotion.ts", "src/character/animator.ts", "src/character/weapon.ts", "src/character/cape.ts", "src/character/controller.ts", "src/world/propsGeom.ts", "src/world/castleGeom.ts", "src/world/millGeom.ts", "src/world/bridgeGeom.ts", "src/world/meshKit.ts",
     "src/rendering/memoryAudit.ts",
     "src/assets/ktx2Header.ts",
     "src/assets/labAssets.ts",

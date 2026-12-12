@@ -9,6 +9,8 @@
  */
 import type { Scene } from "@babylonjs/core/scene";
 import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
+import { CharacterSystem } from "../character/characterSystem.ts";
+import { WIND } from "../world/windMaterial.ts";
 import type { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import type { ShadowSystem } from "./shadowSystem.ts";
 import { SunLighting } from "./sunLighting.ts";
@@ -138,6 +140,7 @@ export class RenderingLab {
   readonly showcase: ShowcaseArea;
   /** Stage 2: the formal Emerald Forest map */
   readonly forest: EmeraldForest;
+  readonly character: CharacterSystem;
   /** last load error per resident area */
   readonly areaErrors: Partial<Record<ResidentAreaId, string>> = {};
   groundBuilding = false;
@@ -179,9 +182,12 @@ export class RenderingLab {
     this.ground = new GroundLab(scene, this.factory, baseUrl, ...areaHooks("ground"));
     this.showcase = new ShowcaseArea(scene, this.factory, baseUrl, ...areaHooks("showcase"), "show:");
     this.forest = new EmeraldForest(scene, this.cache, baseUrl, ...areaHooks("forest"));
+    // Stage 4: the player character lives in the forest area (same residency, shadows and shader prewarm)
+    this.character = new CharacterSystem(scene, this.cache, baseUrl, ...areaHooks("forest"), camera, () => [WIND.dirX * 1.2 * WIND.strength, 0, WIND.dirZ * 1.2 * WIND.strength]);
+    this.cache.onReplaced((o, n) => this.character.replaceTexture(o, n));
     // Stage 2.6: keep the orbit camera above the forest terrain (touch rotate / pinch / minimap)
     scene.onBeforeCameraRenderObservable.add(() => {
-      if (this.activeArea !== "forest" || !this.forest.query) return;
+      if (this.activeArea !== "forest" || !this.forest.query || this.character.playing) return;
       const c = this.camera;
       for (let i = 0; i < 6; i++) {
         const p = c.position;
@@ -202,7 +208,10 @@ export class RenderingLab {
     });
     this.quality = new QualityManager(scene, shadows, this.color, this.cache);
     this.quality.setVegetationDetail = (d) => this.forest.setDetail(d);
-    this.quality.setWorldTier = (t) => this.forest.setWorldTier(t);
+    this.quality.setWorldTier = (t) => {
+      this.forest.setWorldTier(t);
+      this.character.setTier(t);
+    };
     // shader prewarm: compile each mesh's material (incl. shadow-receiving defines) before it is shown
     this.residency = new AreaResidency(async (m) => {
       const mesh = m as unknown as Mesh;
@@ -231,9 +240,22 @@ export class RenderingLab {
     });
     this.residency.register({
       id: "forest",
-      load: () => this.forest.build(),
-      release: () => this.forest.release(),
-      meshesForPrewarm: () => this.forest.allMeshes(),
+      load: async () => {
+        await this.forest.build();
+        // a character failure must not take the accepted forest down: it is reported and the map still shows
+        try {
+          await this.character.load(this.forest.worldQuery());
+          this.character.setTier(this.quality.tier);
+        } catch (e) {
+          this.character.status = `載入失敗：${String(e)}`;
+          console.error(`character load failed: ${String(e)}`);
+        }
+      },
+      release: () => {
+        this.character.release();
+        this.forest.release();
+      },
+      meshesForPrewarm: () => [...this.forest.allMeshes(), ...this.character.allMeshes()],
     });
     this.engineInst = new EngineInstrumentation(scene.getEngine());
     this.engineInst.captureShaderCompilationTime = true;
@@ -341,6 +363,7 @@ export class RenderingLab {
     // residency: an area's materials / GPU textures live only while it is shown (one region at a time)
     if ((prev === "ground" || prev === "showcase") && area !== prev) this.residency.release(prev);
     for (const [m, g] of this.groupOf) if (g !== "common") m.setEnabled(g === area);
+    this.character.setActive(area === "forest"); // re-applies the character LOD selection over the group toggle
     // the showcase has its own (larger) ground: the grey lab floor would z-fight with it far away
     this.scene.getMeshByName("lab:ground")?.setEnabled(area !== "showcase" && area !== "forest");
     // the 150 m map needs a wider orbit than the test areas
@@ -369,7 +392,7 @@ export class RenderingLab {
    * current viewing direction and a walking-height orbit. Coordinates are clamped to the map.
    */
   forestGoto(x: number, z: number): boolean {
-    if (this.activeArea !== "forest" || !this.forest.query) return false;
+    if (this.activeArea !== "forest" || !this.forest.query || this.character.playing) return false;
     const cx = Math.max(-72, Math.min(72, x)), cz = Math.max(-72, Math.min(72, z));
     const h = this.forest.query.heightAt(cx, cz);
     if (!Number.isFinite(h)) return false;

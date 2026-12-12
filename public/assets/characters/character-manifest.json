@@ -1,0 +1,131 @@
+{
+ "version": 1,
+ "generatedBy": "tools/asset-pipeline/encode_ktx2.py",
+ "ktx2": false,
+ "character": {
+  "textures": {
+   "albedo": {
+    "fallback": "assets/characters/CHR-001_albedo.jpg",
+    "width": 2048,
+    "height": 2048,
+    "fallbackBytes": 1140733,
+    "fallbackSha256": "a8ee210c6972f58356caf4cef4f20aed6f160cf4e0328101aee2d2dabbe5f95d"
+   },
+   "normal": {
+    "fallback": "assets/characters/CHR-001_normal.png",
+    "width": 1024,
+    "height": 1024,
+    "fallbackBytes": 1573525,
+    "fallbackSha256": "18c17b4f7d723141c9a438318af4b77d0b91dce9016f553bb308048ab2aed136"
+   },
+   "orm": {
+    "fallback": "assets/characters/CHR-001_orm.png",
+    "width": 1024,
+    "height": 1024,
+    "fallbackBytes": 638408,
+    "fallbackSha256": "e8dbbe5da08e2e4a476528454e140b87c7b061bfa04a8d20ddcd5a4deb13cc93"
+   }
+  },
+  "glb": "assets/characters/CHR-001_Adventurer.glb",
+  "triangles": [
+   16000,
+   7999,
+   3999
+  ],
+  "rig": "assets/characters/CHR-001_rig.json",
+  "fit": "assets/characters/CHR-001_fit.json"
+ },
+ "sword": {
+  "textures": {
+   "albedo": {
+    "fallback": "assets/weapons/WPN-001_Azure_Sword_albedo.jpg",
+    "width": 1024,
+    "height": 1024,
+    "fallbackBytes": 432901,
+    "fallbackSha256": "c62f8e48ecb6ede88a2674c3c63bffb6837ba2d10f0702a2f4b00f40323c3fdd"
+   },
+   "normal": {
+    "fallback": "assets/weapons/WPN-001_Azure_Sword_normal.png",
+    "width": 512,
+    "height": 512,
+    "fallbackBytes": 486671,
+    "fallbackSha256": "45065773f2139a5ac33be4d4412cb9d672071b7ac2be4af2e16131d09f08b41d"
+   },
+   "orm": {
+    "fallback": "assets/weapons/WPN-001_Azure_Sword_orm.png",
+    "width": 512,
+    "height": 512,
+    "fallbackBytes": 293713,
+    "fallbackSha256": "b7e8c7a51fc4f01a08394ac69128e2e483d2174fac99a3cbe9f9d77aa6ee81cb"
+   }
+  },
+  "glb": "assets/weapons/WPN-001_Azure_Sword.glb",
+  "triangles": [
+   3000,
+   1200,
+   400
+  ]
+ },
+ "scabbard": {
+  "textures": {
+   "albedo": {
+    "fallback": "assets/weapons/WPN-002_Azure_Scabbard_albedo.jpg",
+    "width": 1024,
+    "height": 1024,
+    "fallbackBytes": 414952,
+    "fallbackSha256": "30654dd5d7b4c4b00adcfe6251c1c0d4ef2b76b1c3be61d6c94a587fe98554ff"
+   },
+   "normal": {
+    "fallback": "assets/weapons/WPN-002_Azure_Scabbard_normal.png",
+    "width": 512,
+    "height": 512,
+    "fallbackBytes": 497349,
+    "fallbackSha256": "72beba165886ed850d91d75eb50d717f9ec230c77e7c0e16c633b4d090d5d773"
+   },
+   "orm": {
+    "fallback": "assets/weapons/WPN-002_Azure_Scabbard_orm.png",
+    "width": 512,
+    "height": 512,
+    "fallbackBytes": 206630,
+    "fallbackSha256": "6f2f52da5cac485104d8be0523183b53c9d08efac5522331ed020dd42018c3ef"
+   }
+  },
+  "glb": "assets/weapons/WPN-002_Azure_Scabbard.glb",
+  "triangles": [
+   2000,
+   800,
+   300
+  ]
+ },
+ "cape": {
+  "textures": {
+   "albedo": {
+    "fallback": "assets/equipment/EQP-001_albedo.jpg",
+    "width": 1024,
+    "height": 1024,
+    "fallbackBytes": 247141,
+    "fallbackSha256": "87f8af296c66f90dd13a622d0f90b7a6cb021e47016c251433826ec49e807509"
+   },
+   "normal": {
+    "fallback": "assets/equipment/EQP-001_normal.png",
+    "width": 512,
+    "height": 512,
+    "fallbackBytes": 247711,
+    "fallbackSha256": "8aa7e9e24f116f3f18398f41833960ebca462c9ebcf249e45b05b4a18252a2de"
+   },
+   "orm": {
+    "fallback": "assets/equipment/EQP-001_orm.png",
+    "width": 512,
+    "height": 512,
+    "fallbackBytes": 94084,
+    "fallbackSha256": "3b379fb725c545b6010239bc1fdc35ae9e68499aa19eec22fdb42440951c171b"
+   }
+  },
+  "json": "assets/equipment/EQP-001_Star_Cape.json"
+ },
+ "spawn": {
+  "x": -13.0,
+  "z": -34.0,
+  "yawDeg": 67.0
+ }
+}

@@ -17,6 +17,7 @@ import { FOREST_VIEWS } from "./world/emeraldViews.ts";
 import { WindPlugin } from "./world/windMaterial.ts";
 import { tourAt } from "./lab/showcaseLayout.ts";
 import { mb } from "./rendering/gpuMemory.ts";
+import { initPlayMode } from "./game/playMode.ts";
 
 type BtaWindow = Window & {
   __BTA__?: {
@@ -28,6 +29,7 @@ type BtaWindow = Window & {
     snapshot?: () => unknown;
     report?: () => string;
     lab?: Record<string, unknown>;
+    play?: Record<string, unknown>;
     test?: {
       loseContext: (restoreAfterMs?: number) => boolean;
       background: (hidden: boolean) => void;
@@ -897,7 +899,61 @@ if (!report.pass) {
           return () => b.engine.onEndFrameObservable.remove(o);
         },
       });
+      // ---------- Stage 4: play mode HUD + Character Lab ----------
+      const play = initPlayMode(document, {
+        character: b.lab.character,
+        enterForest: () => { if (b.lab.activeArea !== "forest") b.lab.setZone("fRoad" as never); },
+        forestReady: () => b.lab.activeArea === "forest" && b.lab.residency.state("forest") === "resident" && !b.lab.busy(),
+        lookAt: (x, y, z, r) => {
+          const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number; target: { clone(): { set(x: number, y: number, z: number): void } } };
+          const t = c.target.clone();
+          t.set(x, y, z);
+          c.setTarget(t);
+          c.radius = r;
+          c.beta = 1.35;
+        },
+        toast: (m) => overlay.toast(m),
+        baseUrl: import.meta.env.BASE_URL,
+      });
+      const qs = new URLSearchParams(location.search);
+      if (qs.get("play") === "1") play.enter();
+      else if (qs.get("charlab") === "1") play.openCharLab(true);
       if (w.__BTA__) {
+        w.__BTA__.play = {
+          enter: () => play.enter(),
+          exit: () => play.exit(),
+          playing: () => play.playing(),
+          charLab: (on: boolean) => play.openCharLab(on),
+          stick: (x: number, y: number) => play.stick(x, y),
+          hud: () => play.hudState(),
+          info: () => b.lab.character.info(),
+          run: (on: boolean) => { b.lab.character.input.run = on; },
+          input: (x: number, y: number, run: boolean) => { const i = b.lab.character.input; i.x = x; i.y = y; i.run = run; },
+          weapon: () => b.lab.character.toggleWeapon(),
+          teleport: (x: number, z: number, yawDeg: number) => b.lab.character.teleport(x, z, yawDeg),
+          respawn: () => b.lab.character.respawn(),
+          cam: (dy: number, dp: number) => b.lab.character.rotateCamera(dy, dp),
+          camState: () => ({ ...(b.lab.character.follow?.s ?? {}) }),
+          joint: (n: string) => b.lab.character.jointWorld(n),
+          node: (n: string) => b.lab.character.nodeWorld(n),
+          socket: (n: string) => b.lab.character.socketWorld(n),
+          sword: () => b.lab.character.swordWorld(),
+          lod: (m: "auto" | 0 | 1 | 2) => b.lab.character.setLod(m),
+          debug: (k: string, on: boolean) => b.lab.character.setDebug(k as never, on),
+          anim: (o: string, speed = 1) => { b.lab.character.animOverride = o as never; b.lab.character.animSpeed = speed; },
+          capePhysics: (on: boolean) => b.lab.character.setCapePhysics(on),
+          wind: (s: number) => b.lab.character.setWindScale(s),
+          footIK: (on: boolean) => b.lab.character.setFootIK(on),
+          tier: (t: "low" | "medium" | "high") => b.lab.character.setTier(t),
+          stage: (on: boolean) => { b.lab.character.labStage = on; },
+          turntable: (v: number) => b.lab.character.setTurntable(v),
+          orbit: (alpha: number, beta: number, radius: number) => {
+            const c = b.scene.activeCamera as unknown as { alpha: number; beta: number; radius: number; inertialAlphaOffset: number; inertialBetaOffset: number; inertialRadiusOffset: number };
+            c.inertialAlphaOffset = c.inertialBetaOffset = c.inertialRadiusOffset = 0;
+            c.alpha = alpha; c.beta = beta; c.radius = radius;
+          },
+          ground: (x: number, z: number) => { const q = b.lab.forest.worldQuery(); return { h: q.height(x, z), deck: q.deck(x, z), water: q.waterDepth(x, z), circles: q.circles(x, z, 2).length }; },
+        };
         w.__BTA__.ready = true;
         w.__BTA__.report = buildReport;
         w.__BTA__.snapshot = () => ({ perf: perf.snapshot(), status: b.status(), totals: tel.totals(), lifecycle: { ...tel.lifecycle }, listeners: { ...tel.listeners }, events: tel.lossEvents(), log: tel.recentEntries(50) });

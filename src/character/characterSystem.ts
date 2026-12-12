@@ -1,0 +1,684 @@
+/**
+ * Stage 4 — character runtime (Babylon side). Loads the optimised GLBs, creates the PBR materials (KTX2 through the
+ * shared TextureCache), and every frame: controller → animator → joint TransformNodes, equipment sockets, cape
+ * cloth → dynamic mesh, follow camera. All behaviour lives in the pure modules (unit-tested); this file only
+ * exchanges data with the scene. Model space is mapped to the world by the loader's "__root__" node, whose world
+ * matrix is read back from Babylon (never assumed).
+ */
+import type { Scene } from "@babylonjs/core/scene";
+import { Mesh } from "@babylonjs/core/Meshes/mesh";
+import type { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh";
+import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
+import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
+import { VertexBuffer } from "@babylonjs/core/Buffers/buffer";
+import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
+import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
+import { Color3 } from "@babylonjs/core/Maths/math.color";
+import { Matrix, Quaternion, Vector3 } from "@babylonjs/core/Maths/math.vector";
+import type { Texture } from "@babylonjs/core/Materials/Textures/texture";
+import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
+import type { Observer } from "@babylonjs/core/Misc/observable";
+import { CreateLineSystem } from "@babylonjs/core/Meshes/Builders/linesBuilder";
+import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
+import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
+import type { LinesMesh } from "@babylonjs/core/Meshes/linesMesh";
+import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
+import { Skeleton, SkinnedPoint, type RigJson } from "./skeleton.ts";
+import { Animator, type FitJson } from "./animator.ts";
+import { WeaponMachine, type WeaponPose } from "./weapon.ts";
+import { CapeSim, CAPE_TIERS, capeMesh, fillCapeMesh, type CapeJson, type CapeMesh, type Capsule, type CapeTierId } from "./cape.ts";
+import { CharacterController, FollowCamera, planarFrame, CAM, type WorldQuery, type MoveInput } from "./controller.ts";
+import { type M4, type V3, mInvAffine, mMul, mPoint, mPos, mRot } from "./mathx.ts";
+
+interface TexMeta { ktx2?: string; fallback: string; bytes?: number; levels?: number }
+export interface CharacterManifest {
+  version: number;
+  character: { glb: string; rig: string; fit: string; textures: Record<"albedo" | "normal" | "orm", TexMeta>; triangles: number[] };
+  sword: { glb: string; textures: Record<"albedo" | "normal" | "orm", TexMeta>; triangles: number[] };
+  scabbard: { glb: string; textures: Record<"albedo" | "normal" | "orm", TexMeta>; triangles: number[] };
+  cape: { json: string; textures: Record<"albedo" | "normal" | "orm", TexMeta> };
+  spawn: { x: number; z: number; yawDeg: number };
+}
+
+export type AnimOverride = "auto" | "idle" | "walk" | "run" | "strafeL" | "strafeR" | "back" | "turn";
+export interface CharacterInfo {
+  loaded: boolean;
+  status: string;
+  active: boolean;
+  playing: boolean;
+  lod: number;
+  lodMode: "auto" | 0 | 1 | 2;
+  triangles: { character: number; cape: number; sword: number; scabbard: number; total: number };
+  bones: number;
+  pos: [number, number, number];
+  yawDeg: number;
+  speed: number;
+  blocked: string;
+  onDeck: boolean;
+  weapon: string;
+  swordParent: string;
+  anim: { phase: number; weights: Record<string, number>; slidePerM: number; reachError: number; swordReachError: number; pelvisOffset: number; footIK: boolean; override: AnimOverride; speedScale: number };
+  cape: { tier: CapeTierId; physics: boolean; stretch: number; penetration: number; meanSpeed: number; resets: number; nanResets: number; teleportResets: number; steps: number; hemBackM: number; windScale: number };
+  camera: { dist: number; pitchDeg: number; yawDeg: number; hit: string; fovYDeg: number; fovXDeg: number };
+  timeMs: { anim: number; cape: number; total: number };
+  texturesReady: boolean;
+  nonFinite: number;
+  debug: { skeleton: boolean; wire: boolean; sockets: boolean; proxies: boolean; capeGrid: boolean; normalMap: boolean };
+  modelToWorldDet: number;
+}
+
+const CORE = /upperBack|midBack|lowerBack|pelvis|thigh|calf|pauldron|scabbard/;
+
+export class CharacterSystem {
+  loaded = false;
+  status = "未載入";
+  playing = false;
+  private active = false;
+  private manifest: CharacterManifest | null = null;
+  private skel: Skeleton | null = null;
+  anim: Animator | null = null;
+  readonly weapon = new WeaponMachine();
+  private wpose: WeaponPose = this.weapon.pose();
+  controller: CharacterController | null = null;
+  follow: FollowCamera | null = null;
+  private cape: CapeSim | null = null;
+  private capeJson: CapeJson | null = null;
+  private capeMeshes: { data: CapeMesh; mesh: Mesh }[] = [];
+  private capeBind: SkinnedPoint[] = [];
+  private capeTargets = new Float64Array(0);
+  private capeOut = 1;
+  capeTier: CapeTierId = "medium";
+  private root: TransformNode | null = null;
+  private modelRoot: TransformNode | null = null;
+  private joints: (TransformNode | null)[] = [];
+  private lods: Mesh[] = [];
+  private swordHolder: TransformNode | null = null;
+  private scabbardHolder: TransformNode | null = null;
+  private swordLods: Mesh[] = [];
+  private scabLods: Mesh[] = [];
+  private readonly meshes: Mesh[] = [];
+  private readonly materials: PBRMaterial[] = [];
+  private readonly acquired: Texture[] = [];
+  private normalTex = new Map<PBRMaterial, Texture>();
+  private obs: Observer<Scene> | null = null;
+  private world: WorldQuery | null = null;
+  input: MoveInput = { x: 0, y: 0, run: false, camYaw: 0 };
+  lodMode: "auto" | 0 | 1 | 2 = "auto";
+  private lod = 0;
+  animOverride: AnimOverride = "auto";
+  animSpeed = 1;
+  private dbg = { skeleton: false, wire: false, sockets: false, proxies: false, capeGrid: false, normalMap: true };
+  private dbgNodes: { skel?: LinesMesh; grid?: LinesMesh; sockets: Mesh[]; proxies: Mesh[] } = { sockets: [], proxies: [] };
+  private t = { anim: 0, cape: 0, total: 0 };
+  private nonFinite = 0;
+  private savedCam: { alpha: number; beta: number; radius: number; target: Vector3; lower: number | null } | null = null;
+  private turntable = 0;
+  private windT = 0;
+  /** overrides the controller in the Character Lab (stand still, optional turntable) */
+  labStage = false;
+
+  constructor(
+    private readonly scene: Scene,
+    private readonly cache: TextureCache,
+    private readonly baseUrl: string,
+    private readonly register: (m: Mesh, cast: boolean) => void,
+    private readonly unregister: (m: Mesh) => void,
+    private readonly camera: ArcRotateCamera,
+    private readonly wind: () => V3,
+  ) {}
+
+  private tex(f: TexMeta, kind: TexRequest["kind"]): Texture {
+    const req: TexRequest = { url: `${this.baseUrl}${f.ktx2 ?? f.fallback}`, kind, fallbackUrl: `${this.baseUrl}${f.fallback}` };
+    if (f.ktx2 && f.levels !== undefined) req.levels = f.levels;
+    if (f.bytes !== undefined) req.fileBytes = f.bytes;
+    const t = this.cache.acquire(req);
+    this.acquired.push(t);
+    return t;
+  }
+
+  private material(name: string, t: Record<"albedo" | "normal" | "orm", TexMeta>): PBRMaterial {
+    const m = new PBRMaterial(`char:${name}`, this.scene);
+    m.albedoTexture = this.tex(t.albedo, "color");
+    const n = this.tex(t.normal, "normal");
+    m.bumpTexture = n;
+    this.normalTex.set(m, n);
+    m.metallicTexture = this.tex(t.orm, "data");
+    m.useAmbientOcclusionFromMetallicTextureRed = true;
+    m.useRoughnessFromMetallicTextureGreen = true;
+    m.useMetallnessFromMetallicTextureBlue = true;
+    m.metallic = 1;
+    m.roughness = 1;
+    // the Tripo sources are double-sided; the meshes sit under a mirrored loader root
+    m.backFaceCulling = false;
+    this.materials.push(m);
+    return m;
+  }
+
+  private async json<T>(path: string): Promise<T> {
+    const r = await fetch(`${this.baseUrl}${path}`);
+    if (!r.ok) throw new Error(`${path} ${r.status}`);
+    return JSON.parse(await r.text()) as T;
+  }
+
+  private async glb(path: string): Promise<{ root: TransformNode; meshes: Mesh[]; nodes: TransformNode[] }> {
+    await import("@babylonjs/loaders/glTF/2.0");
+    const { SceneLoader } = await import("@babylonjs/core/Loading/sceneLoader");
+    const i = path.lastIndexOf("/");
+    const c = await SceneLoader.LoadAssetContainerAsync(`${this.baseUrl}${path.slice(0, i + 1)}`, path.slice(i + 1), this.scene);
+    c.addAllToScene();
+    for (const m of c.materials) m.dispose(); // replaced by our own PBR materials
+    const meshes = c.meshes.filter((m): m is Mesh => m instanceof Mesh && m.getTotalVertices() > 0);
+    for (const m of meshes) {
+      // project convention: textures are loaded bottom-up (v up) → flip the glTF v coordinate once
+      const uv = m.getVerticesData(VertexBuffer.UVKind);
+      if (uv) {
+        for (let k = 1; k < uv.length; k += 2) uv[k] = 1 - uv[k]!;
+        m.setVerticesData(VertexBuffer.UVKind, uv, false);
+      }
+      m.isPickable = false;
+    }
+    return { root: c.meshes[0] as unknown as TransformNode, meshes, nodes: c.transformNodes };
+  }
+
+  async load(world: WorldQuery): Promise<void> {
+    if (this.loaded) return;
+    this.world = world;
+    const M = await this.json<CharacterManifest>("assets/characters/character-manifest.json");
+    this.manifest = M;
+    const [rig, fit, capeJ] = await Promise.all([this.json<RigJson>(M.character.rig), this.json<FitJson>(M.character.fit), this.json<CapeJson>(M.cape.json)]);
+    this.skel = new Skeleton(rig);
+    this.anim = new Animator(this.skel, fit);
+    this.controller = new CharacterController(world);
+    this.follow = new FollowCamera(world);
+    // --- character
+    const ch = await this.glb(M.character.glb);
+    this.root = new TransformNode("char:root", this.scene);
+    this.modelRoot = ch.root;
+    ch.root.parent = this.root;
+    const byName = new Map(ch.nodes.map((n) => [n.name, n]));
+    this.joints = this.skel.names.map((n) => byName.get(n) ?? null);
+    const missing = this.joints.filter((j) => !j).length;
+    if (missing) throw new Error(`character rig: ${missing} joint nodes missing in the GLB`);
+    const mat = this.material("adventurer", M.character.textures);
+    this.lods = [0, 1, 2].map((i) => ch.meshes.find((m) => m.name.includes(`LOD${i}`))!).filter(Boolean);
+    if (this.lods.length !== 3) throw new Error("character GLB: LOD meshes not found");
+    for (const m of this.lods) {
+      m.material = mat;
+      // the bind-pose bounds are widened so strides, the sword arm and slopes never get the mesh frustum-culled
+      const bb = m.getBoundingInfo().boundingBox;
+      m.buildBoundingInfo(bb.minimum.subtract(new Vector3(0.7, 0.3, 0.9)), bb.maximum.add(new Vector3(0.7, 0.3, 0.9)));
+      this.add(m, true);
+    }
+    // --- sword / scabbard: geometry re-parented under holders that live in model space (under the loader root)
+    const equip = async (name: string, spec: CharacterManifest["sword"]) => {
+      const g = await this.glb(spec.glb);
+      const holder = new TransformNode(`char:${name}`, this.scene);
+      holder.parent = this.modelRoot;
+      holder.rotationQuaternion = Quaternion.Identity();
+      const m = this.material(name, spec.textures);
+      const lods = [0, 1, 2].map((i) => g.meshes.find((x) => x.name.includes(`LOD${i}`))!).filter(Boolean);
+      for (const x of lods) {
+        x.parent = holder;
+        x.material = m;
+        this.add(x, true);
+      }
+      g.root.dispose(true, false);
+      return { holder, lods };
+    };
+    const sw = await equip("sword", M.sword);
+    const sc = await equip("scabbard", M.scabbard);
+    this.swordHolder = sw.holder; this.swordLods = sw.lods;
+    this.scabbardHolder = sc.holder; this.scabLods = sc.lods;
+    // --- cape: dynamic meshes (world space, positioned at the character root)
+    this.capeJson = capeJ;
+    this.cape = new CapeSim(capeJ);
+    this.capeBind = capeJ.rest.map((p, i) => new SkinnedPoint(this.skel!, p, capeJ.bindJoints[i]!, capeJ.bindWeights[i]!));
+    this.capeTargets = new Float64Array(this.cape.n * 3);
+    const cmat = this.material("cape", M.cape.textures);
+    cmat.backFaceCulling = false;
+    for (const sub of [3, 2, 1]) {
+      const data = capeMesh(capeJ, sub);
+      const mesh = new Mesh(`char:cape:lod${3 - sub}`, this.scene);
+      const vd = new VertexData();
+      vd.positions = data.positions;
+      vd.normals = data.normals;
+      vd.uvs = data.uvs;
+      vd.indices = data.indices;
+      vd.applyToMesh(mesh, true);
+      mesh.material = cmat;
+      mesh.isPickable = false;
+      mesh.buildBoundingInfo(new Vector3(-1.8, -0.4, -1.8), new Vector3(1.8, 2.4, 1.8));
+      this.add(mesh, true);
+      this.capeMeshes.push({ data, mesh });
+    }
+    this.respawn();
+    this.obs = this.scene.onBeforeRenderObservable.add(() => this.frame());
+    this.scene.getEngine().onContextRestoredObservable.add(() => this.cape?.reset(this.capeTargets));
+    this.loaded = true;
+    this.status = "已載入";
+    this.applyLod();
+    this.setActive(this.active);
+  }
+
+  private add(m: Mesh, cast: boolean): void {
+    this.register(m, cast);
+    this.meshes.push(m);
+  }
+
+  allMeshes(): Mesh[] {
+    return this.meshes;
+  }
+
+  texturesReady(): boolean {
+    return this.acquired.every((t) => this.cache.isReady(t));
+  }
+
+  replaceTexture(o: Texture, n: Texture): void {
+    for (const m of this.materials) {
+      if (m.albedoTexture === o) m.albedoTexture = n;
+      if (m.bumpTexture === o) m.bumpTexture = n;
+      if (m.metallicTexture === o) m.metallicTexture = n;
+      if (this.normalTex.get(m) === o) this.normalTex.set(m, n);
+    }
+    const k = this.acquired.indexOf(o);
+    if (k >= 0) this.acquired[k] = n;
+  }
+
+  /** the forest area is shown (the character exists only there) */
+  setActive(on: boolean): void {
+    this.active = on;
+    if (!this.loaded) return;
+    for (const m of this.meshes) m.setEnabled(on);
+    if (on) this.applyLod();
+    if (!on && this.playing) this.setPlaying(false);
+  }
+
+  respawn(): void {
+    if (!this.controller || !this.manifest || !this.follow) return;
+    const s = this.manifest.spawn;
+    this.controller.teleport(s.x, s.z, (s.yawDeg * Math.PI) / 180);
+    this.follow.snap(this.controller.s);
+    this.weapon.reset(false);
+    this.wpose = this.weapon.pose();
+    this.anim?.reset();
+    this.needCapeReset = true;
+  }
+  private needCapeReset = true;
+
+  teleport(x: number, z: number, yawDeg = 0): void {
+    if (!this.controller || !this.follow) return;
+    this.controller.teleport(x, z, (yawDeg * Math.PI) / 180);
+    this.follow.snap(this.controller.s);
+    this.anim?.reset();
+  }
+
+  /** third-person play: the follow camera drives the lab's ArcRotateCamera, whose own inputs are detached */
+  setPlaying(on: boolean): void {
+    if (!this.loaded || on === this.playing) return;
+    this.playing = on;
+    const c = this.camera;
+    if (on) {
+      this.savedCam = { alpha: c.alpha, beta: c.beta, radius: c.radius, target: c.target.clone(), lower: c.lowerRadiusLimit };
+      c.detachControl();
+      c.lowerRadiusLimit = 0.4;
+      c.inertialAlphaOffset = c.inertialBetaOffset = c.inertialRadiusOffset = 0;
+      this.follow!.snap(this.controller!.s);
+    } else {
+      c.attachControl(this.scene.getEngine().getRenderingCanvas(), true);
+      if (this.savedCam) {
+        c.lowerRadiusLimit = this.savedCam.lower;
+        c.setTarget(this.savedCam.target);
+        c.alpha = this.savedCam.alpha; c.beta = this.savedCam.beta; c.radius = this.savedCam.radius;
+      }
+      this.input.x = this.input.y = 0;
+    }
+  }
+
+  toggleWeapon(): boolean {
+    return this.weapon.toggle();
+  }
+  rotateCamera(dYaw: number, dPitch: number): void {
+    this.follow?.rotate(dYaw, dPitch);
+  }
+  zoomCamera(d: number): void {
+    this.follow?.zoom(d);
+  }
+
+  setTier(t: CapeTierId): void {
+    this.capeTier = t;
+    this.applyLod();
+  }
+
+  private applyLod(): void {
+    if (!this.loaded && this.lods.length !== 3) return;
+    // the player character is always close to the camera in play: LOD0 on medium / high, LOD1 on the low tier;
+    // LOD2 only through the Character Lab switch
+    const lod = this.lodMode === "auto" ? (this.capeTier === "low" ? 1 : 0) : this.lodMode;
+    this.lod = lod;
+    const show = (arr: Mesh[] | { mesh: Mesh }[], i: number) => arr.forEach((m, k) => ("mesh" in m ? m.mesh : m).setEnabled(this.active && k === i));
+    show(this.lods, lod);
+    show(this.swordLods, lod);
+    show(this.scabLods, lod);
+    show(this.capeMeshes, lod);
+  }
+  setLod(mode: "auto" | 0 | 1 | 2): void {
+    this.lodMode = mode;
+    this.applyLod();
+  }
+
+  private setHolder(h: TransformNode, m: M4): void {
+    const p = mPos(m), q = mRot(m);
+    h.position.set(p[0], p[1], p[2]);
+    h.rotationQuaternion!.set(q[0], q[1], q[2], q[3]);
+  }
+
+  private frame(): void {
+    if (!this.loaded || !this.active) return;
+    const t0 = performance.now();
+    const engine = this.scene.getEngine();
+    const dt = Math.min(0.1, engine.getDeltaTime() / 1000);
+    const ctl = this.controller!, an = this.anim!, cs = ctl.s;
+    // ---------------- controller
+    let speed = 0, moveLocal: V3 = [0, 0, 1], turn = 0, accel = 0;
+    if (this.playing && !this.labStage) {
+      this.input.camYaw = this.follow!.s.yaw;
+      ctl.update(dt, this.input);
+      speed = cs.speed; moveLocal = ctl.moveLocal(); turn = -cs.turnRate; accel = cs.accel;
+    } else if (this.labStage && this.turntable) {
+      cs.yaw += this.turntable * dt;
+    }
+    if (this.animOverride !== "auto") {
+      const o = this.animOverride;
+      speed = o === "idle" || o === "turn" ? 0 : o === "run" ? 4 : o === "walk" ? 1.6 : 1.4;
+      moveLocal = o === "strafeL" ? [1, 0, 0] : o === "strafeR" ? [-1, 0, 0] : o === "back" ? [0, 0, -1] : [0, 0, 1];
+      turn = o === "turn" ? 2.5 : 0;
+      accel = 0;
+    }
+    this.root!.position.set(cs.x, cs.y, cs.z);
+    this.root!.rotation.y = cs.yaw;
+    this.root!.computeWorldMatrix(true);
+    const M = this.modelRoot!.computeWorldMatrix(true).m as unknown as M4;
+    const Minv = mInvAffine(M);
+    // ---------------- animation
+    this.wpose = this.weapon.update(dt * this.animSpeed);
+    const frame = planarFrame(cs.x, cs.z, cs.yaw);
+    const w = this.world!;
+    const baseY = cs.y;
+    const ground = (mx: number, mz: number) => {
+      const [wx, wz] = frame.toWorld(mx, mz);
+      const d = w.deck(wx, wz);
+      const t = w.height(wx, wz);
+      const h = d !== null && d > t && baseY > d - 0.7 ? d : t;
+      const nw = d !== null && h === d ? ([0, 1, 0] as V3) : w.normal(wx, wz);
+      // world normal → model space (rotation only)
+      const nm: V3 = [Minv[0]! * nw[0] + Minv[4]! * nw[1] + Minv[8]! * nw[2], Minv[1]! * nw[0] + Minv[5]! * nw[1] + Minv[9]! * nw[2], Minv[2]! * nw[0] + Minv[6]! * nw[1] + Minv[10]! * nw[2]];
+      return { h: h - baseY, n: nm };
+    };
+    const ta = performance.now();
+    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame });
+    const pose = an.pose;
+    if (!pose.finite()) {
+      this.nonFinite++;
+      pose.reset();
+      pose.fk();
+    }
+    for (let i = 0; i < this.joints.length; i++) {
+      const n = this.joints[i]!, r = pose.r[i]!, t = pose.t[i]!;
+      n.position.set(t[0], t[1], t[2]);
+      n.rotationQuaternion!.set(r[0], r[1], r[2], r[3]);
+    }
+    this.setHolder(this.swordHolder!, an.sword);
+    this.setHolder(this.scabbardHolder!, an.socket("SOCKET_Scabbard"));
+    this.t.anim = performance.now() - ta;
+    // ---------------- cape
+    const tc = performance.now();
+    const cape = this.cape!, tg = this.capeTargets;
+    for (let i = 0; i < this.capeBind.length; i++) {
+      const p = mPoint(M, this.capeBind[i]!.at(pose));
+      tg[i * 3] = p[0]; tg[i * 3 + 1] = p[1]; tg[i * 3 + 2] = p[2];
+    }
+    if (this.needCapeReset) {
+      cape.reset(tg);
+      this.needCapeReset = false;
+      // which side of the grid normal is outside: away from the upper back
+      const back = mPoint(M, an.pose.pos(this.skel!.id("Spine02")));
+      const mid = Math.floor(this.capeJson!.rows / 2) * this.capeJson!.cols + Math.floor(this.capeJson!.cols / 2);
+      const data = this.capeMeshes[0]!.data;
+      fillCapeMesh(data, this.capeJson!, cape.pos, 1, [0, 0, 0]);
+      const R = data.R, C = data.C, o = (Math.floor(R / 2) * C + Math.floor(C / 2)) * 3;
+      const nx = data.normals[o]!, ny = data.normals[o + 1]!, nz = data.normals[o + 2]!;
+      const dx = cape.pos[mid * 3]! - back[0], dy = cape.pos[mid * 3 + 1]! - back[1], dz = cape.pos[mid * 3 + 2]! - back[2];
+      this.capeOut = nx * dx + ny * dy * 0.2 + nz * dz >= 0 ? 1 : -1;
+    }
+    const caps: Capsule[] = [];
+    for (const c of an.fit.proxies) {
+      const j = this.skel!.id(c.joint);
+      const jm = mMul(M, pose.world[j]!);
+      caps.push({ a: mPoint(jm, c.a), b: mPoint(jm, c.b), r: c.r, core: CORE.test(c.name) });
+    }
+    this.windT += dt;
+    const wv = this.wind();
+    const gust = 0.55 + 0.45 * Math.sin(this.windT * 0.9) * Math.sin(this.windT * 0.37 + 1.3);
+    cape.update(dt, tg, caps, [wv[0] * gust, 0, wv[2] * gust], CAPE_TIERS[this.capeTier]);
+    const cm = this.capeMeshes[this.lod] ?? this.capeMeshes[0]!;
+    const origin: V3 = [cs.x, cs.y, cs.z];
+    fillCapeMesh(cm.data, this.capeJson!, cape.pos, this.capeOut, origin);
+    cm.mesh.position.set(origin[0], origin[1], origin[2]);
+    cm.mesh.updateVerticesData(VertexBuffer.PositionKind, cm.data.positions, false, false);
+    cm.mesh.updateVerticesData(VertexBuffer.NormalKind, cm.data.normals, false, false);
+    this.t.cape = performance.now() - tc;
+    // ---------------- camera
+    if (this.playing) {
+      const f = this.follow!;
+      f.update(dt, cs);
+      const c = this.camera, s = f.s;
+      const ox = s.px - s.tx, oy = s.py - s.ty, oz = s.pz - s.tz, r = Math.hypot(ox, oy, oz) || 1;
+      c.target.set(s.tx, s.ty, s.tz);
+      c.radius = r;
+      c.beta = Math.acos(Math.max(-1, Math.min(1, oy / r)));
+      c.alpha = Math.atan2(oz, ox);
+    }
+    this.updateDebug(M, caps);
+    this.t.total = performance.now() - t0;
+  }
+
+  // ---------------- Character Lab debug views
+  setDebug(k: keyof CharacterSystem["dbg"], on: boolean): void {
+    this.dbg[k] = on;
+    if (k === "wire") for (const m of this.materials) m.wireframe = on;
+    if (k === "normalMap") for (const m of this.materials) m.bumpTexture = on ? (this.normalTex.get(m) ?? null) : null;
+    if (!on) {
+      if (k === "skeleton") { this.dbgNodes.skel?.dispose(); this.dbgNodes.skel = undefined; }
+      if (k === "capeGrid") { this.dbgNodes.grid?.dispose(); this.dbgNodes.grid = undefined; }
+      if (k === "sockets") { this.dbgNodes.sockets.forEach((m) => m.dispose()); this.dbgNodes.sockets = []; }
+      if (k === "proxies") { this.dbgNodes.proxies.forEach((m) => m.dispose()); this.dbgNodes.proxies = []; }
+    }
+  }
+  setCapePhysics(on: boolean): void {
+    if (this.cape) this.cape.enabled = on;
+  }
+  setWindScale(s: number): void {
+    if (this.cape) this.cape.windScale = s;
+  }
+  setFootIK(on: boolean): void {
+    if (this.anim) this.anim.ikEnabled = on;
+  }
+  setTurntable(radPerSec: number): void {
+    this.turntable = radPerSec;
+  }
+
+  private dbgMat(name: string, c: Color3): StandardMaterial {
+    const m = new StandardMaterial(`char:dbg:${name}`, this.scene);
+    m.disableLighting = true;
+    m.emissiveColor = c;
+    m.alpha = 0.45;
+    return m;
+  }
+
+  private updateDebug(M: M4, caps: Capsule[]): void {
+    const d = this.dbg, pose = this.anim!.pose, sk = this.skel!;
+    if (d.skeleton) {
+      const lines: Vector3[][] = [];
+      for (let i = 0; i < sk.count; i++) {
+        const p = sk.parent[i]!;
+        if (p < 0) continue;
+        const a = mPoint(M, pose.pos(p)), b = mPoint(M, pose.pos(i));
+        lines.push([new Vector3(a[0], a[1], a[2]), new Vector3(b[0], b[1], b[2])]);
+      }
+      this.dbgNodes.skel = CreateLineSystem("char:dbg:skeleton", { lines, updatable: true, instance: this.dbgNodes.skel }, this.scene);
+      this.dbgNodes.skel.color = new Color3(0.2, 1, 0.4);
+      this.dbgNodes.skel.renderingGroupId = 1;
+      this.dbgNodes.skel.isPickable = false;
+    }
+    if (d.capeGrid && this.cape && this.capeJson) {
+      const nc = this.capeJson.cols, nr = this.capeJson.rows, p = this.cape.pos;
+      const V = (i: number) => new Vector3(p[i * 3]!, p[i * 3 + 1]!, p[i * 3 + 2]!);
+      const lines: Vector3[][] = [];
+      for (let r = 0; r < nr; r++) lines.push(Array.from({ length: nc }, (_, c) => V(r * nc + c)));
+      for (let c = 0; c < nc; c++) lines.push(Array.from({ length: nr }, (_, r) => V(r * nc + c)));
+      this.dbgNodes.grid = CreateLineSystem("char:dbg:capeGrid", { lines, updatable: true, instance: this.dbgNodes.grid }, this.scene);
+      this.dbgNodes.grid.color = new Color3(1, 0.85, 0.2);
+      this.dbgNodes.grid.renderingGroupId = 1;
+      this.dbgNodes.grid.isPickable = false;
+    }
+    if (d.sockets) {
+      const names = this.anim!.socketNames();
+      if (!this.dbgNodes.sockets.length) {
+        const mat = this.dbgMat("socket", new Color3(0.2, 0.8, 1));
+        mat.alpha = 0.9;
+        for (const n of names) {
+          const b = CreateBox(`char:dbg:${n}`, { width: 0.07, height: 0.02, depth: 0.02 }, this.scene);
+          b.material = mat;
+          b.renderingGroupId = 1;
+          b.isPickable = false;
+          b.rotationQuaternion = Quaternion.Identity();
+          this.dbgNodes.sockets.push(b);
+        }
+      }
+      names.forEach((n, i) => {
+        const m = mMul(M, this.anim!.socket(n));
+        const b = this.dbgNodes.sockets[i]!;
+        const mat = Matrix.FromArray(m as number[]);
+        const s = new Vector3(), q = new Quaternion(), t = new Vector3();
+        mat.decompose(s, q, t);
+        b.position.copyFrom(t);
+        b.rotationQuaternion!.copyFrom(q);
+      });
+    }
+    if (d.proxies) {
+      if (!this.dbgNodes.proxies.length) {
+        const mat = this.dbgMat("proxy", new Color3(1, 0.3, 0.3));
+        for (const c of caps) for (let k = 0; k < 3; k++) {
+          const s = CreateSphere("char:dbg:proxy", { diameter: c.r * 2, segments: 8 }, this.scene);
+          s.material = mat;
+          s.isPickable = false;
+          this.dbgNodes.proxies.push(s);
+        }
+      }
+      caps.forEach((c, i) => {
+        for (let k = 0; k < 3; k++) {
+          const f = k / 2;
+          this.dbgNodes.proxies[i * 3 + k]!.position.set(c.a[0] + (c.b[0] - c.a[0]) * f, c.a[1] + (c.b[1] - c.a[1]) * f, c.a[2] + (c.b[2] - c.a[2]) * f);
+        }
+      });
+    }
+  }
+
+  /** world position of a joint / socket (tests) */
+  jointWorld(name: string): [number, number, number] | null {
+    if (!this.loaded) return null;
+    const M = this.modelRoot!.getWorldMatrix().m as unknown as M4;
+    return mPoint(M, this.anim!.pose.pos(this.skel!.id(name)));
+  }
+  socketWorld(name: string): number[] | null {
+    if (!this.loaded) return null;
+    const M = this.modelRoot!.getWorldMatrix().m as unknown as M4;
+    return [...mMul(M, this.anim!.socket(name))];
+  }
+  swordWorld(): number[] | null {
+    if (!this.loaded) return null;
+    return [...(this.swordHolder!.computeWorldMatrix(true).m as unknown as number[])];
+  }
+  /** GPU-skinned mesh sanity: the Babylon bone node of a joint in world space (must match jointWorld) */
+  nodeWorld(name: string): [number, number, number] | null {
+    const n = this.joints[this.skel?.id(name) ?? -1];
+    if (!n) return null;
+    const p = n.getAbsolutePosition();
+    return [p.x, p.y, p.z];
+  }
+
+  info(): CharacterInfo {
+    const cs = this.controller?.s, an = this.anim, cape = this.cape, f = this.follow?.s;
+    const tri = (arr: Mesh[]) => (arr[this.lod] ? Math.round(arr[this.lod]!.getTotalIndices() / 3) : 0);
+    const ct = this.capeMeshes[this.lod]?.data.triangles ?? 0;
+    const triangles = { character: tri(this.lods), cape: ct, sword: tri(this.swordLods), scabbard: tri(this.scabLods), total: 0 };
+    triangles.total = triangles.character + triangles.cape + triangles.sword + triangles.scabbard;
+    let hem = 0;
+    if (cape && cs && this.capeJson) {
+      const i = (this.capeJson.rows - 1) * this.capeJson.cols + Math.floor(this.capeJson.cols / 2);
+      const m = planarFrame(cs.x, cs.z, cs.yaw).toModel(cape.pos[i * 3]!, cape.pos[i * 3 + 2]!);
+      hem = -m[1];
+    }
+    const eng = this.scene.getEngine();
+    const aspect = eng.getRenderWidth() / Math.max(1, eng.getRenderHeight());
+    const det = this.modelRoot ? (this.modelRoot.getWorldMatrix() as Matrix).determinant() : 0;
+    return {
+      loaded: this.loaded,
+      status: this.status,
+      active: this.active,
+      playing: this.playing,
+      lod: this.lod,
+      lodMode: this.lodMode,
+      triangles,
+      bones: this.skel?.count ?? 0,
+      pos: cs ? [cs.x, cs.y, cs.z] : [0, 0, 0],
+      yawDeg: cs ? (cs.yaw * 180) / Math.PI : 0,
+      speed: cs?.speed ?? 0,
+      blocked: cs?.blocked ?? "",
+      onDeck: cs?.onDeck ?? false,
+      weapon: this.wpose.state,
+      swordParent: this.wpose.parent,
+      anim: { phase: an?.state.phase ?? 0, weights: { ...(an?.state.weights ?? {}) }, slidePerM: an && an.state.travelled > 0.5 ? an.state.slide / an.state.travelled : 0, reachError: an?.state.reachError ?? 0, swordReachError: an?.state.swordReachError ?? 0, pelvisOffset: an?.state.pelvisOffset ?? 0, footIK: an?.ikEnabled ?? false, override: this.animOverride, speedScale: this.animSpeed },
+      cape: { tier: this.capeTier, physics: cape?.enabled ?? false, stretch: cape?.stats.maxStretch ?? 0, penetration: cape?.stats.maxPenetration ?? 0, meanSpeed: cape?.stats.meanSpeed ?? 0, resets: cape?.stats.resets ?? 0, nanResets: cape?.stats.nanResets ?? 0, teleportResets: cape?.stats.teleportResets ?? 0, steps: cape?.stats.steps ?? 0, hemBackM: hem, windScale: cape?.windScale ?? 1 },
+      camera: { dist: f?.dist ?? 0, pitchDeg: ((f?.pitch ?? 0) * 180) / Math.PI, yawDeg: ((f?.yaw ?? 0) * 180) / Math.PI, hit: f?.hit ?? "", fovYDeg: (this.camera.fov * 180) / Math.PI, fovXDeg: (2 * Math.atan(Math.tan(this.camera.fov / 2) * aspect) * 180) / Math.PI },
+      timeMs: { ...this.t },
+      texturesReady: this.texturesReady(),
+      nonFinite: this.nonFinite,
+      debug: { ...this.dbg },
+      modelToWorldDet: det,
+    };
+  }
+
+  release(): void {
+    if (this.obs) this.scene.onBeforeRenderObservable.remove(this.obs);
+    this.obs = null;
+    if (this.playing) this.setPlaying(false);
+    for (const k of ["skeleton", "capeGrid", "sockets", "proxies"] as const) this.setDebug(k, false);
+    for (const m of this.meshes) {
+      this.unregister(m);
+      m.dispose(false, false);
+    }
+    this.meshes.length = 0;
+    for (const m of this.materials) m.dispose(false, false);
+    this.materials.length = 0;
+    for (const t of this.acquired) this.cache.release(t);
+    this.acquired.length = 0;
+    this.root?.dispose(false, false);
+    this.root = null;
+    this.modelRoot = null;
+    this.joints = [];
+    this.lods = [];
+    this.swordLods = [];
+    this.scabLods = [];
+    this.capeMeshes = [];
+    this.normalTex.clear();
+    this.swordHolder = this.scabbardHolder = null;
+    this.cape = null;
+    this.needCapeReset = true;
+    this.loaded = false;
+    this.status = "已釋放";
+  }
+}
+
+export { CAM };
+export type { AbstractMesh };

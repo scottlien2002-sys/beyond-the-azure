@@ -207,6 +207,23 @@ jobs:
             } 2>&1 | tee reports/ci/structure-assets.log
           fi
 
+      - name: Stage 4.3 character / equipment textures → KTX2 + runtime manifest — when missing or requested
+        id: charassets
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p reports/ci
+          if [ -f public/assets/characters/CHR-001_albedo.ktx2 ] && [ -f public/assets/equipment/EQP-001_orm.ktx2 ] && ! ${{ github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'charassets') }}; then
+            { echo "character KTX2 already present"; python3 -m pip install --user -q pillow && python3 tools/asset-pipeline/encode_ktx2.py; } 2>&1 | tee reports/ci/character-assets.log
+          else
+            {
+              { command -v toktx >/dev/null || bash scripts/install-toktx.sh; } &&
+              python3 -m pip install --user -q pillow &&
+              python3 tools/asset-pipeline/encode_ktx2.py;
+            } 2>&1 | tee reports/ci/character-assets.log
+          fi
+
       - name: Stage 2.3 rocks / stumps (Poly Haven CC0 scans → decimated LODs + KTX2) — when missing or requested
         id: rockassets
         continue-on-error: true
@@ -338,6 +355,13 @@ jobs:
           FOREST_SELFTEST: ${{ (github.event_name == 'workflow_dispatch' && contains(inputs.suites, 'forestst')) && '1' || '0' }}
         run: set -o pipefail; npx tsx scripts/e2e-forest.ts reports/stage2-forest-e2e.json reports/stage2 2>&1 | tee reports/ci/e2eforest.log
 
+      - name: Stage 4 character browser tests + renders
+        id: e2echaracter
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'character') }}
+        continue-on-error: true
+        shell: bash
+        run: set -o pipefail; npx tsx scripts/e2e-character.ts reports/stage4-character-e2e.json reports/stage4/screens 2>&1 | tee reports/ci/e2echaracter.log
+
       - name: Stage 1.6 showcase + stress / long-run (in-game self-test, long mode)
         id: e2estress
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.suites == 'all' || contains(inputs.suites, 'stress') }}
@@ -381,6 +405,8 @@ jobs:
             echo "| Stage 2 Emerald Forest browser tests + renders | ${{ steps.e2eforest.outcome }} |"
             echo "| Stage 2.2 foliage / bark assets | ${{ steps.foliageassets.outcome }} |"
             echo "| Stage 3.2 structure textures | ${{ steps.structassets.outcome }} |"
+            echo "| Stage 4.3 character textures | ${{ steps.charassets.outcome }} |"
+            echo "| Stage 4 character browser tests | ${{ steps.e2echaracter.outcome }} |"
             echo "| Stage 2.3 rock assets | ${{ steps.rockassets.outcome }} |"
             echo "| Stage 2.4 formal sky assets | ${{ steps.skyassets.outcome }} |"
           } | tee reports/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
@@ -404,7 +430,7 @@ jobs:
                    reports/stage1-1-lab-e2e.json reports/stage1-1 docs/ASSET_LICENSES.md docs/ASSET_MANIFEST.md \
                    public/vendor public/assets/textures/lab-ktx2 reports/stage1-1-r1 reports/stage1-1-r1-ktx2-e2e.json \
                    reports/stage1-2 reports/stage1-2-shadow-e2e.json reports/stage1-3-color-e2e.json reports/stage1-3 \
-                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2 reports/stage2-forest-e2e.json public/assets/forest public/assets/world public/assets/sky public/assets/hdri public/assets/structures reports/stage3; do
+                   public/assets/ground public/assets/textures/ground public/assets/textures/ground-ktx2 reports/stage1-4 reports/assets reports/stage1-4-ground-e2e.json reports/stage1-5 reports/stage1-5-quality-e2e.json reports/stage1-6 reports/stage1-6-stress-e2e.json docs/ASSET_LICENSES.md reports/stage2 reports/stage2-forest-e2e.json public/assets/forest public/assets/world public/assets/sky public/assets/hdri public/assets/structures reports/stage3 public/assets/characters public/assets/weapons public/assets/equipment reports/stage4 reports/stage4-character-e2e.json; do
             if [ -e "$f" ]; then git add "$f"; else echo "::warning::evidence file missing: $f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
@@ -415,7 +441,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}" "${{ steps.foliageassets.outcome }}" "${{ steps.rockassets.outcome }}" "${{ steps.structassets.outcome }}" "${{ steps.skyassets.outcome }}"; do
+          for o in "${{ steps.npmci.outcome }}" "${{ steps.typecheck.outcome }}" "${{ steps.unit.outcome }}" "${{ steps.assets.outcome }}" "${{ steps.build.outcome }}" "${{ steps.e2e.outcome }}" "${{ steps.labassets.outcome }}" "${{ steps.e2elab.outcome }}" "${{ steps.ktx2decoder.outcome }}" "${{ steps.ktx2encode.outcome }}" "${{ steps.e2ektx2.outcome }}" "${{ steps.shadowapi.outcome }}" "${{ steps.e2eshadow.outcome }}" "${{ steps.e2ecolor.outcome }}" "${{ steps.groundassets.outcome }}" "${{ steps.e2eground.outcome }}" "${{ steps.e2equality.outcome }}" "${{ steps.e2estress.outcome }}" "${{ steps.e2eforest.outcome }}" "${{ steps.foliageassets.outcome }}" "${{ steps.rockassets.outcome }}" "${{ steps.structassets.outcome }}" "${{ steps.skyassets.outcome }}" "${{ steps.charassets.outcome }}" "${{ steps.e2echaracter.outcome }}"; do
             # "skipped" only happens for suites deselected in a workflow_dispatch iteration run
             [ "$o" = "success" ] || [ "$o" = "skipped" ] || exit 1
           done

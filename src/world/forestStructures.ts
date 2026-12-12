@@ -481,6 +481,13 @@ export class ForestStructures {
     return false;
   }
 
+  private boxCache: { c: [number, number, number]; h: [number, number, number]; yaw: number }[] | null = null;
+  /** Stage 4.8: oriented boxes that block the character and the camera (mill house, wheel, bridge parapets) */
+  colliderBoxes(): { c: [number, number, number]; h: [number, number, number]; yaw: number }[] {
+    if (!this.boxCache) this.boxCache = [...(this.bridge?.colliders ?? []), ...(this.mill?.colliders ?? [])].map((b) => ({ c: [b.c[0], b.c[1], b.c[2]], h: [b.h[0], b.h[1], b.h[2]], yaw: b.yaw }));
+    return this.boxCache;
+  }
+
   /** walkable bridge deck height (null outside the deck) */
   deckHeightAt(x: number, z: number): number | null {
     return this.bridge ? bridgeDeckHeightAt(this.bridge.frame, x, z) : null;
@@ -527,6 +534,7 @@ export class ForestStructures {
     this.wheelNode = null;
     this.bridge = null;
     this.mill = null;
+    this.boxCache = null;
     void this.tier;
   }
 }

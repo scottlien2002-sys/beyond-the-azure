@@ -51,7 +51,7 @@ test("A-02 skeleton integrity: 78 joints, one root, required bones, FK reproduce
   p.fk();
   for (let i = 0; i < skel.count; i++) {
     const bw = rig.bindWorld[i]!;
-    assert.ok(dist(p.pos(i), [bw[12]!, bw[13]!, bw[14]!]) < 2e-4, skel.names[i]);
+    assert.ok(dist(p.pos(i), [bw[12]!, bw[13]!, bw[14]!]) < 2e-4, String(skel.names[i]));
     // world · inverse bind = identity
     const m = mMul(p.world[i]!, rig.ibm[i]!);
     for (let k = 0; k < 16; k++) assert.ok(Math.abs(m[k]! - (k % 5 === 0 ? 1 : 0)) < 2e-3, `${skel.names[i]} ibm`);
@@ -109,7 +109,7 @@ test("A-05 animation loop: walk.001 loops (rotation error < 1e-3), root speed 1.
   const a = new Pose(skel), b = new Pose(skel);
   an.clip.sample(a, 0); an.clip.sample(b, 0.999999);
   a.fk(); b.fk();
-  for (let i = 0; i < skel.count; i++) assert.ok(dist(a.pos(i), b.pos(i)) < 4e-3, skel.names[i]);
+  for (let i = 0; i < skel.count; i++) assert.ok(dist(a.pos(i), b.pos(i)) < 4e-3, String(skel.names[i]));
 });
 
 test("A-06 animation: idle / walk / run / strafe / backwards / turn are finite, feet stay above the ground, legs reachable", () => {

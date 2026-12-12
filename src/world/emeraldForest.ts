@@ -27,6 +27,8 @@ import { unpackPlants, scatterRocks, scatterFlowers } from "./emeraldScatter.ts"
 import { ForestRocks, type RockInfo, type RockManifest } from "./forestRocks.ts";
 import { ForestWater, type WaterInfo } from "./forestWater.ts";
 import { ForestStructures, type StructuresInfo } from "./forestStructures.ts";
+import type { WorldQuery } from "../character/controller.ts";
+import { SPECIES as SPECIES_SPEC } from "./treeGen.ts";
 import { WaterQuery } from "./emeraldWater.ts";
 import { bridgeFrame } from "./bridgeGeom.ts";
 import { scatterBankRocks } from "./propsGeom.ts";
@@ -245,6 +247,23 @@ export class EmeraldForest {
     this.vegetation.detail = { ...this.detail };
     // Stage 2-R1: wildflowers + bank / rock ferns (deterministic, runtime) on top of the baked cover
     const rockPlacements = scatterRocks(this.query!, trees);
+    // Stage 4.8: obstacle footprints for the character controller and the follow camera
+    this.obstacles = [];
+    for (const t of trees) {
+      const sp = SPECIES_SPEC[t.kind as keyof typeof SPECIES_SPEC];
+      if (!sp) continue;
+      const r = ((sp.trunkRadius[0] + sp.trunkRadius[1]) / 2) * t.scale;
+      if (r < 0.09) continue; // saplings do not block
+      this.obstacles.push({ x: t.x, z: t.z, r: r * 1.15, h: t.y + Math.min(8, sp.height[0] * t.scale * 0.6) });
+    }
+    for (const rk of rockPlacements) if (rk.size >= 0.7) this.obstacles.push({ x: rk.x, z: rk.z, r: rk.size * 0.4, h: rk.y + rk.size * 0.45 });
+    this.obstacleGrid.clear();
+    for (const o of this.obstacles) {
+      const k = `${Math.floor(o.x / 8)},${Math.floor(o.z / 8)}`;
+      const l = this.obstacleGrid.get(k);
+      if (l) l.push(o);
+      else this.obstacleGrid.set(k, [o]);
+    }
     const extra = scatterFlowers(this.query!, trees, rockPlacements);
     // Stage 3.1: nothing grows in the water or the mill race (the baked cover predates the race cut)
     const dry = (p: { x: number; z: number }) => polyDistance(p.x, p.z, MILL_RACE).d > RACE_HALF + 0.6;
@@ -401,6 +420,32 @@ export class EmeraldForest {
 
   texturesReady(): boolean {
     return (this.vegetation?.texturesReady() ?? false) && (this.rocks?.texturesReady() ?? true) && (this.structures?.texturesReady() ?? true) && this.acquired.every((t) => this.cache.isReady(t));
+  }
+
+  obstacles: { x: number; z: number; r: number; h: number }[] = [];
+  private readonly obstacleGrid = new Map<string, { x: number; z: number; r: number; h: number }[]>();
+
+  /** Stage 4.8: collision / ground queries for the character controller and the follow camera */
+  worldQuery(): WorldQuery {
+    const q = this.query!;
+    const cl = (v: number) => Math.max(-74.9, Math.min(74.9, v));
+    return {
+      bound: 73,
+      height: (x, z) => q.heightAt(cl(x), cl(z)),
+      normal: (x, z) => q.normalAt(cl(x), cl(z)),
+      deck: (x, z) => this.structures?.deckHeightAt(x, z) ?? null,
+      waterDepth: (x, z) => this.water?.query.waterAt(x, z)?.depth ?? 0,
+      circles: (x, z, radius) => {
+        const out: { x: number; z: number; r: number; h: number }[] = [];
+        const c0 = Math.floor((x - radius - 1.5) / 8), c1 = Math.floor((x + radius + 1.5) / 8), r0 = Math.floor((z - radius - 1.5) / 8), r1 = Math.floor((z + radius + 1.5) / 8);
+        for (let cx = c0; cx <= c1; cx++) for (let cz = r0; cz <= r1; cz++) {
+          const l = this.obstacleGrid.get(`${cx},${cz}`);
+          if (l) for (const o of l) if (Math.hypot(o.x - x, o.z - z) < radius + o.r) out.push(o);
+        }
+        return out;
+      },
+      boxes: () => this.structures?.colliderBoxes() ?? [],
+    };
   }
 
   /** every mesh including LOD levels (shader prewarm / release) */
