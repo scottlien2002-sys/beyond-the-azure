@@ -1,4 +1,4 @@
-PASS  S01 HDRI 正常載入（IBL 與背景 .env）  — ibl 256² rgba16f 922 ms, bg 512² rgba16f 1152 ms, requests 200/200
+PASS  S01 HDRI 正常載入（IBL 與背景 .env）  — ibl 256² rgba16f 837 ms, bg 512² rgba16f 1195 ms, requests 200/200
 PASS  S02 環境貼圖初始化（scene.environmentTexture、球諧主方向、太陽方向對齊）  — env=env:ibl intensity=1 dominant=-0.346,0.816,-0.463 sun=0.346,-0.816,0.463
 PASS  S02b IBL 實際光照方向與計算的太陽方向一致（僅 IBL 照明的粗糙白球，旋轉 90°/270°）  — 90°: 右−左亮度 -5.3，計算光源 x=-0.46 一致；270°: 右−左亮度 5.5，計算光源 x=0.46 一致
 PASS  S03 環境光強度切換（A<B<C<D 亮度遞增，數值對應預設）  — 物件區平均亮度 off 45.5 / low 68.3 / mid 86.7 / high 105.0；intensity {"off":0,"low":0.5,"mid":1,"high":1.6}
@@ -10,12 +10,12 @@ PASS  S08 Normal Map 正常運作（強度 0/0.5/1/2 對應；純法線球體高
 PASS  S09 ORM 通道（R=AO, G=粗糙度, B=金屬，線性）且與 Babylon glTF 載入器慣例一致  — flags OK；glTF 比對一致（invertNormalMap true/false）
 PASS  S10 色彩空間（Base Color 只轉換一次、Normal/ORM 線性、色票 albedo 正確、白不剪裁、黑保留細節）  — albedo {"gammaSpace":false,"srgbBuffer":true}；色票 RGB 灰 83,84,90 白 178,179,185 黑 35,35,38 綠 59,80,38 木 72,51,39 岩 88,86,86
 PASS  S11 材質及貼圖共用（3 組素材 × 3 張貼圖 = 9 張 GPU 貼圖；自然區 9 個物件共用 3 個材質；Normal 區 4 個材質共用岩石法線）  — cache entries=9 refs=13 hits=4; materials=62; textures=25
-PASS  S12 重複切換（各設定 ×5 輪，共 80 次）不造成資源持續增加  — materials 62→62, textures 31→31, engine textures 25→25, cache 9→9; 最長切換 1169 ms (HDRI C 中強度)
-PASS  S13 鏡頭旋轉及縮放（滑鼠拖曳／滾輪模擬單指旋轉、雙指縮放）及一鍵回到預設  — alpha -1.571→-2.733; radius 7.50→2.45; reset → -1.571/7.50
+PASS  S12 重複切換（各設定 ×5 輪，共 80 次）不造成資源持續增加  — materials 62→62, textures 31→31, engine textures 25→25, cache 9→9; 最長切換 954 ms (HDRI C 中強度)
+PASS  S13 鏡頭旋轉及縮放（滑鼠拖曳／滾輪模擬單指旋轉、雙指縮放）及一鍵回到預設  — alpha -1.571→-2.744; radius 7.50→2.59; reset → -1.571/7.50
 PASS  S14 背景切換後渲染正常（HDRI 與材質保持）  — 全畫面亮度 87.52 → 87.52
 PASS  S15 Context Lost 恢復後 HDRI 及材質正常  — 全畫面亮度 87.52 → 87.52；env true/true；materials true
 PASS  S16 HUD 數據正確（Lab 欄位與監測資料一致、欄位齊全）  — 6 項一致；texGpu 55.2 MB
-PASS  S17 診斷報告可完整輸出（含 Lab 狀態、環境、材質、貼圖 GPU 明細、各設定效能）  — 40068 chars
+PASS  S17 診斷報告可完整輸出（含 Lab 狀態、環境、材質、貼圖 GPU 明細、各設定效能）  — 40099 chars
 PASS  S18 GitHub Pages 子路徑資產路徑正常  — 38 asset requests, bad=0
 PASS  S19 外部資產授權紀錄完整（每個載入的外部檔案都在授權清單中）  — problems=0; unlisted=0
 PASS  S20 無 JS Error、Rejection、NaN/Infinity、Console/Page Error  — 0/0/0; console=0; page=0

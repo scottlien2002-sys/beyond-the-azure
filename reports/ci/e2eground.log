@@ -1,6 +1,6 @@
 PASS  G01 [logic] 五種正式地表材質：合法來源（CC0）、授權紀錄完整、KTX2 15 張  — GRD-GRASS=leafy_grass（Charlotte Baglioni，CC0 1.0，2×2 m）；GRD-DIRT=forest_ground_04（Rob Tuytel/Rico Cilliers，CC0 1.0，3.1500000953674316×3.1500000953674316 m）；GRD-ROCK=rock_face_03（Dario Barresi/Rico Cilliers，CC0 1.0，2.6999995708465576×2.6999995708465576 m）；GRD-MOSS=mossy_rock（Rob Tuytel，CC0 1.0，3×3 m）；GRD-PATH=grey_stone_path（Amal Kumar，CC0 1.0，1.799999713897705×1.799999713897705 m）
 PASS  G03 [logic] PBR 通道正確（Base Color sRGB；Normal、ORM 線性；1024² 完整 11 層 mip；檔案 SHA-256 一致）  — 15 張 KTX2：UASTC、albedo sRGB、normal/ORM linear、11 層
-PASS  G02 [browser-sim] 進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算  — 15 張，格式 ASTC 4×4 RGBA；材質貼圖 +16.00 MB（(15 − 共用 3) × 1.333 MB）；進入耗時 6485 ms
+PASS  G02 [browser-sim] 進入地表區：15 張 KTX2 全部載入為壓縮格式、無後備、記憶體增加符合估算  — 15 張，格式 ASTC 4×4 RGBA；材質貼圖 +16.00 MB（(15 − 共用 3) × 1.333 MB）；進入耗時 6167 ms
 PASS  G04 [browser-sim] 真實尺寸與 UV 比例（每種材質一次重複＝Poly Haven 實測尺寸，範圍合理）  — grass 2.00×2.00 m（4 m 樣本重複 2.00 次）；dirt 3.15×3.15 m（4 m 樣本重複 1.27 次）；rock 2.70×2.70 m（4 m 樣本重複 1.48 次）；moss 3.00×3.00 m（4 m 樣本重複 1.33 次）；path 1.80×1.80 m（4 m 樣本重複 2.22 次）
 PASS  G05 [browser-sim] 遠近 Mipmap 正常（遠處無閃爍：微小鏡頭移動前後差異小；遠處細節能量低於近處）  — 遠處 3 cm 位移 mean|Δ| 0.00；細節能量 遠 2.47 / 近 6.81
 PASS  G06 [browser-sim] 草地與泥土自然過渡（綠色比例沿過渡帶漸變，無硬邊）  — 綠色比例 0.332 → 0.468；10–90% 過渡寬度約 3.65 m

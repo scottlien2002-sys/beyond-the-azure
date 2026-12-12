@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:52:43.521Z",
+  "generatedAt": "2026-12-12T02:08:53.826Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收",
   "world": {
     "hash": "8c2eadec",
@@ -20,7 +20,7 @@
       "rock_face_03",
       "grey_stone_path"
     ],
-    "lastBuildMs": 3356.2999999998137,
+    "lastBuildMs": 2553.5999999996275,
     "error": null,
     "skyActive": true,
     "landscapeTriangles": 17920,
@@ -39,7 +39,7 @@
       "treeTriangles": 39030,
       "groundTriangles": 2874,
       "updates": 8,
-      "lastUpdateMs": 6,
+      "lastUpdateMs": 3.400000000372529,
       "groundVisited": 3613,
       "groundByKind": {
         "grassTuft": 273,
@@ -103,7 +103,7 @@
         "shaft": 28
       },
       "colliders": 11,
-      "wheelAngle": 3.084885,
+      "wheelAngle": 2.2974569999998993,
       "wheelOmega": 0.27,
       "particles": {
         "systems": 3,
@@ -223,8 +223,8 @@
     "visibleGround": 486,
     "treeTriangles": 47014,
     "groundTriangles": 10736,
-    "updates": 544,
-    "lastUpdateMs": 8.600000001490116,
+    "updates": 546,
+    "lastUpdateMs": 4.5,
     "groundVisited": 7033,
     "groundByKind": {
       "grassTuft": 324,
@@ -1155,7 +1155,7 @@
       "meshes": 3,
       "triangles": 2048,
       "particleSystems": 7,
-      "particlesAlive": 212,
+      "particlesAlive": 216,
       "particleCapacity": 490,
       "octaves": 2,
       "tier": "medium",
@@ -1197,7 +1197,7 @@
       "body": "race"
     },
     "dry": null,
-    "alive": 222,
+    "alive": 205,
     "aliveOut": 0
   },
   "structures": {
@@ -1215,11 +1215,11 @@
         "shaft": 28
       },
       "colliders": 11,
-      "wheelAngle": 2.7403428712626337,
+      "wheelAngle": 4.182732622548116,
       "wheelOmega": 0.27,
       "particles": {
         "systems": 3,
-        "alive": 27
+        "alive": 24
       },
       "shafts": true,
       "entrance": {
@@ -1247,7 +1247,7 @@
       "name": "進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 3356 ms"
+      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 2554 ms"
     },
     {
       "id": "F03",
@@ -1261,7 +1261,7 @@
       "name": "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "fOverview mean 85 hf 21.9；fSpawn mean 105 hf 13.1；fRoad mean 86 hf 17.5；fTrail mean 85 hf 15.8；fDense mean 113 hf 18.8；fOpen mean 80 hf 16.8；fClearing mean 105 hf 19.4；fHills mean 110 hf 21.0；fRocks mean 93 hf 18.7；fStream mean 65 hf 10.6；wStream mean 110 hf 9.8；wWater mean 87 hf 8.4；wFall mean 120 hf 11.7；wBridge mean 102 hf 12.4；wBridgeSide mean 112 hf 19.1；wBridgeDeck mean 82 hf 12.8；wMill mean 91 hf 15.0；wWheel mean 86 hf 14.8；wCastle mean 75 hf 13.8"
+      "detail": "fOverview mean 85 hf 21.9；fSpawn mean 105 hf 13.1；fRoad mean 86 hf 17.4；fTrail mean 85 hf 15.9；fDense mean 113 hf 18.5；fOpen mean 80 hf 16.9；fClearing mean 105 hf 19.4；fHills mean 110 hf 21.0；fRocks mean 93 hf 18.7；fStream mean 65 hf 10.6；wStream mean 110 hf 9.6；wWater mean 89 hf 8.5；wFall mean 120 hf 11.4；wBridge mean 102 hf 12.3；wBridgeSide mean 112 hf 19.0；wBridgeDeck mean 82 hf 12.8；wMill mean 92 hf 15.0；wWheel mean 86 hf 14.8；wCastle mean 75 hf 13.9"
     },
     {
       "id": "F05",
@@ -1289,7 +1289,7 @@
       "name": "Context Lost 恢復 3 次後畫面一致",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "mean|Δ| 0.737/0.739/0.739"
+      "detail": "mean|Δ| 0.740/0.738/0.742"
     },
     {
       "id": "F09",
@@ -1303,7 +1303,7 @@
       "name": "植被：樹木與地被載入、依距離分 LOD、視錐外剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "樹 330（可見 106：LOD0 7／LOD1 36／LOD2 63，剔除 224）；地被 19395（可見 486）；樹三角形 47014、地被 10736；更新 8.6 ms；thin instance 未生效網格 0/51"
+      "detail": "樹 330（可見 106：LOD0 7／LOD1 36／LOD2 63，剔除 224）；地被 19395（可見 486）；樹三角形 47014、地被 10736；更新 4.5 ms；thin instance 未生效網格 0/51"
     },
     {
       "id": "F12",
@@ -1324,21 +1324,21 @@
       "name": "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "特寫 7：亮度 97/84/72/60/103/105/98；畫質：low：DC 160／173k tris／樹 LOD 5/18/83／地被 271；medium：DC 169／211k tris／樹 LOD 7/36/63／地被 486；high：DC 223／275k tris／樹 LOD 7/36/63／地被 486"
+      "detail": "特寫 7：亮度 97/84/74/60/103/105/98；畫質：low：DC 160／173k tris／樹 LOD 5/18/83／地被 271；medium：DC 169／211k tris／樹 LOD 7/36/63／地被 486；high：DC 223／275k tris／樹 LOD 7/36/63／地被 486"
     },
     {
       "id": "F18",
       "name": "資源共用：展示區與森林共用同一份岩石 GPU 貼圖；離開展示區（釋放）後森林仍完整可用",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "同時駐留：rock_face_03 記錄 4（共用 2、GPU 實體 2）；釋放展示區後：4 筆皆已載入 true；森林貼圖就緒 true；畫面亮度 91；JS 錯誤 0"
+      "detail": "同時駐留：rock_face_03 記錄 4（共用 2、GPU 實體 2）；釋放展示區後：4 筆皆已載入 true；森林貼圖就緒 true；畫面亮度 90；JS 錯誤 0"
     },
     {
       "id": "F19",
       "name": "溪流水體：水面、引水渠、北側小瀑布、水花／水霧；查詢介面；離開森林時粒子停止",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "水體網格 3、三角形 2048；落差 0.49 m／0.57 m／0.35 m；漣漪 2 階；粒子 222/490（離開後 0）；溪中流向 (-0.10, -1.00)、引水渠 race"
+      "detail": "水體網格 3、三角形 2048；落差 0.49 m／0.57 m／0.35 m；漣漪 2 階；粒子 205/490（離開後 0）；溪中流向 (-0.10, -1.00)、引水渠 race"
     },
     {
       "id": "F20",

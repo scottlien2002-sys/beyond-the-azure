@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T12:56:29.637Z",
+  "generatedAt": "2026-12-12T00:38:33.286Z",
   "evidence": "瀏覽器模擬測試 — headless Chromium + SwiftShader software GPU. NOT iPhone, NOT art acceptance. ASTC device result pending iPhone.",
   "base": "http://127.0.0.1:4173/beyond-the-azure/",
   "viewport": "1280x720 @1x",
@@ -51,9 +51,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1236259,
       "downloadSource": "resource-timing",
-      "networkMs": 322.9000000000233,
-      "loadMs": 851.4000000000233,
-      "decodeEstimateMs": 528.5
+      "networkMs": 251.40000000002328,
+      "loadMs": 864.0999999999767,
+      "decodeEstimateMs": 612.6999999999534
     },
     {
       "sharedGpu": false,
@@ -75,9 +75,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1326496,
       "downloadSource": "resource-timing",
-      "networkMs": 326.4000000000233,
-      "loadMs": 850.7999999999302,
-      "decodeEstimateMs": 524.3999999999069
+      "networkMs": 250.40000000002328,
+      "loadMs": 901,
+      "decodeEstimateMs": 650.5999999999767
     },
     {
       "sharedGpu": false,
@@ -99,9 +99,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1152766,
       "downloadSource": "resource-timing",
-      "networkMs": 325.5999999999767,
-      "loadMs": 969.9000000000233,
-      "decodeEstimateMs": 644.3000000000466
+      "networkMs": 237.40000000002328,
+      "loadMs": 439.5,
+      "decodeEstimateMs": 202.09999999997672
     },
     {
       "sharedGpu": false,
@@ -123,9 +123,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1053802,
       "downloadSource": "resource-timing",
-      "networkMs": 320.9000000000233,
-      "loadMs": 955.2999999999302,
-      "decodeEstimateMs": 634.3999999999069
+      "networkMs": 229,
+      "loadMs": 482.0999999999767,
+      "decodeEstimateMs": 253.09999999997672
     },
     {
       "sharedGpu": false,
@@ -147,9 +147,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1057287,
       "downloadSource": "resource-timing",
-      "networkMs": 330.30000000004657,
-      "loadMs": 1071.6000000000931,
-      "decodeEstimateMs": 741.3000000000466
+      "networkMs": 231.90000000002328,
+      "loadMs": 853.7999999999302,
+      "decodeEstimateMs": 621.8999999999069
     },
     {
       "sharedGpu": false,
@@ -171,9 +171,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 488915,
       "downloadSource": "resource-timing",
-      "networkMs": 289.4000000000233,
-      "loadMs": 787,
-      "decodeEstimateMs": 497.5999999999767
+      "networkMs": 215.10000000009313,
+      "loadMs": 492.5,
+      "decodeEstimateMs": 277.39999999990687
     },
     {
       "sharedGpu": false,
@@ -195,9 +195,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1218870,
       "downloadSource": "resource-timing",
-      "networkMs": 339.79999999993015,
-      "loadMs": 1081.0999999999767,
-      "decodeEstimateMs": 741.3000000000466
+      "networkMs": 260.70000000006985,
+      "loadMs": 885.4000000000233,
+      "decodeEstimateMs": 624.6999999999534
     },
     {
       "sharedGpu": false,
@@ -219,9 +219,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1340241,
       "downloadSource": "resource-timing",
-      "networkMs": 357.69999999995343,
-      "loadMs": 1375.7999999999302,
-      "decodeEstimateMs": 1018.0999999999767
+      "networkMs": 281.69999999995343,
+      "loadMs": 991,
+      "decodeEstimateMs": 709.3000000000466
     },
     {
       "sharedGpu": false,
@@ -243,9 +243,9 @@
       "gpuBytes": 1398128,
       "downloadBytes": 1112037,
       "downloadSource": "resource-timing",
-      "networkMs": 346.9000000000233,
-      "loadMs": 1377,
-      "decodeEstimateMs": 1030.0999999999767
+      "networkMs": 273.29999999993015,
+      "loadMs": 990.9000000000233,
+      "decodeEstimateMs": 717.6000000000931
     }
   ],
   "initialState": {
@@ -265,23 +265,23 @@
     },
     {
       "status": 200,
-      "url": "http://127.0.0.1:4173/beyond-the-azure/vendor/babylon-ktx2/9.38.1/zstddec.wasm",
-      "bytes": 29232
-    },
-    {
-      "status": 200,
       "url": "http://127.0.0.1:4173/beyond-the-azure/vendor/babylon-ktx2/9.38.1/babylon.ktx2Decoder.js",
       "bytes": null
     },
     {
       "status": 200,
-      "url": "http://127.0.0.1:4173/beyond-the-azure/vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_astc.wasm",
-      "bytes": 12212
+      "url": "http://127.0.0.1:4173/beyond-the-azure/vendor/babylon-ktx2/9.38.1/zstddec.wasm",
+      "bytes": 29232
     },
     {
       "status": 200,
       "url": "http://127.0.0.1:4173/beyond-the-azure/vendor/babylon-ktx2/9.38.1/zstddec.wasm",
       "bytes": 29232
+    },
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:4173/beyond-the-azure/vendor/babylon-ktx2/9.38.1/ktx2Transcoders/1/uastc_astc.wasm",
+      "bytes": 12212
     },
     {
       "status": 200,
@@ -403,11 +403,11 @@
   ],
   "switchTimes": {
     "toOriginal": {
-      "ms": 315.69999999995343,
+      "ms": 283.80000000004657,
       "peakBytes": 108178284
     },
     "toKtx2": {
-      "ms": 297.30000000004657,
+      "ms": 328.0999999999767,
       "peakBytes": 108178284
     }
   },
@@ -712,11 +712,11 @@
     "ktx.gpu": "總 55.2 MB＝材質 12.0＋環境 20.0＋標籤 9.0＋其他 2.2＋RT 12.0",
     "ktx.modes": "KTX2 55.2 MB／原始 91.2 MB／切換峰值 103.2 MB（Estimated）",
     "ktx.cpu": "33.5 MB（Estimated）",
-    "ktx.decode": "最長 190 ms／合計 1503 ms（Estimated＝載入−網路）",
+    "ktx.decode": "最長 216 ms／合計 1509 ms（Estimated＝載入−網路）",
     "ktx.upload": "Unavailable（WebGL 無法單獨量測）",
-    "ktx.load": "最長 330 ms；網路最長 184 ms",
+    "ktx.load": "最長 326 ms；網路最長 143 ms",
     "ktx.fail": "1 / 1",
-    "ktx.switch": "→ktx2 375 ms／峰值 103.2 MB"
+    "ktx.switch": "→ktx2 339 ms／峰值 103.2 MB"
   },
   "reportTextureHud": {
     "ktx.mode": "KTX2（Basis UASTC）",
@@ -729,14 +729,14 @@
     "ktx.gpu": "總 55.2 MB＝材質 12.0＋環境 20.0＋標籤 9.0＋其他 2.2＋RT 12.0",
     "ktx.modes": "KTX2 55.2 MB／原始 91.2 MB／切換峰值 103.2 MB（Estimated）",
     "ktx.cpu": "33.5 MB（Estimated）",
-    "ktx.decode": "最長 190 ms／合計 1503 ms（Estimated＝載入−網路）",
+    "ktx.decode": "最長 216 ms／合計 1509 ms（Estimated＝載入−網路）",
     "ktx.upload": "Unavailable（WebGL 無法單獨量測）",
-    "ktx.load": "最長 330 ms；網路最長 184 ms",
+    "ktx.load": "最長 326 ms；網路最長 143 ms",
     "ktx.fail": "1 / 1",
-    "ktx.switch": "→ktx2 375 ms／峰值 103.2 MB"
+    "ktx.switch": "→ktx2 339 ms／峰值 103.2 MB"
   },
   "consoleErrors": [
-    "BJS - [12:57:23]: texture missing KTX identifier"
+    "BJS - [00:39:10]: texture missing KTX identifier"
   ],
   "fileSizes": [
     {
@@ -835,7 +835,7 @@
       "name": "KTX2 Decoder、WASM 與 Worker 正常（自架版本固定，不經 CDN）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "configured=true babylon=9.38.1 keys=jsDecoderModule,wasmUASTCToASTC,wasmUASTCToBC7,wasmUASTCToRGBA_UNORM,wasmUASTCToRGBA_SRGB,wasmUASTCToR8_UNORM,wasmUASTCToRG8_UNORM,jsMSCTranscoder,wasmMSCTranscoder,wasmZSTDDecoder; decoder js 200 babylon.ktx2Decoder.js, 200 babylon.ktx2Decoder.js; wasm 200 zstddec.wasm, 200 uastc_astc.wasm, 200 zstddec.wasm, 200 uastc_astc.wasm; CDN requests 0"
+      "detail": "configured=true babylon=9.38.1 keys=jsDecoderModule,wasmUASTCToASTC,wasmUASTCToBC7,wasmUASTCToRGBA_UNORM,wasmUASTCToRGBA_SRGB,wasmUASTCToR8_UNORM,wasmUASTCToRG8_UNORM,jsMSCTranscoder,wasmMSCTranscoder,wasmZSTDDecoder; decoder js 200 babylon.ktx2Decoder.js, 200 babylon.ktx2Decoder.js; wasm 200 zstddec.wasm, 200 zstddec.wasm, 200 uastc_astc.wasm, 200 uastc_astc.wasm; CDN requests 0"
     },
     {
       "id": "K03",
@@ -891,7 +891,7 @@
       "name": "原始／壓縮貼圖切換（同材質參數、同鏡頭）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "→原始 316 ms（材質貼圖 48.0 MB），→KTX2 297 ms；比較時設定一致=true"
+      "detail": "→原始 284 ms（材質貼圖 48.0 MB），→KTX2 328 ms；比較時設定一致=true"
     },
     {
       "id": "K11",
