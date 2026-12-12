@@ -5,7 +5,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { Skeleton, Pose, SkinnedPoint, type RigJson } from "../src/character/skeleton.ts";
 import { Animator, type FitJson } from "../src/character/animator.ts";
 import { WeaponMachine, DRAW, SHEATHE } from "../src/character/weapon.ts";
@@ -20,6 +20,10 @@ const fit = J("public/assets/characters/CHR-001_fit.json") as FitJson;
 const capeJ = J("public/assets/equipment/EQP-001_Star_Cape.json") as CapeJson;
 const opt = J("docs/stage4/data/character_optimization.json");
 const skel = new Skeleton(rig);
+/** measured values of this run, written to docs/stage4/data/unit_metrics.json (cited by the Stage 4 reports) */
+const MET: Record<string, unknown> = {};
+const r4 = (x: number) => Math.round(x * 1e4) / 1e4;
+test.after(() => { if (process.env.STAGE4_METRICS === "1") writeFileSync("docs/stage4/data/unit_metrics.json", JSON.stringify(MET, null, 1)); });
 
 function glb(path: string) {
   const b = readFileSync(path);
@@ -131,6 +135,7 @@ test("A-07 run is a different gait, not a faster walk: flight phase, higher knee
   let liftW = 0, liftR = 0, leanW = 0, leanR = 0;
   sim(3, () => 1.5, [1, 0, 0.2], { each: (a) => { liftW = Math.max(liftW, a.pose.pos(a.body.legs[0].foot)[1]); leanW = a.pose.pos(skel.id("Head"))[2] - a.pose.pos(skel.id("Hip"))[2]; } });
   sim(3, () => 4, [0, 0, 1], { each: (a) => { liftR = Math.max(liftR, a.pose.pos(a.body.legs[0].foot)[1]); leanR = Math.max(leanR, a.pose.pos(skel.id("Head"))[2] - a.pose.pos(skel.id("Hip"))[2]); } });
+  MET.gait = { walkStanceDuty: D(0), runStanceDuty: D(1), ankleLiftWalkM: r4(liftW), ankleLiftRunM: r4(liftR), leanWalkM: r4(leanW), leanRunM: r4(leanR), walkLoopError: rig.walk.loopError, walkRootSpeed: rig.walk.rootSpeed };
   assert.ok(liftR > liftW + 0.08, `ankle lift run ${liftR} vs walk ${liftW}`);
   assert.ok(leanR > leanW + 0.03, `lean ${leanR} vs ${leanW}`);
 });
@@ -152,6 +157,7 @@ test("A-08 transitions: idle→walk→run→walk→idle and run→stop never jum
     prevHip = h;
   } });
   // 60 Hz: 0.2 m per frame = 12 m/s — a foot in a full run swing peaks near 9 m/s relative to the body
+  MET.transitions = { maxJointStepPerFrameM: r4(maxJump), maxPelvisStepPerFrameM: r4(maxPelvis) };
   assert.ok(maxJump < 0.2, `max joint step ${maxJump}`);
   assert.ok(maxPelvis < 0.03, `pelvis step ${maxPelvis}`);
 });
@@ -162,6 +168,7 @@ test("A-09 foot slide: planted feet stay put (walk clip, authored walk, run)", (
     // (measured with foot IK off); the stance lock must not make it worse and brings it to ≈ 0.05
     const an = sim(8, () => v, dir, { each: (a, t) => { if (Math.abs(t - 2) < 1e-6) { a.state.slide = 0; a.state.travelled = 0; } } });
     const s = an.state.slide / an.state.travelled;
+    ((MET.footSlideMPerM ??= {}) as Record<string, number>)[name] = r4(s);
     assert.ok(s < lim, `${name} slide ${s.toFixed(4)} m per m`);
   }
 });
@@ -172,6 +179,7 @@ test("A-10 foot IK: feet follow a slope / a step, pelvis drops, feet align with 
   const ground = (x: number, _z: number) => ({ h: x * slope, n: [-slope, 1, 0] as V3 });
   for (let i = 0; i < 180; i++) an.update({ dt: 1 / 60, speed: 0, moveLocal: [0, 0, 1], turnRate: 0, accel: 0, weapon: wm.update(1 / 60), ground, frame: planarFrame(0, 0, 0) });
   const L = an.pose.pos(an.body.legs[0].foot), R = an.pose.pos(an.body.legs[1].foot);
+  MET.footIK = { slope, leftAnkleErrM: r4(Math.abs(L[1] - (an.body.ankleRestY + L[0] * slope))), rightAnkleErrM: r4(Math.abs(R[1] - (an.body.ankleRestY + R[0] * slope))), pelvisOffsetM: r4(an.state.pelvisOffset) };
   assert.ok(Math.abs(L[1] - (an.body.ankleRestY + L[0] * slope)) < 0.015, `left ankle ${L[1]}`);
   assert.ok(Math.abs(R[1] - (an.body.ankleRestY + R[0] * slope)) < 0.015, `right ankle ${R[1]}`);
   assert.ok(L[1] - R[1] > 0.03);
@@ -227,6 +235,7 @@ test("A-12 sword draw: states and events in order, no teleport (sword moves cont
   }
   assert.deepEqual(states, ["Drawing", "Drawn"]);
   assert.deepEqual(events, ["grab", "drawn"]);
+  MET.draw = { handOverGapM: r4(handOver), maxSwordStepPerFrameM: r4(maxStep), durationS: DRAW.duration };
   assert.ok(handOver >= 0 && handOver < 0.03, `hand ↔ stored sword at hand-over ${handOver} m`);
   assert.ok(maxStep < 0.08, `sword step per frame ${maxStep} m (no teleport)`);
   // drawn: sword in the hand socket, blade in front of the body, scabbard still on the hip
@@ -258,6 +267,7 @@ test("A-13 sword sheathe: tip enters first along the scabbard axis, seats, paren
       axisErr = Math.max(axisErr, Math.hypot(loc[0], loc[2]));
     }
   }
+  MET.sheathe = { maxSwordStepPerFrameM: r4(maxStep), offAxisWhileInsertingM: r4(axisErr), durationS: SHEATHE.duration };
   assert.deepEqual(events, ["seat", "sheathed"]);
   assert.equal(wm.state, "Sheathed");
   assert.ok(maxStep < 0.08, `sword step ${maxStep}`);
@@ -312,6 +322,7 @@ test("A-15 cape motion: hangs when idle, lifts a little when walking, streams ba
   capeRun(8, () => 0, "high", { each: (c, t, _a, tm) => { if (t > 7) { idle = hemBack(c, tm); idleSpeed = c.stats.meanSpeed; } } });
   capeRun(6, () => 1.6, "high", { each: (c, t, _a, tm) => { if (t > 4) walk = Math.max(walk, hemBack(c, tm)); } });
   capeRun(6, () => 4, "high", { each: (c, t, _a, tm) => { if (t > 4) run = Math.max(run, hemBack(c, tm)); } });
+  MET.capeMotion = { idleHemBackM: r4(idle), idleMeanSpeed: r4(idleSpeed), walkHemBackM: r4(walk), runHemBackM: r4(run) };
   assert.ok(idleSpeed < 0.05, `idle cloth is at rest (${idleSpeed} m/s) — no jitter`);
   assert.ok(idle < 0.34, `idle hem close behind the legs (${idle} m)`);
   assert.ok(walk < idle + 0.22, `walking does not blow the cape out (${walk} vs ${idle})`);
@@ -319,6 +330,7 @@ test("A-15 cape motion: hangs when idle, lifts a little when walking, streams ba
   // run → stop: inertia first (hem swings forward of its run position), then it settles to the idle hang
   let after = 9, minAfter = 9;
   capeRun(9, (t) => (t < 4 ? 4 : 0), "high", { each: (c, t, _a, tm) => { if (t > 4) minAfter = Math.min(minAfter, hemBack(c, tm)); if (t > 8.5) after = hemBack(c, tm); } });
+  Object.assign(MET.capeMotion as object, { afterStopHemBackM: r4(after), minHemBackDuringStopM: r4(minAfter) });
   assert.ok(Math.abs(after - idle) < 0.06, `settles back (${after} vs ${idle})`);
   assert.ok(minAfter < idle + 0.02, `swings through on the stop (${minAfter})`);
 });
@@ -327,6 +339,7 @@ test("A-16 cape collision / stability: no penetration, bounded stretch, all tier
   for (const tier of ["high", "medium", "low"] as CapeTierId[]) {
     let pen = 0, stretch = 0;
     const c = capeRun(8, (t) => (t < 2 ? 0 : t < 4 ? 1.6 : t < 6 ? 4 : 0), tier, { turn: (t) => (t > 3 && t < 3.6 ? 2.6 : t > 5 && t < 6.2 ? -5.2 : 0), each: (s, t) => { if (t > 0.5) { pen = Math.max(pen, s.stats.maxPenetration); stretch = Math.max(stretch, s.stats.maxStretch); } } });
+    ((MET.capeTiers ??= {}) as Record<string, unknown>)[tier] = { maxPenetrationM: r4(pen), maxStretch: r4(stretch), nanResets: c.stats.nanResets };
     assert.ok(pen < 0.02, `${tier} penetration ${pen}`);
     assert.ok(stretch < 1.12, `${tier} stretch ${stretch}`);
     assert.equal(c.stats.nanResets, 0);
@@ -335,9 +348,11 @@ test("A-16 cape collision / stability: no penetration, bounded stretch, all tier
   let lowRun = 0, lowIdle = 0;
   capeRun(5, () => 0, "low", { each: (c, t, _a, tm) => { if (t > 4) lowIdle = hemBack(c, tm); } });
   capeRun(5, () => 4, "low", { each: (c, t, _a, tm) => { if (t > 3) lowRun = Math.max(lowRun, hemBack(c, tm)); } });
+  MET.capeLow = { idleHemBackM: r4(lowIdle), runHemBackM: r4(lowRun) };
   assert.ok(lowRun > lowIdle + 0.15, `low tier cloth still streams (${lowRun} vs ${lowIdle})`);
   // 10 FPS and a 2 s hitch (tab switch): clamped, no explosion
   const slow = capeRun(6, () => 4, "high", { fps: 10 });
+  MET.cape10fps = { maxStretch: r4(slow.stats.maxStretch), nanResets: slow.stats.nanResets };
   assert.ok(slow.stats.maxStretch < 1.12 && slow.stats.nanResets === 0);
   const an = new Animator(skel, fit), cape = new CapeSim(capeJ);
   an.update({ dt: 1 / 60, speed: 0, moveLocal: [0, 0, 1], turnRate: 0, accel: 0, weapon: new WeaponMachine().pose() });
@@ -352,6 +367,7 @@ test("A-16 cape collision / stability: no penetration, bounded stretch, all tier
   assert.ok(Math.abs(cape.pos[0]! - tg(30)[0]!) < 1e-9, "cloth re-seated on the character after a teleport");
   // 10 simulated minutes of mixed movement
   const long = capeRun(600, (t) => [0, 1.6, 4, 4, 0, 1.6][Math.floor(t / 7) % 6]!, "medium", { turn: (t) => (Math.floor(t / 5) % 3 === 1 ? 1.5 : 0) });
+  MET.cape10min = { maxStretch: r4(long.stats.maxStretch), maxPenetrationM: r4(long.stats.maxPenetration), nanResets: long.stats.nanResets, steps: long.stats.steps };
   assert.equal(long.stats.nanResets, 0);
   assert.ok(long.stats.maxStretch < 1.12);
 });

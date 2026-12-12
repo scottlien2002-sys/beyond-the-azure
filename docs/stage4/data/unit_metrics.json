@@ -1,0 +1,77 @@
+{
+ "gait": {
+  "walkStanceDuty": 0.62,
+  "runStanceDuty": 0.32,
+  "ankleLiftWalkM": 0.2092,
+  "ankleLiftRunM": 0.3644,
+  "leanWalkM": -0.0169,
+  "leanRunM": 0.0541,
+  "walkLoopError": 0.000372,
+  "walkRootSpeed": 1.2642
+ },
+ "transitions": {
+  "maxJointStepPerFrameM": 0.1455,
+  "maxPelvisStepPerFrameM": 0.0149
+ },
+ "footSlideMPerM": {
+  "walk": 0.0535,
+  "run": 0,
+  "strafe": 0,
+  "back": 0
+ },
+ "footIK": {
+  "slope": 0.25,
+  "leftAnkleErrM": 0,
+  "rightAnkleErrM": 0,
+  "pelvisOffsetM": -0.023
+ },
+ "draw": {
+  "handOverGapM": 0,
+  "maxSwordStepPerFrameM": 0.0705,
+  "durationS": 1.2
+ },
+ "sheathe": {
+  "maxSwordStepPerFrameM": 0.0414,
+  "offAxisWhileInsertingM": 0,
+  "durationS": 1.2
+ },
+ "capeMotion": {
+  "idleHemBackM": 0.1882,
+  "idleMeanSpeed": 0.008,
+  "walkHemBackM": 0.3857,
+  "runHemBackM": 0.5046,
+  "afterStopHemBackM": 0.1891,
+  "minHemBackDuringStopM": 0.051
+ },
+ "capeTiers": {
+  "high": {
+   "maxPenetrationM": 0,
+   "maxStretch": 1.0617,
+   "nanResets": 0
+  },
+  "medium": {
+   "maxPenetrationM": 0,
+   "maxStretch": 1.0644,
+   "nanResets": 0
+  },
+  "low": {
+   "maxPenetrationM": 0.01,
+   "maxStretch": 1.0785,
+   "nanResets": 0
+  }
+ },
+ "capeLow": {
+  "idleHemBackM": 0.2081,
+  "runHemBackM": 0.7058
+ },
+ "cape10fps": {
+  "maxStretch": 1.0631,
+  "nanResets": 0
+ },
+ "cape10min": {
+  "maxStretch": 1.06,
+  "maxPenetrationM": 0,
+  "nanResets": 0,
+  "steps": 36000
+ }
+}

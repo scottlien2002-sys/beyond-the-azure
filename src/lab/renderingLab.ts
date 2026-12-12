@@ -110,6 +110,9 @@ const NATURAL_LABEL: Record<NaturalId, string> = { rock: "自然岩石", wood: "
 export type Area = "lab" | "shadow" | "ground" | "showcase" | "forest";
 export type ResidentAreaId = "ground" | "showcase" | "forest";
 
+/** vegetation / rock LOD distance factor while the third-person camera is active (see applyDetail) */
+export const PLAY_LOD_SCALE = 0.9;
+
 export class RenderingLab {
   /** Vector3 constructor exposed for test hooks (avoids importing Babylon in main.ts). */
   static readonly V = Vector3;
@@ -207,7 +210,13 @@ export class RenderingLab {
         }
     });
     this.quality = new QualityManager(scene, shadows, this.color, this.cache);
-    this.quality.setVegetationDetail = (d) => this.forest.setDetail(d);
+    // Stage 4.10: the follow camera sits at ground level and looks across the map, which shows more geometry than
+    // any Stage 3 lab viewpoint; while playing, tree / rock / shrub LOD distances are scaled by PLAY_LOD_SCALE so the
+    // full scene + character stays inside the 300k visible-triangle budget (measured: e2e C11)
+    let tierDetail = { lodScale: 1, groundRadiusScale: 1 };
+    const applyDetail = () => this.forest.setDetail({ lodScale: tierDetail.lodScale * (this.character.playing ? PLAY_LOD_SCALE : 1), groundRadiusScale: tierDetail.groundRadiusScale });
+    this.quality.setVegetationDetail = (d) => { tierDetail = { ...d }; applyDetail(); };
+    this.character.onPlayingChanged = applyDetail;
     this.quality.setWorldTier = (t) => {
       this.forest.setWorldTier(t);
       this.character.setTier(t);

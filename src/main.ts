@@ -934,7 +934,7 @@ if (!report.pass) {
             const c = b.scene.activeCamera as unknown as { beta: number; radius: number; inertialBetaOffset: number; inertialRadiusOffset: number };
             c.inertialBetaOffset = c.inertialRadiusOffset = 0;
             c.beta = beta; c.radius = radius;
-            return b.lab.character.orbitFrom(rel);
+            return b.lab.character.labView(rel);
           },
           forestDetail: (lodScale: number, groundRadiusScale: number) => b.lab.forest.setDetail({ lodScale, groundRadiusScale }),
           weapon: () => b.lab.character.toggleWeapon(),
@@ -1047,7 +1047,9 @@ if (!report.pass) {
           /** visible triangles by mesh family (active meshes × thin instances) — Stage 2-R1 budget work */
           activeTriBreakdown: () => {
             const out: Record<string, number> = {};
-            for (const m of b.scene.getActiveMeshes().data) {
+            const act = b.scene.getActiveMeshes();
+            for (let k = 0; k < act.length; k++) {
+              const m = act.data[k];
               if (!m) continue;
               const parts = m.name.split(":");
               const fam = parts[0] === "forest" ? `${parts[1]}${parts[1] === "tree" ? ":" + (parts[4] ?? "") : ""}` : parts[0]!;

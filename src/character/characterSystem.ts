@@ -287,6 +287,20 @@ export class CharacterSystem {
     return this.acquired.every((t) => this.cache.isReady(t));
   }
 
+  /** set by the lab: world detail that depends on the play camera */
+  onPlayingChanged: () => void = () => {};
+
+  /** Character Lab / tests: the camera stays in front of the spawn heading (on the road, clear of foliage) and the
+   * character turns so the camera sees it from `rel` (0 = front, π/2 = its left, π = back) */
+  labView(rel: number): number {
+    const y0 = ((this.manifest?.spawn.yawDeg ?? 0) * Math.PI) / 180;
+    if (this.controller) this.controller.s.yaw = y0 + rel;
+    this.needCapeReset = true;
+    this.camera.inertialAlphaOffset = 0;
+    this.camera.alpha = Math.PI / 2 - y0;
+    return this.camera.alpha;
+  }
+
   /** play camera field of view: CAM.fovDeg measured horizontally in landscape (vertically in portrait) */
   playFovDeg: number = CAM.fovDeg;
   private savedFov: { fov: number; mode: number } | null = null;
@@ -350,6 +364,7 @@ export class CharacterSystem {
   setPlaying(on: boolean): void {
     if (!this.loaded || on === this.playing) return;
     this.playing = on;
+    this.onPlayingChanged();
     const c = this.camera;
     if (on) {
       this.savedCam = { alpha: c.alpha, beta: c.beta, radius: c.radius, target: c.target.clone(), lower: c.lowerRadiusLimit };

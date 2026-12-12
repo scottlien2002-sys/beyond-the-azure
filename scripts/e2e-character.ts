@@ -362,8 +362,10 @@ try {
   });
 
   const perf: any[] = [];
-  await S.guard("C11", "完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點；高畫質另列", async () => {
-    const pts: [string, number, number, number][] = [["出生點／森林道路", -13, -34, 67], ["密集樹林", -15, 40, 200], ["草地空地", -40, 5, 90], ["上坡", -45, 30, 320], ["河岸", 22.5, -14, 60], ["石橋", 27.75, 4.5, 69], ["水車木屋", 21, -7, 290], ["城堡觀景", 36, 42, 45]];
+  await S.guard("C11", "完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點＋額外 8 點；高畫質另列", async () => {
+    const pts: [string, number, number, number][] = [["出生點／森林道路", -13, -34, 67], ["密集樹林", -15, 40, 200], ["草地空地", -40, 5, 90], ["上坡", -45, 30, 320], ["河岸", 22.5, -14, 60], ["石橋", 27.75, 4.5, 69], ["水車木屋", 21, -7, 290], ["城堡觀景", 36, 42, 45],
+      // extra samples off the route (other headings / map corners), same pass rule
+      ["草地回望", -40, 5, 270], ["草地朝北", -40, 5, 0], ["地圖中央", 0, 0, 0], ["南側道路", 0, -50, 0], ["西南角", -55, -40, 45], ["北側林地", 10, 30, 180], ["東南角", 40, -40, 315], ["林間空地", -20, 10, 135]];
     let ok = true;
     for (const tier of ["low", "medium", "high"]) {
       await ev(page, `window.__BTA__.lab.setTier('${tier}')`);
@@ -384,7 +386,7 @@ try {
     }
     result.worldBudget = perf;
     const worst = (t: string, k: "drawCalls" | "triangles") => Math.max(...perf.filter((p) => p.tier === t).map((p) => p[k]));
-    S.check("C11", "完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點；高畫質另列", ok, `低：最多 DC ${worst("low", "drawCalls")}／三角形 ${worst("low", "triangles")}；中（預設）：最多 DC ${worst("medium", "drawCalls")}／三角形 ${worst("medium", "triangles")}；高（選用檔，不列入通過條件）：最多 DC ${worst("high", "drawCalls")}／三角形 ${worst("high", "triangles")}${worst("high", "triangles") > 300000 || worst("high", "drawCalls") > 250 ? " ← 超出預算" : ""}；三角形計數含陰影 Pass；逐點見 JSON worldBudget（幾何計數與裝置無關；FPS 需 iPhone 實測）`);
+    S.check("C11", "完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點＋額外 8 點；高畫質另列", ok, `低：最多 DC ${worst("low", "drawCalls")}／三角形 ${worst("low", "triangles")}；中（預設）：最多 DC ${worst("medium", "drawCalls")}／三角形 ${worst("medium", "triangles")}；高（選用檔，不列入通過條件）：最多 DC ${worst("high", "drawCalls")}／三角形 ${worst("high", "triangles")}${worst("high", "triangles") > 300000 || worst("high", "drawCalls") > 250 ? " ← 超出預算" : ""}；三角形計數含陰影 Pass；逐點見 JSON worldBudget（幾何計數與裝置無關；FPS 需 iPhone 實測）`);
     await ev(page, "window.__BTA__.lab.setTier('medium')");
     await settle(page);
   });
