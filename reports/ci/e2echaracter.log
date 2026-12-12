@@ -1,0 +1,8 @@
+FATAL page.waitForFunction: Timeout 60000ms exceeded.
+    at openLab (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/lib/e2eKit.ts:69:14)
+    at async <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-character.ts:25:56) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+0/16 character checks passed → reports/stage4-character-e2e.json

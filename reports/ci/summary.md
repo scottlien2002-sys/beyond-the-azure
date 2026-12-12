@@ -1,17 +1,17 @@
 # CI summary
-- commit: 0d306367647631123294b20b8182aaad2542307b
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/48850792884
-- date: 2026-12-11T20:01:53Z
+- commit: d4d0236663bbf9b6cbe851b332f2dabbb5d3a025
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49024145679
+- date: 2026-12-12T20:48:09Z
 - lockfile created this run: false
 
-- suites: ground,stress
+- suites: charassets,character
 | step | outcome |
 |---|---|
 | npm ci | success |
-| typecheck | success |
+| typecheck | failure |
 | unit tests | success |
 | asset validation | success |
-| build | success |
+| build | failure |
 | chromium install | success |
 | lab assets | success |
 | e2e boot test | skipped |
@@ -23,11 +23,13 @@
 | Babylon shadow API probe | success |
 | e2e shadow test | skipped |
 | Stage 1.3 colour / tone mapping browser tests + renders | skipped |
-| Stage 1.4 ground materials browser tests + renders | success |
+| Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
-| Stage 1.6 showcase + stress / long run | success |
+| Stage 1.6 showcase + stress / long run | skipped |
 | Stage 2 Emerald Forest browser tests + renders | skipped |
 | Stage 2.2 foliage / bark assets | success |
 | Stage 3.2 structure textures | success |
+| Stage 4.3 character textures | failure |
+| Stage 4 character browser tests | failure |
 | Stage 2.3 rock assets | success |
 | Stage 2.4 formal sky assets | success |

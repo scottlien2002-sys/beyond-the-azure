@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-12T20:46:39.340Z",
+  "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader，DPR 1）；非 iPhone、非美術驗收；模擬以慢動作進行（每幀時間上限 0.1 s）",
+  "fatal": "TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.",
+  "checks": [],
+  "passed": 0,
+  "total": 16,
+  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+}

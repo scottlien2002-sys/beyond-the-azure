@@ -2,3 +2,13 @@
 > beyond-the-azure@0.1.1-stage1-1 typecheck
 > tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit
 
+src/character/characterSystem.ts(491,62): error TS2412: Type 'undefined' is not assignable to type 'LinesMesh' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+src/character/characterSystem.ts(492,62): error TS2412: Type 'undefined' is not assignable to type 'LinesMesh' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+src/character/characterSystem.ts(528,66): error TS2379: Argument of type '{ lines: Vector3[][]; updatable: true; instance: LinesMesh | undefined; }' is not assignable to parameter of type '{ lines: Vector3[][]; updatable?: boolean; instance?: Nullable<LinesMesh>; colors?: Nullable<Color4[][]>; useVertexAlpha?: boolean; material?: Material; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'instance' are incompatible.
+    Type 'LinesMesh | undefined' is not assignable to type 'Nullable<LinesMesh>'.
+      Type 'undefined' is not assignable to type 'Nullable<LinesMesh>'.
+src/character/characterSystem.ts(539,66): error TS2379: Argument of type '{ lines: Vector3[][]; updatable: true; instance: LinesMesh | undefined; }' is not assignable to parameter of type '{ lines: Vector3[][]; updatable?: boolean; instance?: Nullable<LinesMesh>; colors?: Nullable<Color4[][]>; useVertexAlpha?: boolean; material?: Material; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'instance' are incompatible.
+    Type 'LinesMesh | undefined' is not assignable to type 'Nullable<LinesMesh>'.
+      Type 'undefined' is not assignable to type 'Nullable<LinesMesh>'.
