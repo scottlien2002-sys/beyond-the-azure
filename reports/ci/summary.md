@@ -1,17 +1,17 @@
 # CI summary
-- commit: d4d0236663bbf9b6cbe851b332f2dabbb5d3a025
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49024145679
-- date: 2026-12-12T20:48:09Z
+- commit: 4a5c5348896bf4feec84f8de3088f7d6527cac78
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49025058740
+- date: 2026-12-12T22:27:39Z
 - lockfile created this run: false
 
 - suites: charassets,character
 | step | outcome |
 |---|---|
 | npm ci | success |
-| typecheck | failure |
+| typecheck | success |
 | unit tests | success |
 | asset validation | success |
-| build | failure |
+| build | success |
 | chromium install | success |
 | lab assets | success |
 | e2e boot test | skipped |
@@ -29,7 +29,7 @@
 | Stage 2 Emerald Forest browser tests + renders | skipped |
 | Stage 2.2 foliage / bark assets | success |
 | Stage 3.2 structure textures | success |
-| Stage 4.3 character textures | failure |
+| Stage 4.3 character textures | success |
 | Stage 4 character browser tests | failure |
 | Stage 2.3 rock assets | success |
 | Stage 2.4 formal sky assets | success |

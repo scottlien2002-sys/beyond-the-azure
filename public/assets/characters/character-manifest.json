@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generatedBy": "tools/asset-pipeline/encode_ktx2.py",
- "ktx2": false,
+ "ktx2": true,
  "character": {
   "textures": {
    "albedo": {
@@ -9,21 +9,33 @@
     "width": 2048,
     "height": 2048,
     "fallbackBytes": 1140733,
-    "fallbackSha256": "a8ee210c6972f58356caf4cef4f20aed6f160cf4e0328101aee2d2dabbe5f95d"
+    "fallbackSha256": "a8ee210c6972f58356caf4cef4f20aed6f160cf4e0328101aee2d2dabbe5f95d",
+    "ktx2": "assets/characters/CHR-001_albedo.ktx2",
+    "bytes": 4752758,
+    "levels": 12,
+    "sha256": "78925686cd026bb337b547535a8b72290bc84386d33c2dd0f94bcf292cfabc87"
    },
    "normal": {
     "fallback": "assets/characters/CHR-001_normal.png",
     "width": 1024,
     "height": 1024,
     "fallbackBytes": 1573525,
-    "fallbackSha256": "18c17b4f7d723141c9a438318af4b77d0b91dce9016f553bb308048ab2aed136"
+    "fallbackSha256": "18c17b4f7d723141c9a438318af4b77d0b91dce9016f553bb308048ab2aed136",
+    "ktx2": "assets/characters/CHR-001_normal.ktx2",
+    "bytes": 1192191,
+    "levels": 11,
+    "sha256": "e434ea2b32485e263664a99d6faf790c83d953f56b70b71befad021c7bfbf9a3"
    },
    "orm": {
     "fallback": "assets/characters/CHR-001_orm.png",
     "width": 1024,
     "height": 1024,
     "fallbackBytes": 638408,
-    "fallbackSha256": "e8dbbe5da08e2e4a476528454e140b87c7b061bfa04a8d20ddcd5a4deb13cc93"
+    "fallbackSha256": "e8dbbe5da08e2e4a476528454e140b87c7b061bfa04a8d20ddcd5a4deb13cc93",
+    "ktx2": "assets/characters/CHR-001_orm.ktx2",
+    "bytes": 701758,
+    "levels": 11,
+    "sha256": "00fe93a6d03706da2d7e948dc5f681c7f9934be340a7540e018487371b04015e"
    }
   },
   "glb": "assets/characters/CHR-001_Adventurer.glb",
@@ -42,21 +54,33 @@
     "width": 1024,
     "height": 1024,
     "fallbackBytes": 432901,
-    "fallbackSha256": "c62f8e48ecb6ede88a2674c3c63bffb6837ba2d10f0702a2f4b00f40323c3fdd"
+    "fallbackSha256": "c62f8e48ecb6ede88a2674c3c63bffb6837ba2d10f0702a2f4b00f40323c3fdd",
+    "ktx2": "assets/weapons/WPN-001_Azure_Sword_albedo.ktx2",
+    "bytes": 1253011,
+    "levels": 11,
+    "sha256": "ef3bf662e946149ee5847decc67213e74567a1b5f71e716ae726f88f36839010"
    },
    "normal": {
     "fallback": "assets/weapons/WPN-001_Azure_Sword_normal.png",
     "width": 512,
     "height": 512,
     "fallbackBytes": 486671,
-    "fallbackSha256": "45065773f2139a5ac33be4d4412cb9d672071b7ac2be4af2e16131d09f08b41d"
+    "fallbackSha256": "45065773f2139a5ac33be4d4412cb9d672071b7ac2be4af2e16131d09f08b41d",
+    "ktx2": "assets/weapons/WPN-001_Azure_Sword_normal.ktx2",
+    "bytes": 314399,
+    "levels": 10,
+    "sha256": "ae0dda4a4fbd992bd911252dcbdcc44847fb81f4157f64337621c012737c04c0"
    },
    "orm": {
     "fallback": "assets/weapons/WPN-001_Azure_Sword_orm.png",
     "width": 512,
     "height": 512,
     "fallbackBytes": 293713,
-    "fallbackSha256": "b7e8c7a51fc4f01a08394ac69128e2e483d2174fac99a3cbe9f9d77aa6ee81cb"
+    "fallbackSha256": "b7e8c7a51fc4f01a08394ac69128e2e483d2174fac99a3cbe9f9d77aa6ee81cb",
+    "ktx2": "assets/weapons/WPN-001_Azure_Sword_orm.ktx2",
+    "bytes": 250984,
+    "levels": 10,
+    "sha256": "caa81e427e1e3f62b388b5db4752b5163c7be622e9e972f6b013098bb9c4850f"
    }
   },
   "glb": "assets/weapons/WPN-001_Azure_Sword.glb",
@@ -73,21 +97,33 @@
     "width": 1024,
     "height": 1024,
     "fallbackBytes": 414952,
-    "fallbackSha256": "30654dd5d7b4c4b00adcfe6251c1c0d4ef2b76b1c3be61d6c94a587fe98554ff"
+    "fallbackSha256": "30654dd5d7b4c4b00adcfe6251c1c0d4ef2b76b1c3be61d6c94a587fe98554ff",
+    "ktx2": "assets/weapons/WPN-002_Azure_Scabbard_albedo.ktx2",
+    "bytes": 1280432,
+    "levels": 11,
+    "sha256": "8403616d9592f954978f1891a0d8c22ea02289c11c131f9e65c0fecddfa9c81c"
    },
    "normal": {
     "fallback": "assets/weapons/WPN-002_Azure_Scabbard_normal.png",
     "width": 512,
     "height": 512,
     "fallbackBytes": 497349,
-    "fallbackSha256": "72beba165886ed850d91d75eb50d717f9ec230c77e7c0e16c633b4d090d5d773"
+    "fallbackSha256": "72beba165886ed850d91d75eb50d717f9ec230c77e7c0e16c633b4d090d5d773",
+    "ktx2": "assets/weapons/WPN-002_Azure_Scabbard_normal.ktx2",
+    "bytes": 322570,
+    "levels": 10,
+    "sha256": "d838940ec493f22511f499d53bbcec46e44512b54a6c440ebf6720bc2d0d571f"
    },
    "orm": {
     "fallback": "assets/weapons/WPN-002_Azure_Scabbard_orm.png",
     "width": 512,
     "height": 512,
     "fallbackBytes": 206630,
-    "fallbackSha256": "6f2f52da5cac485104d8be0523183b53c9d08efac5522331ed020dd42018c3ef"
+    "fallbackSha256": "6f2f52da5cac485104d8be0523183b53c9d08efac5522331ed020dd42018c3ef",
+    "ktx2": "assets/weapons/WPN-002_Azure_Scabbard_orm.ktx2",
+    "bytes": 179550,
+    "levels": 10,
+    "sha256": "fc6343ad90243fc564deb046386dfee02b52906d380a175a72455ed6e36b12be"
    }
   },
   "glb": "assets/weapons/WPN-002_Azure_Scabbard.glb",
@@ -104,21 +140,33 @@
     "width": 1024,
     "height": 1024,
     "fallbackBytes": 247141,
-    "fallbackSha256": "87f8af296c66f90dd13a622d0f90b7a6cb021e47016c251433826ec49e807509"
+    "fallbackSha256": "87f8af296c66f90dd13a622d0f90b7a6cb021e47016c251433826ec49e807509",
+    "ktx2": "assets/equipment/EQP-001_albedo.ktx2",
+    "bytes": 1065091,
+    "levels": 11,
+    "sha256": "b70a93aadd10d0875f659d03b020b808c81fe19347cdc983adfb9c336650415c"
    },
    "normal": {
     "fallback": "assets/equipment/EQP-001_normal.png",
     "width": 512,
     "height": 512,
     "fallbackBytes": 247711,
-    "fallbackSha256": "8aa7e9e24f116f3f18398f41833960ebca462c9ebcf249e45b05b4a18252a2de"
+    "fallbackSha256": "8aa7e9e24f116f3f18398f41833960ebca462c9ebcf249e45b05b4a18252a2de",
+    "ktx2": "assets/equipment/EQP-001_normal.ktx2",
+    "bytes": 207684,
+    "levels": 10,
+    "sha256": "0d673b467b3a8cb4b3d2bd4be2ffdf9f367ec998a521870c192518200bda22ce"
    },
    "orm": {
     "fallback": "assets/equipment/EQP-001_orm.png",
     "width": 512,
     "height": 512,
     "fallbackBytes": 94084,
-    "fallbackSha256": "3b379fb725c545b6010239bc1fdc35ae9e68499aa19eec22fdb42440951c171b"
+    "fallbackSha256": "3b379fb725c545b6010239bc1fdc35ae9e68499aa19eec22fdb42440951c171b",
+    "ktx2": "assets/equipment/EQP-001_orm.ktx2",
+    "bytes": 75353,
+    "levels": 10,
+    "sha256": "b2d040267f6eb34ab288d7782872eb06f289e55a7bb30195e32e28736088a26e"
    }
   },
   "json": "assets/equipment/EQP-001_Star_Cape.json"
