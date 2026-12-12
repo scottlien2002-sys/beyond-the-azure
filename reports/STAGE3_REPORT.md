@@ -74,7 +74,7 @@ iPhone 目視 12/12 PASS、PARTIAL 0、FAIL 0；使用者接受現有樹木，�
 | 單元測試（新增：水 W-01..05、MeshKit K-01、結構 S/M/C/P 8 項、地形 T-09、植被 V-09） | 118／118 | 程式邏輯 |
 | 森林＋Stage 3 瀏覽器測試 F01–F14、F16–F21 | 20／20（CI 48785166160） | 瀏覽器模擬＋實際渲染 |
 | 啟動、Lab、KTX2、陰影、色彩、畫質 | 全部通過（CI 48785166160） | 瀏覽器模擬 |
-| 地表 G02、壓力 X10 | 第一次未通過：預期值沒有計入新的「相同內容共用」。已修正預期值（不放寬判準），重新驗證見 M | 瀏覽器模擬 |
+| 地表 G02、壓力 X10 | 第一次未通過：預期值沒有計入新的「相同內容共用」。已修正預期值（不放寬判準）；CI 48850792884 與部署 48865243195 通過 | 瀏覽器模擬 |
 | F15 全世界自測（選用） | **FAIL（CI）**：SwiftShader 只有 0.4–2.5 FPS，取樣不足 5 幀。Stage 2 森林自測在 CI 也一直未通過。iPhone 實測 PENDING | 瀏覽器模擬 |
 | JS 錯誤／Rejection／NaN／Context Lost | 0（F10、F07 釋放前後資源相同） | 瀏覽器模擬 |
 
@@ -94,7 +94,15 @@ iPhone 目視 12/12 PASS、PARTIAL 0、FAIL 0；使用者接受現有樹木，�
 - 高：DC 223、27.5 萬、水波 3 階、粒子 ×1.25、有光束（植被細節同中）。
 
 ## M. Git、Commit、CI、部署
-（部署完成後補上）
+- 開發分支 `feature/stage2-r1-forest`。`feature/stage3-1-stream` … `feature/stage3-7-integration` 指向同一完成點：本輪實際在單一分支連續開發，這裡誠實標示，沒有分段開發。
+- 合併至 main：b581e0c。完整備份 `backup/stage3-7-integration-deployed`（b581e0c）；驗收前備份 `backup/stage2-6-visual-accepted`（6130b84）。
+- CI 依序執行：
+  - 48733101844：森林 18/20
+  - 48760202997：森林 18/20＋自測
+  - 48785166160：全套件，地表 G02、壓力 X10 未通過，森林 20/20
+  - 48850792884：地表＋壓力，全部通過
+- 部署工作流程 48865243195：build（全部瀏覽器套件，包含森林）與 deploy 皆 success。
+- 網址：https://scottlien2002-sys.github.io/beyond-the-azure/ 。本環境無法直接開啟 github.io，請用 iPhone 確認。
 
 ## N. 未解決問題
 1. 密林可見三角形 25.8 萬，未達 18–22 萬目標（在總預算內）。
@@ -135,6 +143,6 @@ iPhone 目視 12/12 PASS、PARTIAL 0、FAIL 0；使用者接受現有樹木，�
 | 3.4 城堡瀑布 | 完成 | PASS（C-01/02） | PENDING（自評偏小） | PENDING |
 | 3.5 細節 | 完成 | PASS | PENDING | PENDING |
 | 3.6 效能 | 完成 | 部分（密林三角形目標未達，自測在 CI 無法完成） | — | PENDING |
-| 3.7 整合 | 見 M | 見 M | PENDING | PENDING |
+| 3.7 整合 | 完成並部署 | PASS（部署 48865243195） | PENDING | PENDING |
 
 Stage 4（正式人物）未開始。
