@@ -187,6 +187,41 @@ def character_orm(col, orm, headhand):
     return Image.fromarray(np.clip(out * 255 + 0.5, 0, 255).astype(np.uint8)), stats
 
 
+def clean_weights(rig, J, W):
+    """The Tripo auto-rig bleeds weights between parts that merely touch in the A-pose: the right skirt / thigh
+    carries finger weights (the hand hangs beside it) and neighbouring fingers share weights. Removed here:
+      · hand / finger influences on vertices whose dominant joint is not in the same forearm–hand chain,
+      · influences of a different finger on vertices dominated by the 2nd / 3rd phalanx of a finger.
+    The remaining weights are renormalised. Returns (J, W, stats)."""
+    names = rig.names
+    nj = len(names)
+    FING = ("Pinky", "Ring", "Mid", "Index", "Thumb")
+    hand_grp = np.zeros(nj, int)  # 0 none, 1 left hand chain, 2 right
+    arm_grp = np.zeros(nj, int)
+    finger = np.full(nj, -1)
+    seg = np.zeros(nj, int)
+    for k, n in enumerate(names):
+        side = 1 if n.startswith("L_") else 2 if n.startswith("R_") else 0
+        if side and (n.endswith("_Hand") or any(f in n for f in FING)):
+            hand_grp[k] = side
+        if side and (hand_grp[k] or "Forearm" in n or "Elbow" in n):
+            arm_grp[k] = side
+        for fi, f in enumerate(FING):
+            if side and f in n:
+                finger[k] = side * 10 + fi
+                seg[k] = int(n[-1])
+    dom = J[np.arange(len(J)), np.argmax(W, 1)]
+    bleed = (hand_grp[J] > 0) & (arm_grp[dom][:, None] != hand_grp[J])
+    cross_ = (finger[J] >= 0) & (finger[dom][:, None] >= 0) & (finger[J] != finger[dom][:, None]) & (seg[dom][:, None] >= 2)
+    far = (bleed | cross_) & (W > 0)
+    removed = np.where(far, W, 0)
+    W2 = np.where(far, 0, W)
+    W2 = W2 / np.maximum(W2.sum(1, keepdims=True), 1e-20)
+    aff = removed.sum(1) > 1e-4
+    stats = {"verticesAffected": int(aff.sum()), "vertices": int(len(J)), "handBleedVertices": int((np.where(bleed, W, 0).sum(1) > 1e-4).sum()), "crossFingerVertices": int((np.where(cross_, W, 0).sum(1) > 1e-4).sum()), "maxRemovedWeight": round(float(removed.sum(1).max()), 4), "meanRemovedWeightAffected": round(float(removed.sum(1)[aff].mean()), 4)}
+    return J, W2, stats
+
+
 def load_rig():
     j, b = load_glb(os.path.join(SRC, "characters", "CHR-001_Adventurer_RIG.glb"))
     return j, b, primitive(j, b), Rig(j, b)
@@ -196,7 +231,7 @@ def build_character():
     j, b, m, rig = load_rig()
     S = HEIGHT_M / (m["POSITION"][:, 1].max() - m["POSITION"][:, 1].min())
     names = rig.names
-    J, W = m["JOINTS_0"], m["WEIGHTS_0"]
+    J, W, wstats = clean_weights(rig, m["JOINTS_0"], m["WEIGHTS_0"])
     head = [i for i, n in enumerate(names) if n in ("Head", "FacialBone", "L_Eye", "R_Eye")]
     hand = [i for i, n in enumerate(names) if any(k in n for k in ("Hand", "Pinky", "Ring", "Mid", "Index", "Thumb"))]
     wh = sum(np.where(np.isin(J[:, k], head), W[:, k], 0) for k in range(4))
@@ -239,7 +274,7 @@ def build_character():
     out = os.path.join(PUB, "characters", "CHR-001_Adventurer.glb")
     w.save(out)
     texs = save_tex(os.path.join(PUB, "characters", "CHR-001"), col, nor, orm, {"albedo": 2048, "normal": 1024, "orm": 1024})
-    stats.update({"scaleToMetres": round(float(S), 5), "heightM": HEIGHT_M, "glb": {"file": "assets/characters/CHR-001_Adventurer.glb", "bytes": os.path.getsize(out), "sha256": sha(out)}, "textures": texs, "materialRegions": regions})
+    stats.update({"scaleToMetres": round(float(S), 5), "heightM": HEIGHT_M, "glb": {"file": "assets/characters/CHR-001_Adventurer.glb", "bytes": os.path.getsize(out), "sha256": sha(out)}, "textures": texs, "materialRegions": regions, "weightCleanup": wstats})
     jdump(stats, os.path.join(DATA, "character_optimization.json"))
     # previews: source vs LODs, face close-up, skinned walk frames on LOD0
     src = render(high["P"] * S, high["UV"], high["F"], tex["col"].resize((2048, 2048)), [0, 90, 180], size=420)
@@ -305,8 +340,9 @@ def build_rig_json():
         "heightM": HEIGHT_M,
         "joints": [{"name": names[k], "parent": rig.parent[k], "t": r5(rig.rest_t[k] * S, 6), "r": r5(rig.rest_r[k], 6), "s": r5(rig.rest_s[k], 6)} for k in range(len(names))],
         "order": rig.order,
-        "ibm": [r5(ibm[k].reshape(-1), 6) for k in range(len(names))],
-        "bindWorld": [r5((W0[k] * np.array([[1, 1, 1, S]] * 3 + [[1, 1, 1, 1]])).reshape(-1), 6) for k in range(len(names))],
+        "matrixLayout": "column-major (glTF / WebGL; identical in memory to Babylon Matrix.m)",
+        "ibm": [r5(ibm[k].T.reshape(-1), 6) for k in range(len(names))],
+        "bindWorld": [r5((W0[k] * np.array([[1, 1, 1, S]] * 3 + [[1, 1, 1, 1]])).T.reshape(-1), 6) for k in range(len(names))],
         "walk": {
             "name": "walk.001",
             "source": "CHR-001_Adventurer_RIG.glb (Tripo auto-rig animation)",
@@ -396,12 +432,20 @@ def build_weapon(which):
         # the body must hold the whole blade: body length = blade length + 6 cm clearance at the chape
         body = sw["bladeLengthM"] + 0.06
         sy = body / ln
-        sc = np.array([sy * 1.38, sy, sy * 0.72])
+        sc = np.array([sy * 1.38, sy, sy * 0.82])
         P = L * sc
         P = P - [0, P[:, 1].max(), 0]  # origin at the mouth, −Y towards the chape
+        # the straps bias the PCA axis and the bbox centre: fit the body centre line on the strap-free lower half and
+        # shear it onto the Y axis (≈ 3° — the blade then runs down the middle of the body)
+        pr = station_profile(P, 48)
+        sel = (pr[:, 0] > P[:, 1].min() + 0.08 * body) & (pr[:, 0] < P[:, 1].min() + 0.5 * body)
+        fx = np.polyfit(pr[sel, 0], (pr[sel, 1] + pr[sel, 2]) / 2, 1)
+        fz = np.polyfit(pr[sel, 0], (pr[sel, 3] + pr[sel, 4]) / 2, 1)
+        P = P - np.stack([np.polyval(fx, P[:, 1]), np.zeros(len(P)), np.polyval(fz, P[:, 1])], 1)
+        info_fit = {"centreLineShearDeg": [round(float(np.degrees(np.arctan(fx[0]))), 2), round(float(np.degrees(np.arctan(fz[0]))), 2)]}
         # body cross-section without the straps: median half extents of the central 60 % of the stations
         pr = station_profile(P, 48)
-        info = {"lengthM": round(float(body), 4), "scale": r5(sc, 5), "profile": r5(np.stack([pr[:, 0], pr[:, 2] - pr[:, 1], pr[:, 4] - pr[:, 3]], 1), 4)}
+        info = {**info_fit, "lengthM": round(float(body), 4), "scale": r5(sc, 5), "profile": r5(np.stack([pr[:, 0], pr[:, 2] - pr[:, 1], pr[:, 4] - pr[:, 3]], 1), 4)}
     Nn = N / sc[None]
     Nn /= np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-20)
     high = {"P": P, "N": Nn, "UV": m["TEXCOORD_0"], "F": m["F"]}
