@@ -111,7 +111,7 @@ export type Area = "lab" | "shadow" | "ground" | "showcase" | "forest";
 export type ResidentAreaId = "ground" | "showcase" | "forest";
 
 /** vegetation / rock LOD distance factor while the third-person camera is active (see applyDetail) */
-export const PLAY_LOD_SCALE = 0.9;
+export const PLAY_LOD_SCALE = 0.8;
 
 export class RenderingLab {
   /** Vector3 constructor exposed for test hooks (avoids importing Babylon in main.ts). */
@@ -217,6 +217,14 @@ export class RenderingLab {
     const applyDetail = () => this.forest.setDetail({ lodScale: tierDetail.lodScale * (this.character.playing ? PLAY_LOD_SCALE : 1), groundRadiusScale: tierDetail.groundRadiusScale });
     this.quality.setVegetationDetail = (d) => { tierDetail = { ...d }; applyDetail(); };
     this.character.onPlayingChanged = applyDetail;
+    // Stage 4.10: trees beyond the active shadow distance do not need to be drawn into the shadow map
+    scene.onBeforeRenderObservable.add(() => {
+      const v = this.forest.vegetation;
+      if (!v) return;
+      const c = this.shadows.config;
+      const reach = c.technique === "off" ? 0 : c.distance;
+      if (reach !== v.shadowReach) { v.shadowReach = reach; v.invalidate(); }
+    });
     this.quality.setWorldTier = (t) => {
       this.forest.setWorldTier(t);
       this.character.setTier(t);

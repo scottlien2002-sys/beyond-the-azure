@@ -54,6 +54,8 @@ interface Bucket {
   crown: number;
   matrices: Float32Array;
   count: number;
+  /** LOD1 instances that stand outside the shadow reach: same geometry, not a shadow caster (Stage 4.10) */
+  far?: boolean;
 }
 
 export interface VegetationInfo {
@@ -90,6 +92,10 @@ export class ForestVegetation {
   private lastTime = 0;
   /** quality-tier detail (set by the lab from QUALITY_TIERS[tier].vegetation) */
   detail = { lodScale: 1, groundRadiusScale: 1 };
+  /** metres around the shadow focus in which trees must cast (the active shadow distance; set by the lab) */
+  shadowReach = 60;
+  /** LOD1 trees currently drawn without casting a shadow */
+  farNoCast = 0;
   info: VegetationInfo = { trees: 0, ground: 0, meshes: 0, visibleTrees: 0, lod: [0, 0, 0], culled: 0, visibleGround: 0, treeTriangles: 0, groundTriangles: 0, updates: 0, lastUpdateMs: 0 };
 
   constructor(
@@ -168,6 +174,13 @@ export class ForestVegetation {
           const b = this.mesh(`forest:tree:${sp}:${v}:lod${lod}:bark`, g.positions, g.normals, g.uvs, g.wind, barkIdx, barkMat(P.bark), lod < 2);
           const l = this.mesh(`forest:tree:${sp}:${v}:lod${lod}:leaves`, g.positions, g.normals, g.uvs, g.wind, leafIdx, leafMat(P.card), lod < 2);
           this.buckets.push({ bark: b, leaves: l, lod, species: sp, variant: v, triangles: g.triangles, height: g.height, crown: g.crownRadius, matrices: new Float32Array(16 * 64), count: 0 });
+          if (lod === 1) {
+            // Stage 4.10: the shadow pass drew every camera-visible LOD1 tree, also the ones far outside the shadow
+            // distance. Those go to a twin mesh that is not a caster — the picture is unchanged, the pass is smaller.
+            const bf = this.mesh(`forest:tree:${sp}:${v}:lod1far:bark`, g.positions, g.normals, g.uvs, g.wind, barkIdx, barkMat(P.bark), false);
+            const lf = this.mesh(`forest:tree:${sp}:${v}:lod1far:leaves`, g.positions, g.normals, g.uvs, g.wind, leafIdx, leafMat(P.card), false);
+            this.buckets.push({ bark: bf, leaves: lf, lod, species: sp, variant: v, triangles: g.triangles, height: g.height, crown: g.crownRadius, matrices: new Float32Array(16 * 64), count: 0, far: true });
+          }
         }
 
     // ground cover: grass tuft (two crossed grass cards) and leaf-card bushes
@@ -307,10 +320,13 @@ export class ForestVegetation {
     const p = cam.globalPosition;
     for (const b of this.buckets) b.count = 0;
     const lodCount: [number, number, number] = [0, 0, 0];
-    let culled = 0, tris = 0;
+    let culled = 0, tris = 0, farNoCast = 0;
     const m = new Matrix(), q = new Quaternion(), s = new Vector3(), t = new Vector3(), c = new Vector3();
     const bucketOf = new Map<string, Bucket>();
-    for (const b of this.buckets) bucketOf.set(`${b.species}:${b.variant}:${b.lod}`, b);
+    for (const b of this.buckets) bucketOf.set(`${b.species}:${b.variant}:${b.lod}${b.far ? "f" : ""}`, b);
+    // shadow focus: the orbit / follow camera target (single shadow map) and the camera itself (cascades)
+    const tgt = (cam as unknown as { target?: Vector3 }).target ?? p;
+    const reach = this.shadowReach;
     for (const tr of this.trees) {
       const sp = tr.kind as Species;
       const proto = bucketOf.get(`${sp}:${tr.variant}:0`)!;
@@ -329,7 +345,10 @@ export class ForestVegetation {
       const dist = Vector3.Distance(p, c) - radius * 0.3;
       const ls = this.detail.lodScale;
       const lod: 0 | 1 | 2 = dist < LOD_DIST.lod0 * ls ? 0 : dist < LOD_DIST.lod1 * ls ? 1 : 2;
-      const b = bucketOf.get(`${sp}:${tr.variant}:${lod}`)!;
+      // a tree can only throw a shadow into the shadowed area if it stands within reach + its own shadow length
+      const farLod1 = lod === 1 && Math.min(Vector3.Distance(tgt, c), Vector3.Distance(p, c)) - radius > reach + H * 1.5;
+      const b = bucketOf.get(`${sp}:${tr.variant}:${lod}${farLod1 ? "f" : ""}`)!;
+      if (farLod1) farNoCast++;
       if ((b.count + 1) * 16 > b.matrices.length) {
         const n = new Float32Array(b.matrices.length * 2);
         n.set(b.matrices);
@@ -344,6 +363,7 @@ export class ForestVegetation {
       lodCount[lod]++;
       tris += b.triangles;
     }
+    this.farNoCast = farNoCast;
     for (const b of this.buckets) {
       for (const mesh of [b.bark, b.leaves]) {
         mesh.thinInstanceSetBuffer("matrix", b.matrices, 16, false);
