@@ -104,7 +104,7 @@ body.bta-play #playHud { display: block; }
 #playLoadBox h3 { margin: 0 0 8px; font-size: 15px; } #playLoadBox h4 { margin: 10px 0 4px; color: #ff9a8a; font-size: 13px; }
 #playLoadBox .ok { color: #8fd6a0; } #playLoadBox .now { color: #fff; font-weight: 600; } #playLoadBox .todo { color: #6f8196; } #playLoadBox .fail { color: #ff8a7a; font-weight: 600; }
 #playLoadSub { margin-top: 6px; color: #9fb2c6; font-size: 11px; }
-#playLoadDiag { width: 100%; height: 96px; margin-top: 6px; box-sizing: border-box; background: #08111c; color: #c8d6e4; border: 1px solid #2c4058; border-radius: 6px; font: 10px/1.35 ui-monospace, Menlo, monospace; }
+#playLoadDiag { width: 100%; height: 72px; margin-top: 8px; box-sizing: border-box; background: #08111c; color: #c8d6e4; border: 1px solid #2c4058; border-radius: 6px; font: 10px/1.35 ui-monospace, Menlo, monospace; }
 #playLoadBox button { margin: 8px 8px 0 0; padding: 8px 14px; border-radius: 6px; border: 1px solid #4d6a88; background: #16273a; color: #e8eef5; font-size: 13px; }
 #playLoadRetry { background: #245a8f !important; font-weight: 600; }
 #playMenu { position: absolute; left: max(10px, env(safe-area-inset-left)); top: calc(max(8px, env(safe-area-inset-top)) + 44px); display: none; background: rgba(8,14,22,.92); border: 1px solid #3a5068; border-radius: 8px; padding: 6px; }
@@ -209,6 +209,8 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     const f = entry.failure;
     const at = STEPS.findIndex((x) => x[0] === entry!.stage);
     for (const [k, [, label]] of STEPS.entries()) {
+      // on a failure only the failed step is listed, so the reason and the buttons fit a landscape phone screen
+      if (f && k !== at) continue;
       const row = el("div", undefined, `${f && k === at ? "✗" : k < at || entry.stage === "done" ? "✓" : k === at ? "▶" : "・"} ${label}`);
       row.className = f && k === at ? "fail" : k < at || entry.stage === "done" ? "ok" : k === at ? "now" : "todo";
       box.appendChild(row);
@@ -221,20 +223,21 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
       const ta = el("textarea", "playLoadDiag");
       ta.readOnly = true;
       ta.value = f.diagnostics;
-      box.appendChild(ta);
       const retry = el("button", "playLoadRetry", "重新嘗試");
       retry.onclick = retryEntry;
       const copy = el("button", "playLoadCopy", "複製診斷資料");
       copy.onclick = () => {
         const done = () => host.toast("已複製診斷資料");
-        const manual = () => { ta.focus(); ta.select(); host.toast("請手動選取上方文字複製"); };
+        const manual = () => { ta.focus(); ta.select(); host.toast("請手動選取下方文字複製"); };
         const c = view0.navigator.clipboard;
         if (c?.writeText) c.writeText(f.diagnostics).then(done).catch(manual);
         else manual();
       };
       const back = el("button", "playLoadBack", "返回 Rendering Lab");
       back.onclick = cancelEntry;
-      box.append(retry, copy, back);
+      const btns = el("div");
+      btns.append(retry, copy, back);
+      box.append(btns, ta);
     } else if (entry.stage !== "done") {
       box.appendChild(el("div", "playLoadSub", `已等待 ${Math.round((now() - entry.t0) / 1000)} 秒`));
       const back = el("button", "playLoadBack", "取消");

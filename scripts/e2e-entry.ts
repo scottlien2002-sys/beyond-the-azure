@@ -83,7 +83,7 @@ const hitTest = (page: Page, sel: string) =>
     const cs = getComputedStyle(e);
     return { exists: true, hit: t ? t.id || t.tagName : "", visible: cs.display !== "none" && r.width > 0 && r.height > 0, z: cs.zIndex, pe: cs.pointerEvents };
   }, sel);
-const tap = async (page: Page, sel: string) => { const c = await center(page, sel); await page.touchscreen.tap(c.x, c.y); };
+const tap = async (page: Page, sel: string) => { await page.locator(sel).scrollIntoViewIfNeeded(); const c = await center(page, sel); await page.touchscreen.tap(c.x, c.y); };
 const stagesText = (e: any) => (e.last?.log ?? []).map((x: any) => `${x.stage}@${(x.atMs / 1000).toFixed(1)}s`).join(" → ");
 
 try {
@@ -309,10 +309,13 @@ try {
     await shot(f.page, `${shotDir}/load_failed.png`);
     let diag: any = null;
     try { diag = JSON.parse(ui.diag); } catch { /* reported below */ }
+    // the retry button must be reachable without scrolling on a landscape phone
+    const retryBox = await f.page.locator("#playLoadRetry").boundingBox();
+    const retryOnScreen = !!retryBox && retryBox.y >= 0 && retryBox.y + retryBox.height <= VIEW.height && (await hitTest(f.page, "#playLoadRetry")).hit === "playLoadRetry";
     const playing = await play(f.page, "playing()");
     result.failure = { entry: e, ui: { ...ui, diag: undefined }, diagnostics: diag };
-    const ok = !!e.failure && e.failure.stage === "model" && /CHR-001_Adventurer\.glb/.test(e.failure.asset) && e.failure.reason.length > 5 && ui.shown && /載入失敗/.test(ui.text) && /失敗階段：正在載入人物模型/.test(ui.text) && /錯誤原因：/.test(ui.text) && /失敗資產：assets\/characters\/CHR-001_Adventurer\.glb/.test(ui.text) && ui.retry && ui.copy && ui.back && !!diag && /Stage 4\.10-HF1/.test(diag.build) && /iPhone/.test(diag.userAgent) && diag.failedStage === "正在載入人物模型" && !playing;
-    S.check("E12", "資產載入失敗時顯示錯誤：失敗階段、原因、資產路徑、可複製的診斷資料、重新嘗試按鈕", ok, `（測試攔截了人物 GLB）失敗階段「${e.failure?.label}」；原因「${String(e.failure?.reason).slice(0, 110)}」；資產 ${e.failure?.asset}；診斷 JSON 可解析=${!!diag}（build ${diag?.build}）；重新嘗試／複製／返回按鈕 ${ui.retry}/${ui.copy}/${ui.back}；未進入遊戲=${!playing}`);
+    const ok = !!e.failure && e.failure.stage === "model" && /CHR-001_Adventurer\.glb/.test(e.failure.asset) && e.failure.reason.length > 5 && ui.shown && /載入失敗/.test(ui.text) && /失敗階段：正在載入人物模型/.test(ui.text) && /錯誤原因：/.test(ui.text) && /失敗資產：assets\/characters\/CHR-001_Adventurer\.glb/.test(ui.text) && ui.retry && ui.copy && ui.back && !!diag && /Stage 4\.10-HF1/.test(diag.build) && /iPhone/.test(diag.userAgent) && diag.failedStage === "正在載入人物模型" && !playing && retryOnScreen;
+    S.check("E12", "資產載入失敗時顯示錯誤：失敗階段、原因、資產路徑、可複製的診斷資料、重新嘗試按鈕", ok, `（測試攔截了人物 GLB）失敗階段「${e.failure?.label}」；原因「${String(e.failure?.reason).slice(0, 110)}」；資產 ${e.failure?.asset}；診斷 JSON 可解析=${!!diag}（build ${diag?.build}）；重新嘗試／複製／返回按鈕 ${ui.retry}/${ui.copy}/${ui.back}；重新嘗試按鈕在 640×296 畫面內不必捲動=${retryOnScreen}；未進入遊戲=${!playing}`);
   });
 
   await S.guard("E13", "資產恢復後按「重新嘗試」可進入遊戲（不必重新整理）", async () => {
