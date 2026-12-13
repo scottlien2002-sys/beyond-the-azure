@@ -154,7 +154,7 @@ try {
   const assets = await page.evaluate(() => (window as any).__BTA__.assetsLoaded ?? null);
   const jsReq = requests.filter((r) => /\.js(\?|$)/.test(r));
   check("T20", "正式部署子路徑：JS 與資產皆由 /beyond-the-azure/ 載入且無 404",
-    assets === 23 + 8 && jsReq.length > 0 && jsReq.every((r) => r.startsWith("200") && r.includes("/beyond-the-azure/")) && badResponses.length === 0,
+    assets === 23 + 8 + 1 && jsReq.length > 0 && jsReq.every((r) => r.startsWith("200") && r.includes("/beyond-the-azure/")) && badResponses.length === 0,
     `assets=${assets}, js=${jsReq.length}, bad=${badResponses.length}`, false);
 
   // ---- T13–T15 single engine / scene / loop ----
