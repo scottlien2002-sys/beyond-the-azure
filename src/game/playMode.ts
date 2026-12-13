@@ -223,7 +223,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
       ta.value = f.diagnostics;
       box.appendChild(ta);
       const retry = el("button", "playLoadRetry", "重新嘗試");
-      retry.onclick = () => { void retryEntry(); };
+      retry.onclick = retryEntry;
       const copy = el("button", "playLoadCopy", "複製診斷資料");
       copy.onclick = () => {
         const done = () => host.toast("已複製診斷資料");
@@ -331,24 +331,25 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     if (entry && !entry.failure && entry.target === target) return; // already on its way: a second tap is harmless
     stopTimer();
     if (target === "play" && ch.playing) return;
+    // a previous attempt may have ended in a failure: start that part again before the first look at the state,
+    // otherwise the old error would be reported straight back
+    try {
+      const w0 = host.world();
+      if (w0.labReady && w0.forestState === "failed") host.enterForest();
+      else if (ch.loadStage === "failed" && w0.forestState === "resident") host.retryCharacter().catch(() => undefined); // the state machine reads character.loadError
+    } catch {
+      /* reported by tick() */
+    }
     entry = { target, stage: "init", t0: now(), stageT: now(), lastAsk: -1e9, timer: 0, log: [{ stage: "init", atMs: 0 }], failure: null };
     renderLoad();
     entry.timer = view0.setInterval(tick, 150);
     tick();
   };
-  async function retryEntry(): Promise<void> {
+  function retryEntry(): void {
     if (!entry) return;
     const target = entry.target;
-    const charOnly = ch.loadStage === "failed" && host.world().forestState === "resident";
     entry = null;
     beginEntry(target);
-    if (charOnly) {
-      try {
-        await host.retryCharacter();
-      } catch {
-        /* the state machine reads character.loadError and reports it */
-      }
-    }
   }
   const enter = () => {
     if (charLab) closeCharLab();

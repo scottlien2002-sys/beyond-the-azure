@@ -239,7 +239,8 @@ try {
 
   // ------------------------------------------------------------------ A: home button, tapped as early as possible
   await S.guard("E09", "首頁：按鈕一出現就用觸控點擊（Lab 尚未就緒）也能進入遊戲 — HF1 之前會卡在 Rendering Lab", async () => {
-    const o = await open(browser, BASE);
+    // a phone on a mobile network: the lab's asset list arrives late, so the lab is still booting when the button shows
+    const o = await open(browser, BASE, async (page) => { await page.route("**/lab-assets.json*", async (r) => { await sleep(6000); await r.continue(); }); });
     await o.page.waitForSelector("#playEnter", { state: "visible", timeout: 120000 });
     const labReadyAtTap = await lab(o.page, "ready()");
     const h = await hitTest(o.page, "#playEnter");
@@ -253,7 +254,8 @@ try {
     const w = await world(o.page);
     await shot(o.page, `${shotDir}/home_tap_game.png`);
     result.homeEarlyTap = { labReadyAtTap, hit: h, entry: e, world: w };
-    const ok = h.exists && h.visible && h.hit === "playEnter" && shown && !e.failure && !e.timeout && e.last?.ok === true && inGame(w);
+    // the check only means something if the tap really came before the lab was ready
+    const ok = labReadyAtTap === false && h.exists && h.visible && h.hit === "playEnter" && shown && !e.failure && !e.timeout && e.last?.ok === true && inGame(w);
     S.check("E09", "首頁：按鈕一出現就用觸控點擊（Lab 尚未就緒）也能進入遊戲 — HF1 之前會卡在 Rendering Lab", ok, `點擊當下 Lab 就緒=${labReadyAtTap}；手指位置命中 ${h.hit}（z-index ${h.z}、pointer-events ${h.pe}）；載入畫面立即顯示=${shown}；${describe(w)}；階段 ${stagesText(e)}`);
     await noteLife("首頁提早點擊", o);
     await o.context.close();
