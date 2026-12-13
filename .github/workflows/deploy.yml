@@ -38,33 +38,63 @@ jobs:
         env:
           GITHUB_PAGES: "true"
         run: npm run build
-      - name: Boot test of production artifact
-        run: |
-          npx playwright install --with-deps chromium
-          npx tsx scripts/e2e-boot.ts reports/deploy-e2e.json
-          npx tsx scripts/e2e-lab.ts reports/deploy-lab-e2e.json reports/deploy-lab-screens
-          npx tsx scripts/e2e-ktx2.ts reports/deploy-ktx2-e2e.json reports/deploy-ktx2
-          npx tsx scripts/e2e-shadow.ts reports/deploy-shadow-e2e.json reports/deploy-shadow
-          npx tsx scripts/e2e-color.ts reports/deploy-color-e2e.json reports/deploy-color
-          npx tsx scripts/e2e-ground.ts reports/deploy-ground-e2e.json reports/deploy-ground
-          npx tsx scripts/e2e-quality.ts reports/deploy-quality-e2e.json reports/deploy-quality
-          npx tsx scripts/e2e-stress.ts reports/deploy-stress-e2e.json reports/deploy-stress full
-          npx tsx scripts/e2e-forest.ts reports/deploy-forest-e2e.json reports/deploy-forest
-          npx tsx scripts/e2e-character.ts reports/deploy-character-e2e.json reports/deploy-character
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: deploy-e2e
-          path: |
-            reports/deploy-e2e.json
-            reports/deploy-lab-e2e.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
+  # The browser suites run on software rendering (SwiftShader) and together take longer than one job may run
+  # (6 h) since the Stage 4 character joined the forest scene. Same suites, same pass rules, four parallel jobs;
+  # the deploy still needs every one of them.
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: boot-lab
+            run: |
+              npx tsx scripts/e2e-boot.ts reports/deploy-e2e.json
+              npx tsx scripts/e2e-lab.ts reports/deploy-lab-e2e.json reports/deploy-lab-screens
+              npx tsx scripts/e2e-ktx2.ts reports/deploy-ktx2-e2e.json reports/deploy-ktx2
+              npx tsx scripts/e2e-shadow.ts reports/deploy-shadow-e2e.json reports/deploy-shadow
+              npx tsx scripts/e2e-color.ts reports/deploy-color-e2e.json reports/deploy-color
+          - group: ground-quality-stress
+            run: |
+              npx tsx scripts/e2e-ground.ts reports/deploy-ground-e2e.json reports/deploy-ground
+              npx tsx scripts/e2e-quality.ts reports/deploy-quality-e2e.json reports/deploy-quality
+              npx tsx scripts/e2e-stress.ts reports/deploy-stress-e2e.json reports/deploy-stress full
+          - group: forest
+            run: |
+              npx tsx scripts/e2e-forest.ts reports/deploy-forest-e2e.json reports/deploy-forest
+          - group: character
+            run: |
+              npx tsx scripts/e2e-character.ts reports/deploy-character-e2e.json reports/deploy-character
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build
+        env:
+          GITHUB_PAGES: "true"
+        run: npm run build
+      - name: Browser suites (${{ matrix.group }})
+        run: |
+          set -e
+          mkdir -p reports
+          npx playwright install --with-deps chromium
+          ${{ matrix.run }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deploy-e2e-${{ matrix.group }}
+          path: reports/deploy-*.json
+
   deploy:
-    needs: build
+    needs: [build, verify]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
