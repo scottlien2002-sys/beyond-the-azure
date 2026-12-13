@@ -316,6 +316,9 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
       // (re)issue the request: the lab resets its zone when it finishes booting, and a release may have been queued
       if ((w.forestState !== "loading" || !w.zoneIsForest) && now() - entry.lastAsk > 1000) { entry.lastAsk = now(); host.enterForest(); }
       setStage(CHAR_STAGE[ch.loadStage] ?? "forest");
+    } else if (ch.loadStage === "model" || ch.loadStage === "equipment" || ch.loadStage === "animation") {
+      // the forest is already resident and the character is (re)loading on its own: a retry after a failure
+      setStage(CHAR_STAGE[ch.loadStage]!);
     } else if (!w.forestActive || w.busy) {
       if (!w.forestActive && now() - entry.lastAsk > 1000) { entry.lastAsk = now(); host.enterForest(); }
       setStage("prepare");
