@@ -1,19 +1,19 @@
 PASS  C01 [browser-sim] 資產載入：人物／長劍／劍鞘 GLB、披風布料、KTX2 貼圖、LOD 面數預算、78 骨骼  — 已載入；骨骼 78；LOD0 三角形 人物 16000／披風 3696／劍 3000／鞘 2000＝24696；貼圖 12 張（KTX2 壓縮 12）；GPU 14.0 MB；model→world 行列式 -1.00
 PASS  C02 [browser-sim] 骨架驅動：Babylon 骨骼節點與純邏輯 FK 一致、角色直立、左右前後方向正確  — 節點↔FK 最大誤差 0.01 mm；頭高 1.64 m；左手 x -13.27 < 右手 x -12.74；腳尖在腳踝前方
-PASS  C03 [render-evidence] Character Lab 實際渲染：正面／背面／左右／近距離（角色確實畫出、亮度合理）  — 6 視角；線框切換造成的畫面差異 9.3（> 1.5 代表角色確實在畫面中央）；見 cmp_character_lab.png
+PASS  C03 [render-evidence] Character Lab 實際渲染：正面／背面／左右／近距離（角色確實畫出、亮度合理）  — 6 視角；線框切換造成的畫面差異 9.4（> 1.5 代表角色確實在畫面中央）；見 cmp_character_lab.png
 PASS  C04 [browser-sim] Character Lab 工具：LOD 切換、骨架／掛載點／碰撞代理／披風節點顯示、披風物理開關、動畫覆寫、IK 開關  — 三角形 LOD0/1/2 = 24696／11695／5163；除錯網格 61 個（關閉後釋放）；奔跑覆寫權重 run 1.00；披風物理可關、IK 可關
 PASS  C05 [browser-sim] 遊戲模式 HUD：搖桿與按鈕出現、Lab 與除錯 HUD 隱藏且可切換、鏡頭輸入交給跟隨鏡頭  — play true；Lab 面板隱藏 true、除錯 HUD 隱藏 true（可切換顯示 true）；搖桿／拔劍／跑／小地圖 顯示 true/true/true/true；拖曳搖桿 → translate(0px, -50px)
-PASS  C06 [browser-sim] 移動：鏡頭相對方向、行走 1.6 m/s／奔跑 4.0 m/s、貼地、動畫權重、滑步量  — 行走 4.19 m（沿鏡頭前方 4.19）速度 1.60、walk.001 權重 1.00；奔跑速度 4.00、run 權重 1.00；離地 0.0 cm；停止後 idle 1.00；滑步 3.1 cm/m
-PASS  C07 [browser-sim] 碰撞：河流擋住、石橋可通行（橋面高度）、水車屋牆擋住、世界邊界、不卡死  — 河岸停在 x 26.20（water；前方水深 0.36 m）；過橋後 x 35.7、橋面最高 4.50 m、onDeck true；水車屋南牆前 z -11.00（牆 −10.6）；地圖邊界 x -73.00 ≥ −73
+PASS  C06 [browser-sim] 移動：鏡頭相對方向、行走 1.6 m/s／奔跑 4.0 m/s、貼地、動畫權重、滑步量  — 行走 4.44 m（沿鏡頭前方 4.44）速度 1.60、walk.001 權重 1.00；奔跑速度 4.00、run 權重 1.00；離地 0.0 cm；停止後 idle 1.00；滑步 2.6 cm/m
+PASS  C07 [browser-sim] 碰撞：河流擋住、石橋可通行（橋面高度）、水車屋牆擋住、世界邊界、不卡死  — 河岸停在 x 26.26（water；前方水深 0.36 m）；過橋後 x 35.6、橋面最高 4.50 m、onDeck true；水車屋南牆前 z -11.00（牆 −10.6）；地圖邊界 x -72.93 ≥ −73
 PASS  C08 [browser-sim] 拔劍／收劍：狀態機、握柄交接無瞬移、持劍移動、劍鞘留在腰部  — 拔劍 Drawing→Drawn、收劍 Sheathing→Sheathed；持劍時劍在右手掛載點（誤差 0.0 mm）；收劍後回到收納掛載點（0.0 mm）；單幀（0.1 s）最大位移 0.38 m；持劍奔跑 4.00 m/s
-PASS  C09 [browser-sim] 披風：待機垂落、奔跑後飄、急停回落、無穿透／過度拉伸／NaN、三檔品質  — 下擺在身後：待機 0.17 m、奔跑 0.67 m、急停後 0.24 m；最大拉伸 1.067、最大穿透 0.8 cm、NaN 重設 0；Low 仍飄動 0.81 m（LOD1）、High 0.87 m；披風模擬 1.40 ms／幀（SwiftShader 主機 CPU）
+PASS  C09 [browser-sim] 披風：待機垂落、奔跑後飄、急停回落、無穿透／過度拉伸／NaN、三檔品質  — 下擺在身後：待機 0.18 m、奔跑 0.68 m、急停後 0.23 m；最大拉伸 1.068、最大穿透 0.9 cm、NaN 重設 0；Low 仍飄動 0.78 m（LOD1）、High 0.88 m；披風模擬 1.70 ms／幀（SwiftShader 主機 CPU）
 PASS  C10 [browser-sim] 鏡頭：跟隨、俯仰限制、樹／牆／地形碰撞時拉近、不穿入地面  — 空曠處距離 4.80 m；背靠水車屋時拉近到 0.93 m（box，鏡頭在建築內 false）；仰望時鏡頭高於地面 0.56 m；俯仰 -43°…66°；FOV 水平 70.0°（定義：橫向畫面的水平視角，規格 60–70°）／換算垂直 35.9°
-PASS  C11 [browser-sim] 完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點＋額外 8 點；高畫質另列  — 低：最多 DC 158／三角形 237980；中（預設）：最多 DC 174／三角形 298507；高（選用檔，不列入通過條件）：最多 DC 255／三角形 396106 ← 超出預算；三角形計數含陰影 Pass；逐點見 JSON worldBudget（幾何計數與裝置無關；FPS 需 iPhone 實測）
+PASS  C11 [browser-sim] 完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點＋額外 8 點；高畫質另列  — 低：最多 DC 158／三角形 217506；中（預設）：最多 DC 179／三角形 280037；高（選用檔，不列入通過條件）：最多 DC 252／三角形 380556 ← 超出預算；三角形計數含陰影 Pass；逐點見 JSON worldBudget（幾何計數與裝置無關；FPS 需 iPhone 實測）
 PASS  C12 [browser-sim] GPU 貼圖記憶體估算（含角色）≤ 128 MB，無重複計算  — 貼圖合計（壓縮＋未壓縮＋環境）127.4 MB；分類：compressedTextures 90.7、uncompressedTextures 16.2、environment 20.5、shadowTargets 12.0、postTargets 0.0、framebuffer 2.5、geometry 30.5、cpu 251.5、other 0.0；GPU 總估算 139.4 MB；重複 0
 PASS  C13 [render-evidence] 正式森林整合渲染：出生點、行走、奔跑、持劍、石橋、水車屋、城堡觀景（實際渲染）  — 9 張；見 cmp_character_play.png
-PASS  C14 [browser-sim] Context Lost 恢復（遊戲中）：角色、披風、貼圖恢復，仍可移動  — 恢復後仍在遊戲中、貼圖就緒 true、披風重設 69→70、可移動 2.06 m、畫面亮度 82、未恢復 0
+PASS  C14 [browser-sim] Context Lost 恢復（遊戲中）：角色、披風、貼圖恢復，仍可移動  — 恢復後仍在遊戲中、貼圖就緒 true、披風重設 69→70、可移動 1.96 m、畫面亮度 82、未恢復 0
 PASS  C15 [browser-sim] 長時間穩定（模擬 10 分鐘遊戲時間的隨機操作）：無 NaN、未跌出世界、資源不增長  — 瀏覽器內 240 幀隨機操作（含 4 次拔收劍）：異常 0、網格 323→323、材質 103→103、貼圖快取 78→78；完整 10 分鐘長時間在單元測試 A-16／A-19 以純邏輯執行；iPhone 10 分鐘實測 PENDING
-PASS  C17 [browser-sim] 效能量測工具（⚙ 選單，供 iPhone 實測）：欄位齊全、無法取得的指標標示 Unsupported  — 面板顯示 true；2 幀／6.3 s；此處 FPS 0.3（SwiftShader，非 iPhone 效能）；DC 180／三角形 255109／Meshes 128／Bones 78；貼圖 127.4 MB；GPU Time Unsupported；JS Heap 149.7；判定 FAIL（軟體渲染下 FPS 必為 FAIL，屬預期）
+PASS  C17 [browser-sim] 效能量測工具（⚙ 選單，供 iPhone 實測）：欄位齊全、無法取得的指標標示 Unsupported  — 面板顯示 true；2 幀／5.8 s；此處 FPS 0.3（SwiftShader，非 iPhone 效能）；DC 182／三角形 240347／Meshes 134／Bones 78；貼圖 127.4 MB；GPU Time Unsupported；JS Heap 149.7；判定 FAIL（軟體渲染下 FPS 必為 FAIL，屬預期）
 PASS  C16 [browser-sim] 離開遊戲回到 Lab、無 JS Error／Rejection／NaN、單一 Engine／Scene／Render Loop  — HUD 關閉、Lab 回復；離開森林後角色停用 true；page 0 console 0 js 0 rej 0 nan 0；engine 1 scene 1 loop 1
 
 17/17 character checks passed → reports/stage4-character-e2e.json
