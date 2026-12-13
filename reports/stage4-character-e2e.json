@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:15:29.348Z",
+  "generatedAt": "2026-12-13T13:19:57.023Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader，DPR 1）；非 iPhone、非美術驗收；模擬以慢動作進行（每幀時間上限 0.1 s）",
   "load": {
     "info": {
@@ -41,7 +41,7 @@
         "slidePerM": 0,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0006390191097251077,
+        "pelvisOffset": -0.0006392924349569108,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -49,14 +49,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0600000259606932,
+        "stretch": 1.060000033057244,
         "penetration": 0,
-        "meanSpeed": 0.014998543126546297,
+        "meanSpeed": 0.014593520688651824,
         "resets": 1,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 40,
-        "hemBackM": 0.1810139717329861,
+        "steps": 45,
+        "hemBackM": 0.1820467798305086,
         "windScale": 1
       },
       "camera": {
@@ -185,52 +185,52 @@
     ]
   },
   "rig": {
-    "maxErr": 0.000009534886684853449,
+    "maxErr": 0.000007688705063310387,
     "joints": {
       "Head": [
-        -13.006746989665334,
-        6.534531654590556,
-        -34.027172946782436
+        -13.007135388268894,
+        6.534414653799673,
+        -34.027197266994285
       ],
       "Hip": [
-        -13.004570308166883,
-        5.932278868496425,
+        -13.004958706770445,
+        5.9321629542104635,
         -34.01267376852941
       ],
       "L_Hand": [
-        -13.270681200021587,
-        5.884367211398527,
-        -34.00601612985674
+        -13.271069598625147,
+        5.8842497378204905,
+        -34.006031736149716
       ],
       "R_Hand": [
-        -12.7428128992047,
-        5.884366719474562,
-        -34.00601542825713
+        -12.74320129780826,
+        5.8842492459389,
+        -34.00603103452039
       ],
       "L_Foot": [
         -13.092,
-        5.021746591636547,
+        5.021716259803348,
         -34
       ],
       "R_Foot": [
         -12.908,
-        5.022553036525265,
+        5.022583368358464,
         -34
       ],
       "L_ToeBase": [
         -13.10436555582119,
-        4.929193841929896,
+        4.929163510096697,
         -33.87352196042407
       ],
       "Spine02": [
-        -13.006747370092446,
-        6.171708928530198,
-        -34.01664166755042
+        -13.007135768696006,
+        6.171593054447797,
+        -34.01664737819069
       ],
       "R_Index3": [
-        -12.785183138484388,
-        5.744117713457826,
-        -33.95480218998231
+        -12.785571537087948,
+        5.744000239922164,
+        -33.95481779624558
       ]
     },
     "base": [
@@ -322,9 +322,9 @@
       },
       "bones": 78,
       "pos": [
-        -8.65411248588038,
-        4.89981042008879,
-        -32.155280196176385
+        -8.914357618049069,
+        4.899682093672663,
+        -32.26574770082314
       ],
       "yawDeg": 67.00000000000001,
       "speed": 1.599999999999993,
@@ -333,7 +333,7 @@
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.1570514884498692,
+        "phase": 0.9631291010836993,
         "weights": {
           "idle": 0,
           "clip": 1,
@@ -341,10 +341,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.1092775073373315,
-        "reachError": 0,
+        "slidePerM": 0.09187844642958352,
+        "reachError": 0.008088718851597565,
         "swordReachError": 0,
-        "pelvisOffset": -0.00044175300521854047,
+        "pelvisOffset": -0.00022897078554148255,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -352,14 +352,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0600121095932025,
+        "stretch": 1.044999999999999,
         "penetration": 0,
-        "meanSpeed": 2.162390782702194,
+        "meanSpeed": 2.195174230360583,
         "resets": 8,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 1046,
-        "hemBackM": 0.3770811410823906,
+        "steps": 1038,
+        "hemBackM": 0.32315047221864335,
         "windScale": 1
       },
       "camera": {
@@ -372,7 +372,7 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.30000000004656613,
+        "anim": 0.39999999990686774,
         "cape": 1.5,
         "total": 2
       },
@@ -405,9 +405,9 @@
       },
       "bones": 78,
       "pos": [
-        1.1301177024364837,
-        4.850898720363865,
-        -28.002120885238007
+        1.094475754510189,
+        4.850851392375739,
+        -28.01724999453337
       ],
       "yawDeg": 67.00000000000001,
       "speed": 4,
@@ -416,7 +416,7 @@
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.3240568871388478,
+        "phase": 0.22540230913276252,
         "weights": {
           "idle": 0,
           "clip": 0,
@@ -424,10 +424,10 @@
           "run": 1,
           "step": 0
         },
-        "slidePerM": 0.033469212226487834,
+        "slidePerM": 0.026477935420369376,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0016885186402967427,
+        "pelvisOffset": -0.0016317674975075234,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -435,14 +435,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0651844639947756,
+        "stretch": 1.060000000000001,
         "penetration": 0,
-        "meanSpeed": 5.087278242777672,
+        "meanSpeed": 4.902150369705651,
         "resets": 8,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 1155,
-        "hemBackM": 0.6180864654246794,
+        "steps": 1149,
+        "hemBackM": 0.5830366432138312,
         "windScale": 1
       },
       "camera": {
@@ -488,9 +488,9 @@
       },
       "bones": 78,
       "pos": [
-        1.5743140575654548,
-        4.849636826634963,
-        -27.813570719033667
+        1.53631808416736,
+        4.849553142569557,
+        -27.82969905285852
       ],
       "yawDeg": 67.00000000000001,
       "speed": 0,
@@ -499,7 +499,7 @@
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.8926592004395966,
+        "phase": 0.7904133160987212,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -507,10 +507,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.04062223832665507,
+        "slidePerM": 0.041472452451501815,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0009830538244873588,
+        "pelvisOffset": -0.0008906406085350245,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -518,14 +518,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.060037932761856,
+        "stretch": 1.0599999999999803,
         "penetration": 0,
-        "meanSpeed": 0.1360903162232917,
+        "meanSpeed": 0.14561457808136025,
         "resets": 8,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 1205,
-        "hemBackM": 0.29407359168788094,
+        "steps": 1202,
+        "hemBackM": 0.17395029634446715,
         "windScale": 1
       },
       "camera": {
@@ -538,8 +538,8 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.39999999990686774,
-        "cape": 1.3000000000465661,
+        "anim": 0.5,
+        "cape": 1.3999999999068677,
         "total": 1.8999999999068677
       },
       "texturesReady": true,
@@ -555,7 +555,7 @@
       "modelToWorldDet": -1.0000000249478846
     },
     "ground": {
-      "h": 4.850898720363865,
+      "h": 4.850851392375739,
       "deck": null,
       "water": 0,
       "circles": 0
@@ -579,18 +579,18 @@
       },
       "bones": 78,
       "pos": [
-        26.24252961312507,
-        1.4144687444674646,
-        -14
+        26.257610752874434,
+        1.402751280250953,
+        -14.005436670331889
       ],
       "yawDeg": 90,
-      "speed": 0.00006974777992438755,
+      "speed": 1.8725161614297224e-11,
       "blocked": "water",
       "onDeck": false,
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.9436862453177529,
+        "phase": 0.8227983551285646,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -598,10 +598,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.253923458865106,
+        "slidePerM": 0.21884965852882862,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.002218819918270057,
+        "pelvisOffset": -0.0029900935144739,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -609,18 +609,18 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0601136537747708,
+        "stretch": 1.0600000000000083,
         "penetration": 0,
-        "meanSpeed": 0.15986659438471704,
+        "meanSpeed": 0.158411224760617,
         "resets": 12,
         "nanResets": 0,
         "teleportResets": 4,
-        "steps": 1292,
-        "hemBackM": 0.26540683083830885,
+        "steps": 1297,
+        "hemBackM": 0.12326558730105219,
         "windScale": 1
       },
       "camera": {
-        "dist": 0.9203855772347173,
+        "dist": 0.922749350718359,
         "pitchDeg": 11.459155902616464,
         "yawDeg": 90,
         "hit": "terrain",
@@ -630,8 +630,8 @@
       },
       "timeMs": {
         "anim": 0.30000000004656613,
-        "cape": 1.3000000000465661,
-        "total": 1.8000000000465661
+        "cape": 0.9000000001396984,
+        "total": 1.3000000000465661
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -646,9 +646,9 @@
       "modelToWorldDet": -1
     },
     "gw": {
-      "h": 1.3260116551621712,
+      "h": 1.3262286871124187,
       "deck": null,
-      "water": 0.3556003748953045,
+      "water": 0.35535844338576394,
       "circles": 0
     },
     "bridge": {
@@ -668,18 +668,18 @@
       },
       "bones": 78,
       "pos": [
-        35.57722118220166,
-        3.993511650831223,
-        7.519874890050647
+        35.591795128860305,
+        3.997370998683737,
+        7.525469304021424
       ],
       "yawDeg": 68.99999999999999,
-      "speed": 3.999999999999951,
+      "speed": 3.9999999999999507,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.5109651128025298,
+        "phase": 0.5171159883967589,
         "weights": {
           "idle": 0,
           "clip": 0,
@@ -687,10 +687,10 @@
           "run": 1,
           "step": 0
         },
-        "slidePerM": 0.02333360224025799,
+        "slidePerM": 0.023319319064729307,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.03931062782615759,
+        "pelvisOffset": -0.03983368180805989,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -698,14 +698,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.065710937872915,
-        "penetration": 0.007750484616801043,
-        "meanSpeed": 5.20354928268296,
+        "stretch": 1.0637991294835745,
+        "penetration": 0.007865750023657254,
+        "meanSpeed": 5.183939927205192,
         "resets": 13,
         "nanResets": 0,
         "teleportResets": 5,
-        "steps": 1435,
-        "hemBackM": 0.5723551120909213,
+        "steps": 1441,
+        "hemBackM": 0.5434165223143778,
         "windScale": 1
       },
       "camera": {
@@ -718,9 +718,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.39999999990686774,
-        "cape": 1.6000000000931323,
-        "total": 2.199999999953434
+        "anim": 0.4000000001396984,
+        "cape": 1.3999999999068677,
+        "total": 2
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -735,7 +735,7 @@
       "modelToWorldDet": -0.999999947964171
     },
     "deck": true,
-    "maxY": 4.4989115538013955,
+    "maxY": 4.498726014494102,
     "mill": {
       "loaded": true,
       "status": "已載入",
@@ -758,13 +758,13 @@
         -11
       ],
       "yawDeg": 0,
-      "speed": 0.00012309000769647894,
+      "speed": 0.000020344628971806774,
       "blocked": "obstacle",
       "onDeck": false,
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.7156616765243561,
+        "phase": 0.7705955631861532,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -772,10 +772,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.11686086136113316,
+        "slidePerM": 0.1319780481710495,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -6.448750313368237e-10,
+        "pelvisOffset": -1.398852141026997e-10,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -783,14 +783,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0602223745558776,
+        "stretch": 1.0600000000000112,
         "penetration": 0,
-        "meanSpeed": 0.0557059176610151,
+        "meanSpeed": 0.07210831867902795,
         "resets": 14,
         "nanResets": 0,
         "teleportResets": 6,
-        "steps": 1537,
-        "hemBackM": 0.21076360063596233,
+        "steps": 1549,
+        "hemBackM": 0.19301600921057194,
         "windScale": 1
       },
       "camera": {
@@ -803,9 +803,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.30000000004656613,
-        "cape": 1.3999999999068677,
-        "total": 2
+        "anim": 1.6999999999534339,
+        "cape": 1.9000000001396984,
+        "total": 3.8999999999068677
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -836,18 +836,18 @@
       },
       "bones": 78,
       "pos": [
-        -72.97219899875047,
-        12.684212150489188,
-        -60
+        -72.932033025978,
+        12.691055530816854,
+        -59.96870966315397
       ],
       "yawDeg": -90,
-      "speed": 9.458756108493089e-7,
+      "speed": 9.51906223602009e-8,
       "blocked": "bound",
       "onDeck": false,
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.5365619596468314,
+        "phase": 0.5504552621628023,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -855,10 +855,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.13868933863195623,
+        "slidePerM": 0.20074590311223994,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.02130347218595656,
+        "pelvisOffset": -0.03676203097752467,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -866,14 +866,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0600000083305527,
+        "stretch": 1.0600000000000225,
         "penetration": 0,
-        "meanSpeed": 0.11513510775116409,
+        "meanSpeed": 0.4491166326703922,
         "resets": 15,
         "nanResets": 0,
         "teleportResets": 7,
-        "steps": 1623,
-        "hemBackM": 0.2398186559426847,
+        "steps": 1630,
+        "hemBackM": 0.19179937817499138,
         "windScale": 1
       },
       "camera": {
@@ -886,9 +886,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.2999999998137355,
-        "cape": 4.400000000139698,
-        "total": 4.899999999906868
+        "anim": 0.19999999995343387,
+        "cape": 0.9000000001396984,
+        "total": 1.1999999999534339
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -912,12 +912,12 @@
       "Sheathing",
       "Sheathed"
     ],
-    "maxStep": 0.3812023822827877,
-    "inHand": 0.0000012337520880353573,
-    "back": 5.328192400109712e-7,
-    "dStore": 0.2672013923473841,
+    "maxStep": 0.3781931252003743,
+    "inHand": 8.221745525346863e-7,
+    "back": 8.627442339427537e-7,
+    "dStore": 0.2672015449571632,
     "armedRun": {
-      "phase": 0.855679563353155,
+      "phase": 0.9338149519760589,
       "weights": {
         "idle": 0,
         "clip": 0,
@@ -925,10 +925,10 @@
         "run": 1,
         "step": 0
       },
-      "slidePerM": 0.06233484204070579,
+      "slidePerM": 0.06610180943607566,
       "reachError": 0,
       "swordReachError": 0,
-      "pelvisOffset": -0.0033110344471160057,
+      "pelvisOffset": -0.004242589367723443,
       "footIK": true,
       "override": "auto",
       "speedScale": 1
@@ -938,49 +938,49 @@
     "idle": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0600000385455182,
+      "stretch": 1.0600000399649951,
       "penetration": 0,
-      "meanSpeed": 0.010475877495891113,
+      "meanSpeed": 0.010397293282820522,
       "resets": 17,
       "nanResets": 0,
       "teleportResets": 7,
-      "steps": 2085,
-      "hemBackM": 0.17480132458871012,
+      "steps": 2091,
+      "hemBackM": 0.17579781565370833,
       "windScale": 1
     },
-    "runHem": 0.6613988281600458,
+    "runHem": 0.6789510660390934,
     "stop": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0601682398855217,
+      "stretch": 1.0601646479404356,
       "penetration": 0,
-      "meanSpeed": 0.013518588005843154,
+      "meanSpeed": 0.012608858647307273,
       "resets": 17,
       "nanResets": 0,
       "teleportResets": 7,
-      "steps": 2405,
-      "hemBackM": 0.23407748639292703,
+      "steps": 2404,
+      "hemBackM": 0.23468609430929283,
       "windScale": 1
     },
-    "stretch": 1.067695637515928,
-    "pen": 0.007195580712519273,
+    "stretch": 1.0675486766142603,
+    "pen": 0.008515245313135696,
     "tiers": {
       "low": {
-        "hem": 0.7707067421290457,
+        "hem": 0.7831627849359697,
         "lod": 1,
-        "capeMs": 4,
+        "capeMs": 1.1999999999534339,
         "tier": "low"
       },
       "high": {
-        "hem": 0.8770277911257987,
+        "hem": 0.8765302633003047,
         "lod": 0,
-        "capeMs": 1.9000000001396984,
+        "capeMs": 3.8999999999068677,
         "tier": "high"
       },
       "medium": {
-        "hem": 0.8733946371703282,
+        "hem": 0.8917739008948978,
         "lod": 0,
-        "capeMs": 1.3999999999068677,
+        "capeMs": 1.5999999998603016,
         "tier": "medium"
       }
     }
@@ -1025,13 +1025,13 @@
     "high": {
       "yaw": 1.1693705988362009,
       "pitch": 1.15,
-      "dist": 3.2721017555530807,
+      "dist": 3.501911114723625,
       "tx": -13,
       "ty": 6.3177357699076335,
       "tz": -34,
-      "px": -14.230358268064647,
-      "py": 9.30439226123963,
-      "pz": -34.522256099708706,
+      "px": -14.3167699588546,
+      "py": 9.514153957424883,
+      "pz": -34.558935686275134,
       "hit": ""
     },
     "gl": {
@@ -1041,7 +1041,7 @@
       "circles": 0
     },
     "fov": {
-      "dist": 3.2721017555530807,
+      "dist": 3.501911114723625,
       "pitchDeg": 11.459155902616462,
       "yawDeg": 67.00000000000001,
       "hit": "",
@@ -1059,8 +1059,8 @@
       "activeMeshes": 114,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999995343387,
-      "capeMs": 0.7000000001862645,
+      "animMs": 0.30000000004656613,
+      "capeMs": 0.5,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
@@ -1097,8 +1097,8 @@
       "activeMeshes": 81,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.6999999999534339,
-      "capeMs": 0.8999999999068677,
+      "animMs": 0.30000000004656613,
+      "capeMs": 1.8000000000465661,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
@@ -1130,8 +1130,8 @@
       "activeMeshes": 103,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.09999999986030161,
-      "capeMs": 3.5,
+      "animMs": 0.2999999998137355,
+      "capeMs": 0.9000000001396984,
       "mainPass": {
         "terrain": 98304,
         "skybox": 2704,
@@ -1168,8 +1168,8 @@
       "activeMeshes": 61,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.8999999999068677,
+      "animMs": 0.20000000018626451,
+      "capeMs": 1,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
@@ -1201,7 +1201,7 @@
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 0.10000000009313226,
+      "capeMs": 1,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1238,8 +1238,8 @@
       "activeMeshes": 80,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 2.5,
-      "capeMs": 0.09999999986030161,
+      "animMs": 0.30000000004656613,
+      "capeMs": 1.3000000000465661,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1273,8 +1273,8 @@
       "activeMeshes": 85,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.8999999999068677,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -1306,8 +1306,8 @@
       "activeMeshes": 48,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 0.9000000001396984,
+      "animMs": 0.19999999995343387,
+      "capeMs": 0.19999999995343387,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
@@ -1340,7 +1340,7 @@
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 0.8999999999068677,
+      "capeMs": 1,
       "mainPass": {
         "terrain": 24576,
         "skybox": 2704,
@@ -1373,7 +1373,7 @@
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 0.8999999999068677,
+      "capeMs": 1.0999999998603016,
       "mainPass": {
         "terrain": 49152,
         "skybox": 2704,
@@ -1407,8 +1407,8 @@
       "activeMeshes": 84,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.20000000018626451,
-      "capeMs": 0.19999999995343387,
+      "animMs": 0.19999999995343387,
+      "capeMs": 0.10000000009313226,
       "mainPass": {
         "terrain": 65536,
         "skybox": 2704,
@@ -1441,7 +1441,7 @@
       "activeMeshes": 115,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
+      "animMs": 0.30000000004656613,
       "capeMs": 0.9000000001396984,
       "mainPass": {
         "terrain": 114688,
@@ -1479,8 +1479,8 @@
       "activeMeshes": 120,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 5,
+      "animMs": 0.30000000004656613,
+      "capeMs": 0.8999999999068677,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
@@ -1517,8 +1517,8 @@
       "activeMeshes": 97,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 1,
+      "animMs": 0.5,
+      "capeMs": 0.8000000000465661,
       "mainPass": {
         "terrain": 90112,
         "skybox": 2704,
@@ -1554,7 +1554,7 @@
       "activeMeshes": 107,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.20000000018626451,
+      "animMs": 0.30000000004656613,
       "capeMs": 0.5,
       "mainPass": {
         "terrain": 114688,
@@ -1591,7 +1591,7 @@
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 1,
+      "capeMs": 0.8999999999068677,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -1628,7 +1628,7 @@
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 1.3999999999068677,
+      "capeMs": 2.1000000000931323,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
@@ -1667,8 +1667,8 @@
       "activeMeshes": 98,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.5,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.30000000004656613,
+      "capeMs": 0.5999999998603016,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
@@ -1702,8 +1702,8 @@
       "activeMeshes": 129,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.4000000001396984,
+      "capeMs": 1.3999999999068677,
       "mainPass": {
         "terrain": 98304,
         "skybox": 2704,
@@ -1742,8 +1742,8 @@
       "activeMeshes": 63,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.5,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.4000000001396984,
+      "capeMs": 1.8999999999068677,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
@@ -1774,8 +1774,8 @@
       "activeMeshes": 97,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.5,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.30000000004656613,
+      "capeMs": 1.5,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1813,8 +1813,8 @@
       "activeMeshes": 95,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.19999999995343387,
+      "capeMs": 1.5,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1851,8 +1851,8 @@
       "activeMeshes": 110,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.4000000001396984,
+      "capeMs": 1.5,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -1887,8 +1887,8 @@
       "activeMeshes": 53,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.19999999995343387,
+      "capeMs": 0.6999999999534339,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
@@ -1921,8 +1921,8 @@
       "activeMeshes": 70,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.6000000000931323,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.4000000001396984,
       "mainPass": {
         "terrain": 24576,
         "skybox": 2704,
@@ -1955,8 +1955,8 @@
       "activeMeshes": 99,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999995343387,
-      "capeMs": 1.4000000001396984,
+      "animMs": 0.30000000004656613,
+      "capeMs": 1.3999999999068677,
       "mainPass": {
         "terrain": 49152,
         "skybox": 2704,
@@ -1991,8 +1991,8 @@
       "activeMeshes": 101,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.6999999999534339,
+      "animMs": 0.4000000001396984,
+      "capeMs": 0.5999999998603016,
       "mainPass": {
         "terrain": 65536,
         "skybox": 2704,
@@ -2027,8 +2027,8 @@
       "activeMeshes": 136,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.20000000018626451,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.4000000001396984,
+      "capeMs": 1.3000000000465661,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
@@ -2068,7 +2068,7 @@
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 1.3000000000465661,
+      "capeMs": 1.5999999998603016,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
@@ -2106,8 +2106,8 @@
       "activeMeshes": 108,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.2999999998137355,
+      "capeMs": 0.5,
       "mainPass": {
         "terrain": 90112,
         "skybox": 2704,
@@ -2146,7 +2146,7 @@
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.30000000004656613,
-      "capeMs": 1.5,
+      "capeMs": 1.6000000000931323,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
@@ -2184,8 +2184,8 @@
       "activeMeshes": 118,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.30000000004656613,
+      "capeMs": 1.3000000000465661,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -2223,8 +2223,8 @@
       "activeMeshes": 120,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 3.3000000002793968,
-      "capeMs": 3.3999999999068677,
+      "animMs": 0.2999999998137355,
+      "capeMs": 0.7000000001862645,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
@@ -2262,8 +2262,8 @@
       "activeMeshes": 94,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 1.8999999999068677,
+      "animMs": 0.09999999962747097,
+      "capeMs": 1.2000000001862645,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
@@ -2296,8 +2296,8 @@
       "activeMeshes": 119,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 2.2999999998137355,
+      "animMs": 0.5,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 98304,
         "skybox": 2704,
@@ -2335,8 +2335,8 @@
       "activeMeshes": 63,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.3000000002793968,
-      "capeMs": 1.7999999998137355,
+      "animMs": 0.2999999998137355,
+      "capeMs": 5,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
@@ -2367,8 +2367,8 @@
       "activeMeshes": 91,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.40000000037252903,
-      "capeMs": 1.8999999999068677,
+      "animMs": 0.39999999990686774,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -2405,8 +2405,8 @@
       "activeMeshes": 85,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.3000000002793968,
-      "capeMs": 5.099999999627471,
+      "animMs": 0.2999999998137355,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -2442,8 +2442,8 @@
       "activeMeshes": 98,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 2.7000000001862645,
+      "animMs": 0.3000000002793968,
+      "capeMs": 0.6999999997206032,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -2477,8 +2477,8 @@
       "activeMeshes": 51,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 2.5,
+      "animMs": 0.3000000002793968,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
@@ -2510,7 +2510,7 @@
       "activeMeshes": 66,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
+      "animMs": 0.39999999990686774,
       "capeMs": 2,
       "mainPass": {
         "terrain": 24576,
@@ -2543,8 +2543,8 @@
       "activeMeshes": 89,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 1.8999999999068677,
+      "animMs": 0.20000000018626451,
+      "capeMs": 2.1000000000931323,
       "mainPass": {
         "terrain": 49152,
         "skybox": 2704,
@@ -2578,8 +2578,8 @@
       "activeMeshes": 97,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 2.1000000000931323,
+      "animMs": 0.40000000037252903,
+      "capeMs": 5.199999999720603,
       "mainPass": {
         "terrain": 65536,
         "skybox": 2704,
@@ -2613,7 +2613,7 @@
       "activeMeshes": 124,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
+      "animMs": 0.39999999990686774,
       "capeMs": 2,
       "mainPass": {
         "terrain": 114688,
@@ -2652,8 +2652,8 @@
       "activeMeshes": 130,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999972060323,
-      "capeMs": 2,
+      "animMs": 0.3000000002793968,
+      "capeMs": 2.1000000000931323,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
@@ -2729,7 +2729,7 @@
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.2999999998137355,
-      "capeMs": 2.5,
+      "capeMs": 2.1000000000931323,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
@@ -2766,8 +2766,8 @@
       "activeMeshes": 114,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 1.5,
-      "capeMs": 2.400000000372529,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.8999999999068677,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -3873,27 +3873,27 @@
     "before": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0600000648219052,
+      "stretch": 1.0600011190502767,
       "penetration": 0,
-      "meanSpeed": 0.1365358740542955,
+      "meanSpeed": 0.1037370103871882,
       "resets": 69,
       "nanResets": 0,
       "teleportResets": 55,
       "steps": 4870,
-      "hemBackM": 0.18588324965195394,
+      "hemBackM": 0.184293299044699,
       "windScale": 1
     },
     "after": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.060143168377275,
+      "stretch": 1.0600000000000027,
       "penetration": 0,
-      "meanSpeed": 1.8463474837187652,
+      "meanSpeed": 2.0277790227903396,
       "resets": 70,
       "nanResets": 0,
       "teleportResets": 55,
-      "steps": 5158,
-      "hemBackM": 0.3466504389861724,
+      "steps": 5139,
+      "hemBackM": 0.4107716160495394,
       "windScale": 1
     },
     "totals": {
@@ -3907,8 +3907,8 @@
       "naturalRecovered": 1,
       "testRecovered": 0,
       "unrecovered": 0,
-      "lastRecoveryMs": 875.8999999999069,
-      "maxRecoveryMs": 875.8999999999069,
+      "lastRecoveryMs": 897,
+      "maxRecoveryMs": 897,
       "duplicateLostCallbacks": 0,
       "orphanRestoreCallbacks": 0,
       "engineLostWithoutDom": 0,
@@ -3949,18 +3949,18 @@
       },
       "bones": 78,
       "pos": [
-        -10.318670802170267,
-        4.969544325450861,
-        -38.543657170641495
+        -9.520590134975002,
+        4.9629704703684885,
+        -37.88253790596892
       ],
-      "yawDeg": 166.70473615228292,
-      "speed": 3.9999982108799097,
+      "yawDeg": 166.70224852327422,
+      "speed": 3.9999965290545436,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
       "swordParent": "stored",
       "anim": {
-        "phase": 0.9362796515602718,
+        "phase": 0.778628524759746,
         "weights": {
           "idle": 0,
           "clip": 0,
@@ -3968,10 +3968,10 @@
           "run": 1,
           "step": 0
         },
-        "slidePerM": 0.07759583995572358,
+        "slidePerM": 0.08992309422000828,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.00060912113639775,
+        "pelvisOffset": -0.0027270159447485677,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -3979,18 +3979,18 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.062876011414645,
+        "stretch": 1.0610333475288831,
         "penetration": 0,
-        "meanSpeed": 5.435512996765705,
+        "meanSpeed": 5.283367288130223,
         "resets": 71,
         "nanResets": 0,
         "teleportResets": 55,
-        "steps": 6115,
-        "hemBackM": 0.6554520132817416,
+        "steps": 6069,
+        "hemBackM": 0.6783815919585076,
         "windScale": 1
       },
       "camera": {
-        "dist": 4.799999852988959,
+        "dist": 4.79999987479877,
         "pitchDeg": 3.72422566835035,
         "yawDeg": 26.721067002303066,
         "hit": "",
@@ -4000,7 +4000,7 @@
       },
       "timeMs": {
         "anim": 0.5,
-        "cape": 1.300000000745058,
+        "cape": 1.400000000372529,
         "total": 2
       },
       "texturesReady": true,
@@ -4013,27 +4013,27 @@
         "capeGrid": false,
         "normalMap": true
       },
-      "modelToWorldDet": -0.9999999842569496
+      "modelToWorldDet": -1.0000000486294107
     }
   },
   "perfTool": {
-    "seconds": 5.7,
+    "seconds": 5.8,
     "frames": 2,
-    "avgFps": 0.4,
+    "avgFps": 0.3,
     "medianFps": 0.3,
     "low1Fps": 0.3,
-    "frameMsAvg": 2841.55,
-    "frameMsMax": 2866.6,
-    "cpuUpdateMsAvg": 2.03,
-    "animMsAvg": 0.47,
-    "capeMsAvg": 1.37,
+    "frameMsAvg": 2883.2,
+    "frameMsMax": 2916.5,
+    "cpuUpdateMsAvg": 2.1,
+    "animMsAvg": 0.43,
+    "capeMsAvg": 1.5,
     "gpuTime": "Unsupported",
-    "drawCallsMax": 180,
-    "trianglesMax": 241013,
-    "activeMeshesMax": 132,
+    "drawCallsMax": 182,
+    "trianglesMax": 240347,
+    "activeMeshesMax": 134,
     "activeBones": 78,
     "textureMB": 127.4,
-    "jsHeapMB": 141.1,
+    "jsHeapMB": 149.7,
     "contextLost": 1,
     "jsErrors": 0,
     "nonFinite": 0,
@@ -4041,11 +4041,19 @@
     "scenes": 1,
     "loops": 1,
     "tier": "medium",
-    "build": "Stage 4.10 d035542",
+    "build": "Stage 4.10-HF1 b9dc74c",
     "renderSize": "640×296",
     "distanceM": 0,
+    "sceneMode": "Game",
+    "mapId": "emerald-forest",
+    "characterLoaded": true,
+    "controllerActive": true,
+    "capeSimulationActive": true,
+    "measured": true,
+    "stabilityPass": false,
+    "performancePass": false,
     "pass": false,
-    "text": "Stage 4.10 效能量測 — FAIL\nStage 4.10 d035542｜畫質 medium｜640×296｜5.7 秒、2 幀、移動 0 m\n✗ 平均 FPS：0.4（目標 ≥ 45）\n　 Median FPS：0.3\n✗ 1% Low：0.3（目標 ≥ 30）\n　 Frame Time：平均 2841.55 ms／最長 2866.6 ms\n　 CPU Update（角色）：2.03 ms（動畫 0.47／披風 1.37）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：180（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：241013（目標 ≤ 300000）\n　 Active Meshes（最大）：132\n　 Active Bones：78\n✓ GPU 貼圖估算：127.4 MB（目標 ≤ 128）\n　 JavaScript Heap：141.1 MB\n✗ Context Lost：1（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）"
+    "text": "正式遊戲效能量測（Stage 4.10）\n效能達標：FAIL｜工程穩定性：FAIL\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 4.10-HF1 b9dc74c｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\n640×296｜5.8 秒、2 幀、移動 0 m\n— 效能 —\n✗ 平均 FPS：0.3（目標 ≥ 45）\n　 Median FPS：0.3\n✗ 1% Low：0.3（目標 ≥ 30）\n　 Frame Time：平均 2883.2 ms／最長 2916.5 ms\n　 CPU Update（角色）：2.1 ms（動畫 0.43／披風 1.5）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：182（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：240347（目標 ≤ 300000）\n　 Active Meshes（最大）：134\n　 Active Bones：78\n✓ GPU 貼圖估算：127.4 MB（目標 ≤ 128）\n　 JavaScript Heap：149.7 MB\n— 工程穩定性 —\n✗ Context Lost：1（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）"
   },
   "manifest": {
     "ktx2": false
@@ -4070,7 +4078,7 @@
       "name": "Character Lab 實際渲染：正面／背面／左右／近距離（角色確實畫出、亮度合理）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "6 視角；線框切換造成的畫面差異 9.6（> 1.5 代表角色確實在畫面中央）；見 cmp_character_lab.png"
+      "detail": "6 視角；線框切換造成的畫面差異 9.4（> 1.5 代表角色確實在畫面中央）；見 cmp_character_lab.png"
     },
     {
       "id": "C04",
@@ -4091,14 +4099,14 @@
       "name": "移動：鏡頭相對方向、行走 1.6 m/s／奔跑 4.0 m/s、貼地、動畫權重、滑步量",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "行走 4.72 m（沿鏡頭前方 4.72）速度 1.60、walk.001 權重 1.00；奔跑速度 4.00、run 權重 1.00；離地 0.0 cm；停止後 idle 1.00；滑步 3.3 cm/m"
+      "detail": "行走 4.44 m（沿鏡頭前方 4.44）速度 1.60、walk.001 權重 1.00；奔跑速度 4.00、run 權重 1.00；離地 0.0 cm；停止後 idle 1.00；滑步 2.6 cm/m"
     },
     {
       "id": "C07",
       "name": "碰撞：河流擋住、石橋可通行（橋面高度）、水車屋牆擋住、世界邊界、不卡死",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "河岸停在 x 26.24（water；前方水深 0.36 m）；過橋後 x 35.6、橋面最高 4.50 m、onDeck true；水車屋南牆前 z -11.00（牆 −10.6）；地圖邊界 x -72.97 ≥ −73"
+      "detail": "河岸停在 x 26.26（water；前方水深 0.36 m）；過橋後 x 35.6、橋面最高 4.50 m、onDeck true；水車屋南牆前 z -11.00（牆 −10.6）；地圖邊界 x -72.93 ≥ −73"
     },
     {
       "id": "C08",
@@ -4112,7 +4120,7 @@
       "name": "披風：待機垂落、奔跑後飄、急停回落、無穿透／過度拉伸／NaN、三檔品質",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "下擺在身後：待機 0.17 m、奔跑 0.66 m、急停後 0.23 m；最大拉伸 1.068、最大穿透 0.7 cm、NaN 重設 0；Low 仍飄動 0.77 m（LOD1）、High 0.88 m；披風模擬 1.30 ms／幀（SwiftShader 主機 CPU）"
+      "detail": "下擺在身後：待機 0.18 m、奔跑 0.68 m、急停後 0.23 m；最大拉伸 1.068、最大穿透 0.9 cm、NaN 重設 0；Low 仍飄動 0.78 m（LOD1）、High 0.88 m；披風模擬 1.70 ms／幀（SwiftShader 主機 CPU）"
     },
     {
       "id": "C10",
@@ -4147,7 +4155,7 @@
       "name": "Context Lost 恢復（遊戲中）：角色、披風、貼圖恢復，仍可移動",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "恢復後仍在遊戲中、貼圖就緒 true、披風重設 69→70、可移動 2.04 m、畫面亮度 82、未恢復 0"
+      "detail": "恢復後仍在遊戲中、貼圖就緒 true、披風重設 69→70、可移動 1.96 m、畫面亮度 82、未恢復 0"
     },
     {
       "id": "C15",
@@ -4161,7 +4169,7 @@
       "name": "效能量測工具（⚙ 選單，供 iPhone 實測）：欄位齊全、無法取得的指標標示 Unsupported",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "面板顯示 true；2 幀／5.7 s；此處 FPS 0.4（SwiftShader，非 iPhone 效能）；DC 180／三角形 241013／Meshes 132／Bones 78；貼圖 127.4 MB；GPU Time Unsupported；JS Heap 141.1；判定 FAIL（軟體渲染下 FPS 必為 FAIL，屬預期）"
+      "detail": "面板顯示 true；2 幀／5.8 s；此處 FPS 0.3（SwiftShader，非 iPhone 效能）；DC 182／三角形 240347／Meshes 134／Bones 78；貼圖 127.4 MB；GPU Time Unsupported；JS Heap 149.7；判定 FAIL（軟體渲染下 FPS 必為 FAIL，屬預期）"
     },
     {
       "id": "C16",

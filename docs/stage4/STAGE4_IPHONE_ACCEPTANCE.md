@@ -2,6 +2,18 @@
 
 **狀態：全部 PENDING。** 以下項目只有使用者在 iPhone 上才能判定；CI（SwiftShader 軟體渲染）的結果不能代替。
 
+## Stage 4.10-HF1 入口驗收（請先做這三項）
+
+| # | 做法 | 預期 | 結果 |
+|---|---|---|---|
+| H1 | 開啟首頁，點「▶ 進入遊戲（第三人稱探索）」 | 立刻出現載入畫面並逐項打勾，之後進入森林、看到角色與搖桿 | PENDING |
+| H2 | 直接開啟 `…/beyond-the-azure/?play=1` | 同上，不停在 Rendering Lab | PENDING |
+| H3 | 直接開啟 `…/beyond-the-azure/?charlab=1` | 出現載入畫面，之後進入 Character Lab | PENDING |
+
+- 畫面左上的版本應顯示 **Stage 4.10-HF1**。若仍是 Stage 4.10，代表讀到舊版，請重新整理一次。
+- 如果出現「載入失敗」畫面，請點「複製診斷資料」貼回來（或截圖）。
+- 如果載入畫面卡在某一項很久，請告訴我是哪一項、等了幾秒（畫面上有顯示）。
+
 ## 進入方式
 
 - 正式遊戲：開啟 `https://scottlien2002-sys.github.io/beyond-the-azure/?play=1`，或在首頁點「▶ 進入遊戲」。
@@ -46,6 +58,8 @@
 ## B. 數值驗收（請用遊戲內建的量測工具）
 
 1. 進入遊戲後點左上 ⚙ →「效能量測（60 秒，請邊走邊跑）」。
+   - 這個量測只能在正式遊戲裡執行。Rendering Lab 的「工程自測」量的是測試場，不是遊戲；它的報告開頭會寫 Scene Mode：Rendering Lab。
+   - 報告開頭請確認是 **Scene Mode：Game、Map ID：emerald-forest、Character Loaded：是**。
 2. 60 秒內照上面的路線走與跑（至少包含草地與出生點一帶，這兩處三角形最多）。
 3. 結束後畫面會出現結果表，點「複製結果」貼回來，或直接截圖。
 
