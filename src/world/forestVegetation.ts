@@ -94,6 +94,8 @@ export class ForestVegetation {
   detail = { lodScale: 1, groundRadiusScale: 1 };
   /** metres around the shadow focus in which trees must cast (the active shadow distance; set by the lab) */
   shadowReach = 60;
+  /** horizontal direction shadows fall in (unit, XZ) and shadow length per metre of height; set by the lab */
+  shadowFall = { x: 0, z: 0, perM: 1.5 };
   /** LOD1 trees currently drawn without casting a shadow */
   farNoCast = 0;
   info: VegetationInfo = { trees: 0, ground: 0, meshes: 0, visibleTrees: 0, lod: [0, 0, 0], culled: 0, visibleGround: 0, treeTriangles: 0, groundTriangles: 0, updates: 0, lastUpdateMs: 0 };
@@ -326,7 +328,7 @@ export class ForestVegetation {
     for (const b of this.buckets) bucketOf.set(`${b.species}:${b.variant}:${b.lod}${b.far ? "f" : ""}`, b);
     // shadow focus: the orbit / follow camera target (single shadow map) and the camera itself (cascades)
     const tgt = (cam as unknown as { target?: Vector3 }).target ?? p;
-    const reach = this.shadowReach;
+    const reach = this.shadowReach, fall = this.shadowFall;
     for (const tr of this.trees) {
       const sp = tr.kind as Species;
       const proto = bucketOf.get(`${sp}:${tr.variant}:0`)!;
@@ -345,8 +347,18 @@ export class ForestVegetation {
       const dist = Vector3.Distance(p, c) - radius * 0.3;
       const ls = this.detail.lodScale;
       const lod: 0 | 1 | 2 = dist < LOD_DIST.lod0 * ls ? 0 : dist < LOD_DIST.lod1 * ls ? 1 : 2;
-      // a tree can only throw a shadow into the shadowed area if it stands within reach + its own shadow length
-      const farLod1 = lod === 1 && Math.min(Vector3.Distance(tgt, c), Vector3.Distance(p, c)) - radius > reach + H * 1.5;
+      // a tree matters to the shadow map only if its shadow (a segment from the trunk along the fall direction,
+      // widened by the crown) comes within the shadow distance of the focus — the follow / orbit target, or the camera
+      let farLod1 = false;
+      if (lod === 1) {
+        const L = Math.min(60, H * fall.perM), ex = fall.x * L, ez = fall.z * L, e2 = ex * ex + ez * ez;
+        const segDist = (fx: number, fz: number) => {
+          const wx = fx - tr.x, wz = fz - tr.z;
+          const u = e2 > 1e-9 ? Math.max(0, Math.min(1, (wx * ex + wz * ez) / e2)) : 0;
+          return Math.hypot(wx - ex * u, wz - ez * u);
+        };
+        farLod1 = Math.min(segDist(tgt.x, tgt.z), segDist(p.x, p.z)) - R > reach + 2;
+      }
       const b = bucketOf.get(`${sp}:${tr.variant}:${lod}${farLod1 ? "f" : ""}`)!;
       if (farLod1) farNoCast++;
       if ((b.count + 1) * 16 > b.matrices.length) {
