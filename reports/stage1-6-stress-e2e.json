@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:15:39.201Z",
+  "generatedAt": "2026-12-13T13:42:18.889Z",
   "mode": "long",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader；渲染圖 DPR 2 844×390，自測 DPR 2 480×222）；非 iPhone、非美術驗收；FPS 為軟體光柵化，不代表 iPhone",
   "showcase": {
@@ -20,7 +20,7 @@
     ],
     "masks": 4,
     "tufts": 1400,
-    "lastBuildMs": 1882,
+    "lastBuildMs": 1891.7999999999884,
     "state": "resident",
     "active": true,
     "error": null,
@@ -36,10 +36,10 @@
     "shadowDrawCalls": 9
   },
   "selfTest": {
-    "version": "Stage 4.10 d03554252da8c500eb727d6c3a943e375a2e7107",
+    "version": "Stage 4.10-HF1 f65c8ca7578b63a70fa9076db878def4779522a7",
     "mode": "long",
-    "startedAt": "2026-12-13T05:41:24.468Z",
-    "durationSec": 929.5942000000002,
+    "startedAt": "2026-12-13T14:09:40.257Z",
+    "durationSec": 923.1762,
     "device": {
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
       "dpr": 2,
@@ -49,11 +49,11 @@
     "samples": [
       {
         "label": "tier:medium",
-        "seconds": 11.74890000000014,
-        "frames": 8,
-        "avgFps": 0.6809148090459451,
-        "onePercentLowFps": 0.31438631790744004,
-        "maxFrameMs": 3180.8000000000466,
+        "seconds": 8.621100000000093,
+        "frames": 7,
+        "avgFps": 0.8119613506397008,
+        "onePercentLowFps": 0.5051270394503743,
+        "maxFrameMs": 1979.7000000001863,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -63,11 +63,11 @@
       },
       {
         "label": "tier:low",
-        "seconds": 11.020199999999953,
-        "frames": 17,
-        "avgFps": 1.5426217310030736,
-        "onePercentLowFps": 0.4512228138254765,
-        "maxFrameMs": 2216.1999999999534,
+        "seconds": 10.370399999999908,
+        "frames": 15,
+        "avgFps": 1.4464244387873308,
+        "onePercentLowFps": 0.7009673349221469,
+        "maxFrameMs": 1426.6000000000931,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -77,11 +77,11 @@
       },
       {
         "label": "tier:high",
-        "seconds": 11.244100000000094,
-        "frames": 16,
-        "avgFps": 1.4229684901414847,
-        "onePercentLowFps": 0.6090875867949639,
-        "maxFrameMs": 1641.8000000000466,
+        "seconds": 10.9895,
+        "frames": 18,
+        "avgFps": 1.637927112243505,
+        "onePercentLowFps": 0.6120700208104505,
+        "maxFrameMs": 1633.7999999998137,
         "drawCalls": 42,
         "activeMeshes": 24,
         "triangles": 35366,
@@ -91,11 +91,11 @@
       },
       {
         "label": "tier:medium",
-        "seconds": 10.695199999999954,
-        "frames": 12,
-        "avgFps": 1.1219986536016207,
-        "onePercentLowFps": 0.6082725060827251,
-        "maxFrameMs": 1644,
+        "seconds": 11.070399999999907,
+        "frames": 14,
+        "avgFps": 1.2646336175748047,
+        "onePercentLowFps": 0.6353240152477764,
+        "maxFrameMs": 1574,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -105,11 +105,11 @@
       },
       {
         "label": "tour:medium",
-        "seconds": 29.5145,
-        "frames": 39,
-        "avgFps": 1.3213844042758645,
-        "onePercentLowFps": 0.5974072525240789,
-        "maxFrameMs": 1673.8999999999069,
+        "seconds": 28.848,
+        "frames": 40,
+        "avgFps": 1.3865779256794233,
+        "onePercentLowFps": 0.6473748948015016,
+        "maxFrameMs": 1544.7000000001863,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -119,11 +119,11 @@
       },
       {
         "label": "long:0",
-        "seconds": 29.817,
-        "frames": 51,
-        "avgFps": 1.7104336452359392,
-        "onePercentLowFps": 0.4273869561500898,
-        "maxFrameMs": 2339.8000000000466,
+        "seconds": 29.90030000000028,
+        "frames": 53,
+        "avgFps": 1.7725574659785857,
+        "onePercentLowFps": 0.44379354724176806,
+        "maxFrameMs": 2253.3000000002794,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -133,11 +133,11 @@
       },
       {
         "label": "long:1",
-        "seconds": 28.351299999999814,
-        "frames": 33,
-        "avgFps": 1.1639677898368053,
-        "onePercentLowFps": 0.5530973451327433,
-        "maxFrameMs": 1808,
+        "seconds": 28.966,
+        "frames": 35,
+        "avgFps": 1.208313194780087,
+        "onePercentLowFps": 0.5919261276193057,
+        "maxFrameMs": 1689.3999999999069,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -147,11 +147,11 @@
       },
       {
         "label": "long:2",
-        "seconds": 29.112,
+        "seconds": 29.18719999999972,
         "frames": 35,
-        "avgFps": 1.2022533663094257,
-        "onePercentLowFps": 0.5971931919976112,
-        "maxFrameMs": 1674.5,
+        "avgFps": 1.1991557943208095,
+        "onePercentLowFps": 0.6148170919151552,
+        "maxFrameMs": 1626.5,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -161,11 +161,11 @@
       },
       {
         "label": "long:3",
-        "seconds": 29.353600000000093,
-        "frames": 37,
-        "avgFps": 1.2604927504633123,
-        "onePercentLowFps": 0.5779678649868001,
-        "maxFrameMs": 1730.1999999997206,
+        "seconds": 29.471399999999907,
+        "frames": 38,
+        "avgFps": 1.2893856416729481,
+        "onePercentLowFps": 0.48581422464051943,
+        "maxFrameMs": 2058.399999999907,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -175,11 +175,11 @@
       },
       {
         "label": "long:4",
-        "seconds": 28.713100000000093,
-        "frames": 37,
-        "avgFps": 1.2886104252066088,
-        "onePercentLowFps": 0.6248437890527732,
-        "maxFrameMs": 1600.3999999999069,
+        "seconds": 29.662899999999674,
+        "frames": 38,
+        "avgFps": 1.28106152803672,
+        "onePercentLowFps": 0.6540222367560498,
+        "maxFrameMs": 1529,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -189,11 +189,11 @@
       },
       {
         "label": "long:5",
-        "seconds": 29.362600000000093,
+        "seconds": 28.870100000000093,
         "frames": 36,
-        "avgFps": 1.2260494642844941,
-        "onePercentLowFps": 0.5540473156407844,
-        "maxFrameMs": 1804.8999999999069,
+        "avgFps": 1.2469648529101003,
+        "onePercentLowFps": 0.579979120751747,
+        "maxFrameMs": 1724.1999999997206,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -203,11 +203,11 @@
       },
       {
         "label": "long:6",
-        "seconds": 29.185299999999813,
-        "frames": 37,
-        "avgFps": 1.2677615100752857,
-        "onePercentLowFps": 0.5963384817222587,
-        "maxFrameMs": 1676.8999999999069,
+        "seconds": 29.3475,
+        "frames": 38,
+        "avgFps": 1.294829201805946,
+        "onePercentLowFps": 0.6213881811968656,
+        "maxFrameMs": 1609.2999999998137,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -217,11 +217,11 @@
       },
       {
         "label": "long:7",
-        "seconds": 27.842300000000513,
-        "frames": 35,
-        "avgFps": 1.2570800544495015,
-        "onePercentLowFps": 0.5837030119075574,
-        "maxFrameMs": 1713.1999999999534,
+        "seconds": 28.67219999999972,
+        "frames": 38,
+        "avgFps": 1.3253255766910237,
+        "onePercentLowFps": 0.39909007462988844,
+        "maxFrameMs": 2505.6999999997206,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -231,11 +231,11 @@
       },
       {
         "label": "long:8",
-        "seconds": 29.3225,
-        "frames": 37,
-        "avgFps": 1.2618296529968454,
-        "onePercentLowFps": 0.6154982458301053,
-        "maxFrameMs": 1624.6999999997206,
+        "seconds": 29.816800000000278,
+        "frames": 41,
+        "avgFps": 1.3750637224651745,
+        "onePercentLowFps": 0.6427148274309149,
+        "maxFrameMs": 1555.9000000003725,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -245,11 +245,11 @@
       },
       {
         "label": "long:9",
-        "seconds": 29.847,
-        "frames": 36,
-        "avgFps": 1.2061513719971857,
-        "onePercentLowFps": 0.561955605507165,
-        "maxFrameMs": 1779.5,
+        "seconds": 27.753,
+        "frames": 33,
+        "avgFps": 1.1890606420927468,
+        "onePercentLowFps": 0.583941605839416,
+        "maxFrameMs": 1712.5,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -259,11 +259,11 @@
       },
       {
         "label": "long:10",
-        "seconds": 29.200200000000187,
-        "frames": 35,
-        "avgFps": 1.198621927247066,
-        "onePercentLowFps": 0.6021919788028086,
-        "maxFrameMs": 1660.6000000000931,
+        "seconds": 29.12559999999963,
+        "frames": 40,
+        "avgFps": 1.3733622654984108,
+        "onePercentLowFps": 0.5935774915414551,
+        "maxFrameMs": 1684.7000000001863,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -273,11 +273,11 @@
       },
       {
         "label": "long:11",
-        "seconds": 28.3415,
-        "frames": 38,
-        "avgFps": 1.3407900075860488,
-        "onePercentLowFps": 0.5780680964217896,
-        "maxFrameMs": 1729.8999999999069,
+        "seconds": 28.928400000000373,
+        "frames": 34,
+        "avgFps": 1.175315606808519,
+        "onePercentLowFps": 0.4071163945771633,
+        "maxFrameMs": 2456.3000000002794,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -287,11 +287,11 @@
       },
       {
         "label": "long:12",
-        "seconds": 28.704899999999906,
-        "frames": 36,
-        "avgFps": 1.2541412790150852,
-        "onePercentLowFps": 0.6258997308630427,
-        "maxFrameMs": 1597.7000000001863,
+        "seconds": 28.439400000000372,
+        "frames": 40,
+        "avgFps": 1.4064994338839594,
+        "onePercentLowFps": 0.6312334301225706,
+        "maxFrameMs": 1584.1999999997206,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -301,11 +301,11 @@
       },
       {
         "label": "long:13",
-        "seconds": 28.28169999999972,
-        "frames": 34,
-        "avgFps": 1.2021908159693488,
-        "onePercentLowFps": 0.5675046819135958,
-        "maxFrameMs": 1762.1000000000931,
+        "seconds": 29.287299999999814,
+        "frames": 37,
+        "avgFps": 1.2633462285700707,
+        "onePercentLowFps": 0.5760036864235623,
+        "maxFrameMs": 1736.1000000000931,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -315,11 +315,11 @@
       },
       {
         "label": "long:14",
-        "seconds": 29.8905,
-        "frames": 38,
-        "avgFps": 1.271306936986668,
-        "onePercentLowFps": 0.6016485169365406,
-        "maxFrameMs": 1662.0999999996275,
+        "seconds": 29.187799999999815,
+        "frames": 36,
+        "avgFps": 1.233392033657906,
+        "onePercentLowFps": 0.5939300350418064,
+        "maxFrameMs": 1683.7000000001863,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -329,11 +329,11 @@
       },
       {
         "label": "long:15",
-        "seconds": 28.580100000000094,
-        "frames": 34,
-        "avgFps": 1.189638944580316,
-        "onePercentLowFps": 0.5908768612621454,
-        "maxFrameMs": 1692.3999999999069,
+        "seconds": 29.15330000000028,
+        "frames": 38,
+        "avgFps": 1.303454497432525,
+        "onePercentLowFps": 0.5923117929278625,
+        "maxFrameMs": 1688.2999999998137,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -343,11 +343,11 @@
       },
       {
         "label": "long:16",
-        "seconds": 28.588899999999906,
-        "frames": 38,
-        "avgFps": 1.3291872020259654,
-        "onePercentLowFps": 0.6493084864620751,
-        "maxFrameMs": 1540.0999999996275,
+        "seconds": 29.337299999999814,
+        "frames": 37,
+        "avgFps": 1.261193088661882,
+        "onePercentLowFps": 0.4602356406480512,
+        "maxFrameMs": 2172.7999999998137,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -357,11 +357,11 @@
       },
       {
         "label": "long:17",
-        "seconds": 29.743399999999905,
-        "frames": 38,
-        "avgFps": 1.2775943570674542,
-        "onePercentLowFps": 0.5640794223827308,
-        "maxFrameMs": 1772.7999999998137,
+        "seconds": 28.774600000000092,
+        "frames": 36,
+        "avgFps": 1.2511034036963113,
+        "onePercentLowFps": 0.5679236710586698,
+        "maxFrameMs": 1760.7999999998137,
         "drawCalls": 33,
         "activeMeshes": 24,
         "triangles": 32448,
@@ -371,11 +371,11 @@
       },
       {
         "label": "long:18",
-        "seconds": 28.591699999999722,
-        "frames": 34,
-        "avgFps": 1.1891562936096955,
-        "onePercentLowFps": 0.5911563017263066,
-        "maxFrameMs": 1691.5999999996275,
+        "seconds": 29.19869999999972,
+        "frames": 35,
+        "avgFps": 1.1986835030326808,
+        "onePercentLowFps": 0.6152331733725672,
+        "maxFrameMs": 1625.4000000003725,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -385,11 +385,11 @@
       },
       {
         "label": "long:19",
-        "seconds": 28.465,
-        "frames": 37,
-        "avgFps": 1.299841911118918,
-        "onePercentLowFps": 0.5884083553986467,
-        "maxFrameMs": 1699.5,
+        "seconds": 28.861100000000093,
+        "frames": 40,
+        "avgFps": 1.385948560519172,
+        "onePercentLowFps": 0.6287331027978623,
+        "maxFrameMs": 1590.5,
         "drawCalls": 31,
         "activeMeshes": 22,
         "triangles": 31808,
@@ -404,98 +404,98 @@
         "label": "進入展示區並預熱",
         "ok": true,
         "detail": "GPU（估算）80.2 MB；貼圖 24",
-        "ms": 2501.4000000001397
+        "ms": 2502.2000000001863
       },
       {
         "id": "fps-medium-0",
         "label": "FPS 取樣（medium）",
         "ok": true,
-        "detail": "0.7 FPS／1% Low 0.3／最長 3181 ms／33 draw calls／960×444／GPU 80.2 MB",
-        "ms": 14683.199999999953
+        "detail": "0.8 FPS／1% Low 0.5／最長 1980 ms／33 draw calls／960×444／GPU 80.2 MB",
+        "ms": 14525.900000000373
       },
       {
         "id": "fps-low-1",
         "label": "FPS 取樣（low）",
         "ok": true,
-        "detail": "1.5 FPS／1% Low 0.5／最長 2216 ms／33 draw calls／720×333／GPU 80.2 MB",
-        "ms": 18083.700000000186
+        "detail": "1.4 FPS／1% Low 0.7／最長 1427 ms／33 draw calls／720×333／GPU 80.2 MB",
+        "ms": 18339.30000000028
       },
       {
         "id": "fps-high-2",
         "label": "FPS 取樣（high）",
         "ok": true,
-        "detail": "1.4 FPS／1% Low 0.6／最長 1642 ms／42 draw calls／960×444／GPU 92.2 MB",
-        "ms": 16531.5
+        "detail": "1.6 FPS／1% Low 0.6／最長 1634 ms／42 draw calls／960×444／GPU 92.2 MB",
+        "ms": 16335.5
       },
       {
         "id": "fps-medium-3",
         "label": "FPS 取樣（medium）",
         "ok": true,
-        "detail": "1.1 FPS／1% Low 0.6／最長 1644 ms／33 draw calls／960×444／GPU 80.2 MB",
-        "ms": 14664.800000000047
+        "detail": "1.3 FPS／1% Low 0.6／最長 1574 ms／33 draw calls／960×444／GPU 80.2 MB",
+        "ms": 14598.600000000093
       },
       {
         "id": "tour",
         "label": "鏡頭巡航（旋轉＋推拉）",
         "ok": true,
-        "detail": "1.3 FPS／1% Low 0.6／最長 1674 ms",
-        "ms": 30000.899999999907
+        "detail": "1.4 FPS／1% Low 0.6／最長 1545 ms",
+        "ms": 30001
       },
       {
         "id": "sw-quality",
         "label": "畫質切換 ×20",
         "ok": true,
-        "detail": "最長 4079 ms／平均 1642 ms；新增錯誤 0",
-        "ms": 32843.40000000014
+        "detail": "最長 4036 ms／平均 1688 ms；新增錯誤 0",
+        "ms": 33768.59999999963
       },
       {
         "id": "sw-shadow",
         "label": "陰影切換 ×20",
         "ok": true,
-        "detail": "最長 5186 ms／平均 1483 ms；新增錯誤 0",
-        "ms": 29652.899999999907
+        "detail": "最長 4939 ms／平均 1585 ms；新增錯誤 0",
+        "ms": 31695.600000000093
       },
       {
         "id": "sw-material",
         "label": "材質切換（KTX2↔原始 JPG） ×20",
         "ok": true,
-        "detail": "最長 13014 ms／平均 2984 ms；新增錯誤 0",
-        "ms": 59683.89999999991
+        "detail": "最長 11030 ms／平均 3277 ms；新增錯誤 0",
+        "ms": 65532.39999999991
       },
       {
         "id": "sw-background",
         "label": "背景／前景切換 ×20",
         "ok": true,
         "detail": "最長 305 ms／平均 302 ms；新增錯誤 0",
-        "ms": 6036.5
+        "ms": 6037.299999999814
       },
       {
         "id": "sw-resize",
         "label": "Resize 事件（模擬旋轉路徑） ×20",
         "ok": true,
-        "detail": "最長 123 ms／平均 121 ms；新增錯誤 0",
-        "ms": 2427.100000000093
+        "detail": "最長 124 ms／平均 121 ms；新增錯誤 0",
+        "ms": 2425.6999999997206
       },
       {
         "id": "ctx",
         "label": "Context Lost 恢復 ×10",
         "ok": true,
         "detail": "恢復 10/10；未恢復 0",
-        "ms": 95319.5
+        "ms": 80747.20000000019
       },
       {
         "id": "long",
         "label": "長時間執行 10 分鐘（巡航）",
         "ok": true,
-        "detail": "首段 1.7 FPS → 末段 1.3 FPS；GPU 80.2 → 80.2 MB",
-        "ms": 600024.6000000003
+        "detail": "首段 1.8 FPS → 末段 1.4 FPS；GPU 80.2 → 80.2 MB",
+        "ms": 600024.9999999998
       },
       {
         "id": "restore",
         "label": "恢復初始設定並檢查資源",
         "ok": true,
         "detail": "GPU 80.2 → 80.2 MB；貼圖 24 → 24",
-        "ms": 2696.399999999907
+        "ms": 3049.1999999997206
       }
     ],
     "totals": {
@@ -527,88 +527,98 @@
     "performance": [
       {
         "tier": "tier:medium",
-        "avgFps": 0.6809148090459451,
-        "onePercentLowFps": 0.31438631790744004,
+        "avgFps": 0.8119613506397008,
+        "onePercentLowFps": 0.5051270394503743,
         "ok": false
       },
       {
         "tier": "tier:low",
-        "avgFps": 1.5426217310030736,
-        "onePercentLowFps": 0.4512228138254765,
+        "avgFps": 1.4464244387873308,
+        "onePercentLowFps": 0.7009673349221469,
         "ok": false
       },
       {
         "tier": "tier:high",
-        "avgFps": 1.4229684901414847,
-        "onePercentLowFps": 0.6090875867949639,
+        "avgFps": 1.637927112243505,
+        "onePercentLowFps": 0.6120700208104505,
         "ok": false
       },
       {
         "tier": "tier:medium",
-        "avgFps": 1.1219986536016207,
-        "onePercentLowFps": 0.6082725060827251,
+        "avgFps": 1.2646336175748047,
+        "onePercentLowFps": 0.6353240152477764,
         "ok": false
       },
       {
         "tier": "tour:medium",
-        "avgFps": 1.3213844042758645,
-        "onePercentLowFps": 0.5974072525240789,
+        "avgFps": 1.3865779256794233,
+        "onePercentLowFps": 0.6473748948015016,
         "ok": false
       }
-    ]
+    ],
+    "performanceOk": false,
+    "context": {
+      "sceneMode": "Rendering Lab",
+      "mapId": "rendering-lab:showcase",
+      "characterLoaded": false,
+      "controllerActive": false,
+      "capeSimulationActive": false,
+      "qualityTier": "medium",
+      "build": "Stage 4.10-HF1 f65c8ca"
+    }
   },
   "selfTestPerformance": [
     {
       "tier": "tier:medium",
-      "avgFps": 0.6809148090459451,
-      "onePercentLowFps": 0.31438631790744004,
+      "avgFps": 0.8119613506397008,
+      "onePercentLowFps": 0.5051270394503743,
       "ok": false
     },
     {
       "tier": "tier:low",
-      "avgFps": 1.5426217310030736,
-      "onePercentLowFps": 0.4512228138254765,
+      "avgFps": 1.4464244387873308,
+      "onePercentLowFps": 0.7009673349221469,
       "ok": false
     },
     {
       "tier": "tier:high",
-      "avgFps": 1.4229684901414847,
-      "onePercentLowFps": 0.6090875867949639,
+      "avgFps": 1.637927112243505,
+      "onePercentLowFps": 0.6120700208104505,
       "ok": false
     },
     {
       "tier": "tier:medium",
-      "avgFps": 1.1219986536016207,
-      "onePercentLowFps": 0.6082725060827251,
+      "avgFps": 1.2646336175748047,
+      "onePercentLowFps": 0.6353240152477764,
       "ok": false
     },
     {
       "tier": "tour:medium",
-      "avgFps": 1.3213844042758645,
-      "onePercentLowFps": 0.5974072525240789,
+      "avgFps": 1.3865779256794233,
+      "onePercentLowFps": 0.6473748948015016,
       "ok": false
     }
   ],
   "selfTestFps": [
     {
       "label": "tier:medium",
-      "avgFps": 0.7,
-      "onePercentLowFps": 0.3,
+      "avgFps": 0.8,
+      "onePercentLowFps": 0.5,
       "drawCalls": 33,
       "renderSize": "960×444",
       "gpuMB": 80.2
     },
     {
       "label": "tier:low",
-      "avgFps": 1.5,
-      "onePercentLowFps": 0.5,
+      "avgFps": 1.4,
+      "onePercentLowFps": 0.7,
       "drawCalls": 33,
       "renderSize": "720×333",
       "gpuMB": 80.2
     },
     {
       "label": "tier:high",
-      "avgFps": 1.4,
+      "avgFps": 1.6,
       "onePercentLowFps": 0.6,
       "drawCalls": 42,
       "renderSize": "960×444",
@@ -616,7 +626,7 @@
     },
     {
       "label": "tier:medium",
-      "avgFps": 1.1,
+      "avgFps": 1.3,
       "onePercentLowFps": 0.6,
       "drawCalls": 33,
       "renderSize": "960×444",
@@ -624,7 +634,7 @@
     },
     {
       "label": "tour:medium",
-      "avgFps": 1.3,
+      "avgFps": 1.4,
       "onePercentLowFps": 0.6,
       "drawCalls": 33,
       "renderSize": "960×444",
@@ -716,7 +726,7 @@
       "name": "展示區載入：共用地表 KTX2（不重複下載／不重複建立 GPU 貼圖）、Shader 預熱",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "網格 23、材質 9、遮罩 4、草叢 1400；快取 24→24；地表 KTX2 請求 12→12；建立 1882 ms、預熱 1324 ms"
+      "detail": "網格 23、材質 9、遮罩 4、草叢 1400；快取 24→24；地表 KTX2 請求 12→12；建立 1892 ms、預熱 416 ms"
     },
     {
       "id": "X02",
@@ -758,14 +768,14 @@
       "name": "遊戲內一鍵自測（long）完成且工程判定通過",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "930 秒；未通過：無；✓prep ✓fps-medium-0 ✓fps-low-1 ✓fps-high-2 ✓fps-medium-3 ✓tour ✓sw-quality ✓sw-shadow ✓sw-material ✓sw-background ✓sw-resize ✓ctx ✓long ✓restore"
+      "detail": "923 秒；未通過：無；✓prep ✓fps-medium-0 ✓fps-low-1 ✓fps-high-2 ✓fps-medium-3 ✓tour ✓sw-quality ✓sw-shadow ✓sw-material ✓sw-background ✓sw-resize ✓ctx ✓long ✓restore"
     },
     {
       "id": "X07",
       "name": "切換壓力：畫質／陰影／材質／背景／Resize 各 20 次無錯誤",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "畫質切換 ×20：最長 4079 ms／平均 1642 ms；新增錯誤 0；陰影切換 ×20：最長 5186 ms／平均 1483 ms；新增錯誤 0；材質切換（KTX2↔原始 JPG） ×20：最長 13014 ms／平均 2984 ms；新增錯誤 0；背景／前景切換 ×20：最長 305 ms／平均 302 ms；新增錯誤 0；Resize 事件（模擬旋轉路徑） ×20：最長 123 ms／平均 121 ms；新增錯誤 0"
+      "detail": "畫質切換 ×20：最長 4036 ms／平均 1688 ms；新增錯誤 0；陰影切換 ×20：最長 4939 ms／平均 1585 ms；新增錯誤 0；材質切換（KTX2↔原始 JPG） ×20：最長 11030 ms／平均 3277 ms；新增錯誤 0；背景／前景切換 ×20：最長 305 ms／平均 302 ms；新增錯誤 0；Resize 事件（模擬旋轉路徑） ×20：最長 124 ms／平均 121 ms；新增錯誤 0"
     },
     {
       "id": "X08",
@@ -779,14 +789,14 @@
       "name": "長時間執行與資源：GPU 記憶體與貼圖數回到起點、無增長",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "GPU 80.2 → 80.2 MB；貼圖 24 → 24；首段 1.7 FPS → 末段 1.3 FPS；GPU 80.2 → 80.2 MB；峰值 92.2 MB"
+      "detail": "GPU 80.2 → 80.2 MB；貼圖 24 → 24；首段 1.8 FPS → 末段 1.4 FPS；GPU 80.2 → 80.2 MB；峰值 92.2 MB"
     },
     {
       "id": "X11",
       "name": "GitHub Pages 子路徑：所有資源在 /beyond-the-azure/ 下且無 4xx／5xx",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "請求 465；子路徑外 0；錯誤 0"
+      "detail": "請求 483；子路徑外 0；錯誤 0"
     },
     {
       "id": "X12",
@@ -807,7 +817,7 @@
       "name": "HUD 與診斷報告一致（展示區與自測欄位）",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "HUD sc.state「已載入（23 網格、9 材質、4 遮罩、草叢 1400，建立 1882 ms）」；報告 showcase.built true、selfTest.mode long"
+      "detail": "HUD sc.state「已載入（23 網格、9 材質、4 遮罩、草叢 1400，建立 1892 ms）」；報告 showcase.built true、selfTest.mode long"
     },
     {
       "id": "X15",
@@ -819,5 +829,5 @@
   ],
   "passed": 15,
   "total": 15,
-  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
+  "serverLog": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
 }
