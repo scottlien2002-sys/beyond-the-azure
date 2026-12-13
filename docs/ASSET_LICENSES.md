@@ -124,3 +124,17 @@ Tripo 產出物的商業使用權依使用者的 Tripo 帳號方案與當時服�
 
 地形高度、材質權重、植被分佈與遠景地形全部由本專案程式以固定 Seed 20261210 生成（terrain hash e6cc0ca8），無外部授權限制。樹木枝幹為程序幾何，非外部模型。
 <!-- STAGE2_ASSETS:END -->
+
+## Stage 4 角色與裝備（使用者提供）
+
+| 資產 | 原始檔（assets-source/，不部署） | SHA-256（前 8 碼） | 來源 | 授權 |
+|---|---|---|---|---|
+| CHR-001 冒險者（靜態母模型） | characters/CHR-001_Adventurer_MASTER.glb | 9846dc01 | 使用者提供（Tripo 生成） | **待使用者確認**；本專案未自行宣稱 |
+| CHR-001 冒險者（骨架版） | characters/CHR-001_Adventurer_RIG.glb | 7b878a78 | 同上 | 同上 |
+| EQP-001 星辰披風 | equipment/EQP-001_Star_Cape_MASTER.glb | b6645ba3 | 同上 | 同上 |
+| WPN-001 蒼穹長劍 | weapons/WPN-001_Azure_Sword_MASTER.glb | 51b854f2 | 同上 | 同上 |
+| WPN-002 蒼穹劍鞘 | weapons/WPN-002_Azure_Scabbard_MASTER.glb | 05bfcffb | 同上 | 同上 |
+
+- 正式遊戲使用的是由上述原始檔經本專案管線（`tools/asset-pipeline/`）產生的衍生檔：減面網格、重新烘焙的貼圖、重建的披風網格。
+- Stage 4 沒有購買任何素材、沒有使用 Tripo 額度、沒有呼叫付費生成服務。
+- 奔跑、待機、橫移、後退、轉向、拔劍、收劍動畫為本專案程式產生（原創）；行走使用骨架檔內附的 walk.001。

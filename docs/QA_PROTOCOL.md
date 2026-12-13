@@ -167,3 +167,13 @@
 使用者接受現有樹木美術品質：取消大規模樹木重製（Stage 2 報告 O 節的 Tripo 樹木需求撤回）。
 **PENDING**：Stage 2 iPhone 一鍵自測（FPS、1% Low、ASTC 實際格式、記憶體、長時間穩定性）尚未提供，不得填入數值。
 備份：`backup/stage2-6-visual-accepted` → 6130b84。
+
+## 19. Stage 3.7 驗收狀態（2026-12-13 記錄）
+
+- 環境美術：使用者 iPhone 目視驗收 **14/14 PASS**。
+- **PENDING**：完整世界的數值效能驗收（FPS、1% Low、Draw Calls、三角形、記憶體）尚未提供。目視 PASS 不等於數值 PASS。
+- 備份：`backup/stage3-7-visual-accepted`。
+
+## 20. Stage 4 人工驗收
+
+清單與步驟見 `docs/stage4/STAGE4_IPHONE_ACCEPTANCE.md`（28 項目視＋遊戲內 60 秒效能量測）。全部 PENDING，等待使用者 iPhone Safari 實測。

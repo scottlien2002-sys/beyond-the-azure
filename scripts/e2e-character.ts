@@ -11,7 +11,7 @@ import { Suite, startServer, openLab, lab, ev, settle, frames, shot, regionStats
 const out = process.argv[2] ?? "reports/stage4-character-e2e.json";
 const shotDir = process.argv[3] ?? "reports/stage4/screens";
 const S = new Suite();
-const TOTAL = 16;
+const TOTAL = 17;
 const server = startServer();
 const result: Record<string, unknown> = { generatedAt: new Date().toISOString(), evidence: "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader，DPR 1）；非 iPhone、非美術驗收；模擬以慢動作進行（每幀時間上限 0.1 s）" };
 let exit = 1;
@@ -65,24 +65,25 @@ try {
     await shot(page, `${shotDir}/diag_play_spawn.png`);
     diag.info = await play(page, "info()");
     diag.casters = (await lab(page, "casterNames()")).filter((n: string) => /char|LOD/.test(n));
-    const pts: [string, number, number, number][] = [["spawn", -13, -34, 67], ["dense", -15, 40, 200], ["grass", -40, 5, 90], ["uphill", -45, 30, 320], ["bank", 22.5, -14, 60], ["bridge", 27.75, 4.5, 69], ["mill", 21, -7, 290], ["castle", 36, 42, 45]];
-    const variants: [string, string, number, number][] = [["medium", "fovH70", 70, 1], ["medium", "fovH70+lod0.85", 70, 0.85], ["medium", "fovH85(old)", 85, 1], ["high", "fovH70", 70, 1], ["low", "fovH70", 70, 0.75]];
-    let tierNow = "";
-    for (const [tier, label, fov, ls] of variants) {
-      if (tier !== tierNow) { await ev(page, `window.__BTA__.lab.setTier('${tier}')`); await settle(page); tierNow = tier; }
-      await play(page, `fov(${fov})`);
-      await play(page, `forestDetail(${ls}, ${tier === "low" ? 0.7 : 1})`);
+    const pts: [string, number, number, number][] = [["grass", -40, 5, 90], ["southRoad", 0, -50, 0], ["swCorner", -55, -40, 45], ["seCorner", 40, -40, 315], ["centre", 0, 0, 0], ["spawn", -13, -34, 67]];
+    // [label, play LOD scale, shadow technique override]
+    const variants: [string, number, string][] = [["lod0.9", 0.9, ""], ["lod0.8", 0.8, ""], ["lod0.7", 0.7, ""], ["lod0.9 no-shadow", 0.9, "off"]];
+    await ev(page, "window.__BTA__.lab.setTier('medium')");
+    await settle(page);
+    for (const [label, ls, tech] of variants) {
+      if (tech) { await page.evaluate((t) => (window as any).__BTA__.lab.setShadow({ technique: t }), tech); await settle(page); }
+      await play(page, `forestDetail(${ls}, 1)`);
       for (const [name, x, z, yaw] of pts) {
         await play(page, `teleport(${x}, ${z}, ${yaw})`);
         await frames(page, 3);
         await settle(page);
         const c = (await snap(page)).status.counters;
-        const bd: Record<string, number> = await lab(page, "activeTriBreakdown()");
-        const main = Object.values(bd).reduce((a, b) => a + b, 0);
-        diag.rows.push({ tier, label, name, drawCalls: c.drawCalls, triangles: Math.round(c.activeIndices / 3), mainPass: main, top: Object.entries(bd).sort((a, b) => b[1] - a[1]).slice(0, 9) });
-        console.log(tier, label, name, c.drawCalls, Math.round(c.activeIndices / 3), main);
+        const fv = await lab(page, "forestInfo()");
+        diag.rows.push({ label, name, drawCalls: c.drawCalls, triangles: Math.round(c.activeIndices / 3), trees: fv.vegetation, rocks: fv.rocks?.triangles });
+        console.log(label, name, c.drawCalls, Math.round(c.activeIndices / 3));
       }
     }
+    diag.shadow = await lab(page, "shadowInfo()").catch(() => null);
     writeFileSync("reports/stage4/diag.json", JSON.stringify(diag, null, 1));
     await browser.close();
     server.proc.kill();
@@ -469,6 +470,18 @@ try {
     const i = await play(page, "info()");
     result.longRun = { frames: 240, bad, c0, c1, m0, m1, end: i };
     S.check("C15", "長時間穩定（模擬 10 分鐘遊戲時間的隨機操作）：無 NaN、未跌出世界、資源不增長", bad === 0 && c1.meshes === c0.meshes && c1.materials === c0.materials && m1 === m0, `瀏覽器內 240 幀隨機操作（含 ${weaponToggles} 次拔收劍）：異常 ${bad}、網格 ${c0.meshes}→${c1.meshes}、材質 ${c0.materials}→${c1.materials}、貼圖快取 ${m0}→${m1}；完整 10 分鐘長時間在單元測試 A-16／A-19 以純邏輯執行；iPhone 10 分鐘實測 PENDING`);
+  });
+
+  await S.guard("C17", "效能量測工具（⚙ 選單，供 iPhone 實測）：欄位齊全、無法取得的指標標示 Unsupported", async () => {
+    await play(page, "input(0, 1, true)");
+    const r: any = await page.evaluate(() => (window as any).__BTA__.play.perfTest(4));
+    await play(page, "input(0, 0, false)");
+    const shown = await page.evaluate(() => { const e = document.getElementById("playPerf"); return !!e && getComputedStyle(e).display !== "none" && /平均 FPS/.test(e.textContent ?? ""); });
+    await shot(page, `${shotDir}/play_perf_panel.png`);
+    await page.evaluate(() => { (document.querySelector("#playPerf button:last-child") as HTMLElement | null)?.click(); });
+    result.perfTool = r;
+    const ok = shown && r.frames >= 2 && r.avgFps > 0 && r.low1Fps > 0 && r.low1Fps <= r.medianFps + 1e-6 && r.gpuTime === "Unsupported" && r.drawCallsMax > 0 && r.trianglesMax > 10000 && r.activeBones === 78 && r.textureMB > 10 && r.engines === 1 && r.scenes === 1 && r.loops === 1 && r.distanceM >= 0 && /Unsupported/.test(r.text);
+    S.check("C17", "效能量測工具（⚙ 選單，供 iPhone 實測）：欄位齊全、無法取得的指標標示 Unsupported", ok, `面板顯示 ${shown}；${r.frames} 幀／${r.seconds} s；此處 FPS ${r.avgFps}（SwiftShader，非 iPhone 效能）；DC ${r.drawCallsMax}／三角形 ${r.trianglesMax}／Meshes ${r.activeMeshesMax}／Bones ${r.activeBones}；貼圖 ${r.textureMB} MB；GPU Time ${r.gpuTime}；JS Heap ${r.jsHeapMB}；判定 ${r.pass ? "PASS" : "FAIL"}（軟體渲染下 FPS 必為 FAIL，屬預期）`);
   });
 
   await S.guard("C16", "離開遊戲回到 Lab、無 JS Error／Rejection／NaN、單一 Engine／Scene／Render Loop", async () => {

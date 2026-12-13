@@ -16,6 +16,45 @@ export interface PlayHost {
   lookAt(x: number, y: number, z: number, radius: number): void;
   toast(msg: string): void;
   baseUrl: string;
+  /** per-frame render counters (cheap) */
+  counters(): { drawCalls: number; triangles: number; activeMeshes: number };
+  /** end-of-run totals: GPU texture estimate, context losses, JS errors, non-finite values, engine / loop instances */
+  health(): { textureMB: number; contextLost: number; jsErrors: number; nonFinite: number; engines: number; scenes: number; loops: number; tier: string; build: string; renderSize: string };
+}
+
+/** Stage 4.10 iPhone targets */
+export const PERF_TARGET = { avgFps: 45, low1Fps: 30, drawCalls: 250, triangles: 300000, textureMB: 128 } as const;
+
+export interface PerfResult {
+  seconds: number;
+  frames: number;
+  avgFps: number;
+  medianFps: number;
+  low1Fps: number;
+  frameMsAvg: number;
+  frameMsMax: number;
+  cpuUpdateMsAvg: number;
+  animMsAvg: number;
+  capeMsAvg: number;
+  gpuTime: "Unsupported";
+  drawCallsMax: number;
+  trianglesMax: number;
+  activeMeshesMax: number;
+  activeBones: number;
+  textureMB: number;
+  jsHeapMB: number | "Unsupported";
+  contextLost: number;
+  jsErrors: number;
+  nonFinite: number;
+  engines: number;
+  scenes: number;
+  loops: number;
+  tier: string;
+  build: string;
+  renderSize: string;
+  distanceM: number;
+  pass: boolean;
+  text: string;
 }
 
 const css = `
@@ -35,6 +74,8 @@ body.bta-play #playHud { display: block; }
 #playRun { right: calc(max(18px, env(safe-area-inset-right)) + 84px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 12px); }
 #playMenuBtn { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,.4); background: rgba(12,24,38,.55); color: #fff; font-size: 18px; }
 #playStatus { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 9px); text-shadow: 0 1px 2px #000; opacity: .9; pointer-events: none; }
+#playPerf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 92vw; max-height: 86vh; overflow: auto; display: none; background: rgba(8,14,22,.95); border: 1px solid #3a5068; border-radius: 8px; padding: 10px 12px; color: #e8eef5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; -webkit-user-select: text; user-select: text; z-index: 60; }
+#playPerf button { margin: 6px 6px 0 0; padding: 6px 10px; border-radius: 6px; border: 1px solid #4d6a88; background: #16273a; color: #e8eef5; font-size: 12px; }
 #playMenu { position: absolute; left: max(10px, env(safe-area-inset-left)); top: calc(max(8px, env(safe-area-inset-top)) + 44px); display: none; background: rgba(8,14,22,.92); border: 1px solid #3a5068; border-radius: 8px; padding: 6px; }
 #playMenu button, #charLab button, #playEnter { display: block; margin: 4px 0; padding: 7px 10px; min-width: 150px; border-radius: 6px; border: 1px solid #4d6a88; background: #16273a; color: #e8eef5; font-size: 12px; text-align: left; }
 #playEnter { position: fixed; z-index: 45; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); min-width: 0; font-size: 14px; font-weight: 600; padding: 9px 18px; background: #24507a; }
@@ -60,6 +101,8 @@ export interface PlayMode {
   /** test hooks */
   stick(x: number, y: number): void;
   setRun(on: boolean): void;
+  /** record the frame times of the next `seconds` of play and return the 4.10 report */
+  perfTest(seconds: number): Promise<PerfResult>;
   hudState(): { play: boolean; charLab: boolean; debug: boolean; stickVisible: boolean; buttons: string[]; run: boolean; status: string };
 }
 
@@ -194,8 +237,84 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   bMenu.addEventListener("pointerdown", (e) => { e.stopPropagation(); menu.style.display = menu.style.display === "block" ? "none" : "block"; });
   item("顯示／隱藏除錯 HUD", () => body.classList.toggle("bta-debug"));
   item("回到出生點", () => ch.respawn());
+  item("效能量測（60 秒，請邊走邊跑）", () => { void perfTest(60); });
   item("Character Lab（角色檢視）", () => { exit(); openCharLab(true); });
   item("返回 Rendering Lab", exit);
+
+  // ---- Stage 4.10: performance recorder (the numbers the iPhone acceptance needs, measured on the device itself)
+  const perfEl = el("div", "playPerf");
+  hud.appendChild(perfEl);
+  let recording = false;
+  const perfTest = (seconds: number): Promise<PerfResult> =>
+    new Promise((resolve) => {
+      if (recording) { host.toast("效能量測進行中"); return; }
+      recording = true;
+      perfEl.style.display = "none";
+      const dts: number[] = [];
+      let last = 0, t0 = 0, dc = 0, tri = 0, meshes = 0, anim = 0, cape = 0, total = 0, n = 0, dist = 0;
+      let px = ch.info().pos[0], pz = ch.info().pos[2];
+      const view = doc.defaultView!;
+      const frame = (now: number) => {
+        if (!t0) t0 = now;
+        if (last) dts.push(now - last);
+        last = now;
+        const c = host.counters(), t = ch.timings();
+        dc = Math.max(dc, c.drawCalls); tri = Math.max(tri, c.triangles); meshes = Math.max(meshes, c.activeMeshes);
+        anim += t.anim; cape += t.cape; total += t.total; n++;
+        if (n % 30 === 0) {
+          const p = ch.info().pos;
+          dist += Math.hypot(p[0] - px, p[2] - pz); px = p[0]; pz = p[2];
+          status.textContent = `效能量測中… ${Math.max(0, Math.ceil(seconds - (now - t0) / 1000))} 秒`;
+        }
+        if (now - t0 < seconds * 1000 || dts.length < 2) { view.requestAnimationFrame(frame); return; }
+        const sorted = [...dts].sort((a, b) => a - b);
+        const sum = dts.reduce((a, b) => a + b, 0);
+        const q = (f: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * f))]!;
+        const h = host.health();
+        const heap = (view.performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+        const r1 = (x: number) => Math.round(x * 10) / 10, r2 = (x: number) => Math.round(x * 100) / 100;
+        const res: PerfResult = {
+          seconds: r1(sum / 1000), frames: dts.length,
+          avgFps: r1((dts.length * 1000) / sum), medianFps: r1(1000 / q(0.5)), low1Fps: r1(1000 / q(0.99)),
+          frameMsAvg: r2(sum / dts.length), frameMsMax: r1(sorted[sorted.length - 1]!),
+          cpuUpdateMsAvg: r2(total / n), animMsAvg: r2(anim / n), capeMsAvg: r2(cape / n),
+          gpuTime: "Unsupported",
+          drawCallsMax: dc, trianglesMax: tri, activeMeshesMax: meshes, activeBones: ch.info().bones,
+          textureMB: r1(h.textureMB), jsHeapMB: heap ? r1(heap.usedJSHeapSize / 1048576) : "Unsupported",
+          contextLost: h.contextLost, jsErrors: h.jsErrors, nonFinite: h.nonFinite, engines: h.engines, scenes: h.scenes, loops: h.loops,
+          tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: r1(dist), pass: false, text: "",
+        };
+        const T = PERF_TARGET;
+        const rows: [string, string, boolean | null][] = [
+          ["平均 FPS", `${res.avgFps}（目標 ≥ ${T.avgFps}）`, res.avgFps >= T.avgFps],
+          ["Median FPS", `${res.medianFps}`, null],
+          ["1% Low", `${res.low1Fps}（目標 ≥ ${T.low1Fps}）`, res.low1Fps >= T.low1Fps],
+          ["Frame Time", `平均 ${res.frameMsAvg} ms／最長 ${res.frameMsMax} ms`, null],
+          ["CPU Update（角色）", `${res.cpuUpdateMsAvg} ms（動畫 ${res.animMsAvg}／披風 ${res.capeMsAvg}）`, null],
+          ["GPU Time", "Unsupported（Safari 不提供）", null],
+          ["Draw Calls（最大）", `${res.drawCallsMax}（目標 ≤ ${T.drawCalls}）`, res.drawCallsMax <= T.drawCalls],
+          ["可見三角形（最大，含陰影 Pass）", `${res.trianglesMax}（目標 ≤ ${T.triangles}）`, res.trianglesMax <= T.triangles],
+          ["Active Meshes（最大）", `${res.activeMeshesMax}`, null],
+          ["Active Bones", `${res.activeBones}`, null],
+          ["GPU 貼圖估算", `${res.textureMB} MB（目標 ≤ ${T.textureMB}）`, res.textureMB <= T.textureMB],
+          ["JavaScript Heap", res.jsHeapMB === "Unsupported" ? "Unsupported（Safari 不提供）" : `${res.jsHeapMB} MB`, null],
+          ["Context Lost", `${res.contextLost}（目標 0）`, res.contextLost === 0],
+          ["JavaScript Error", `${res.jsErrors}（目標 0）`, res.jsErrors === 0],
+          ["NaN", `${res.nonFinite}（目標 0）`, res.nonFinite === 0],
+          ["Engine／Scene／Render Loop", `${res.engines}／${res.scenes}／${res.loops}（目標 1／1／1）`, res.engines === 1 && res.scenes === 1 && res.loops === 1],
+        ];
+        res.pass = rows.every((r) => r[2] !== false);
+        res.text = [`Stage 4.10 效能量測 — ${res.pass ? "PASS" : "FAIL"}`, `${res.build}｜畫質 ${res.tier}｜${res.renderSize}｜${res.seconds} 秒、${res.frames} 幀、移動 ${res.distanceM} m`, ...rows.map((r) => `${r[2] === null ? "　" : r[2] ? "✓" : "✗"} ${r[0]}：${r[1]}`)].join("\n");
+        perfEl.textContent = res.text;
+        const close = el("button", undefined, "關閉"); close.onclick = () => { perfEl.style.display = "none"; };
+        const copy = el("button", undefined, "複製結果"); copy.onclick = () => { void view.navigator.clipboard?.writeText(res.text).then(() => host.toast("已複製")).catch(() => host.toast("無法複製，請截圖")); };
+        perfEl.append(doc.createElement("br"), copy, close);
+        perfEl.style.display = "block";
+        recording = false;
+        resolve(res);
+      };
+      view.requestAnimationFrame(frame);
+    });
 
   // ---- keyboard (desktop)
   const keys = new Set<string>();
@@ -318,6 +437,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     openCharLab,
     stick: setStick,
     setRun: (on: boolean) => { run = on; sync(); },
+    perfTest,
     hudState: () => ({ play: body.classList.contains("bta-play"), charLab, debug: body.classList.contains("bta-debug"), stickVisible: getComputedStyle(hud).display !== "none", buttons: [bSword.textContent ?? "", bRun.textContent ?? ""], run, status: status.textContent ?? "" }),
   };
 }

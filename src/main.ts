@@ -914,6 +914,12 @@ if (!report.pass) {
         },
         toast: (m) => overlay.toast(m),
         baseUrl: import.meta.env.BASE_URL,
+        counters: () => { const c = b.status().counters; return { drawCalls: c.drawCalls, triangles: Math.round(c.activeIndices / 3), activeMeshes: c.activeMeshes }; },
+        health: () => {
+          const t = tel.totals(), st = b.status();
+          const tex = b.lab.memoryAudit().lines.filter((l) => /Textures|environment/.test(l.category)).reduce((a, l) => a + l.bytes, 0);
+          return { textureMB: tex / 1048576, contextLost: t.naturalLost, jsErrors: t.jsErrors + t.rejections, nonFinite: t.nonFinite, engines: tel.lifecycle.engineInits, scenes: tel.lifecycle.sceneInits, loops: st.activeRenderLoops, tier: b.lab.quality.tier, build: `${BUILD.stage} ${BUILD.commit.slice(0, 7)}`, renderSize: `${st.renderWidth}×${st.renderHeight}` };
+        },
       });
       const qs = new URLSearchParams(location.search);
       if (qs.get("play") === "1") play.enter();
@@ -928,6 +934,7 @@ if (!report.pass) {
           hud: () => play.hudState(),
           info: () => b.lab.character.info(),
           run: (on: boolean) => play.setRun(on),
+          perfTest: (seconds: number) => play.perfTest(seconds),
           input: (x: number, y: number, run: boolean) => { const i = b.lab.character.input; i.x = x; i.y = y; play.setRun(run); },
           fov: (deg: number) => { b.lab.character.playFovDeg = deg; },
           orbitFrom: (rel: number, beta: number, radius: number) => {

@@ -287,6 +287,11 @@ export class CharacterSystem {
     return this.acquired.every((t) => this.cache.isReady(t));
   }
 
+  /** last frame's CPU time of the character update (ms) */
+  timings(): { anim: number; cape: number; total: number } {
+    return this.t;
+  }
+
   /** set by the lab: world detail that depends on the play camera */
   onPlayingChanged: () => void = () => {};
 
