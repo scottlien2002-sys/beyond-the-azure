@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:39:25.770Z",
+  "generatedAt": "2026-12-13T05:15:23.383Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（SwiftShader，640×296，DPR 1；植被真正實例化後 SwiftShader 每幀數秒，故降低解析度）；非 iPhone、非美術驗收",
   "world": {
     "hash": "8c2eadec",
@@ -20,7 +20,7 @@
       "rock_face_03",
       "grey_stone_path"
     ],
-    "lastBuildMs": 2595,
+    "lastBuildMs": 2365.8000000000175,
     "error": null,
     "skyActive": true,
     "landscapeTriangles": 17920,
@@ -39,7 +39,7 @@
       "treeTriangles": 39030,
       "groundTriangles": 2874,
       "updates": 10,
-      "lastUpdateMs": 5.8999999994412065,
+      "lastUpdateMs": 5.599999999976717,
       "groundVisited": 3613,
       "groundByKind": {
         "grassTuft": 273,
@@ -70,7 +70,7 @@
       "meshes": 3,
       "triangles": 2048,
       "particleSystems": 7,
-      "particlesAlive": 162,
+      "particlesAlive": 164,
       "particleCapacity": 490,
       "octaves": 2,
       "tier": "medium",
@@ -103,7 +103,7 @@
         "shaft": 28
       },
       "colliders": 11,
-      "wheelAngle": 2.728512000000151,
+      "wheelAngle": 2.5974,
       "wheelOmega": 0.27,
       "particles": {
         "systems": 3,
@@ -123,16 +123,16 @@
   },
   "budget": {
     "overview": {
-      "drawCalls": 134,
+      "drawCalls": 132,
       "activeMeshes": 100,
-      "activeIndices": 593778,
+      "activeIndices": 581838,
       "textures": 106,
       "materials": 101
     },
     "back": {
-      "drawCalls": 162,
-      "activeMeshes": 104,
-      "activeIndices": 692178,
+      "drawCalls": 164,
+      "activeMeshes": 106,
+      "activeIndices": 675462,
       "textures": 106,
       "materials": 101
     }
@@ -223,8 +223,8 @@
     "visibleGround": 486,
     "treeTriangles": 47014,
     "groundTriangles": 10736,
-    "updates": 557,
-    "lastUpdateMs": 6.2999999998137355,
+    "updates": 550,
+    "lastUpdateMs": 6,
     "groundVisited": 7033,
     "groundByKind": {
       "grassTuft": 324,
@@ -239,8 +239,8 @@
   "vegDebug": [
     {
       "name": "forest:tree:tallConifer:0:lod1:bark",
-      "count": 3,
-      "stored": 3,
+      "count": 1,
+      "stored": 1,
       "data": 1024,
       "bufSize": 1024,
       "first": [
@@ -253,14 +253,42 @@
     },
     {
       "name": "forest:tree:tallConifer:0:lod1:leaves",
-      "count": 3,
-      "stored": 3,
+      "count": 1,
+      "stored": 1,
       "data": 1024,
       "bufSize": 1024,
       "first": [
         1.7673380374908447,
         4.99422550201416,
         6.359699726104736
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod1far:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        63.942291259765625,
+        3.587813138961792,
+        -9.341170310974121
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:0:lod1far:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        63.942291259765625,
+        3.587813138961792,
+        -9.341170310974121
       ],
       "visible": true,
       "enabled": true
@@ -323,8 +351,36 @@
     },
     {
       "name": "forest:tree:tallConifer:1:lod1:bark",
-      "count": 10,
-      "stored": 10,
+      "count": 3,
+      "stored": 3,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        45.4345817565918,
+        3.043867826461792,
+        -24.192970275878906
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod1:leaves",
+      "count": 3,
+      "stored": 3,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        45.4345817565918,
+        3.043867826461792,
+        -24.192970275878906
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallConifer:1:lod1far:bark",
+      "count": 7,
+      "stored": 7,
       "data": 1024,
       "bufSize": 1024,
       "first": [
@@ -336,9 +392,9 @@
       "enabled": true
     },
     {
-      "name": "forest:tree:tallConifer:1:lod1:leaves",
-      "count": 10,
-      "stored": 10,
+      "name": "forest:tree:tallConifer:1:lod1far:leaves",
+      "count": 7,
+      "stored": 7,
       "data": 1024,
       "bufSize": 1024,
       "first": [
@@ -547,8 +603,8 @@
     },
     {
       "name": "forest:tree:tallBroadleaf:0:lod1:bark",
-      "count": 3,
-      "stored": 3,
+      "count": 1,
+      "stored": 1,
       "data": 1024,
       "bufSize": 1024,
       "first": [
@@ -561,14 +617,42 @@
     },
     {
       "name": "forest:tree:tallBroadleaf:0:lod1:leaves",
-      "count": 3,
-      "stored": 3,
+      "count": 1,
+      "stored": 1,
       "data": 1024,
       "bufSize": 1024,
       "first": [
         41.30238723754883,
         3.5460164546966553,
         -18.835756301879883
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod1far:bark",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -2.7049307823181152,
+        5.326690673828125,
+        25.586782455444336
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:0:lod1far:leaves",
+      "count": 2,
+      "stored": 2,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -2.7049307823181152,
+        5.326690673828125,
+        25.586782455444336
       ],
       "visible": true,
       "enabled": true
@@ -631,20 +715,34 @@
     },
     {
       "name": "forest:tree:tallBroadleaf:1:lod1:bark",
-      "count": 5,
-      "stored": 5,
+      "count": 1,
+      "stored": 1,
       "data": 1024,
       "bufSize": 1024,
       "first": [
-        -8.545937538146973,
-        4.703112602233887,
-        35.49680709838867
+        -3.5856242179870605,
+        5.101090431213379,
+        8.037046432495117
       ],
       "visible": true,
       "enabled": true
     },
     {
       "name": "forest:tree:tallBroadleaf:1:lod1:leaves",
+      "count": 1,
+      "stored": 1,
+      "data": 1024,
+      "bufSize": 1024,
+      "first": [
+        -3.5856242179870605,
+        5.101090431213379,
+        8.037046432495117
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "name": "forest:tree:tallBroadleaf:1:lod1far:bark",
       "count": 5,
       "stored": 5,
       "data": 1024,
@@ -658,37 +756,23 @@
       "enabled": true
     },
     {
-      "name": "forest:tree:tallBroadleaf:1:lod1far:bark",
-      "count": 1,
-      "stored": 1,
-      "data": 1024,
-      "bufSize": 1024,
-      "first": [
-        53.250709533691406,
-        4.802256107330322,
-        26.99628448486328
-      ],
-      "visible": true,
-      "enabled": true
-    },
-    {
       "name": "forest:tree:tallBroadleaf:1:lod1far:leaves",
-      "count": 1,
-      "stored": 1,
+      "count": 5,
+      "stored": 5,
       "data": 1024,
       "bufSize": 1024,
       "first": [
-        53.250709533691406,
-        4.802256107330322,
-        26.99628448486328
+        -8.545937538146973,
+        4.703112602233887,
+        35.49680709838867
       ],
       "visible": true,
       "enabled": true
     },
     {
       "name": "forest:tree:midBroadleaf:0:lod1:bark",
-      "count": 3,
-      "stored": 3,
+      "count": 2,
+      "stored": 2,
       "data": 1024,
       "bufSize": 1024,
       "first": [
@@ -701,8 +785,8 @@
     },
     {
       "name": "forest:tree:midBroadleaf:0:lod1:leaves",
-      "count": 3,
-      "stored": 3,
+      "count": 2,
+      "stored": 2,
       "data": 1024,
       "bufSize": 1024,
       "first": [
@@ -715,28 +799,28 @@
     },
     {
       "name": "forest:tree:midBroadleaf:0:lod1far:bark",
-      "count": 1,
-      "stored": 1,
+      "count": 2,
+      "stored": 2,
       "data": 1024,
       "bufSize": 1024,
       "first": [
-        37.74581527709961,
-        4.745753288269043,
-        31.094423294067383
+        16.166505813598633,
+        4.666062831878662,
+        20.45591163635254
       ],
       "visible": true,
       "enabled": true
     },
     {
       "name": "forest:tree:midBroadleaf:0:lod1far:leaves",
-      "count": 1,
-      "stored": 1,
+      "count": 2,
+      "stored": 2,
       "data": 1024,
       "bufSize": 1024,
       "first": [
-        37.74581527709961,
-        4.745753288269043,
-        31.094423294067383
+        16.166505813598633,
+        4.666062831878662,
+        20.45591163635254
       ],
       "visible": true,
       "enabled": true
@@ -1038,14 +1122,14 @@
   ],
   "triBreakdown": {
     "fDense": {
-      "total": 269457,
+      "total": 253069,
       "terrain": 90112,
       "skybox": 2704,
       "landscape": 17920,
       "tree:lod0": 23836,
-      "tree:lod1": 30776,
+      "tree:lod1": 17980,
       "tree:lod2": 10062,
-      "tree:lod1far": 14744,
+      "tree:lod1far": 27540,
       "grassTuft": 3102,
       "shrub": 3840,
       "shrubFar": 3696,
@@ -1074,14 +1158,14 @@
       }
     },
     "fRoad": {
-      "total": 212386,
+      "total": 202366,
       "terrain": 73728,
       "skybox": 2704,
       "landscape": 17920,
-      "tree:lod1": 17224,
+      "tree:lod1": 7204,
+      "tree:lod1far": 14752,
       "tree:lod2": 7350,
       "tree:lod0": 17708,
-      "tree:lod1far": 4732,
       "grassTuft": 1944,
       "shrub": 2816,
       "shrubFar": 3784,
@@ -1140,14 +1224,14 @@
       }
     },
     "fClearing": {
-      "total": 200566,
+      "total": 182198,
       "terrain": 32768,
       "skybox": 2704,
       "landscape": 17920,
       "tree:lod0": 27384,
-      "tree:lod1": 31928,
+      "tree:lod1": 13968,
+      "tree:lod1far": 27388,
       "tree:lod2": 944,
-      "tree:lod1far": 9428,
       "grassTuft": 2910,
       "shrub": 4608,
       "shrubFar": 4136,
@@ -1245,7 +1329,7 @@
       "meshes": 3,
       "triangles": 2048,
       "particleSystems": 7,
-      "particlesAlive": 203,
+      "particlesAlive": 201,
       "particleCapacity": 490,
       "octaves": 2,
       "tier": "medium",
@@ -1287,7 +1371,7 @@
       "body": "race"
     },
     "dry": null,
-    "alive": 223,
+    "alive": 224,
     "aliveOut": 0
   },
   "structures": {
@@ -1305,11 +1389,11 @@
         "shaft": 28
       },
       "colliders": 11,
-      "wheelAngle": 2.0207157010093724,
+      "wheelAngle": 5.06037931536833,
       "wheelOmega": 0.27,
       "particles": {
         "systems": 3,
-        "alive": 20
+        "alive": 24
       },
       "shafts": true,
       "entrance": {
@@ -1337,7 +1421,7 @@
       "name": "進入正式地圖：地形 16 區塊＋16 LOD、4 層 KTX2 材質、無錯誤",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 2595 ms"
+      "detail": "區塊 16+LOD 16；三角形（LOD0 合計）131072；材質 leafy_grass/forest_ground_04/rock_face_03/grey_stone_path；地表 KTX2 8；建立 2366 ms"
     },
     {
       "id": "F03",
@@ -1351,14 +1435,14 @@
       "name": "固定觀察點實際渲染（10 個，無全黑／全白、地面有材質細節）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "fOverview mean 86 hf 22.4；fSpawn mean 104 hf 14.2；fRoad mean 89 hf 18.7；fTrail mean 88 hf 16.9；fDense mean 111 hf 19.3；fOpen mean 80 hf 17.6；fClearing mean 103 hf 19.8；fHills mean 109 hf 21.1；fRocks mean 92 hf 19.3；fStream mean 67 hf 11.7；wStream mean 107 hf 11.3；wWater mean 88 hf 10.1；wFall mean 115 hf 13.3；wBridge mean 101 hf 13.6；wBridgeSide mean 109 hf 19.4；wBridgeDeck mean 84 hf 14.2；wMill mean 91 hf 16.0；wWheel mean 86 hf 15.5；wCastle mean 78 hf 14.4"
+      "detail": "fOverview mean 85 hf 22.4；fSpawn mean 104 hf 14.2；fRoad mean 88 hf 18.7；fTrail mean 88 hf 16.7；fDense mean 110 hf 19.5；fOpen mean 80 hf 16.9；fClearing mean 103 hf 19.9；fHills mean 109 hf 21.3；fRocks mean 92 hf 19.0；fStream mean 67 hf 11.7；wStream mean 108 hf 11.6；wWater mean 90 hf 10.1；wFall mean 114 hf 13.2；wBridge mean 101 hf 13.7；wBridgeSide mean 109 hf 19.4；wBridgeDeck mean 84 hf 14.2；wMill mean 91 hf 16.0；wWheel mean 86 hf 15.4；wCastle mean 78 hf 14.4"
     },
     {
       "id": "F05",
       "name": "LOD 與剔除：遠處區塊使用 LOD1、背對區塊被剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "全景 DC 134／三角形 197926；REF 視點 LOD0 2、LOD1 7；回頭 剔除 10／16、DC 162、三角形 230726"
+      "detail": "全景 DC 132／三角形 193946；REF 視點 LOD0 2、LOD1 7；回頭 剔除 10／16、DC 164、三角形 225154"
     },
     {
       "id": "F06",
@@ -1379,28 +1463,28 @@
       "name": "Context Lost 恢復 3 次後畫面一致",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "mean|Δ| 0.837/0.839/0.839"
+      "detail": "mean|Δ| 0.009/0.009/0.004"
     },
     {
       "id": "F09",
       "name": "360° 觀察：石板路視點 8 個方向皆可渲染（無空白、無 NaN）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "8 方向平均亮度 78/76/83/82/86/81/89/84"
+      "detail": "8 方向平均亮度 78/74/83/82/86/82/90/84"
     },
     {
       "id": "F11",
       "name": "植被：樹木與地被載入、依距離分 LOD、視錐外剔除",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "樹 330（可見 106：LOD0 7／LOD1 36／LOD2 63，剔除 224）；地被 19395（可見 486）；樹三角形 47014、地被 10736；更新 6.3 ms；thin instance 未生效網格 0/57"
+      "detail": "樹 330（可見 106：LOD0 7／LOD1 36／LOD2 63，剔除 224）；地被 19395（可見 486）；樹三角形 47014、地被 10736；更新 6.0 ms；thin instance 未生效網格 0/63"
     },
     {
       "id": "F12",
       "name": "正式地圖預算（密林、道路、全景）：Draw Calls ≤ 250、三角形 ≤ 300k",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "fDense DC 161／三角形 269457（terrain 90k、rock 35k、tree:lod1 31k、tree:lod0 24k、landscape 18k、CHR-001_LOD0 16k、tree:lod1far 15k；岩石 34699、地被 14158）；fRoad DC 176／三角形 212386（terrain 74k、rock 25k、landscape 18k、tree:lod0 18k、tree:lod1 17k、mill 8k、tree:lod2 7k；岩石 24741、地被 10736）；fOverview DC 134／三角形 197926（terrain 131k、rock 50k、tree:lod2 31k、landscape 18k、CHR-001_LOD0 16k、mill 8k、tree:lod1 8k；岩石 50073、地被 2874）；fClearing DC 126／三角形 200566（terrain 33k、tree:lod1 32k、tree:lod0 27k、landscape 18k、rock 12k、tree:lod1far 9k、shrub 5k；岩石 12468、地被 14126）"
+      "detail": "fDense DC 157／三角形 253069（terrain 90k、rock 35k、tree:lod1far 28k、tree:lod0 24k、tree:lod1 18k、landscape 18k、CHR-001_LOD0 16k；岩石 34699、地被 14158）；fRoad DC 182／三角形 202366（terrain 74k、rock 25k、landscape 18k、tree:lod0 18k、tree:lod1far 15k、mill 8k、tree:lod2 7k；岩石 24741、地被 10736）；fOverview DC 134／三角形 197926（terrain 131k、rock 50k、tree:lod2 31k、landscape 18k、CHR-001_LOD0 16k、mill 8k、tree:lod1 8k；岩石 50073、地被 2874）；fClearing DC 130／三角形 182198（terrain 33k、tree:lod1far 27k、tree:lod0 27k、landscape 18k、tree:lod1 14k、rock 12k、shrub 5k；岩石 12468、地被 14126）"
     },
     {
       "id": "F16",
@@ -1414,7 +1498,7 @@
       "name": "美術特寫與畫質對照（草地、蕨類／灌木、樹皮、天空雲層、遠山雪頂、低／中／高）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "特寫 7：亮度 96/85/75/60/104/106/99；畫質：low：DC 162／178k tris／樹 LOD 5/18/83／地被 271；medium：DC 175／212k tris／樹 LOD 7/36/63／地被 486；high：DC 231／285k tris／樹 LOD 7/36/63／地被 486"
+      "detail": "特寫 7：亮度 97/86/75/60/104/107/100；畫質：low：DC 168／175k tris／樹 LOD 5/18/83／地被 271；medium：DC 181／202k tris／樹 LOD 7/36/63／地被 486；high：DC 231／285k tris／樹 LOD 7/36/63／地被 486"
     },
     {
       "id": "F18",
@@ -1428,7 +1512,7 @@
       "name": "溪流水體：水面、引水渠、北側小瀑布、水花／水霧；查詢介面；離開森林時粒子停止",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "水體網格 3、三角形 2048；落差 0.49 m／0.57 m／0.35 m；漣漪 2 階；粒子 223/490（離開後 0）；溪中流向 (-0.10, -1.00)、引水渠 race"
+      "detail": "水體網格 3、三角形 2048；落差 0.49 m／0.57 m／0.35 m；漣漪 2 階；粒子 224/490（離開後 0）；溪中流向 (-0.10, -1.00)、引水渠 race"
     },
     {
       "id": "F20",
@@ -1468,5 +1552,5 @@
   ],
   "passed": 20,
   "total": 20,
-  "serverLog": "\u001b[31merror when starting preview server:\nError: Port 4173 is already in use\n    at Server.onError$1 (file:///home/runner/work/beyond-the-azure/beyond-the-azure/node_modules/vite/dist/node/chunks/config.js:15174:28)\n    at Server.emit (node:events:519:28)\n    at emitErrorNT (node:net:1977:8)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)\u001b[39m\n"
+  "serverLog": "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m4173\u001b[22m/beyond-the-azure/\u001b[39m\n"
 }
