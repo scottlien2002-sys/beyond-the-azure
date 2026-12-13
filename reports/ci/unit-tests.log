@@ -6,863 +6,843 @@ TAP version 13
 # Subtest: project manifest is valid
 ok 1 - project manifest is valid
   ---
-  duration_ms: 1.748596
+  duration_ms: 2.0087
   type: 'test'
   ...
 # Subtest: every asset has all required manifest fields
 ok 2 - every asset has all required manifest fields
   ---
-  duration_ms: 0.367489
+  duration_ms: 0.421399
   type: 'test'
   ...
 # Subtest: no art asset is marked PASS in Stage 0
 ok 3 - no art asset is marked PASS in Stage 0
   ---
-  duration_ms: 0.129972
+  duration_ms: 0.145624
   type: 'test'
   ...
 # Subtest: licensed asset cannot be integrated before license is verified
 ok 4 - licensed asset cannot be integrated before license is verified
   ---
-  duration_ms: 0.174817
+  duration_ms: 0.172924
   type: 'test'
   ...
 # Subtest: verified license needs source, author, license and known commercial terms
 ok 5 - verified license needs source, author, license and known commercial terms
   ---
-  duration_ms: 0.209195
+  duration_ms: 0.218811
   type: 'test'
   ...
 # Subtest: commercial-use-forbidden assets are rejected
 ok 6 - commercial-use-forbidden assets are rejected
   ---
-  duration_ms: 0.104873
+  duration_ms: 0.199724
   type: 'test'
   ...
 # Subtest: duplicate ids and bad id format are caught
 ok 7 - duplicate ids and bad id format are caught
   ---
-  duration_ms: 0.144729
+  duration_ms: 0.25914
   type: 'test'
   ...
 # Subtest: ErrorMonitor records NaN and context loss
 ok 8 - ErrorMonitor records NaN and context loss
   ---
-  duration_ms: 0.227007
+  duration_ms: 0.336444
   type: 'test'
   ...
 # Subtest: every asset has a unique priority and a non-empty acceptance
-not ok 9 - every asset has a unique priority and a non-empty acceptance
+ok 9 - every asset has a unique priority and a non-empty acceptance
   ---
-  duration_ms: 1.708531
+  duration_ms: 0.358637
   type: 'test'
-  location: '/home/runner/work/beyond-the-azure/beyond-the-azure/tests/assetManifest.test.ts:1:2685'
-  failureType: 'testCodeFailure'
-  error: |-
-    priorities must be unique
-    
-    31 !== 32
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: 32
-  actual: 31
-  operator: 'strictEqual'
-  stack: |-
-    TestContext.<anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/tests/assetManifest.test.ts:68:10)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: render features must have zero triangle budget
 ok 10 - render features must have zero triangle budget
   ---
-  duration_ms: 0.455437
+  duration_ms: 0.424113
   type: 'test'
   ...
 # Subtest: CG-L01 baseline grade = accepted Stage 1.1 image processing (ACES, exposure 1, contrast 1, no curves/bloom)
 ok 11 - CG-L01 baseline grade = accepted Stage 1.1 image processing (ACES, exposure 1, contrast 1, no curves/bloom)
   ---
-  duration_ms: 1.230151
+  duration_ms: 2.542024
   type: 'test'
   ...
 # Subtest: CG-L02 three candidates; warm highlights (hue 30–50°) and cool shadows (hue 190–230°); no candidate brightens shadows' density more than highlights by accident
 ok 12 - CG-L02 three candidates; warm highlights (hue 30–50°) and cool shadows (hue 190–230°); no candidate brightens shadows' density more than highlights by accident
   ---
-  duration_ms: 0.270459
+  duration_ms: 0.243297
   type: 'test'
   ...
 # Subtest: CG-L03 frame statistics: percentiles, clipping, crushing, saturation, warm/cool split
 ok 13 - CG-L03 frame statistics: percentiles, clipping, crushing, saturation, warm/cool split
   ---
-  duration_ms: 0.590965
+  duration_ms: 0.426436
   type: 'test'
   ...
 # Subtest: CG-L04 verdict rejects blown highlights / crushed blacks / cold light; concept art itself passes
 ok 14 - CG-L04 verdict rejects blown highlights / crushed blacks / cold light; concept art itself passes
   ---
-  duration_ms: 0.207177
+  duration_ms: 0.199673
   type: 'test'
   ...
 # Subtest: GR-L01 UV repeats follow real-world texture size
 ok 15 - GR-L01 UV repeats follow real-world texture size
   ---
-  duration_ms: 1.176688
+  duration_ms: 2.003984
   type: 'test'
   ...
 # Subtest: GR-L02 noise is deterministic, in range and seed-dependent
 ok 16 - GR-L02 noise is deterministic, in range and seed-dependent
   ---
-  duration_ms: 3.889682
+  duration_ms: 6.914607
   type: 'test'
   ...
 # Subtest: GR-L03 masks: soft transitions (many intermediate values), sensible coverage
 ok 17 - GR-L03 masks: soft transitions (many intermediate values), sensible coverage
   ---
-  duration_ms: 33.840678
+  duration_ms: 43.192428
   type: 'test'
   ...
 # Subtest: GR-L04 five ground zones and five formal material slots
 ok 18 - GR-L04 five ground zones and five formal material slots
   ---
-  duration_ms: 0.136385
+  duration_ms: 0.21789
   type: 'test'
   ...
 # Subtest: K-L01 ASTC/BC7/ETC2 1024² full mip chain = 1,398,128 bytes; RGBA8 = 5,592,404 bytes
 ok 19 - K-L01 ASTC/BC7/ETC2 1024² full mip chain = 1,398,128 bytes; RGBA8 = 5,592,404 bytes
   ---
-  duration_ms: 0.820818
+  duration_ms: 0.809419
   type: 'test'
   ...
 # Subtest: K-L02 sRGB compressed variants are recognised as sRGB
 ok 20 - K-L02 sRGB compressed variants are recognised as sRGB
   ---
-  duration_ms: 0.132765
+  duration_ms: 0.106827
   type: 'test'
   ...
 # Subtest: K-L03 capability selection for UASTC: ASTC > BC7 > ETC2 > RGBA8; forceRGBA honoured
 ok 21 - K-L03 capability selection for UASTC: ASTC > BC7 > ETC2 > RGBA8; forceRGBA honoured
   ---
-  duration_ms: 0.135934
+  duration_ms: 0.127837
   type: 'test'
   ...
 # Subtest: K-L04 KTX2 parser: header, level index and DFD colour model / transfer
 ok 22 - K-L04 KTX2 parser: header, level index and DFD colour model / transfer
   ---
-  duration_ms: 0.43484
+  duration_ms: 2.48485
   type: 'test'
   ...
 # Subtest: K-L05 role checks: albedo must be sRGB, normal/ORM linear, full mip chain, UASTC
 ok 23 - K-L05 role checks: albedo must be sRGB, normal/ORM linear, full mip chain, UASTC
   ---
-  duration_ms: 0.792837
+  duration_ms: 0.954412
   type: 'test'
   ...
 # Subtest: K-L06 committed KTX2 files: 9 maps, full mips, UASTC, correct transfer per role, same size as originals
 ok 24 - K-L06 committed KTX2 files: 9 maps, full mips, UASTC, correct transfer per role, same size as originals
   ---
-  duration_ms: 11.766396
+  duration_ms: 12.043521
   type: 'test'
   ...
 # Subtest: K-L07 licence/provenance incl. KTX2 encoder + self-hosted decoder records complete
 ok 25 - K-L07 licence/provenance incl. KTX2 encoder + self-hosted decoder records complete
   ---
-  duration_ms: 0.859582
+  duration_ms: 0.88513
   type: 'test'
   ...
 # Subtest: L01 HDRI presets: A off has no HDRI; B < C < D intensity
 ok 26 - L01 HDRI presets: A off has no HDRI; B < C < D intensity
   ---
-  duration_ms: 0.916185
+  duration_ms: 1.121999
   type: 'test'
   ...
 # Subtest: L02 metallic/roughness matrix covers 0..1 in both axes (25 unique pairs)
 ok 27 - L02 metallic/roughness matrix covers 0..1 in both axes (25 unique pairs)
   ---
-  duration_ms: 0.77504
+  duration_ms: 0.923136
   type: 'test'
   ...
 # Subtest: L03 normal levels are off / low / standard / high
 ok 28 - L03 normal levels are off / low / standard / high
   ---
-  duration_ms: 0.105967
+  duration_ms: 0.139144
   type: 'test'
   ...
 # Subtest: L04 colour-space swatches convert sRGB → linear correctly
 ok 29 - L04 colour-space swatches convert sRGB → linear correctly
   ---
-  duration_ms: 0.239661
+  duration_ms: 0.27909
   type: 'test'
   ...
 # Subtest: L05 baseline values are fixed and documented
 ok 30 - L05 baseline values are fixed and documented
   ---
-  duration_ms: 0.13321
+  duration_ms: 0.150251
   type: 'test'
   ...
 # Subtest: L06 GPU memory estimates (2D/cube, mips, formats)
 ok 31 - L06 GPU memory estimates (2D/cube, mips, formats)
   ---
-  duration_ms: 0.196186
+  duration_ms: 0.213794
   type: 'test'
   ...
 # Subtest: L07 image size parser reads PNG and JPEG headers
 ok 32 - L07 image size parser reads PNG and JPEG headers
   ---
-  duration_ms: 0.233957
+  duration_ms: 0.328393
   type: 'test'
   ...
 # Subtest: L08 lab asset licence record: complete record passes
 ok 33 - L08 lab asset licence record: complete record passes
   ---
-  duration_ms: 0.559398
+  duration_ms: 0.715501
   type: 'test'
   ...
 # Subtest: L09 lab asset licence record: missing author / wrong licence / wrong colour space / missing map fail
 ok 34 - L09 lab asset licence record: missing author / wrong licence / wrong colour space / missing map fail
   ---
-  duration_ms: 0.411417
+  duration_ms: 0.590508
   type: 'test'
   ...
 # Subtest: L10 per-setting stable stats are segmented and resettable
 ok 35 - L10 per-setting stable stats are segmented and resettable
   ---
-  duration_ms: 1.370838
+  duration_ms: 1.544309
   type: 'test'
   ...
 # Subtest: M-01 classify: compressed / uncompressed / env / shadow / post
 ok 36 - M-01 classify: compressed / uncompressed / env / shadow / post
   ---
-  duration_ms: 0.79225
+  duration_ms: 1.265429
   type: 'test'
   ...
 # Subtest: M-02 audit sums without double counting and flags duplicates
 ok 37 - M-02 audit sums without double counting and flags duplicates
   ---
-  duration_ms: 0.637179
+  duration_ms: 0.831942
   type: 'test'
   ...
 # Subtest: K-01 box / rotated box / cylinder / cone: outward front faces, finite, normals agree
 ok 38 - K-01 box / rotated box / cylinder / cone: outward front faces, finite, normals agree
   ---
-  duration_ms: 5.411481
+  duration_ms: 5.199348
   type: 'test'
   ...
 # Subtest: steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
 ok 39 - steady 60 FPS gives avg ≈ 60 and 1% low ≈ 60
   ---
-  duration_ms: 1.074457
+  duration_ms: 1.306319
   type: 'test'
   ...
 # Subtest: 1% low reflects the slowest 1% of frames
 ok 40 - 1% low reflects the slowest 1% of frames
   ---
-  duration_ms: 0.32135
+  duration_ms: 0.325158
   type: 'test'
   ...
 # Subtest: NaN / Infinity / negative samples are rejected and counted
 ok 41 - NaN / Infinity / negative samples are rejected and counted
   ---
-  duration_ms: 0.249851
+  duration_ms: 0.253162
   type: 'test'
   ...
 # Subtest: empty window returns zeros, never NaN
 ok 42 - empty window returns zeros, never NaN
   ---
-  duration_ms: 0.12007
+  duration_ms: 0.141888
   type: 'test'
   ...
 # Subtest: ring buffer keeps only the latest N frames
 ok 43 - ring buffer keeps only the latest N frames
   ---
-  duration_ms: 0.663171
+  duration_ms: 0.536217
   type: 'test'
   ...
 # Subtest: PerfMonitor ticks produce frame times from timestamps
 ok 44 - PerfMonitor ticks produce frame times from timestamps
   ---
-  duration_ms: 1.063805
+  duration_ms: 0.951358
   type: 'test'
   ...
 # Subtest: currentFps uses recent frames; pause() drops the background gap
 ok 45 - currentFps uses recent frames; pause() drops the background gap
   ---
-  duration_ms: 0.299498
+  duration_ms: 0.257729
   type: 'test'
   ...
 # Subtest: QT-L01 default tier is medium and keeps the iPhone-measured Stage 1.1 cost (2×DPR, PCF 1024, no post pipeline)
 ok 46 - QT-L01 default tier is medium and keeps the iPhone-measured Stage 1.1 cost (2×DPR, PCF 1024, no post pipeline)
   ---
-  duration_ms: 0.886817
+  duration_ms: 1.086656
   type: 'test'
   ...
 # Subtest: QT-L02 tiers are ordered: cost never decreases from low → medium → high
 ok 47 - QT-L02 tiers are ordered: cost never decreases from low → medium → high
   ---
-  duration_ms: 0.231355
+  duration_ms: 0.250017
   type: 'test'
   ...
 # Subtest: QT-L03 hardware scaling: DPR capped per tier, never upscaled above 1:1
 ok 48 - QT-L03 hardware scaling: DPR capped per tier, never upscaled above 1:1
   ---
-  duration_ms: 1.455437
+  duration_ms: 0.118814
   type: 'test'
   ...
 # Subtest: QT-L04 every tier's shadow config is valid on the WebGL2 capability set
 ok 49 - QT-L04 every tier's shadow config is valid on the WebGL2 capability set
   ---
-  duration_ms: 0.263579
+  duration_ms: 0.254825
   type: 'test'
   ...
 # Subtest: QT-L05 parseTier rejects unknown values
 ok 50 - QT-L05 parseTier rejects unknown values
   ---
-  duration_ms: 0.17678
+  duration_ms: 0.227685
   type: 'test'
   ...
 # Subtest: RS-L01 concurrent requests share one load (duplicate-load protection) and prewarm runs once per mesh
 ok 51 - RS-L01 concurrent requests share one load (duplicate-load protection) and prewarm runs once per mesh
   ---
-  duration_ms: 9.406148
+  duration_ms: 9.209488
   type: 'test'
   ...
 # Subtest: RS-L02 release during load is honoured after the load; repeated cycles do not leak
 ok 52 - RS-L02 release during load is honoured after the load; repeated cycles do not leak
   ---
-  duration_ms: 113.478281
+  duration_ms: 115.31882
   type: 'test'
   ...
 # Subtest: RS-L03 keepOnly streams one region at a time; failed loads are released and reported
 ok 53 - RS-L03 keepOnly streams one region at a time; failed loads are released and reported
   ---
-  duration_ms: 14.01056
+  duration_ms: 11.711995
   type: 'test'
   ...
 # Subtest: RS-L04 a prewarm that never finishes times out instead of blocking the area
 ok 54 - RS-L04 a prewarm that never finishes times out instead of blocking the area
   ---
-  duration_ms: 35.184738
+  duration_ms: 36.904563
   type: 'test'
   ...
 # Subtest: SH-L01 azimuth/elevation → light direction (az 0 = sun towards +Z, 90 = +X; light travels away from sun)
 ok 55 - SH-L01 azimuth/elevation → light direction (az 0 = sun towards +Z, 90 = +X; light travels away from sun)
   ---
-  duration_ms: 0.942217
+  duration_ms: 1.095168
   type: 'test'
   ...
 # Subtest: SH-L02 direction ↔ azimuth/elevation round trip over the full range
 ok 56 - SH-L02 direction ↔ azimuth/elevation round trip over the full range
   ---
-  duration_ms: 1.753091
+  duration_ms: 2.074036
   type: 'test'
   ...
 # Subtest: SH-L03 colour temperature: 6600 K ≈ white, lower K warmer (R ≥ G > B), higher K cooler
 ok 57 - SH-L03 colour temperature: 6600 K ≈ white, lower K warmer (R ≥ G > B), higher K cooler
   ---
-  duration_ms: 0.333241
+  duration_ms: 0.266652
   type: 'test'
   ...
 # Subtest: SH-L04 sun presets: baseline + A morning / B afternoon / C low warm; C is lowest and warmest
 ok 58 - SH-L04 sun presets: baseline + A morning / B afternoon / C low warm; C is lowest and warmest
   ---
-  duration_ms: 0.857112
+  duration_ms: 0.902406
   type: 'test'
   ...
 # Subtest: SH-L05 sun state clamp + save/restore parsing rejects malformed data
 ok 59 - SH-L05 sun state clamp + save/restore parsing rejects malformed data
   ---
-  duration_ms: 0.388458
+  duration_ms: 0.419586
   type: 'test'
   ...
 # Subtest: SH-L06 CSM splits follow Babylon's practical split scheme; last split = shadowMaxZ
 ok 60 - SH-L06 CSM splits follow Babylon's practical split scheme; last split = shadowMaxZ
   ---
-  duration_ms: 0.176656
+  duration_ms: 0.206363
   type: 'test'
   ...
 # Subtest: SH-L07 rebuild only for structural changes (technique / map size / cascades / CSM filter)
 ok 61 - SH-L07 rebuild only for structural changes (technique / map size / cascades / CSM filter)
   ---
-  duration_ms: 0.215057
+  duration_ms: 0.237609
   type: 'test'
   ...
 # Subtest: SH-L08 support matrix: PCF/PCSS/CSM need WebGL2 depth comparison; oversize maps rejected with a reason
 ok 62 - SH-L08 support matrix: PCF/PCSS/CSM need WebGL2 depth comparison; oversize maps rejected with a reason
   ---
-  duration_ms: 0.365498
+  duration_ms: 0.34723
   type: 'test'
   ...
 # Subtest: SH-L09 shadow defaults: Stage 1.1 technique/resolution, study-derived biases; clamp keeps values in range
 ok 63 - SH-L09 shadow defaults: Stage 1.1 technique/resolution, study-derived biases; clamp keeps values in range
   ---
-  duration_ms: 0.288151
+  duration_ms: 0.379949
   type: 'test'
   ...
 # Subtest: SH-L10 shadow render-target bytes and mode keys
 ok 64 - SH-L10 shadow render-target bytes and mode keys
   ---
-  duration_ms: 0.429962
+  duration_ms: 0.494516
   type: 'test'
   ...
 # Subtest: SC-L01 rocks and bushes stay off the path and inside the clearing
 ok 65 - SC-L01 rocks and bushes stay off the path and inside the clearing
   ---
-  duration_ms: 0.733693
+  duration_ms: 1.179252
   type: 'test'
   ...
 # Subtest: SC-L02 tufts are deterministic, avoid path / rocks, and reach the requested count
 ok 66 - SC-L02 tufts are deterministic, avoid path / rocks, and reach the requested count
   ---
-  duration_ms: 24.490936
+  duration_ms: 33.516125
   type: 'test'
   ...
 # Subtest: SC-L03 masks: stones follow the path centre line, soft edges, verge beside it
 ok 67 - SC-L03 masks: stones follow the path centre line, soft edges, verge beside it
   ---
-  duration_ms: 111.031681
+  duration_ms: 106.146425
   type: 'test'
   ...
 # Subtest: SC-L04 cameras look at the clearing; tour is continuous and closes the loop
 ok 68 - SC-L04 cameras look at the clearing; tour is continuous and closes the loop
   ---
-  duration_ms: 0.599731
+  duration_ms: 0.663875
   type: 'test'
   ...
 # Subtest: ST-L01 self-test plan: full mode covers the Stage 1.6 stress counts; text report is complete
 ok 69 - ST-L01 self-test plan: full mode covers the Stage 1.6 stress counts; text report is complete
   ---
-  duration_ms: 0.750365
+  duration_ms: 3.931354
   type: 'test'
   ...
 # Subtest: A-01 asset import: optimised GLBs parse, LOD triangle budgets hold, no embedded images, masters untouched
 ok 70 - A-01 asset import: optimised GLBs parse, LOD triangle budgets hold, no embedded images, masters untouched
   ---
-  duration_ms: 3.968353
+  duration_ms: 4.226268
   type: 'test'
   ...
 # Subtest: A-02 skeleton integrity: 78 joints, one root, required bones, FK reproduces the bind pose, height 1.82 m
 ok 71 - A-02 skeleton integrity: 78 joints, one root, required bones, FK reproduces the bind pose, height 1.82 m
   ---
-  duration_ms: 2.543921
+  duration_ms: 4.109206
   type: 'test'
   ...
 # Subtest: A-03 skin weights: ≤ 4 influences, normalised, auto-rig bleed removed, transfer error small on all LODs
 ok 72 - A-03 skin weights: ≤ 4 influences, normalised, auto-rig bleed removed, transfer error small on all LODs
   ---
-  duration_ms: 0.151513
+  duration_ms: 0.175128
   type: 'test'
   ...
 # Subtest: A-04 math: affine inverse, frame rotation
 ok 73 - A-04 math: affine inverse, frame rotation
   ---
-  duration_ms: 0.453749
+  duration_ms: 0.52412
   type: 'test'
   ...
 # Subtest: A-05 animation loop: walk.001 loops (rotation error < 1e-3), root speed 1.26 m/s, no joint scale animation
 ok 74 - A-05 animation loop: walk.001 loops (rotation error < 1e-3), root speed 1.26 m/s, no joint scale animation
   ---
-  duration_ms: 4.171388
+  duration_ms: 2.176597
   type: 'test'
   ...
 # Subtest: A-06 animation: idle / walk / run / strafe / backwards / turn are finite, feet stay above the ground, legs reachable
 ok 75 - A-06 animation: idle / walk / run / strafe / backwards / turn are finite, feet stay above the ground, legs reachable
   ---
-  duration_ms: 407.916351
+  duration_ms: 582.958421
   type: 'test'
   ...
 # Subtest: A-07 run is a different gait, not a faster walk: flight phase, higher knee lift, forward lean
 ok 76 - A-07 run is a different gait, not a faster walk: flight phase, higher knee lift, forward lean
   ---
-  duration_ms: 56.744511
+  duration_ms: 101.377596
   type: 'test'
   ...
 # Subtest: A-08 transitions: idle→walk→run→walk→idle and run→stop never jump (joint speed bounded, pelvis continuous)
 ok 77 - A-08 transitions: idle→walk→run→walk→idle and run→stop never jump (joint speed bounded, pelvis continuous)
   ---
-  duration_ms: 96.882349
+  duration_ms: 140.464812
   type: 'test'
   ...
 # Subtest: A-09 foot slide: planted feet stay put (walk clip, authored walk, run)
 ok 78 - A-09 foot slide: planted feet stay put (walk clip, authored walk, run)
   ---
-  duration_ms: 345.552551
+  duration_ms: 387.349146
   type: 'test'
   ...
 # Subtest: A-10 foot IK: feet follow a slope / a step, pelvis drops, feet align with the ground normal
 ok 79 - A-10 foot IK: feet follow a slope / a step, pelvis drops, feet align with the ground normal
   ---
-  duration_ms: 35.594264
+  duration_ms: 37.680921
   type: 'test'
   ...
 # Subtest: A-11 equipment sockets: all eight exist, follow their joints, scabbard on the left hip, hand socket in the fist
 ok 80 - A-11 equipment sockets: all eight exist, follow their joints, scabbard on the left hip, hand socket in the fist
   ---
-  duration_ms: 25.881474
+  duration_ms: 21.580851
   type: 'test'
   ...
 # Subtest: A-12 sword draw: states and events in order, no teleport (sword moves continuously), hand on the grip at hand-over
 ok 81 - A-12 sword draw: states and events in order, no teleport (sword moves continuously), hand on the grip at hand-over
   ---
-  duration_ms: 15.373727
+  duration_ms: 22.850176
   type: 'test'
   ...
 # Subtest: A-13 sword sheathe: tip enters first along the scabbard axis, seats, parent returns to the scabbard
 ok 82 - A-13 sword sheathe: tip enters first along the scabbard axis, seats, parent returns to the scabbard
   ---
-  duration_ms: 24.226525
+  duration_ms: 26.446097
   type: 'test'
   ...
 # Subtest: A-14 cape attachment: collar / upper back pinned to the skeleton, proxies cover the required body parts
 ok 83 - A-14 cape attachment: collar / upper back pinned to the skeleton, proxies cover the required body parts
   ---
-  duration_ms: 218.555089
+  duration_ms: 218.789345
   type: 'test'
   ...
 # Subtest: A-15 cape motion: hangs when idle, lifts a little when walking, streams back when running, settles after a stop
 ok 84 - A-15 cape motion: hangs when idle, lifts a little when walking, streams back when running, settles after a stop
   ---
-  duration_ms: 939.950221
+  duration_ms: 1330.484631
   type: 'test'
   ...
 # Subtest: A-16 cape collision / stability: no penetration, bounded stretch, all tiers, turns, low FPS, teleport, NaN-free 10 min
 ok 85 - A-16 cape collision / stability: no penetration, bounded stretch, all tiers, turns, low FPS, teleport, NaN-free 10 min
   ---
-  duration_ms: 13217.250258
+  duration_ms: 15655.212312
   type: 'test'
   ...
 # Subtest: A-17 cape mesh: LOD vertex / triangle counts, finite, lining UVs stay in the lining strip
 ok 86 - A-17 cape mesh: LOD vertex / triangle counts, finite, lining UVs stay in the lining strip
   ---
-  duration_ms: 2.52288
+  duration_ms: 2.90243
   type: 'test'
   ...
 # Subtest: A-18 movement: camera-relative, analogue speed, walk 1.6 / run 4.0 m/s, smooth accel / decel / turning
 ok 87 - A-18 movement: camera-relative, analogue speed, walk 1.6 / run 4.0 m/s, smooth accel / decel / turning
   ---
-  duration_ms: 1.972103
+  duration_ms: 2.436915
   type: 'test'
   ...
 # Subtest: A-19 terrain collision: ground follow, steep slopes, water, world bound, trees / rocks / boxes, bridge deck, anti-stuck
 ok 88 - A-19 terrain collision: ground follow, steep slopes, water, world bound, trees / rocks / boxes, bridge deck, anti-stuck
   ---
-  duration_ms: 88.052069
+  duration_ms: 100.650746
   type: 'test'
   ...
 # Subtest: A-20 camera collision: follows smoothly, pulls in front of terrain / trees / walls, never below ground or in the head
 ok 89 - A-20 camera collision: follows smoothly, pulls in front of terrain / trees / walls, never below ground or in the head
   ---
-  duration_ms: 4.631109
+  duration_ms: 5.407055
   type: 'test'
   ...
 # Subtest: A-21 procedural pose is deterministic and bounded for extreme input
 ok 90 - A-21 procedural pose is deterministic and bounded for extreme input
   ---
-  duration_ms: 0.739317
+  duration_ms: 0.690616
   type: 'test'
   ...
 # Subtest: S-01 bridge: finite, coherent faces, real block counts, triangle budget
 ok 91 - S-01 bridge: finite, coherent faces, real block counts, triangle budget
   ---
-  duration_ms: 10.971824
+  duration_ms: 17.777093
   type: 'test'
   ...
 # Subtest: S-02 bridge: deck continuous with the road, arch clears the water, footings reach the bed
 ok 92 - S-02 bridge: deck continuous with the road, arch clears the water, footings reach the bed
   ---
-  duration_ms: 1.048756
+  duration_ms: 1.250827
   type: 'test'
   ...
 # Subtest: M-01 mill: finite, coherent, budgets; plaster / glass face out, roof faces up
 ok 93 - M-01 mill: finite, coherent, budgets; plaster / glass face out, roof faces up
   ---
-  duration_ms: 11.541874
+  duration_ms: 12.202945
   type: 'test'
   ...
 # Subtest: M-02 mill grounding and proportions: plinth reaches the ground / race bed, 45° roof, chimney above the ridge
 ok 94 - M-02 mill grounding and proportions: plinth reaches the ground / race bed, 45° roof, chimney above the ridge
   ---
-  duration_ms: 1.00319
+  duration_ms: 1.32737
   type: 'test'
   ...
 # Subtest: M-03 wheel: pivot on the axle in the race, dips into the water, turns with the flow, clears walls
 ok 95 - M-03 wheel: pivot on the axle in the race, dips into the water, turns with the flow, clears walls
   ---
-  duration_ms: 3.144549
+  duration_ms: 3.225878
   type: 'test'
   ...
 # Subtest: C-01 castle / crag / great fall: finite, budgets, outward faces, on the plateau outside the map
 ok 96 - C-01 castle / crag / great fall: finite, budgets, outward faces, on the plateau outside the map
   ---
-  duration_ms: 43.412148
+  duration_ms: 44.887136
   type: 'test'
   ...
 # Subtest: C-02 castle visible from the map: sight lines over the distant landscape are clear
 ok 97 - C-02 castle visible from the map: sight lines over the distant landscape are clear
   ---
-  duration_ms: 12.398831
+  duration_ms: 29.854965
   type: 'test'
   ...
 # Subtest: P-01 rope fences, banners, bank rocks: grounded, off the road and the water, finite
 ok 98 - P-01 rope fences, banners, bank rocks: grounded, off the road and the water, finite
   ---
-  duration_ms: 9.196547
+  duration_ms: 8.512504
   type: 'test'
   ...
 # Subtest: T01 one context loss is counted once
 ok 99 - T01 one context loss is counted once
   ---
-  duration_ms: 1.314139
+  duration_ms: 1.185862
   type: 'test'
   ...
 # Subtest: T02 DOM + Babylon events for the same loss are not double counted
 ok 100 - T02 DOM + Babylon events for the same loss are not double counted
   ---
-  duration_ms: 0.325134
+  duration_ms: 0.296956
   type: 'test'
   ...
 # Subtest: T03 manual vs natural classification (only armed, in-window losses are tests)
 ok 101 - T03 manual vs natural classification (only armed, in-window losses are tests)
   ---
-  duration_ms: 0.395105
+  duration_ms: 0.341803
   type: 'test'
   ...
 # Subtest: T04 restore pairs with its loss and records timings
 ok 102 - T04 restore pairs with its loss and records timings
   ---
-  duration_ms: 0.223285
+  duration_ms: 0.182669
   type: 'test'
   ...
 # Subtest: T05 duplicate lost/restored callbacks do not add counts
 ok 103 - T05 duplicate lost/restored callbacks do not add counts
   ---
-  duration_ms: 0.217021
+  duration_ms: 0.187386
   type: 'test'
   ...
 # Subtest: T06 more than 200 events: cumulative totals stay exact
 ok 104 - T06 more than 200 events: cumulative totals stay exact
   ---
-  duration_ms: 1.272213
+  duration_ms: 1.02091
   type: 'test'
   ...
 # Subtest: T07 JS error total is not limited by the ring buffer
 ok 105 - T07 JS error total is not limited by the ring buffer
   ---
-  duration_ms: 0.326152
+  duration_ms: 0.204781
   type: 'test'
   ...
 # Subtest: T08 NaN/Infinity total is not limited by the ring buffer
 ok 106 - T08 NaN/Infinity total is not limited by the ring buffer
   ---
-  duration_ms: 0.432557
+  duration_ms: 0.344957
   type: 'test'
   ...
 # Subtest: T17 frame statistics: avg, 1% Low, P95, P99, max
 ok 107 - T17 frame statistics: avg, 1% Low, P95, P99, max
   ---
-  duration_ms: 2.290832
+  duration_ms: 2.234513
   type: 'test'
   ...
 # Subtest: T17b stable stats exclude load, warm-up, background and context loss; recovery is separate
 ok 108 - T17b stable stats exclude load, warm-up, background and context loss; recovery is separate
   ---
-  duration_ms: 2.023391
+  duration_ms: 3.99649
   type: 'test'
   ...
 # Subtest: T18 resetting perf sampling does not touch error / context-loss totals
 ok 109 - T18 resetting perf sampling does not touch error / context-loss totals
   ---
-  duration_ms: 0.442105
+  duration_ms: 0.334411
   type: 'test'
   ...
 # Subtest: T19 diagnostic report contains summary + parseable JSON
 ok 110 - T19 diagnostic report contains summary + parseable JSON
   ---
-  duration_ms: 0.669628
+  duration_ms: 0.591689
   type: 'test'
   ...
 # Subtest: T03b a request armed by the code that performs the loss may use a longer window
 ok 111 - T03b a request armed by the code that performs the loss may use a longer window
   ---
-  duration_ms: 0.833529
+  duration_ms: 0.822267
   type: 'test'
   ...
 # Subtest: T-01 150×150 m, 257² heights, no NaN / Infinity, plausible range
 ok 112 - T-01 150×150 m, 257² heights, no NaN / Infinity, plausible range
   ---
-  duration_ms: 3.017544
+  duration_ms: 1.953089
   type: 'test'
   ...
 # Subtest: T-02 reproducible from the fixed seed; another seed gives another field
 ok 113 - T-02 reproducible from the fixed seed; another seed gives another field
   ---
-  duration_ms: 1519.546363
+  duration_ms: 2049.749155
   type: 'test'
   ...
 # Subtest: T-03 main road follows the relief: ≤ 12° along, surface = graded profile, gentle cross slope
 ok 114 - T-03 main road follows the relief: ≤ 12° along, surface = graded profile, gentle cross slope
   ---
-  duration_ms: 2.171199
+  duration_ms: 3.377191
   type: 'test'
   ...
 # Subtest: T-04 dirt trails are continuous and walkable (≤ 16°)
 ok 115 - T-04 dirt trails are continuous and walkable (≤ 16°)
   ---
-  duration_ms: 0.861356
+  duration_ms: 1.726276
   type: 'test'
   ...
 # Subtest: T-05 stream bed lies 1.2–4 m below its banks and never rises downstream
 ok 116 - T-05 stream bed lies 1.2–4 m below its banks and never rises downstream
   ---
-  duration_ms: 0.287267
+  duration_ms: 0.473415
   type: 'test'
   ...
 # Subtest: T-06 landmarks: spawn upland, giant-tree hill, level pads for Stage 3 structures
 ok 117 - T-06 landmarks: spawn upland, giant-tree hill, level pads for Stage 3 structures
   ---
-  duration_ms: 0.231607
+  duration_ms: 0.352408
   type: 'test'
   ...
 # Subtest: T-09 mill race: flat bed under the wheel, ~2 m stone-wall cut either side, road kept over the culvert
 ok 118 - T-09 mill race: flat bed under the wheel, ~2 m stone-wall cut either side, road kept over the culvert
   ---
-  duration_ms: 0.146694
+  duration_ms: 0.253222
   type: 'test'
   ...
 # Subtest: T-07 small waterfall: 5–9 m drop from the north cliff to the pool
 ok 119 - T-07 small waterfall: 5–9 m drop from the north cliff to the pool
   ---
-  duration_ms: 0.063382
+  duration_ms: 0.121378
   type: 'test'
   ...
 # Subtest: T-08 all region types exist; height query is continuous
 ok 120 - T-08 all region types exist; height query is continuous
   ---
-  duration_ms: 15.575701
+  duration_ms: 28.552171
   type: 'test'
   ...
 # Subtest: V-01 distribution is reproducible and packs losslessly
 ok 121 - V-01 distribution is reproducible and packs losslessly
   ---
-  duration_ms: 728.543282
+  duration_ms: 931.774706
   type: 'test'
   ...
 # Subtest: V-02 trees: none on the road / trails / stream reserve / Stage 3 pads; all species present
 ok 122 - V-02 trees: none on the road / trails / stream reserve / Stage 3 pads; all species present
   ---
-  duration_ms: 1.489987
+  duration_ms: 2.231027
   type: 'test'
   ...
 # Subtest: V-03 every plant sits on the terrain (no floating, no deep burial)
 ok 123 - V-03 every plant sits on the terrain (no floating, no deep burial)
   ---
-  duration_ms: 2.962152
+  duration_ms: 4.849523
   type: 'test'
   ...
 # Subtest: V-04 ground cover keeps off the stone road and the stream bed
 ok 124 - V-04 ground cover keeps off the stone road and the stream bed
   ---
-  duration_ms: 31.48393
+  duration_ms: 52.918192
   type: 'test'
   ...
 # Subtest: V-05 tree geometry: finite, LOD triangle counts decrease, real structure (bark + cards)
 ok 125 - V-05 tree geometry: finite, LOD triangle counts decrease, real structure (bark + cards)
   ---
-  duration_ms: 26.643518
+  duration_ms: 42.761553
   type: 'test'
   ...
 # Subtest: V-06 rocks: clear of roads / trails / stream / pads, grounded on the lowest footprint point, reproducible
 ok 126 - V-06 rocks: clear of roads / trails / stream / pads, grounded on the lowest footprint point, reproducible
   ---
-  duration_ms: 1156.929012
+  duration_ms: 1640.552868
   type: 'test'
   ...
 # Subtest: V-07 quality tiers: vegetation detail low ≤ medium ≤ high, medium = baseline, nothing removed from the map
 ok 127 - V-07 quality tiers: vegetation detail low ≤ medium ≤ high, medium = baseline, nothing removed from the map
   ---
-  duration_ms: 1.784664
+  duration_ms: 1.587312
   type: 'test'
   ...
 # Subtest: V-08 fixed art viewpoints: no tree within 5.5 m, no bush / fern within 1.6 m of the sight line
 ok 128 - V-08 fixed art viewpoints: no tree within 5.5 m, no bush / fern within 1.6 m of the sight line
   ---
-  duration_ms: 1278.016872
+  duration_ms: 1571.426416
   type: 'test'
   ...
 # Subtest: V-09 wildflowers / bank ferns: off paths, water, building pads and rocks; colour mix; reproducible
 ok 129 - V-09 wildflowers / bank ferns: off paths, water, building pads and rocks; colour mix; reproducible
   ---
-  duration_ms: 1165.726396
+  duration_ms: 1434.745179
   type: 'test'
   ...
 # Subtest: W-01 water level: above the bed everywhere, never rising downstream, 0.3–1.2 m drops at the lips
 ok 130 - W-01 water level: above the bed everywhere, never rising downstream, 0.3–1.2 m drops at the lips
   ---
-  duration_ms: 1.334443
+  duration_ms: 0.918269
   type: 'test'
   ...
 # Subtest: W-02 flow direction: along the centre line downstream (north → south), faster in the rapids
 ok 131 - W-02 flow direction: along the centre line downstream (north → south), faster in the rapids
   ---
-  duration_ms: 0.461005
+  duration_ms: 0.309785
   type: 'test'
   ...
 # Subtest: W-03 water query: centre wet, banks dry, race wet with eastward flow, NaN-free
 ok 132 - W-03 water query: centre wet, banks dry, race wet with eastward flow, NaN-free
   ---
-  duration_ms: 1.744725
+  duration_ms: 1.276925
   type: 'test'
   ...
 # Subtest: W-04 meshes: finite, upward faces, surface at the water level, overlap into the banks
 ok 133 - W-04 meshes: finite, upward faces, surface at the water level, overlap into the banks
   ---
-  duration_ms: 8.820061
+  duration_ms: 7.447099
   type: 'test'
   ...
 # Subtest: W-05 bridge, wheel and waterfall clearances
 ok 134 - W-05 bridge, wheel and waterfall clearances
   ---
-  duration_ms: 0.467283
+  duration_ms: 0.415691
   type: 'test'
   ...
 # Subtest: null context (no WebGL2) fails with WebGL2 missing
 ok 135 - null context (no WebGL2) fails with WebGL2 missing
   ---
-  duration_ms: 1.335427
+  duration_ms: 1.525821
   type: 'test'
   ...
 # Subtest: iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
 ok 136 - iPhone-like context with ASTC passes and reports no recommended gaps for listed exts
   ---
-  duration_ms: 0.283113
+  duration_ms: 0.30574
   type: 'test'
   ...
 # Subtest: limit below minimum is a required failure
 ok 137 - limit below minimum is a required failure
   ---
-  duration_ms: 0.306588
+  duration_ms: 0.39532
   type: 'test'
   ...
 # Subtest: non-numeric limit values are treated as 0, never NaN
 ok 138 - non-numeric limit values are treated as 0, never NaN
   ---
-  duration_ms: 0.183955
+  duration_ms: 0.207375
   type: 'test'
   ...
 # Subtest: missing optional extensions do not fail the check
 ok 139 - missing optional extensions do not fail the check
   ---
-  duration_ms: 0.179769
+  duration_ms: 0.167216
   type: 'test'
   ...
 1..139
 # tests 139
 # suites 0
-# pass 138
-# fail 1
+# pass 139
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 16561.613455
+# duration_ms 20002.706006

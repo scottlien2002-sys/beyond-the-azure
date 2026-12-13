@@ -1,15 +1,15 @@
 # CI summary
-- commit: ffe6269aa82cafbfeee02234f792052fd2b6ce0b
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49046942769
-- date: 2026-12-13T00:54:23Z
+- commit: d03554252da8c500eb727d6c3a943e375a2e7107
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49070518246
+- date: 2026-12-13T07:35:08Z
 - lockfile created this run: false
 
-- suites: chardiag
+- suites: forest
 | step | outcome |
 |---|---|
 | npm ci | success |
 | typecheck | success |
-| unit tests | failure |
+| unit tests | success |
 | asset validation | success |
 | build | success |
 | chromium install | success |
@@ -26,10 +26,10 @@
 | Stage 1.4 ground materials browser tests + renders | skipped |
 | Stage 1.5 quality tiers + resources browser tests + renders | skipped |
 | Stage 1.6 showcase + stress / long run | skipped |
-| Stage 2 Emerald Forest browser tests + renders | skipped |
+| Stage 2 Emerald Forest browser tests + renders | success |
 | Stage 2.2 foliage / bark assets | success |
 | Stage 3.2 structure textures | success |
 | Stage 4.3 character textures | success |
-| Stage 4 character browser tests | success |
+| Stage 4 character browser tests | skipped |
 | Stage 2.3 rock assets | success |
 | Stage 2.4 formal sky assets | success |
