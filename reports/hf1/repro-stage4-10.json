@@ -4,8 +4,9 @@
  "cases": [
   {
    "id": "R1",
-   "what": "直接開啟 ?play=1",
+   "what": "直接開啟 ?play=1，沒進入遊戲後再點首頁按鈕",
    "enteredGame": false,
+   "enteredAfterButtonTap": false,
    "end": {
     "labReady": true,
     "playing": false,
@@ -33,11 +34,21 @@
      "forest": "loading",
      "forestActive": false,
      "charLoaded": false,
-     "drawCalls": 13
+     "drawCalls": 9
     },
     {
      "label": "R1 ?play=1",
-     "atS": 6,
+     "atS": 8,
+     "labReady": true,
+     "playing": false,
+     "forest": "unloaded",
+     "forestActive": false,
+     "charLoaded": false,
+     "drawCalls": 59
+    },
+    {
+     "label": "R1 then tap the button",
+     "atS": 0,
      "labReady": true,
      "playing": false,
      "forest": "unloaded",
@@ -51,9 +62,55 @@
   {
    "id": "R2",
    "what": "首頁按鈕一出現就觸控點擊（Lab 尚未就緒），之後再點一次",
-   "labReadyAtTap": true,
+   "labReadyAtTap": false,
    "enteredGame": true,
    "enteredAfterSecondTap": true,
+   "end": {
+    "labReady": false,
+    "playing": true,
+    "forest": "resident",
+    "forestActive": true,
+    "charLoaded": true,
+    "drawCalls": 132
+   },
+   "timeline": [
+    {
+     "label": "R2 early tap",
+     "atS": 0,
+     "labReady": false,
+     "playing": false,
+     "forest": "loading",
+     "forestActive": false,
+     "charLoaded": false,
+     "drawCalls": 0
+    },
+    {
+     "label": "R2 early tap",
+     "atS": 3,
+     "labReady": false,
+     "playing": false,
+     "forest": "resident",
+     "forestActive": true,
+     "charLoaded": true,
+     "drawCalls": 116
+    },
+    {
+     "label": "R2 early tap",
+     "atS": 4,
+     "labReady": false,
+     "playing": true,
+     "forest": "resident",
+     "forestActive": true,
+     "charLoaded": true,
+     "drawCalls": 132
+    }
+   ],
+   "errors": []
+  },
+  {
+   "id": "R3",
+   "what": "首頁 Lab 就緒後才觸控點擊（對照組）",
+   "enteredGame": true,
    "end": {
     "labReady": true,
     "playing": true,
@@ -64,27 +121,27 @@
    },
    "timeline": [
     {
-     "label": "R2 early tap",
-     "atS": 1,
+     "label": "R3 late tap",
+     "atS": 0,
      "labReady": true,
      "playing": false,
      "forest": "loading",
      "forestActive": false,
      "charLoaded": false,
-     "drawCalls": 58
+     "drawCalls": 59
     },
     {
-     "label": "R2 early tap",
-     "atS": 8,
+     "label": "R3 late tap",
+     "atS": 9,
      "labReady": true,
      "playing": false,
      "forest": "resident",
      "forestActive": true,
      "charLoaded": true,
-     "drawCalls": 178
+     "drawCalls": 179
     },
     {
-     "label": "R2 early tap",
+     "label": "R3 late tap",
      "atS": 9,
      "labReady": true,
      "playing": true,
@@ -96,6 +153,5 @@
    ],
    "errors": []
   }
- ],
- "fatal": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ ]
 }
