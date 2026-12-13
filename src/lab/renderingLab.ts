@@ -111,7 +111,7 @@ export type Area = "lab" | "shadow" | "ground" | "showcase" | "forest";
 export type ResidentAreaId = "ground" | "showcase" | "forest";
 
 /** vegetation / rock LOD distance factor while the third-person camera is active (see applyDetail) */
-export const PLAY_LOD_SCALE = 0.8;
+export const PLAY_LOD_SCALE = 0.75;
 
 export class RenderingLab {
   /** Vector3 constructor exposed for test hooks (avoids importing Babylon in main.ts). */
@@ -223,7 +223,15 @@ export class RenderingLab {
       if (!v) return;
       const c = this.shadows.config;
       const reach = c.technique === "off" ? 0 : c.distance;
-      if (reach !== v.shadowReach) { v.shadowReach = reach; v.invalidate(); }
+      // where shadows fall: along the light direction projected on the ground, H / tan(elevation) long
+      const d = this.shadows.light.direction;
+      const h = Math.hypot(d.x, d.z), f = v.shadowFall;
+      const fx = h > 1e-6 ? d.x / h : 0, fz = h > 1e-6 ? d.z / h : 0, perM = Math.min(6, h / Math.max(0.05, Math.abs(d.y)));
+      if (reach !== v.shadowReach || Math.abs(fx - f.x) + Math.abs(fz - f.z) + Math.abs(perM - f.perM) > 1e-3) {
+        v.shadowReach = reach;
+        v.shadowFall = { x: fx, z: fz, perM };
+        v.invalidate();
+      }
     });
     this.quality.setWorldTier = (t) => {
       this.forest.setWorldTier(t);
