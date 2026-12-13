@@ -51,6 +51,10 @@ export interface SelfTestResult {
   lifecycle: { engineInits: number; sceneInits: number; renderLoops: number };
   memory: { startMB: number; endMB: number; peakMB: number; textureEntriesStart: number; textureEntriesEnd: number };
   verdict: { ok: boolean; failed: string[]; note: string };
+  /** Stage 4.10-HF1: where the numbers were taken (this tool measures the Rendering Lab camera tours, not the game) */
+  context?: SelfTestContext;
+  /** every FPS segment met the budget — reported apart from the engineering verdict */
+  performanceOk?: boolean;
   /** performance against the iPhone budget (avg ≥ 45 FPS, 1% Low ≥ 30) — only meaningful on the device */
   performance: { tier: string; avgFps: number; onePercentLowFps: number; ok: boolean }[];
 }
@@ -68,8 +72,20 @@ export interface AreaPlan {
   tourAt?: (t: number) => { alpha: number; beta: number; radius: number; target: [number, number, number] };
 }
 
+export interface SelfTestContext {
+  sceneMode: string;
+  mapId: string;
+  characterLoaded: boolean;
+  controllerActive: boolean;
+  capeSimulationActive: boolean;
+  qualityTier: string;
+  build: string;
+}
+
 export interface SelfTestHost {
   version: string;
+  /** Stage 4.10-HF1 */
+  context?(): SelfTestContext;
   gpu(): string;
   zone(id: string): void;
   /** which area the run targets; forest modes use the Stage 2 map with a per-region route */
@@ -339,6 +355,11 @@ export class SelfTest {
     if (tot.naturalLost > totals0.naturalLost) failed.push("naturalContextLost");
     if (life.engineInits !== 1 || life.sceneInits !== 1 || life.renderLoops !== 1) failed.push("lifecycle");
     if (this.cancelled) failed.push("cancelled");
+    const perfRows = samples
+      .filter((x) => x.label.startsWith("tier:") || x.label.startsWith("tour:") || x.label.startsWith("route:"))
+      .map((x) => ({ tier: x.label, avgFps: x.avgFps, onePercentLowFps: x.onePercentLowFps, ok: x.avgFps >= FPS_BUDGET.avgMin && x.onePercentLowFps >= FPS_BUDGET.onePercentLowMin }));
+    const performanceOk = perfRows.length > 0 && perfRows.every((p) => p.ok);
+    const ctx = this.h.context?.();
     const result: SelfTestResult = {
       version: this.h.version,
       mode,
@@ -351,9 +372,9 @@ export class SelfTest {
       lifecycle: life,
       memory: { startMB, endMB, peakMB: Math.max(peak, endMB), textureEntriesStart: texStart, textureEntriesEnd: this.h.textureEntries() },
       verdict: { ok: failed.length === 0, failed, note: "工程自測（裝置上實測 FPS 與穩定性）；美術品質仍需人工目視驗收" },
-      performance: samples
-        .filter((x) => x.label.startsWith("tier:") || x.label.startsWith("tour:") || x.label.startsWith("route:"))
-        .map((x) => ({ tier: x.label, avgFps: x.avgFps, onePercentLowFps: x.onePercentLowFps, ok: x.avgFps >= FPS_BUDGET.avgMin && x.onePercentLowFps >= FPS_BUDGET.onePercentLowMin })),
+      performance: perfRows,
+      performanceOk,
+      ...(ctx ? { context: ctx } : {}),
     };
     this.last = result;
     try {
@@ -361,7 +382,8 @@ export class SelfTest {
     } catch {
       /* storage unavailable */
     }
-    say(result.verdict.ok ? "自測完成：全部通過" : `自測完成：${failed.length} 項未通過`);
+    // engineering stability and performance are two results: an FPS shortfall is never reported as "all passed"
+    say(`自測完成：工程穩定性 ${result.verdict.ok ? "PASS" : `${failed.length} 項未通過`}｜效能 ${performanceOk ? "達標" : "未達標"}`);
     return result;
   }
 }
@@ -375,7 +397,14 @@ export function selfTestText(r: SelfTestResult): string {
   const sim = /swiftshader|llvmpipe|headless/i.test(`${r.device.gpu} ${r.device.userAgent}`);
   const iphone = /iPhone/.test(r.device.userAgent);
   L.push(`資料來源：${sim ? "CI／瀏覽器模擬（SwiftShader，不代表 iPhone 效能）" : iphone ? "iPhone 實機" : "其他實體裝置（非 iPhone）"}`);
+  if (r.context) {
+    const c = r.context, yn = (b: boolean) => (b ? "是" : "否");
+    L.push(`Scene Mode：${c.sceneMode}｜Map ID：${c.mapId}｜Build Version：${c.build}｜Quality Tier：${c.qualityTier}`);
+    L.push(`Character Loaded：${yn(c.characterLoaded)}｜Character Controller Active：${yn(c.controllerActive)}｜Cape Simulation Active：${yn(c.capeSimulationActive)}`);
+    if (c.sceneMode !== "Game") L.push("注意：這是 Rendering Lab 的鏡頭巡覽量測，不是正式遊戲（第三人稱探索）的效能。正式遊戲請進入遊戲後用 ⚙ →「效能量測」。");
+  }
   L.push(`工程結果：${r.verdict.ok ? "PASS" : `未通過：${r.verdict.failed.join(", ")}`}`);
+  if (r.performanceOk !== undefined) L.push(`效能達標：${r.performanceOk ? "是" : "否（有區段未達 FPS 預算，見下）"}`);
   L.push(`效能（預算 平均 ≥ ${FPS_BUDGET.avgMin} FPS、1% Low ≥ ${FPS_BUDGET.onePercentLowMin}）：${(r.performance ?? []).map((p) => `${p.tier} ${p.ok ? "達標" : "未達標"}`).join("／") || "—"}`);
   L.push("— FPS（裝置實測）—");
   for (const s of r.samples.filter((x) => !x.label.startsWith("long:"))) L.push(`${s.label}: ${s.avgFps.toFixed(1)} FPS／1% Low ${s.onePercentLowFps.toFixed(1)}／最長 ${s.maxFrameMs.toFixed(0)} ms／${s.drawCalls} DC／${s.triangles !== undefined ? Math.round(s.triangles / 1000) + "k" : "—"} tris／${s.renderSize}／GPU ${s.gpuMB.toFixed(1)} MB${s.extra ? "／" + s.extra : ""}`);

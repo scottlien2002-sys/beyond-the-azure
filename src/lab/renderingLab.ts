@@ -268,11 +268,11 @@ export class RenderingLab {
       load: async () => {
         await this.forest.build();
         // a character failure must not take the accepted forest down: it is reported and the map still shows
+        // (the failure stays on character.loadError and is shown by the game entry screen — never silent)
         try {
           await this.character.load(this.forest.worldQuery());
           this.character.setTier(this.quality.tier);
         } catch (e) {
-          this.character.status = `載入失敗：${String(e)}`;
           console.error(`character load failed: ${String(e)}`);
         }
       },
@@ -749,6 +749,29 @@ export class RenderingLab {
       holesCardSize: lab.probes.holesCardSize,
       poleTopShadow: v(toGround(lab.probes.edgePole.add(new Vector3(0, 2, 0)))),
       rangePosts: lab.probes.rangePosts.map((p) => v(p.pos)),
+    };
+  }
+
+  /** Stage 4.10-HF1: load the character again after a failure, the forest stays resident */
+  async retryCharacter(): Promise<void> {
+    if (this.residency.state("forest") !== "resident" || !this.forest.query) throw new Error("翡翠森林尚未載入");
+    this.character.release();
+    await this.character.load(this.forest.worldQuery());
+    this.character.setTier(this.quality.tier);
+    this.character.setActive(this.activeArea === "forest");
+  }
+
+  /** what the game entry needs to know about the world */
+  worldState(): { labReady: boolean; labError: string | null; forestState: string; forestError: string | null; forestActive: boolean; zoneIsForest: boolean; busy: boolean } {
+    const rec = this.residency.info().find((r) => r.id === "forest");
+    return {
+      labReady: this.ready,
+      labError: this.error,
+      forestState: rec?.state ?? "unknown",
+      forestError: this.areaErrors.forest ?? rec?.error ?? null,
+      forestActive: this.activeArea === "forest",
+      zoneIsForest: FOREST_VIEWS.some((z) => z.id === this.state.zone),
+      busy: this.busy(),
     };
   }
 

@@ -10,17 +10,27 @@ import type { CharacterSystem, AnimOverride } from "../character/characterSystem
 export interface PlayHost {
   character: CharacterSystem;
   /** make the forest area the active one (async: resolves through `ready`) */
+  /** ask the lab to make the forest the active area (safe to repeat) */
   enterForest(): void;
-  forestReady(): boolean;
   /** orbit the lab camera around a world point (Character Lab stage) */
   lookAt(x: number, y: number, z: number, radius: number): void;
   toast(msg: string): void;
   baseUrl: string;
+  /** lab / forest state the game entry waits on */
+  world(): { labReady: boolean; labError: string | null; forestState: string; forestError: string | null; forestActive: boolean; zoneIsForest: boolean; busy: boolean };
+  /** load the character again after a failure (forest already resident) */
+  retryCharacter(): Promise<void>;
+  /** everything worth copying into a bug report */
+  diagnostics(): Record<string, unknown>;
   /** per-frame render counters (cheap) */
   counters(): { drawCalls: number; triangles: number; activeMeshes: number };
   /** end-of-run totals: GPU texture estimate, context losses, JS errors, non-finite values, engine / loop instances */
-  health(): { textureMB: number; contextLost: number; jsErrors: number; nonFinite: number; engines: number; scenes: number; loops: number; tier: string; build: string; renderSize: string };
+  health(): { textureMB: number; contextLost: number; jsErrors: number; nonFinite: number; engines: number; scenes: number; loops: number; tier: string; build: string; renderSize: string; mapId: string };
 }
+
+export type EntryTarget = "play" | "charlab";
+export type EntryStage = "init" | "forest" | "model" | "equipment" | "animation" | "prepare" | "controller" | "done";
+export interface EntryFailure { stage: EntryStage; label: string; reason: string; asset: string; diagnostics: string }
 
 /** Stage 4.10 iPhone targets */
 export const PERF_TARGET = { avgFps: 45, low1Fps: 30, drawCalls: 250, triangles: 300000, textureMB: 128 } as const;
@@ -53,6 +63,19 @@ export interface PerfResult {
   build: string;
   renderSize: string;
   distanceM: number;
+  /** where the numbers were taken — a report is only a game measurement when sceneMode is "Game" */
+  sceneMode: "Game" | "Character Lab" | "Rendering Lab";
+  mapId: string;
+  characterLoaded: boolean;
+  controllerActive: boolean;
+  capeSimulationActive: boolean;
+  /** false when the run was refused because the game was not running */
+  measured: boolean;
+  /** engineering stability: context loss, JS errors, NaN, engine / scene / loop counts */
+  stabilityPass: boolean;
+  /** performance targets: FPS, 1% low, draw calls, triangles, texture memory */
+  performancePass: boolean;
+  /** both of the above */
   pass: boolean;
   text: string;
 }
@@ -76,6 +99,14 @@ body.bta-play #playHud { display: block; }
 #playStatus { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 9px); text-shadow: 0 1px 2px #000; opacity: .9; pointer-events: none; }
 #playPerf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 92vw; max-height: 86vh; overflow: auto; display: none; background: rgba(8,14,22,.95); border: 1px solid #3a5068; border-radius: 8px; padding: 10px 12px; color: #e8eef5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; -webkit-user-select: text; user-select: text; z-index: 60; }
 #playPerf button { margin: 6px 6px 0 0; padding: 6px 10px; border-radius: 6px; border: 1px solid #4d6a88; background: #16273a; color: #e8eef5; font-size: 12px; }
+#playLoad { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(6,12,20,.88); color: #e8eef5; font: 13px/1.5 -apple-system, system-ui, sans-serif; touch-action: manipulation; }
+#playLoadBox { width: min(92vw, 460px); max-height: 92vh; overflow: auto; padding: 12px 16px; border: 1px solid #3a5068; border-radius: 10px; background: #0d1826; -webkit-user-select: text; user-select: text; }
+#playLoadBox h3 { margin: 0 0 8px; font-size: 15px; } #playLoadBox h4 { margin: 10px 0 4px; color: #ff9a8a; font-size: 13px; }
+#playLoadBox .ok { color: #8fd6a0; } #playLoadBox .now { color: #fff; font-weight: 600; } #playLoadBox .todo { color: #6f8196; } #playLoadBox .fail { color: #ff8a7a; font-weight: 600; }
+#playLoadSub { margin-top: 6px; color: #9fb2c6; font-size: 11px; }
+#playLoadDiag { width: 100%; height: 96px; margin-top: 6px; box-sizing: border-box; background: #08111c; color: #c8d6e4; border: 1px solid #2c4058; border-radius: 6px; font: 10px/1.35 ui-monospace, Menlo, monospace; }
+#playLoadBox button { margin: 8px 8px 0 0; padding: 8px 14px; border-radius: 6px; border: 1px solid #4d6a88; background: #16273a; color: #e8eef5; font-size: 13px; }
+#playLoadRetry { background: #245a8f !important; font-weight: 600; }
 #playMenu { position: absolute; left: max(10px, env(safe-area-inset-left)); top: calc(max(8px, env(safe-area-inset-top)) + 44px); display: none; background: rgba(8,14,22,.92); border: 1px solid #3a5068; border-radius: 8px; padding: 6px; }
 #playMenu button, #charLab button, #playEnter { display: block; margin: 4px 0; padding: 7px 10px; min-width: 150px; border-radius: 6px; border: 1px solid #4d6a88; background: #16273a; color: #e8eef5; font-size: 12px; text-align: left; }
 #playEnter { position: fixed; z-index: 45; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); min-width: 0; font-size: 14px; font-weight: 600; padding: 9px 18px; background: #24507a; }
@@ -101,6 +132,8 @@ export interface PlayMode {
   /** test hooks */
   stick(x: number, y: number): void;
   setRun(on: boolean): void;
+  /** entry state machine: what is on the loading screen right now, and how the last entry ended */
+  entryState(): { active: boolean; target: EntryTarget | null; stage: EntryStage | null; failure: EntryFailure | null; last: { target: EntryTarget; ok: boolean; ms: number; log: { stage: EntryStage; atMs: number }[]; failure: EntryFailure | null } | null };
   /** record the frame times of the next `seconds` of play and return the 4.10 report */
   perfTest(seconds: number): Promise<PerfResult>;
   hudState(): { play: boolean; charLab: boolean; debug: boolean; stickVisible: boolean; buttons: string[]; run: boolean; status: string };
@@ -135,7 +168,8 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   const enterBtn = el("button", "playEnter", "▶ 進入遊戲（第三人稱探索）");
   doc.body.appendChild(enterBtn);
 
-  let wantPlay = false, run = false;
+  let run = false;
+  let charLab = false;
   const body = doc.body;
   const sync = () => {
     bRun.classList.toggle("on", run);
@@ -144,31 +178,193 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     bSword.classList.toggle("on", w === "Drawn");
     ch.input.run = run;
   };
-  const tryStart = () => {
-    if (!wantPlay) return;
-    if (host.forestReady() && ch.loaded) {
+  // ---- Stage 4.10-HF1: game entry -------------------------------------------------------------------------------
+  // One state machine for the three ways in (home button, ?play=1, ?charlab=1). It waits for what actually has to
+  // exist — the lab, the forest area, the character's own load stages — shows that on screen, and ends either in
+  // the game or in an error panel. Before HF1 the request was sent once, immediately: the lab's own start-up reset
+  // the zone afterwards, the forest was released again, and a latch ignored every later tap.
+  const STEPS: [EntryStage, string][] = [
+    ["init", "正在初始化遊戲"],
+    ["forest", "正在載入翡翠森林"],
+    ["model", "正在載入人物模型"],
+    ["equipment", "正在載入人物裝備"],
+    ["animation", "正在初始化動畫及披風"],
+    ["prepare", "正在準備畫面（著色器）"],
+    ["controller", "正在初始化角色控制"],
+    ["done", "載入完成"],
+  ];
+  const STALL_MS = 180000;
+  const loadEl = el("div", "playLoad");
+  doc.body.appendChild(loadEl);
+  let entry: { target: EntryTarget; stage: EntryStage; t0: number; stageT: number; lastAsk: number; timer: number; log: { stage: EntryStage; atMs: number }[]; failure: EntryFailure | null } | null = null;
+  let lastEntry: { target: EntryTarget; ok: boolean; ms: number; log: { stage: EntryStage; atMs: number }[]; failure: EntryFailure | null } | null = null;
+  const view0 = doc.defaultView!;
+  const now = () => view0.performance.now();
+  const renderLoad = () => {
+    if (!entry) { loadEl.style.display = "none"; return; }
+    loadEl.style.display = "flex";
+    loadEl.textContent = "";
+    const box = el("div", "playLoadBox");
+    box.appendChild(el("h3", undefined, entry.target === "play" ? "蒼穹之境 — 進入遊戲" : "蒼穹之境 — Character Lab"));
+    const f = entry.failure;
+    const at = STEPS.findIndex((x) => x[0] === entry!.stage);
+    for (const [k, [, label]] of STEPS.entries()) {
+      const row = el("div", undefined, `${f && k === at ? "✗" : k < at || entry.stage === "done" ? "✓" : k === at ? "▶" : "・"} ${label}`);
+      row.className = f && k === at ? "fail" : k < at || entry.stage === "done" ? "ok" : k === at ? "now" : "todo";
+      box.appendChild(row);
+    }
+    if (f) {
+      box.appendChild(el("h4", undefined, "載入失敗"));
+      box.appendChild(el("div", undefined, `失敗階段：${f.label}`));
+      box.appendChild(el("div", undefined, `錯誤原因：${f.reason}`));
+      box.appendChild(el("div", undefined, `失敗資產：${f.asset || "（無對應資產）"}`));
+      const ta = el("textarea", "playLoadDiag");
+      ta.readOnly = true;
+      ta.value = f.diagnostics;
+      box.appendChild(ta);
+      const retry = el("button", "playLoadRetry", "重新嘗試");
+      retry.onclick = () => { void retryEntry(); };
+      const copy = el("button", "playLoadCopy", "複製診斷資料");
+      copy.onclick = () => {
+        const done = () => host.toast("已複製診斷資料");
+        const manual = () => { ta.focus(); ta.select(); host.toast("請手動選取上方文字複製"); };
+        const c = view0.navigator.clipboard;
+        if (c?.writeText) c.writeText(f.diagnostics).then(done).catch(manual);
+        else manual();
+      };
+      const back = el("button", "playLoadBack", "返回 Rendering Lab");
+      back.onclick = cancelEntry;
+      box.append(retry, copy, back);
+    } else if (entry.stage !== "done") {
+      box.appendChild(el("div", "playLoadSub", `已等待 ${Math.round((now() - entry.t0) / 1000)} 秒`));
+      const back = el("button", "playLoadBack", "取消");
+      back.onclick = cancelEntry;
+      box.appendChild(back);
+    }
+    loadEl.appendChild(box);
+  };
+  const setStage = (st: EntryStage) => {
+    if (!entry || entry.stage === st) return;
+    entry.stage = st;
+    entry.stageT = now();
+    entry.log.push({ stage: st, atMs: Math.round(now() - entry.t0) });
+  };
+  const stopTimer = () => { if (entry && entry.timer) { view0.clearInterval(entry.timer); entry.timer = 0; } };
+  const failEntry = (reason: string, asset: string) => {
+    if (!entry || entry.failure) return;
+    stopTimer();
+    const label = STEPS.find((x) => x[0] === entry!.stage)![1];
+    const diag = { failedStage: label, reason, asset, target: entry.target, waitedMs: Math.round(now() - entry.t0), stages: entry.log, character: { loadStage: ch.loadStage, loadError: ch.loadError, status: ch.status, loaded: ch.loaded }, world: host.world(), ...host.diagnostics() };
+    entry.failure = { stage: entry.stage, label, reason, asset, diagnostics: JSON.stringify(diag, null, 1) };
+    lastEntry = { target: entry.target, ok: false, ms: Math.round(now() - entry.t0), log: entry.log, failure: entry.failure };
+    renderLoad();
+  };
+  function cancelEntry(): void {
+    stopTimer();
+    entry = null;
+    body.classList.remove("bta-charlab");
+    charLab = false;
+    renderLoad();
+  }
+  const CHAR_STAGE: Record<string, EntryStage> = { idle: "forest", model: "model", equipment: "equipment", animation: "animation", ready: "prepare", failed: "model" };
+  const finishEntry = () => {
+    if (!entry) return;
+    setStage("controller");
+    if (entry.target === "play") {
       ch.labStage = false;
       ch.setPlaying(true);
+      if (!ch.playing) { failEntry("角色控制器無法啟動（人物未完成載入）", ""); return; }
       body.classList.add("bta-play");
       sync();
-    } else setTimeout(tryStart, 200);
+    } else {
+      charLab = true;
+      body.classList.add("bta-charlab");
+      ch.labStage = true;
+      stage();
+    }
+    setStage("done");
+    stopTimer();
+    lastEntry = { target: entry.target, ok: true, ms: Math.round(now() - entry.t0), log: entry.log, failure: null };
+    renderLoad();
+    const mine = entry;
+    view0.setTimeout(() => { if (entry === mine) { entry = null; renderLoad(); } }, 500);
   };
+  const tick = () => {
+    if (!entry || entry.failure || entry.stage === "done") return;
+    let w;
+    try {
+      w = host.world();
+    } catch (e) {
+      failEntry(`無法讀取場景狀態：${String(e)}`, "");
+      return;
+    }
+    if (w.labError) { setStage("init"); failEntry(w.labError, ""); return; }
+    if (!w.labReady) setStage("init");
+    else if (ch.loadStage === "failed") {
+      const e = ch.loadError;
+      setStage(CHAR_STAGE[e?.stage ?? "model"] ?? "model");
+      failEntry(e?.message ?? "人物載入失敗", e?.asset ?? "");
+      return;
+    } else if (w.forestState === "failed") {
+      setStage("forest");
+      failEntry(w.forestError ?? "翡翠森林載入失敗", (/assets\/[^\s"')）]+/.exec(w.forestError ?? "") ?? [""])[0]);
+      return;
+    } else if (w.forestState !== "resident") {
+      // (re)issue the request: the lab resets its zone when it finishes booting, and a release may have been queued
+      if ((w.forestState !== "loading" || !w.zoneIsForest) && now() - entry.lastAsk > 1000) { entry.lastAsk = now(); host.enterForest(); }
+      setStage(CHAR_STAGE[ch.loadStage] ?? "forest");
+    } else if (!w.forestActive || w.busy) {
+      if (!w.forestActive && now() - entry.lastAsk > 1000) { entry.lastAsk = now(); host.enterForest(); }
+      setStage("prepare");
+    } else if (!ch.loaded) {
+      setStage("model");
+      failEntry(`翡翠森林已載入，但人物沒有載入（狀態：${ch.status}）`, "assets/characters/character-manifest.json");
+      return;
+    } else {
+      finishEntry();
+      return;
+    }
+    if (now() - entry.stageT > STALL_MS) { failEntry(`這個階段已超過 ${STALL_MS / 1000} 秒沒有進展`, ""); return; }
+    renderLoad();
+  };
+  const beginEntry = (target: EntryTarget) => {
+    if (entry && !entry.failure && entry.target === target) return; // already on its way: a second tap is harmless
+    stopTimer();
+    if (target === "play" && ch.playing) return;
+    entry = { target, stage: "init", t0: now(), stageT: now(), lastAsk: -1e9, timer: 0, log: [{ stage: "init", atMs: 0 }], failure: null };
+    renderLoad();
+    entry.timer = view0.setInterval(tick, 150);
+    tick();
+  };
+  async function retryEntry(): Promise<void> {
+    if (!entry) return;
+    const target = entry.target;
+    const charOnly = ch.loadStage === "failed" && host.world().forestState === "resident";
+    entry = null;
+    beginEntry(target);
+    if (charOnly) {
+      try {
+        await host.retryCharacter();
+      } catch {
+        /* the state machine reads character.loadError and reports it */
+      }
+    }
+  }
   const enter = () => {
-    if (wantPlay) return;
-    openCharLab(false);
-    wantPlay = true;
-    host.enterForest();
-    host.toast("載入翡翠森林與角色…");
-    tryStart();
+    if (charLab) closeCharLab();
+    beginEntry("play");
   };
   const exit = () => {
-    wantPlay = false;
+    if (entry && entry.target === "play") cancelEntry();
     ch.setPlaying(false);
     setStick(0, 0);
     body.classList.remove("bta-play", "bta-debug");
     menu.style.display = "none";
   };
-  enterBtn.onclick = enter;
+  // click is what iOS Safari delivers for a tap on a <button>; pointerup covers in-app browsers that swallow the
+  // synthetic click. beginEntry ignores the duplicate.
+  enterBtn.addEventListener("click", enter);
+  enterBtn.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") enter(); });
 
   // ---- virtual stick: appears where the left thumb lands, analogue, 360°
   const R = 52;
@@ -248,6 +444,20 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   const perfTest = (seconds: number): Promise<PerfResult> =>
     new Promise((resolve) => {
       if (recording) { host.toast("效能量測進行中"); return; }
+      const mode = (): PerfResult["sceneMode"] => (ch.playing ? "Game" : charLab ? "Character Lab" : "Rendering Lab");
+      if (!ch.playing) {
+        // HF1: a 60 s game measurement taken in the Rendering Lab is not a game measurement — refuse, and say so
+        const h = host.health();
+        const text = [`正式遊戲效能量測 — 未執行`, `目前不是正式遊戲模式（Scene Mode：${mode()}）。`, `請先進入遊戲（▶ 進入遊戲），再從 ⚙ 選單執行效能量測。`, `Build Version：${h.build}｜Quality Tier：${h.tier}`].join("\n");
+        perfEl.textContent = text;
+        const close = el("button", undefined, "關閉"); close.onclick = () => { perfEl.style.display = "none"; };
+        perfEl.append(doc.createElement("br"), close);
+        perfEl.style.display = "block";
+        host.toast("目前不是正式遊戲模式，無法量測遊戲效能");
+        resolve({ seconds: 0, frames: 0, avgFps: 0, medianFps: 0, low1Fps: 0, frameMsAvg: 0, frameMsMax: 0, cpuUpdateMsAvg: 0, animMsAvg: 0, capeMsAvg: 0, gpuTime: "Unsupported", drawCallsMax: 0, trianglesMax: 0, activeMeshesMax: 0, activeBones: 0, textureMB: 0, jsHeapMB: "Unsupported", contextLost: h.contextLost, jsErrors: h.jsErrors, nonFinite: h.nonFinite, engines: h.engines, scenes: h.scenes, loops: h.loops, tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: 0, sceneMode: mode(), mapId: h.mapId, characterLoaded: ch.loaded, controllerActive: false, capeSimulationActive: false, measured: false, stabilityPass: false, performancePass: false, pass: false, text });
+        return;
+      }
+      let leftGame = false;
       recording = true;
       perfEl.style.display = "none";
       const dts: number[] = [];
@@ -259,6 +469,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
         if (last) dts.push(now - last);
         last = now;
         const c = host.counters(), t = ch.timings();
+        if (!ch.playing) leftGame = true;
         dc = Math.max(dc, c.drawCalls); tri = Math.max(tri, c.triangles); meshes = Math.max(meshes, c.activeMeshes);
         anim += t.anim; cape += t.cape; total += t.total; n++;
         if (n % 30 === 0) {
@@ -271,6 +482,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
         const sum = dts.reduce((a, b) => a + b, 0);
         const q = (f: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * f))]!;
         const h = host.health();
+        const ci = ch.info();
         const heap = (view.performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
         const r1 = (x: number) => Math.round(x * 10) / 10, r2 = (x: number) => Math.round(x * 100) / 100;
         const res: PerfResult = {
@@ -279,13 +491,15 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
           frameMsAvg: r2(sum / dts.length), frameMsMax: r1(sorted[sorted.length - 1]!),
           cpuUpdateMsAvg: r2(total / n), animMsAvg: r2(anim / n), capeMsAvg: r2(cape / n),
           gpuTime: "Unsupported",
-          drawCallsMax: dc, trianglesMax: tri, activeMeshesMax: meshes, activeBones: ch.info().bones,
+          drawCallsMax: dc, trianglesMax: tri, activeMeshesMax: meshes, activeBones: ci.bones,
           textureMB: r1(h.textureMB), jsHeapMB: heap ? r1(heap.usedJSHeapSize / 1048576) : "Unsupported",
           contextLost: h.contextLost, jsErrors: h.jsErrors, nonFinite: h.nonFinite, engines: h.engines, scenes: h.scenes, loops: h.loops,
-          tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: r1(dist), pass: false, text: "",
+          tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: r1(dist),
+          sceneMode: leftGame ? mode() : "Game", mapId: h.mapId, characterLoaded: ch.loaded, controllerActive: ch.playing && !leftGame, capeSimulationActive: ci.cape.physics && ci.cape.steps > 0,
+          measured: true, stabilityPass: false, performancePass: false, pass: false, text: "",
         };
         const T = PERF_TARGET;
-        const rows: [string, string, boolean | null][] = [
+        const perfRows: [string, string, boolean | null][] = [
           ["平均 FPS", `${res.avgFps}（目標 ≥ ${T.avgFps}）`, res.avgFps >= T.avgFps],
           ["Median FPS", `${res.medianFps}`, null],
           ["1% Low", `${res.low1Fps}（目標 ≥ ${T.low1Fps}）`, res.low1Fps >= T.low1Fps],
@@ -298,13 +512,31 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
           ["Active Bones", `${res.activeBones}`, null],
           ["GPU 貼圖估算", `${res.textureMB} MB（目標 ≤ ${T.textureMB}）`, res.textureMB <= T.textureMB],
           ["JavaScript Heap", res.jsHeapMB === "Unsupported" ? "Unsupported（Safari 不提供）" : `${res.jsHeapMB} MB`, null],
+        ];
+        const stabRows: [string, string, boolean | null][] = [
           ["Context Lost", `${res.contextLost}（目標 0）`, res.contextLost === 0],
           ["JavaScript Error", `${res.jsErrors}（目標 0）`, res.jsErrors === 0],
           ["NaN", `${res.nonFinite}（目標 0）`, res.nonFinite === 0],
           ["Engine／Scene／Render Loop", `${res.engines}／${res.scenes}／${res.loops}（目標 1／1／1）`, res.engines === 1 && res.scenes === 1 && res.loops === 1],
         ];
-        res.pass = rows.every((r) => r[2] !== false);
-        res.text = [`Stage 4.10 效能量測 — ${res.pass ? "PASS" : "FAIL"}`, `${res.build}｜畫質 ${res.tier}｜${res.renderSize}｜${res.seconds} 秒、${res.frames} 幀、移動 ${res.distanceM} m`, ...rows.map((r) => `${r[2] === null ? "　" : r[2] ? "✓" : "✗"} ${r[0]}：${r[1]}`)].join("\n");
+        // a run that left the game, or without the character / controller, is not a valid game measurement
+        const valid = res.sceneMode === "Game" && res.characterLoaded && res.controllerActive;
+        res.performancePass = valid && perfRows.every((r) => r[2] !== false);
+        res.stabilityPass = stabRows.every((r) => r[2] !== false);
+        res.pass = res.performancePass && res.stabilityPass;
+        const line = (r: [string, string, boolean | null]) => `${r[2] === null ? "　" : r[2] ? "✓" : "✗"} ${r[0]}：${r[1]}`;
+        const yn = (b: boolean) => (b ? "是" : "否");
+        res.text = [
+          `正式遊戲效能量測（Stage 4.10）`,
+          `效能達標：${!valid ? "無效（量測期間不在正式遊戲模式）" : res.performancePass ? "PASS" : "FAIL"}｜工程穩定性：${res.stabilityPass ? "PASS" : "FAIL"}`,
+          `Scene Mode：${res.sceneMode}｜Map ID：${res.mapId}｜Build Version：${res.build}｜Quality Tier：${res.tier}`,
+          `Character Loaded：${yn(res.characterLoaded)}｜Character Controller Active：${yn(res.controllerActive)}｜Cape Simulation Active：${yn(res.capeSimulationActive)}`,
+          `${res.renderSize}｜${res.seconds} 秒、${res.frames} 幀、移動 ${res.distanceM} m`,
+          `— 效能 —`,
+          ...perfRows.map(line),
+          `— 工程穩定性 —`,
+          ...stabRows.map(line),
+        ].join("\n");
         perfEl.textContent = res.text;
         const close = el("button", undefined, "關閉"); close.onclick = () => { perfEl.style.display = "none"; };
         const copy = el("button", undefined, "複製結果"); copy.onclick = () => { void view.navigator.clipboard?.writeText(res.text).then(() => host.toast("已複製")).catch(() => host.toast("無法複製，請截圖")); };
@@ -400,19 +632,18 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   labEl.appendChild(el("h4", undefined, "即時數據"));
   const pre = el("pre");
   labEl.appendChild(pre);
-  let charLab = false;
   const stage = () => { const i = ch.info(); host.lookAt(i.pos[0], i.pos[1] + 1.0, i.pos[2], 3.4); ch.orbitFrom(0.5); };
-  const tryLab = () => {
-    if (!charLab) return;
-    if (host.forestReady() && ch.loaded) { ch.labStage = true; stage(); }
-    else setTimeout(tryLab, 200);
-  };
+  function closeCharLab(): void {
+    if (entry && entry.target === "charlab") cancelEntry();
+    charLab = false;
+    body.classList.remove("bta-charlab");
+    ch.labStage = false; ch.setTurntable(0); ch.animOverride = "auto"; cmp.style.display = "none";
+  }
   function openCharLab(on: boolean): void {
-    if (on === charLab) return;
-    charLab = on;
-    body.classList.toggle("bta-charlab", on);
-    if (on) { host.enterForest(); tryLab(); }
-    else { ch.labStage = false; ch.setTurntable(0); ch.animOverride = "auto"; cmp.style.display = "none"; }
+    if (!on) { closeCharLab(); return; }
+    if (charLab) return;
+    if (ch.playing) exit();
+    beginEntry("charlab");
   }
   setInterval(() => {
     if (!charLab) return;
@@ -437,6 +668,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     openCharLab,
     stick: setStick,
     setRun: (on: boolean) => { run = on; sync(); },
+    entryState: () => ({ active: !!entry, target: entry?.target ?? null, stage: entry?.stage ?? null, failure: entry?.failure ?? null, last: lastEntry }),
     perfTest,
     hudState: () => ({ play: body.classList.contains("bta-play"), charLab, debug: body.classList.contains("bta-debug"), stickVisible: getComputedStyle(hud).display !== "none", buttons: [bSword.textContent ?? "", bRun.textContent ?? ""], run, status: status.textContent ?? "" }),
   };

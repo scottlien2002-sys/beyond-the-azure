@@ -70,6 +70,9 @@ jobs:
           - group: character
             run: |
               npx tsx scripts/e2e-character.ts reports/deploy-character-e2e.json reports/deploy-character
+          - group: entry
+            run: |
+              npx tsx scripts/e2e-entry.ts reports/deploy-entry-e2e.json reports/deploy-entry
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

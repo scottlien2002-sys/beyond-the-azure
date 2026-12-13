@@ -439,7 +439,7 @@ if (!report.pass) {
     stPanel.style.display = "block";
     const head = document.createElement("div");
     head.style.fontWeight = "600";
-    head.textContent = progress ? `自測進行中：${progress}（請勿切換 App）` : r ? `自測結果：${r.verdict.ok ? "工程 PASS" : `未通過 ${r.verdict.failed.join(", ")}`}` : "尚無自測結果";
+    head.textContent = progress ? `自測進行中：${progress}（請勿切換 App）` : r ? `自測結果（${r.context?.sceneMode ?? "Rendering Lab"}，非正式遊戲量測）：工程穩定性 ${r.verdict.ok ? "PASS" : `未通過 ${r.verdict.failed.join(", ")}`}｜效能 ${r.performanceOk === undefined ? "—" : r.performanceOk ? "達標" : "未達標"}` : "尚無自測結果";
     stPanel.appendChild(head);
     if (progress) {
       stPanel.appendChild(stButton("取消", () => selfTest?.cancel()));
@@ -483,6 +483,11 @@ if (!report.pass) {
   };
   async function runSelfTest(mode: SelfTestMode): Promise<SelfTestResult | null> {
     if (!boot || !selfTest || selfTest.running) return null;
+    if (boot.lab.character.playing) {
+      // the self-test drives the Rendering Lab camera: it is not a game measurement and must not run over the game
+      overlay.toast("工程自測是 Rendering Lab 的量測。正式遊戲效能請用 ⚙ →「效能量測」。");
+      return null;
+    }
     stArea = mode === "forest" || mode === "forestLong" || mode === "world" || mode === "worldLong" ? "forest" : "showcase";
     showSelfTest(null, "準備中");
     try {
@@ -846,6 +851,10 @@ if (!report.pass) {
       const b = boot;
       selfTest = new SelfTest({
         version: `${BUILD.stage} ${BUILD.commit}`,
+        context: () => {
+          const ch = b.lab.character, forest = b.lab.activeArea === "forest";
+          return { sceneMode: ch.playing ? "Game" : "Rendering Lab", mapId: forest ? "emerald-forest" : `rendering-lab:${b.lab.activeArea}`, characterLoaded: ch.loaded, controllerActive: ch.playing, capeSimulationActive: ch.loaded && forest && ch.info().cape.physics, qualityTier: b.lab.quality.tier, build: `${BUILD.stage} ${BUILD.commit.slice(0, 7)}` };
+        },
         gpu: () => { const st = b.status(); return `${st.caps.glRenderer ?? "?"}（WebGL${st.caps.webGLVersion}）`; },
         zone: (id) => b.lab.setZone(id as never),
         areaPlan: (mode) => {
@@ -903,7 +912,28 @@ if (!report.pass) {
       const play = initPlayMode(document, {
         character: b.lab.character,
         enterForest: () => { if (b.lab.activeArea !== "forest") b.lab.setZone("fRoad" as never); },
-        forestReady: () => b.lab.activeArea === "forest" && b.lab.residency.state("forest") === "resident" && !b.lab.busy(),
+        world: () => b.lab.worldState(),
+        retryCharacter: () => b.lab.retryCharacter(),
+        diagnostics: () => {
+          const st = b.status(), t = tel.totals();
+          return {
+            build: `${BUILD.stage} ${BUILD.commit.slice(0, 7)}`,
+            url: location.href,
+            baseUrl: import.meta.env.BASE_URL,
+            userAgent: navigator.userAgent,
+            viewport: `${innerWidth}x${innerHeight} @${devicePixelRatio}`,
+            renderSize: `${st.renderWidth}x${st.renderHeight}`,
+            qualityTier: b.lab.quality.tier,
+            zone: b.lab.state.zone,
+            activeArea: b.lab.activeArea,
+            areas: b.lab.residency.info().map((r) => ({ id: r.id, state: r.state, loads: r.loads, error: r.error, lastLoadMs: r.lastLoadMs === null ? null : Math.round(r.lastLoadMs) })),
+            areaErrors: b.lab.areaErrors,
+            totals: { contextLost: t.naturalLost, jsErrors: t.jsErrors, rejections: t.rejections, nonFinite: t.nonFinite },
+            recentErrors: tel.log.entries.filter((e) => e.kind !== "info").slice(-8).map((e) => `${e.kind}: ${e.message}`),
+            online: navigator.onLine,
+            time: new Date().toISOString(),
+          };
+        },
         lookAt: (x, y, z, r) => {
           const c = b.scene.activeCamera as unknown as { setTarget(v: unknown): void; alpha: number; beta: number; radius: number; target: { clone(): { set(x: number, y: number, z: number): void } } };
           const t = c.target.clone();
@@ -918,12 +948,16 @@ if (!report.pass) {
         health: () => {
           const t = tel.totals(), st = b.status();
           const tex = b.lab.memoryAudit().lines.filter((l) => /Textures|environment/.test(l.category)).reduce((a, l) => a + l.bytes, 0);
-          return { textureMB: tex / 1048576, contextLost: t.naturalLost, jsErrors: t.jsErrors + t.rejections, nonFinite: t.nonFinite, engines: tel.lifecycle.engineInits, scenes: tel.lifecycle.sceneInits, loops: st.activeRenderLoops, tier: b.lab.quality.tier, build: `${BUILD.stage} ${BUILD.commit.slice(0, 7)}`, renderSize: `${st.renderWidth}×${st.renderHeight}` };
+          return { textureMB: tex / 1048576, contextLost: t.naturalLost, jsErrors: t.jsErrors + t.rejections, nonFinite: t.nonFinite, engines: tel.lifecycle.engineInits, scenes: tel.lifecycle.sceneInits, loops: st.activeRenderLoops, tier: b.lab.quality.tier, build: `${BUILD.stage} ${BUILD.commit.slice(0, 7)}`, renderSize: `${st.renderWidth}×${st.renderHeight}`, mapId: b.lab.activeArea === "forest" ? "emerald-forest" : `rendering-lab:${b.lab.activeArea}` };
         },
       });
+      b.lab.character.assetVersion = BUILD.commit.slice(0, 12);
+      // ?play=1 → the game, ?charlab=1 → Character Lab. Both go through the entry state machine, which waits for the
+      // lab to finish booting (before HF1 the request was issued here, too early, and was then lost).
       const qs = new URLSearchParams(location.search);
-      if (qs.get("play") === "1") play.enter();
-      else if (qs.get("charlab") === "1") play.openCharLab(true);
+      const flag = (k: string) => { const v = qs.get(k); return v !== null && v !== "0" && v.toLowerCase() !== "false"; };
+      if (flag("play")) play.enter();
+      else if (flag("charlab")) play.openCharLab(true);
       if (w.__BTA__) {
         w.__BTA__.play = {
           enter: () => play.enter(),
@@ -935,6 +969,7 @@ if (!report.pass) {
           info: () => b.lab.character.info(),
           run: (on: boolean) => play.setRun(on),
           perfTest: (seconds: number) => play.perfTest(seconds),
+          entry: () => play.entryState(),
           input: (x: number, y: number, run: boolean) => { const i = b.lab.character.input; i.x = x; i.y = y; play.setRun(run); },
           fov: (deg: number) => { b.lab.character.playFovDeg = deg; },
           orbitFrom: (rel: number, beta: number, radius: number) => {

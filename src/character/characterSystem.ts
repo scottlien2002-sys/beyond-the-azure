@@ -69,6 +69,8 @@ export interface CharacterInfo {
 
 const CORE = /upperBack|midBack|lowerBack|pelvis|thigh|calf|pauldron|scabbard/;
 
+export type CharLoadStage = "idle" | "model" | "equipment" | "animation" | "ready" | "failed";
+
 /** LOD set that casts the shadows (see applyLod) */
 const SHADOW_LOD = 2;
 const MAIN_LAYER = 0x0fffffff;
@@ -168,17 +170,49 @@ export class CharacterSystem {
     return m;
   }
 
+  /** what the loader is doing (drives the entry screen — real stages, not a timer) */
+  loadStage: CharLoadStage = "idle";
+  /** set when load() failed: the stage, the reason and the asset that was being fetched */
+  loadError: { stage: CharLoadStage; message: string; asset: string } | null = null;
+  /** asset currently being fetched */
+  private currentAsset = "";
+  /** appended to the JSON data files so a new build never reads a cached copy written for an older one */
+  assetVersion = "";
+
   private async json<T>(path: string): Promise<T> {
-    const r = await fetch(`${this.baseUrl}${path}`);
-    if (!r.ok) throw new Error(`${path} ${r.status}`);
-    return JSON.parse(await r.text()) as T;
+    this.currentAsset = path;
+    const url = `${this.baseUrl}${path}${this.assetVersion ? `?v=${encodeURIComponent(this.assetVersion)}` : ""}`;
+    let r: Response;
+    try {
+      r = await fetch(url);
+    } catch (e) {
+      this.currentAsset = path; // several JSON files load in parallel: name the one that failed
+      throw new Error(`無法下載 ${path}（${String(e)}）`);
+    }
+    if (!r.ok) {
+      this.currentAsset = path;
+      throw new Error(`${path} 回應 HTTP ${r.status}`);
+    }
+    try {
+      return JSON.parse(await r.text()) as T;
+    } catch (e) {
+      this.currentAsset = path;
+      throw new Error(`${path} 不是有效的 JSON（${String(e)}）`);
+    }
   }
 
   private async glb(path: string): Promise<{ root: TransformNode; meshes: Mesh[]; nodes: TransformNode[] }> {
+    this.currentAsset = path;
     await import("@babylonjs/loaders/glTF/2.0");
     const { SceneLoader } = await import("@babylonjs/core/Loading/sceneLoader");
     const i = path.lastIndexOf("/");
-    const c = await SceneLoader.LoadAssetContainerAsync(`${this.baseUrl}${path.slice(0, i + 1)}`, path.slice(i + 1), this.scene);
+    let c;
+    try {
+      c = await SceneLoader.LoadAssetContainerAsync(`${this.baseUrl}${path.slice(0, i + 1)}`, path.slice(i + 1), this.scene);
+    } catch (e) {
+      this.currentAsset = path;
+      throw new Error(`無法載入模型 ${path}（${e instanceof Error ? e.message : String(e)}）`);
+    }
     c.addAllToScene();
     for (const m of c.materials) m.dispose(); // replaced by our own PBR materials
     const meshes = c.meshes.filter((m): m is Mesh => m instanceof Mesh && m.getTotalVertices() > 0);
@@ -196,6 +230,25 @@ export class CharacterSystem {
 
   async load(world: WorldQuery): Promise<void> {
     if (this.loaded) return;
+    this.loadError = null;
+    this.loadStage = "model";
+    this.status = "載入中";
+    try {
+      await this.loadInner(world);
+      this.loadStage = "ready";
+    } catch (e) {
+      const stage = this.loadStage;
+      const err = { stage, message: e instanceof Error ? e.message : String(e), asset: this.currentAsset };
+      // no half-built character in the scene
+      try { this.release(); } catch { /* best effort */ }
+      this.loadError = err;
+      this.status = `載入失敗：${err.message}`;
+      this.loadStage = "failed";
+      throw e;
+    }
+  }
+
+  private async loadInner(world: WorldQuery): Promise<void> {
     this.world = world;
     const M = await this.json<CharacterManifest>("assets/characters/character-manifest.json");
     this.manifest = M;
@@ -239,11 +292,14 @@ export class CharacterSystem {
       g.root.dispose(true, false);
       return { holder, lods };
     };
+    this.loadStage = "equipment";
     const sw = await equip("sword", M.sword);
     const sc = await equip("scabbard", M.scabbard);
     this.swordHolder = sw.holder; this.swordLods = sw.lods;
     this.scabbardHolder = sc.holder; this.scabLods = sc.lods;
     // --- cape: dynamic meshes (world space, positioned at the character root)
+    this.loadStage = "animation";
+    this.currentAsset = M.cape.json;
     this.capeJson = capeJ;
     this.cape = new CapeSim(capeJ);
     this.capeBind = capeJ.rest.map((p, i) => new SkinnedPoint(this.skel!, p, capeJ.bindJoints[i]!, capeJ.bindWeights[i]!));
@@ -751,6 +807,7 @@ export class CharacterSystem {
     this.cape = null;
     this.needCapeReset = true;
     this.loaded = false;
+    this.loadStage = "idle";
     this.status = "已釋放";
   }
 }
