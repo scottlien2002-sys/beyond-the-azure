@@ -319,13 +319,16 @@ try {
     const page = f!.page;
     await page.unroute("**/CHR-001_Adventurer.glb*");
     await tap(page, "#playLoadRetry");
+    // the tap becomes a click a moment later: wait until the old failure is gone before watching the new attempt
+    let restarted = false;
+    for (let k = 0; k < 100 && !restarted; k++) { restarted = !(await play(page, "entry()")).failure; if (!restarted) await sleep(100); }
     const e = await waitEntry(page);
     await frames(page, 3);
     await settle(page);
     const w = await world(page);
     await shot(page, `${shotDir}/load_retry_game.png`);
     const ok = !e.failure && !e.timeout && e.last?.ok === true && inGame(w);
-    S.check("E13", "資產恢復後按「重新嘗試」可進入遊戲（不必重新整理）", ok, `${describe(w)}；階段 ${stagesText(e)}`);
+    S.check("E13", "資產恢復後按「重新嘗試」可進入遊戲（不必重新整理）", ok && restarted, `按下後重新開始=${restarted}${e.failure ? `；再次失敗：${e.failure.label}／${e.failure.reason}` : ""}；${describe(w)}；階段 ${stagesText(e)}`);
     await noteLife("失敗後重試頁面", f!);
     await f!.context.close();
     f = null;
