@@ -1,0 +1,23 @@
+R1 ?play=1 {"label":"R1 ?play=1","atS":0,"labReady":false,"playing":false,"forest":"loading","forestActive":false,"charLoaded":false,"drawCalls":0}
+R1 ?play=1 {"label":"R1 ?play=1","atS":1,"labReady":true,"playing":false,"forest":"loading","forestActive":false,"charLoaded":false,"drawCalls":13}
+R1 ?play=1 {"label":"R1 ?play=1","atS":6,"labReady":true,"playing":false,"forest":"unloaded","forestActive":false,"charLoaded":false,"drawCalls":59}
+R2 early tap {"label":"R2 early tap","atS":1,"labReady":true,"playing":false,"forest":"loading","forestActive":false,"charLoaded":false,"drawCalls":58}
+R2 early tap {"label":"R2 early tap","atS":8,"labReady":true,"playing":false,"forest":"resident","forestActive":true,"charLoaded":true,"drawCalls":178}
+R2 early tap {"label":"R2 early tap","atS":9,"labReady":true,"playing":true,"forest":"resident","forestActive":true,"charLoaded":true,"drawCalls":164}
+R3 late tap {"label":"R3 late tap","atS":0,"labReady":true,"playing":false,"forest":"loading","forestActive":false,"charLoaded":false,"drawCalls":59}
+R3 late tap {"label":"R3 late tap","atS":7,"labReady":true,"playing":false,"forest":"resident","forestActive":true,"charLoaded":true,"drawCalls":179}
+R3 late tap {"label":"R3 late tap","atS":8,"labReady":true,"playing":true,"forest":"resident","forestActive":true,"charLoaded":true,"drawCalls":164}
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/repro-entry.ts:81:18) {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}

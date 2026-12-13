@@ -1,0 +1,101 @@
+{
+ "build": "03aa653 (Stage 4.10)",
+ "evidence": "headless Chromium + SwiftShader, touch emulation; not iPhone Safari",
+ "cases": [
+  {
+   "id": "R1",
+   "what": "直接開啟 ?play=1",
+   "enteredGame": false,
+   "end": {
+    "labReady": true,
+    "playing": false,
+    "forest": "unloaded",
+    "forestActive": false,
+    "charLoaded": false,
+    "drawCalls": 59
+   },
+   "timeline": [
+    {
+     "label": "R1 ?play=1",
+     "atS": 0,
+     "labReady": false,
+     "playing": false,
+     "forest": "loading",
+     "forestActive": false,
+     "charLoaded": false,
+     "drawCalls": 0
+    },
+    {
+     "label": "R1 ?play=1",
+     "atS": 1,
+     "labReady": true,
+     "playing": false,
+     "forest": "loading",
+     "forestActive": false,
+     "charLoaded": false,
+     "drawCalls": 13
+    },
+    {
+     "label": "R1 ?play=1",
+     "atS": 6,
+     "labReady": true,
+     "playing": false,
+     "forest": "unloaded",
+     "forestActive": false,
+     "charLoaded": false,
+     "drawCalls": 59
+    }
+   ],
+   "errors": []
+  },
+  {
+   "id": "R2",
+   "what": "首頁按鈕一出現就觸控點擊（Lab 尚未就緒），之後再點一次",
+   "labReadyAtTap": true,
+   "enteredGame": true,
+   "enteredAfterSecondTap": true,
+   "end": {
+    "labReady": true,
+    "playing": true,
+    "forest": "resident",
+    "forestActive": true,
+    "charLoaded": true,
+    "drawCalls": 164
+   },
+   "timeline": [
+    {
+     "label": "R2 early tap",
+     "atS": 1,
+     "labReady": true,
+     "playing": false,
+     "forest": "loading",
+     "forestActive": false,
+     "charLoaded": false,
+     "drawCalls": 58
+    },
+    {
+     "label": "R2 early tap",
+     "atS": 8,
+     "labReady": true,
+     "playing": false,
+     "forest": "resident",
+     "forestActive": true,
+     "charLoaded": true,
+     "drawCalls": 178
+    },
+    {
+     "label": "R2 early tap",
+     "atS": 9,
+     "labReady": true,
+     "playing": true,
+     "forest": "resident",
+     "forestActive": true,
+     "charLoaded": true,
+     "drawCalls": 164
+    }
+   ],
+   "errors": []
+  }
+ ],
+ "fatal": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+}
