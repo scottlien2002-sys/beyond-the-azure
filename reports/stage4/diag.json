@@ -1,1844 +1,820 @@
 {
  "rows": [
   {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "spawn",
-   "drawCalls": 191,
-   "triangles": 262958,
-   "mainPass": 272164,
-   "top": [
-    [
-     "terrain",
-     81920
-    ],
-    [
-     "CHR-001_LOD0",
-     32000
-    ],
-    [
-     "tree:lod0",
-     28840
-    ],
-    [
-     "rock",
-     25622
-    ],
-    [
-     "tree:lod1",
-     22204
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod2",
-     8998
-    ],
-    [
-     "mill",
-     8282
-    ],
-    [
-     "shrubFar",
-     7920
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "dense",
-   "drawCalls": 133,
-   "triangles": 223722,
-   "mainPass": 310043,
-   "top": [
-    [
-     "terrain",
-     81920
-    ],
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "tree:lod1",
-     37652
-    ],
-    [
-     "rock",
-     27435
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod0",
-     16076
-    ],
-    [
-     "char",
-     14784
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "tree:lod2",
-     8406
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70",
+   "label": "lod0.9",
    "name": "grass",
-   "drawCalls": 168,
-   "triangles": 296252,
-   "mainPass": 336925,
-   "top": [
-    [
-     "terrain",
-     98304
-    ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "tree:lod0",
-     34996
-    ],
-    [
-     "rock",
-     33533
-    ],
-    [
-     "tree:lod1",
-     22520
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "char",
-     14784
-    ],
-    [
-     "tree:lod2",
-     12462
-    ],
-    [
-     "shrubFar",
-     9416
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "uphill",
-   "drawCalls": 108,
-   "triangles": 218789,
-   "mainPass": 288563,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     80000
-    ],
-    [
-     "tree:lod0",
-     37500
-    ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "rock",
-     22651
-    ],
-    [
-     "char",
-     22176
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     15000
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     10000
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "bank",
-   "drawCalls": 150,
-   "triangles": 179088,
-   "mainPass": 242893,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "tree:lod1",
-     23936
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "mill",
-     15302
-    ],
-    [
-     "rock",
-     13885
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     8000
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "bridge",
-   "drawCalls": 136,
-   "triangles": 182387,
-   "mainPass": 294257,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     96000
-    ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "tree:lod1",
-     26732
-    ],
-    [
-     "char",
-     25872
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod0",
-     12392
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     12000
-    ],
-    [
-     "rock",
-     8713
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "mill",
    "drawCalls": 160,
-   "triangles": 254659,
-   "mainPass": 311926,
-   "top": [
-    [
-     "terrain",
-     73728
+   "triangles": 271080,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 153,
+    "lod": [
+     9,
+     33,
+     111
     ],
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "tree:lod1",
-     27764
-    ],
-    [
-     "rock",
-     24070
-    ],
-    [
-     "tree:lod0",
-     20980
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "tree:lod2",
-     10130
-    ]
-   ]
+    "culled": 177,
+    "visibleGround": 646,
+    "treeTriangles": 64802,
+    "groundTriangles": 19420,
+    "updates": 125,
+    "lastUpdateMs": 4.900000000023283,
+    "groundVisited": 6163,
+    "groundByKind": {
+     "grassTuft": 350,
+     "shrub": 11,
+     "shrubFar": 113,
+     "fern": 121,
+     "flowers0": 28,
+     "flowers1": 5,
+     "flowers2": 18
+    }
+   },
+   "rocks": 32621
   },
   {
-   "tier": "medium",
-   "label": "fovH70",
-   "name": "castle",
-   "drawCalls": 85,
-   "triangles": 162487,
-   "mainPass": 279256,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     96000
+   "label": "lod0.9",
+   "name": "southRoad",
+   "drawCalls": 173,
+   "triangles": 270581,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 176,
+    "lod": [
+     9,
+     38,
+     129
     ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "char",
-     25872
-    ],
-    [
-     "tree:lod0",
-     18868
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     12000
-    ],
-    [
-     "tree:lod1",
-     11184
-    ],
-    [
-     "shrubFar",
-     8888
-    ]
-   ]
+    "culled": 154,
+    "visibleGround": 819,
+    "treeTriangles": 73278,
+    "groundTriangles": 14764,
+    "updates": 131,
+    "lastUpdateMs": 4.800000000046566,
+    "groundVisited": 4594,
+    "groundByKind": {
+     "grassTuft": 496,
+     "shrub": 11,
+     "shrubFar": 71,
+     "fern": 55,
+     "flowers0": 131,
+     "flowers1": 36,
+     "flowers2": 19
+    }
+   },
+   "rocks": 36110
   },
   {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
+   "label": "lod0.9",
+   "name": "swCorner",
+   "drawCalls": 173,
+   "triangles": 325945,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 195,
+    "lod": [
+     14,
+     48,
+     133
+    ],
+    "culled": 135,
+    "visibleGround": 717,
+    "treeTriangles": 90358,
+    "groundTriangles": 22814,
+    "updates": 137,
+    "lastUpdateMs": 4.5,
+    "groundVisited": 4133,
+    "groundByKind": {
+     "grassTuft": 359,
+     "shrub": 13,
+     "shrubFar": 124,
+     "fern": 173,
+     "flowers0": 31,
+     "flowers1": 12,
+     "flowers2": 5
+    }
+   },
+   "rocks": 37030
+  },
+  {
+   "label": "lod0.9",
+   "name": "seCorner",
+   "drawCalls": 159,
+   "triangles": 265343,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 175,
+    "lod": [
+     11,
+     27,
+     137
+    ],
+    "culled": 155,
+    "visibleGround": 594,
+    "treeTriangles": 72890,
+    "groundTriangles": 11390,
+    "updates": 143,
+    "lastUpdateMs": 6.400000000023283,
+    "groundVisited": 4702,
+    "groundByKind": {
+     "grassTuft": 459,
+     "shrub": 18,
+     "shrubFar": 18,
+     "fern": 64,
+     "flowers0": 21,
+     "flowers1": 7,
+     "flowers2": 7
+    }
+   },
+   "rocks": 37278
+  },
+  {
+   "label": "lod0.9",
+   "name": "centre",
+   "drawCalls": 160,
+   "triangles": 260460,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 72,
+    "lod": [
+     14,
+     26,
+     32
+    ],
+    "culled": 258,
+    "visibleGround": 878,
+    "treeTriangles": 57428,
+    "groundTriangles": 22226,
+    "updates": 150,
+    "lastUpdateMs": 5.300000000046566,
+    "groundVisited": 6043,
+    "groundByKind": {
+     "grassTuft": 577,
+     "shrub": 31,
+     "shrubFar": 57,
+     "fern": 155,
+     "flowers0": 36,
+     "flowers1": 13,
+     "flowers2": 9
+    }
+   },
+   "rocks": 18939
+  },
+  {
+   "label": "lod0.9",
    "name": "spawn",
-   "drawCalls": 171,
-   "triangles": 234688,
-   "mainPass": 289186,
-   "top": [
-    [
-     "terrain",
-     81920
+   "drawCalls": 181,
+   "triangles": 245155,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 123,
+    "lod": [
+     11,
+     27,
+     85
     ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "tree:lod0",
-     26948
-    ],
-    [
-     "rock",
-     25014
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod1",
-     17000
-    ],
-    [
-     "char",
-     11088
-    ],
-    [
-     "tree:lod2",
-     10036
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ]
-   ]
+    "culled": 207,
+    "visibleGround": 778,
+    "treeTriangles": 55306,
+    "groundTriangles": 15828,
+    "updates": 157,
+    "lastUpdateMs": 4.900000000023283,
+    "groundVisited": 6428,
+    "groundByKind": {
+     "grassTuft": 456,
+     "shrub": 7,
+     "shrubFar": 94,
+     "fern": 67,
+     "flowers0": 110,
+     "flowers1": 36,
+     "flowers2": 8
+    }
+   },
+   "rocks": 25318
   },
   {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
-   "name": "dense",
-   "drawCalls": 141,
-   "triangles": 206388,
-   "mainPass": 319293,
-   "top": [
-    [
-     "terrain",
-     81920
-    ],
-    [
-     "CHR-001_LOD0",
-     80000
-    ],
-    [
-     "rock",
-     24267
-    ],
-    [
-     "tree:lod1",
-     23816
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod0",
-     16076
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     15000
-    ],
-    [
-     "tree:lod2",
-     10812
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
+   "label": "lod0.8",
    "name": "grass",
    "drawCalls": 163,
-   "triangles": 275192,
-   "mainPass": 354933,
-   "top": [
-    [
-     "terrain",
-     98304
+   "triangles": 263146,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 153,
+    "lod": [
+     6,
+     31,
+     116
     ],
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "rock",
-     31421
-    ],
-    [
-     "tree:lod0",
-     26528
-    ],
-    [
-     "tree:lod1",
-     22112
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     15000
-    ],
-    [
-     "tree:lod2",
-     12942
-    ]
-   ]
+    "culled": 177,
+    "visibleGround": 646,
+    "treeTriangles": 55760,
+    "groundTriangles": 19252,
+    "updates": 163,
+    "lastUpdateMs": 5.199999999953434,
+    "groundVisited": 6163,
+    "groundByKind": {
+     "grassTuft": 350,
+     "shrub": 10,
+     "shrubFar": 114,
+     "fern": 121,
+     "flowers0": 28,
+     "flowers1": 5,
+     "flowers2": 18
+    }
+   },
+   "rocks": 31421
   },
   {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
-   "name": "uphill",
-   "drawCalls": 108,
-   "triangles": 208861,
-   "mainPass": 310251,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     96000
-    ],
-    [
-     "tree:lod0",
-     32868
-    ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "char",
-     25872
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     21000
-    ],
-    [
-     "rock",
-     18895
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     14000
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
-   "name": "bank",
-   "drawCalls": 147,
-   "triangles": 165451,
-   "mainPass": 259185,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     80000
-    ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "char",
-     22176
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod1",
-     17140
-    ],
-    [
-     "rock",
-     12669
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     12000
-    ],
-    [
-     "mill",
-     9446
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
-   "name": "bridge",
-   "drawCalls": 137,
-   "triangles": 167845,
-   "mainPass": 307051,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     112000
-    ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "char",
-     29568
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     24000
-    ],
-    [
-     "tree:lod1",
-     23120
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     16000
-    ],
-    [
-     "tree:lod0",
-     7760
-    ],
-    [
-     "rock",
-     6305
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
-   "name": "mill",
-   "drawCalls": 150,
-   "triangles": 230165,
-   "mainPass": 329768,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     80000
-    ],
-    [
-     "terrain",
-     73728
-    ],
-    [
-     "tree:lod1",
-     25612
-    ],
-    [
-     "rock",
-     23462
-    ],
-    [
-     "char",
-     22176
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     12000
-    ],
-    [
-     "tree:lod0",
-     11156
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH70+lod0.85",
-   "name": "castle",
-   "drawCalls": 85,
-   "triangles": 153003,
-   "mainPass": 300920,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     112000
-    ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "char",
-     29568
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     24000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     16000
-    ],
-    [
-     "tree:lod1",
-     13572
-    ],
-    [
-     "tree:lod0",
-     10436
-    ],
-    [
-     "shrubFar",
-     9152
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "spawn",
-   "drawCalls": 183,
-   "triangles": 286371,
-   "mainPass": 285077,
-   "top": [
-    [
-     "terrain",
-     90112
-    ],
-    [
-     "tree:lod0",
-     34816
-    ],
-    [
-     "rock",
-     33101
-    ],
-    [
-     "tree:lod1",
-     26336
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "CHR-001_LOD0",
-     16000
-    ],
-    [
-     "tree:lod2",
-     10290
-    ],
-    [
-     "shrubFar",
-     10208
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "dense",
-   "drawCalls": 151,
-   "triangles": 271358,
-   "mainPass": 319167,
-   "top": [
-    [
-     "terrain",
-     90112
-    ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "tree:lod1",
-     45244
-    ],
-    [
-     "rock",
-     32315
-    ],
-    [
-     "tree:lod0",
-     19204
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "char",
-     14784
-    ],
-    [
-     "tree:lod2",
-     9696
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "grass",
+   "label": "lod0.8",
+   "name": "southRoad",
    "drawCalls": 175,
-   "triangles": 322471,
-   "mainPass": 347140,
-   "top": [
-    [
-     "terrain",
-     106496
+   "triangles": 270227,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 176,
+    "lod": [
+     8,
+     31,
+     137
     ],
-    [
-     "rock",
-     38968
-    ],
-    [
-     "tree:lod0",
-     34996
-    ],
-    [
-     "CHR-001_LOD0",
-     32000
-    ],
-    [
-     "tree:lod1",
-     26908
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "char",
-     14784
-    ],
-    [
-     "tree:lod2",
-     14336
-    ],
-    [
-     "shrubFar",
-     10472
-    ]
-   ]
+    "culled": 154,
+    "visibleGround": 819,
+    "treeTriangles": 64478,
+    "groundTriangles": 14428,
+    "updates": 169,
+    "lastUpdateMs": 4.900000000023283,
+    "groundVisited": 4594,
+    "groundByKind": {
+     "grassTuft": 496,
+     "shrub": 9,
+     "shrubFar": 73,
+     "fern": 55,
+     "flowers0": 131,
+     "flowers1": 36,
+     "flowers2": 19
+    }
+   },
+   "rocks": 34302
   },
   {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "uphill",
-   "drawCalls": 130,
-   "triangles": 258337,
-   "mainPass": 296461,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "tree:lod0",
-     41320
-    ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "rock",
-     25319
-    ],
-    [
-     "char",
-     22176
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     15000
-    ],
-    [
-     "tree:lod1",
-     13408
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     12000
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "bank",
-   "drawCalls": 161,
-   "triangles": 197176,
-   "mainPass": 240766,
-   "top": [
-    [
-     "terrain",
-     49152
-    ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "tree:lod1",
-     27792
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "rock",
-     17310
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     10000
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "bridge",
-   "drawCalls": 141,
-   "triangles": 197146,
-   "mainPass": 282712,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     80000
-    ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "tree:lod1",
-     30324
-    ],
-    [
-     "char",
-     25872
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     14000
-    ],
-    [
-     "tree:lod0",
-     12392
-    ],
-    [
-     "rock",
-     11126
-    ]
-   ]
-  },
-  {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "mill",
+   "label": "lod0.8",
+   "name": "swCorner",
    "drawCalls": 171,
-   "triangles": 279249,
-   "mainPass": 319404,
-   "top": [
-    [
-     "terrain",
-     81920
+   "triangles": 299555,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 195,
+    "lod": [
+     10,
+     47,
+     138
     ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "tree:lod1",
-     33192
-    ],
-    [
-     "rock",
-     28402
-    ],
-    [
-     "tree:lod0",
-     20980
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "shrubFar",
-     11968
-    ]
-   ]
+    "culled": 135,
+    "visibleGround": 717,
+    "treeTriangles": 77956,
+    "groundTriangles": 22478,
+    "updates": 176,
+    "lastUpdateMs": 5.599999999976717,
+    "groundVisited": 4133,
+    "groundByKind": {
+     "grassTuft": 359,
+     "shrub": 11,
+     "shrubFar": 126,
+     "fern": 173,
+     "flowers0": 31,
+     "flowers1": 12,
+     "flowers2": 5
+    }
+   },
+   "rocks": 35662
   },
   {
-   "tier": "medium",
-   "label": "fovH85(old)",
-   "name": "castle",
-   "drawCalls": 106,
-   "triangles": 189833,
-   "mainPass": 277864,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     80000
+   "label": "lod0.8",
+   "name": "seCorner",
+   "drawCalls": 154,
+   "triangles": 282233,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 175,
+    "lod": [
+     11,
+     16,
+     148
     ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "char",
-     25872
-    ],
-    [
-     "tree:lod0",
-     18868
-    ],
-    [
-     "tree:lod1",
-     18480
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     14000
-    ],
-    [
-     "rock",
-     12556
-    ]
-   ]
+    "culled": 155,
+    "visibleGround": 594,
+    "treeTriangles": 66604,
+    "groundTriangles": 10550,
+    "updates": 182,
+    "lastUpdateMs": 4.200000000069849,
+    "groundVisited": 4702,
+    "groundByKind": {
+     "grassTuft": 459,
+     "shrub": 13,
+     "shrubFar": 23,
+     "fern": 64,
+     "flowers0": 21,
+     "flowers1": 7,
+     "flowers2": 7
+    }
+   },
+   "rocks": 34558
   },
   {
-   "tier": "high",
-   "label": "fovH70",
+   "label": "lod0.8",
+   "name": "centre",
+   "drawCalls": 163,
+   "triangles": 254076,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 72,
+    "lod": [
+     14,
+     16,
+     42
+    ],
+    "culled": 258,
+    "visibleGround": 878,
+    "treeTriangles": 52044,
+    "groundTriangles": 21554,
+    "updates": 189,
+    "lastUpdateMs": 5.5,
+    "groundVisited": 6043,
+    "groundByKind": {
+     "grassTuft": 577,
+     "shrub": 27,
+     "shrubFar": 61,
+     "fern": 155,
+     "flowers0": 36,
+     "flowers1": 13,
+     "flowers2": 9
+    }
+   },
+   "rocks": 16531
+  },
+  {
+   "label": "lod0.8",
    "name": "spawn",
-   "drawCalls": 270,
-   "triangles": 347804,
-   "mainPass": 277852,
-   "top": [
-    [
-     "terrain",
-     81920
+   "drawCalls": 170,
+   "triangles": 232178,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 123,
+    "lod": [
+     11,
+     19,
+     93
     ],
-    [
-     "CHR-001_LOD0",
-     32000
-    ],
-    [
-     "tree:lod0",
-     28840
-    ],
-    [
-     "rock",
-     25622
-    ],
-    [
-     "tree:lod1",
-     22204
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "char",
-     11088
-    ],
-    [
-     "tree:lod2",
-     8998
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
+    "culled": 207,
+    "visibleGround": 778,
+    "treeTriangles": 51338,
+    "groundTriangles": 15324,
+    "updates": 196,
+    "lastUpdateMs": 8.29999999993015,
+    "groundVisited": 6428,
+    "groundByKind": {
+     "grassTuft": 456,
+     "shrub": 4,
+     "shrubFar": 97,
+     "fern": 67,
+     "flowers0": 110,
+     "flowers1": 36,
+     "flowers2": 8
+    }
+   },
+   "rocks": 22598
   },
   {
-   "tier": "high",
-   "label": "fovH70",
-   "name": "dense",
-   "drawCalls": 225,
-   "triangles": 329073,
-   "mainPass": 315731,
-   "top": [
-    [
-     "terrain",
-     81920
-    ],
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "tree:lod1",
-     37652
-    ],
-    [
-     "rock",
-     27435
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod0",
-     16076
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     10000
-    ]
-   ]
-  },
-  {
-   "tier": "high",
-   "label": "fovH70",
+   "label": "lod0.7",
    "name": "grass",
-   "drawCalls": 245,
-   "triangles": 385839,
-   "mainPass": 342613,
-   "top": [
-    [
-     "terrain",
-     98304
+   "drawCalls": 156,
+   "triangles": 254788,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 153,
+    "lod": [
+     6,
+     26,
+     121
     ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "tree:lod0",
-     34996
-    ],
-    [
-     "rock",
-     33533
-    ],
-    [
-     "tree:lod1",
-     22520
-    ],
-    [
-     "char",
-     18480
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod2",
-     12462
-    ],
-    [
-     "shrubFar",
-     9416
-    ]
-   ]
+    "culled": 177,
+    "visibleGround": 646,
+    "treeTriangles": 52690,
+    "groundTriangles": 19084,
+    "updates": 203,
+    "lastUpdateMs": 5.099999999976717,
+    "groundVisited": 6163,
+    "groundByKind": {
+     "grassTuft": 350,
+     "shrub": 9,
+     "shrubFar": 115,
+     "fern": 121,
+     "flowers0": 28,
+     "flowers1": 5,
+     "flowers2": 18
+    }
+   },
+   "rocks": 30661
   },
   {
-   "tier": "high",
-   "label": "fovH70",
-   "name": "uphill",
-   "drawCalls": 177,
-   "triangles": 297736,
-   "mainPass": 294251,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     80000
+   "label": "lod0.7",
+   "name": "southRoad",
+   "drawCalls": 166,
+   "triangles": 255982,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 176,
+    "lod": [
+     7,
+     25,
+     144
     ],
-    [
-     "tree:lod0",
-     37500
-    ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "char",
-     25872
-    ],
-    [
-     "rock",
-     22651
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     15000
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     12000
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
+    "culled": 154,
+    "visibleGround": 819,
+    "treeTriangles": 59224,
+    "groundTriangles": 13756,
+    "updates": 210,
+    "lastUpdateMs": 4.900000000023283,
+    "groundVisited": 4594,
+    "groundByKind": {
+     "grassTuft": 496,
+     "shrub": 5,
+     "shrubFar": 77,
+     "fern": 55,
+     "flowers0": 131,
+     "flowers1": 36,
+     "flowers2": 19
+    }
+   },
+   "rocks": 33542
   },
   {
-   "tier": "high",
-   "label": "fovH70",
-   "name": "bank",
-   "drawCalls": 211,
-   "triangles": 232785,
-   "mainPass": 248581,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     64000
+   "label": "lod0.7",
+   "name": "swCorner",
+   "drawCalls": 167,
+   "triangles": 283289,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 195,
+    "lod": [
+     10,
+     36,
+     149
     ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "tree:lod1",
-     23936
-    ],
-    [
-     "char",
-     22176
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "mill",
-     15302
-    ],
-    [
-     "rock",
-     13885
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     10000
-    ]
-   ]
+    "culled": 135,
+    "visibleGround": 717,
+    "treeTriangles": 72390,
+    "groundTriangles": 21806,
+    "updates": 216,
+    "lastUpdateMs": 10.5,
+    "groundVisited": 4133,
+    "groundByKind": {
+     "grassTuft": 359,
+     "shrub": 7,
+     "shrubFar": 130,
+     "fern": 173,
+     "flowers0": 31,
+     "flowers1": 12,
+     "flowers2": 5
+    }
+   },
+   "rocks": 35054
   },
   {
-   "tier": "high",
-   "label": "fovH70",
-   "name": "bridge",
-   "drawCalls": 194,
-   "triangles": 258569,
-   "mainPass": 299945,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     96000
+   "label": "lod0.7",
+   "name": "seCorner",
+   "drawCalls": 150,
+   "triangles": 265973,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 175,
+    "lod": [
+     10,
+     13,
+     152
     ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "char",
-     29568
-    ],
-    [
-     "tree:lod1",
-     26732
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     14000
-    ],
-    [
-     "tree:lod0",
-     12392
-    ],
-    [
-     "rock",
-     8713
-    ]
-   ]
+    "culled": 155,
+    "visibleGround": 594,
+    "treeTriangles": 60452,
+    "groundTriangles": 10046,
+    "updates": 222,
+    "lastUpdateMs": 4.800000000046566,
+    "groundVisited": 4702,
+    "groundByKind": {
+     "grassTuft": 459,
+     "shrub": 10,
+     "shrubFar": 26,
+     "fern": 64,
+     "flowers0": 21,
+     "flowers1": 7,
+     "flowers2": 7
+    }
+   },
+   "rocks": 33950
   },
   {
-   "tier": "high",
-   "label": "fovH70",
-   "name": "mill",
-   "drawCalls": 210,
-   "triangles": 324614,
-   "mainPass": 317614,
-   "top": [
-    [
-     "terrain",
-     73728
+   "label": "lod0.7",
+   "name": "centre",
+   "drawCalls": 148,
+   "triangles": 240694,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 72,
+    "lod": [
+     14,
+     9,
+     49
     ],
-    [
-     "CHR-001_LOD0",
-     64000
-    ],
-    [
-     "tree:lod1",
-     27764
-    ],
-    [
-     "rock",
-     24070
-    ],
-    [
-     "char",
-     22176
-    ],
-    [
-     "tree:lod0",
-     20980
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     12000
-    ],
-    [
-     "tree:lod2",
-     10130
-    ]
-   ]
+    "culled": 258,
+    "visibleGround": 878,
+    "treeTriangles": 48554,
+    "groundTriangles": 20546,
+    "updates": 229,
+    "lastUpdateMs": 7.200000000069849,
+    "groundVisited": 6043,
+    "groundByKind": {
+     "grassTuft": 577,
+     "shrub": 21,
+     "shrubFar": 67,
+     "fern": 155,
+     "flowers0": 36,
+     "flowers1": 13,
+     "flowers2": 9
+    }
+   },
+   "rocks": 15027
   },
   {
-   "tier": "high",
-   "label": "fovH70",
-   "name": "castle",
-   "drawCalls": 153,
-   "triangles": 233930,
-   "mainPass": 284944,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     96000
-    ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "char",
-     29568
-    ],
-    [
-     "tree:lod0",
-     18868
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     18000
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     14000
-    ],
-    [
-     "tree:lod1",
-     11184
-    ],
-    [
-     "shrubFar",
-     8888
-    ]
-   ]
-  },
-  {
-   "tier": "low",
-   "label": "fovH70",
+   "label": "lod0.7",
    "name": "spawn",
-   "drawCalls": 153,
-   "triangles": 182532,
-   "mainPass": 287113,
-   "top": [
-    [
-     "terrain",
-     81920
+   "drawCalls": 164,
+   "triangles": 204596,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 123,
+    "lod": [
+     6,
+     19,
+     98
     ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "rock",
-     22598
-    ],
-    [
-     "char",
-     20176
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod0",
-     15740
-    ],
-    [
-     "tree:lod1",
-     14592
-    ],
-    [
-     "tree:lod2",
-     10862
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ]
-   ]
+    "culled": 207,
+    "visibleGround": 778,
+    "treeTriangles": 37184,
+    "groundTriangles": 15156,
+    "updates": 236,
+    "lastUpdateMs": 5.300000000046566,
+    "groundVisited": 6428,
+    "groundByKind": {
+     "grassTuft": 456,
+     "shrub": 3,
+     "shrubFar": 98,
+     "fern": 67,
+     "flowers0": 110,
+     "flowers1": 36,
+     "flowers2": 8
+    }
+   },
+   "rocks": 22598
   },
   {
-   "tier": "low",
-   "label": "fovH70",
-   "name": "dense",
-   "drawCalls": 127,
-   "triangles": 175925,
-   "mainPass": 309614,
-   "top": [
-    [
-     "terrain",
-     81920
-    ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "CHR-001_LOD1",
-     23997
-    ],
-    [
-     "rock",
-     23659
-    ],
-    [
-     "char",
-     23568
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod1",
-     17448
-    ],
-    [
-     "tree:lod0",
-     13456
-    ],
-    [
-     "tree:lod2",
-     12040
-    ]
-   ]
-  },
-  {
-   "tier": "low",
-   "label": "fovH70",
+   "label": "lod0.9 no-shadow",
    "name": "grass",
-   "drawCalls": 157,
-   "triangles": 239965,
-   "mainPass": 331178,
-   "top": [
-    [
-     "terrain",
-     98304
+   "drawCalls": 131,
+   "triangles": 222217,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 153,
+    "lod": [
+     9,
+     33,
+     111
     ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "rock",
-     31117
-    ],
-    [
-     "tree:lod0",
-     21896
-    ],
-    [
-     "char",
-     21872
-    ],
-    [
-     "tree:lod1",
-     19724
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod2",
-     13478
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ]
-   ]
+    "culled": 177,
+    "visibleGround": 646,
+    "treeTriangles": 64802,
+    "groundTriangles": 19420,
+    "updates": 246,
+    "lastUpdateMs": 4.699999999953434,
+    "groundVisited": 6163,
+    "groundByKind": {
+     "grassTuft": 350,
+     "shrub": 11,
+     "shrubFar": 113,
+     "fern": 121,
+     "flowers0": 28,
+     "flowers1": 5,
+     "flowers2": 18
+    }
+   },
+   "rocks": 32621
   },
   {
-   "tier": "low",
-   "label": "fovH70",
-   "name": "uphill",
-   "drawCalls": 112,
-   "triangles": 172462,
-   "mainPass": 258890,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     48000
+   "label": "lod0.9 no-shadow",
+   "name": "southRoad",
+   "drawCalls": 138,
+   "triangles": 221538,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 176,
+    "lod": [
+     9,
+     38,
+     129
     ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "tree:lod0",
-     26960
-    ],
-    [
-     "char",
-     25264
-    ],
-    [
-     "CHR-001_LOD1",
-     23997
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "rock",
-     16151
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ],
-    [
-     "mill",
-     8282
-    ]
-   ]
+    "culled": 154,
+    "visibleGround": 819,
+    "treeTriangles": 73278,
+    "groundTriangles": 14764,
+    "updates": 253,
+    "lastUpdateMs": 4.700000000069849,
+    "groundVisited": 4594,
+    "groundByKind": {
+     "grassTuft": 496,
+     "shrub": 11,
+     "shrubFar": 71,
+     "fern": 55,
+     "flowers0": 131,
+     "flowers1": 36,
+     "flowers2": 19
+    }
+   },
+   "rocks": 36110
   },
   {
-   "tier": "low",
-   "label": "fovH70",
-   "name": "bank",
-   "drawCalls": 137,
-   "triangles": 133287,
-   "mainPass": 233073,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     48000
+   "label": "lod0.9 no-shadow",
+   "name": "swCorner",
+   "drawCalls": 144,
+   "triangles": 249306,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 195,
+    "lod": [
+     14,
+     48,
+     133
     ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "char",
-     23568
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "CHR-001_LOD1",
-     15998
-    ],
-    [
-     "mill",
-     15302
-    ],
-    [
-     "tree:lod1",
-     11824
-    ],
-    [
-     "rock",
-     11149
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ]
-   ]
+    "culled": 135,
+    "visibleGround": 717,
+    "treeTriangles": 90358,
+    "groundTriangles": 22814,
+    "updates": 260,
+    "lastUpdateMs": 4.799999999930151,
+    "groundVisited": 4133,
+    "groundByKind": {
+     "grassTuft": 359,
+     "shrub": 13,
+     "shrubFar": 124,
+     "fern": 173,
+     "flowers0": 31,
+     "flowers1": 12,
+     "flowers2": 5
+    }
+   },
+   "rocks": 37030
   },
   {
-   "tier": "low",
-   "label": "fovH70",
-   "name": "bridge",
-   "drawCalls": 132,
-   "triangles": 134929,
-   "mainPass": 245442,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     48000
+   "label": "lod0.9 no-shadow",
+   "name": "seCorner",
+   "drawCalls": 135,
+   "triangles": 233612,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 175,
+    "lod": [
+     11,
+     27,
+     137
     ],
-    [
-     "terrain",
-     40960
-    ],
-    [
-     "char",
-     26960
-    ],
-    [
-     "CHR-001_LOD1",
-     23997
-    ],
-    [
-     "tree:lod1",
-     18344
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ],
-    [
-     "mill",
-     8282
-    ],
-    [
-     "WPN-002_Azure_Scabbard_LOD0",
-     8000
-    ]
-   ]
+    "culled": 155,
+    "visibleGround": 594,
+    "treeTriangles": 72890,
+    "groundTriangles": 11390,
+    "updates": 266,
+    "lastUpdateMs": 9.400000000023283,
+    "groundVisited": 4702,
+    "groundByKind": {
+     "grassTuft": 459,
+     "shrub": 18,
+     "shrubFar": 18,
+     "fern": 64,
+     "flowers0": 21,
+     "flowers1": 7,
+     "flowers2": 7
+    }
+   },
+   "rocks": 37278
   },
   {
-   "tier": "low",
-   "label": "fovH70",
-   "name": "mill",
-   "drawCalls": 146,
-   "triangles": 198298,
-   "mainPass": 294998,
-   "top": [
-    [
-     "terrain",
-     73728
+   "label": "lod0.9 no-shadow",
+   "name": "centre",
+   "drawCalls": 110,
+   "triangles": 188325,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 72,
+    "lod": [
+     14,
+     26,
+     32
     ],
-    [
-     "CHR-001_LOD0",
-     48000
-    ],
-    [
-     "char",
-     23568
-    ],
-    [
-     "rock",
-     23462
-    ],
-    [
-     "tree:lod1",
-     21224
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "CHR-001_LOD1",
-     15998
-    ],
-    [
-     "tree:lod2",
-     11768
-    ],
-    [
-     "tree:lod0",
-     11156
-    ]
-   ]
+    "culled": 258,
+    "visibleGround": 878,
+    "treeTriangles": 57428,
+    "groundTriangles": 22226,
+    "updates": 273,
+    "lastUpdateMs": 5.199999999953434,
+    "groundVisited": 6043,
+    "groundByKind": {
+     "grassTuft": 577,
+     "shrub": 31,
+     "shrubFar": 57,
+     "fern": 155,
+     "flowers0": 36,
+     "flowers1": 13,
+     "flowers2": 9
+    }
+   },
+   "rocks": 18939
   },
   {
-   "tier": "low",
-   "label": "fovH70",
-   "name": "castle",
-   "drawCalls": 83,
-   "triangles": 131324,
-   "mainPass": 245784,
-   "top": [
-    [
-     "CHR-001_LOD0",
-     48000
+   "label": "lod0.9 no-shadow",
+   "name": "spawn",
+   "drawCalls": 138,
+   "triangles": 191352,
+   "trees": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 67,
+    "visibleTrees": 123,
+    "lod": [
+     11,
+     27,
+     85
     ],
-    [
-     "terrain",
-     32768
-    ],
-    [
-     "CHR-001_LOD1",
-     31996
-    ],
-    [
-     "char",
-     26960
-    ],
-    [
-     "landscape",
-     17920
-    ],
-    [
-     "tree:lod1",
-     14368
-    ],
-    [
-     "WPN-001_Azure_Sword_LOD0",
-     9000
-    ],
-    [
-     "tree:lod0",
-     8544
-    ],
-    [
-     "far",
-     8212
-    ]
-   ]
+    "culled": 207,
+    "visibleGround": 778,
+    "treeTriangles": 55306,
+    "groundTriangles": 15828,
+    "updates": 279,
+    "lastUpdateMs": 5.599999999976717,
+    "groundVisited": 6428,
+    "groundByKind": {
+     "grassTuft": 456,
+     "shrub": 7,
+     "shrubFar": 94,
+     "fern": 67,
+     "flowers0": 110,
+     "flowers1": 36,
+     "flowers2": 8
+    }
+   },
+   "rocks": 25318
   }
  ],
  "info": {
@@ -1862,7 +838,7 @@
    4.897735769907634,
    -34
   ],
-  "yawDeg": 66.99999999999999,
+  "yawDeg": 157,
   "speed": 0,
   "blocked": "",
   "onDeck": false,
@@ -1880,7 +856,7 @@
    "slidePerM": 0,
    "reachError": 0,
    "swordReachError": 0,
-   "pelvisOffset": -0.0006395736379669614,
+   "pelvisOffset": -0.0006279090760514805,
    "footIK": true,
    "override": "auto",
    "speedScale": 1
@@ -1888,29 +864,29 @@
   "cape": {
    "tier": "medium",
    "physics": true,
-   "stretch": 1.0600000345565688,
+   "stretch": 1.0599999999999987,
    "penetration": 0,
-   "meanSpeed": 0.008065990303377561,
-   "resets": 1,
+   "meanSpeed": 0.00768534517865654,
+   "resets": 4,
    "nanResets": 0,
    "teleportResets": 0,
-   "steps": 473,
-   "hemBackM": 0.18023778593019651,
+   "steps": 480,
+   "hemBackM": 0.20154332271475622,
    "windScale": 1
   },
   "camera": {
    "dist": 4.8,
    "pitchDeg": 11.459155902616464,
-   "yawDeg": 66.99999999999999,
+   "yawDeg": 157,
    "hit": "",
    "fovYDeg": 35.88867591619562,
    "fovXDeg": 70,
    "fovDefinition": "horizontal"
   },
   "timeMs": {
-   "anim": 0.29999999998835847,
-   "cape": 1.1000000000349246,
-   "total": 1.5
+   "anim": 0.5999999999767169,
+   "cape": 1.400000000023283,
+   "total": 2.2000000000116415
   },
   "texturesReady": true,
   "nonFinite": 0,
@@ -1929,5 +905,46 @@
   "WPN-001_Azure_Sword_LOD2",
   "WPN-002_Azure_Scabbard_LOD2",
   "char:cape:lod2"
- ]
+ ],
+ "shadow": {
+  "config": {
+   "technique": "off",
+   "csmFilter": "pcf",
+   "mapSize": 1024,
+   "cascades": 2,
+   "distance": 30,
+   "bias": 0.002,
+   "normalBias": 0.03,
+   "quality": "medium",
+   "lightSizeUV": 0.02,
+   "lambda": 0.7,
+   "stabilize": true,
+   "blend": 0.1,
+   "redTarget": false
+  },
+  "label": "關閉",
+  "modeKey": "off",
+  "support": {
+   "ok": true,
+   "reason": ""
+  },
+  "generator": "none",
+  "mapSize": 0,
+  "mapCount": 0,
+  "cascades": null,
+  "splitsComputed": null,
+  "splitsBabylon": null,
+  "distance": 30,
+  "activeCasters": 0,
+  "groupCasters": 90,
+  "shadowDrawCalls": 0,
+  "lightDepthRange": null,
+  "biasWorldEstimate": null,
+  "lastSwitchMs": 6870.5,
+  "lastSwitchCompileMs": 3990.9000000001397,
+  "rebuilds": 1,
+  "disposedGenerators": 1,
+  "ready": true,
+  "redFallbacks": []
+ }
 }

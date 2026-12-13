@@ -1,15 +1,15 @@
 # CI summary
-- commit: 5019cebeb5a228324b1e73f84a55d7be8e61a158
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49037758217
-- date: 2026-12-13T00:32:51Z
+- commit: ffe6269aa82cafbfeee02234f792052fd2b6ce0b
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49046942769
+- date: 2026-12-13T00:54:23Z
 - lockfile created this run: false
 
-- suites: character
+- suites: chardiag
 | step | outcome |
 |---|---|
 | npm ci | success |
 | typecheck | success |
-| unit tests | success |
+| unit tests | failure |
 | asset validation | success |
 | build | success |
 | chromium install | success |
@@ -30,6 +30,6 @@
 | Stage 2.2 foliage / bark assets | success |
 | Stage 3.2 structure textures | success |
 | Stage 4.3 character textures | success |
-| Stage 4 character browser tests | failure |
+| Stage 4 character browser tests | success |
 | Stage 2.3 rock assets | success |
 | Stage 2.4 formal sky assets | success |
