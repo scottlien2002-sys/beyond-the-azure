@@ -1,15 +1,15 @@
 # CI summary
-- commit: ffe6269aa82cafbfeee02234f792052fd2b6ce0b
-- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49046942769
-- date: 2026-12-13T00:54:23Z
+- commit: d03554252da8c500eb727d6c3a943e375a2e7107
+- run: https://github.com/scottlien2002-sys/beyond-the-azure/actions/runs/49070520208
+- date: 2026-12-13T06:26:53Z
 - lockfile created this run: false
 
-- suites: chardiag
+- suites: character
 | step | outcome |
 |---|---|
 | npm ci | success |
 | typecheck | success |
-| unit tests | failure |
+| unit tests | success |
 | asset validation | success |
 | build | success |
 | chromium install | success |
