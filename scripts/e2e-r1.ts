@@ -515,7 +515,7 @@ try {
   // ------------------------------------------------------------------ camera
   await G("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復", async () => {
     // a tree crown right behind and above the character: look down from behind so the camera sits in the leaves
-    const pick: any = await ev(page, `(() => { const q = window.__BTA__.play; const out = []; for (let x = -44; x <= 44; x += 6) for (let z = -52; z <= 20; z += 6) { for (const o of q.softAt(x, z, 4)) { if (!String(o.id).startsWith("tree:") || o.r === undefined) continue; const g = q.ground(o.c[0], o.c[2] + 2.2); if (g.water <= 0 && g.circles === 0) out.push({ id: o.id, c: o.c, r: o.r, h: o.c[1] - g.h }); } } out.sort((a, b) => a.h - b.h); return out[0] ?? null; })()`);
+    const pick: any = await ev(page, `(() => { const q = window.__BTA__.play; const out = []; for (let x = -44; x <= 44; x += 6) for (let z = -52; z <= 20; z += 6) { for (const o of q.softAt(x, z, 4)) { if (!String(o.id).startsWith("tree:") || o.r === undefined) continue; const g = q.ground(o.c[0], o.c[2] + 2.2); if (g.water <= 0 && g.circles === 0) out.push({ id: o.id, c: o.c, r: o.r, h: o.c[1] - g.h }); } } const big = out.filter((o) => o.r >= 2.4 && o.h >= 2.5); big.sort((a, b) => a.h - b.h); return big[0] ?? null; })()`);
     if (!pick) throw new Error("附近沒有樹冠");
     // beside the trunk line, so that leaves (not the trunk) are between the camera and the character; of a few
     // positions take the one where the crown hides the character most
@@ -541,6 +541,7 @@ try {
     await frames(page, 14);
     faded = await play(page, "cameraFade()");
     const cam = await play(page, "camState()");
+    const nearSoft: any = await play(page, "softNear(6)");
     const redAfter = await redPixels(page, await shot(page, `${shotDir}/camera_occlusion_after.png`));
     const fAfter = await lab(page, "forestInfo()");
     const cnt: any = (await snap(page)).status.counters;
@@ -556,7 +557,7 @@ try {
       if (clear.trees === 0 && clear.ids.length === 0) break;
     }
     if (!clear) throw new Error("找不到可站立的位置");
-    result.cameraFade = { tree: pick, openPlace: open, before, faded, capePixels: { before: redBefore, after: redAfter, positionsTried: tries }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
+    result.cameraFade = { tree: pick, camera: cam, softWithin6m: nearSoft, openPlace: open, before, faded, capePixels: { before: redBefore, after: redAfter, positionsTried: tries }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
     S.check("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
       before.trees === 0 && faded.trees >= 1 && faded.trees <= 5 && faded.ids.length <= 5 && clear.trees === 0 && clear.ids.length === 0 && cnt.drawCalls <= 250 && redAfter > redBefore + 40 && redAfter >= redBefore * 1.5,
       `關閉時淡化 ${before.trees} 棵 → 開啟後 ${faded.trees} 棵（${faded.ids.join(", ")}）｜畫面中可見的披風（紅色）像素 ${redBefore} → ${redAfter}｜鏡頭距離 ${cam.dist.toFixed(2)} m｜離開後 ${clear.trees} 棵｜Draw Calls ${cnt.drawCalls}`);

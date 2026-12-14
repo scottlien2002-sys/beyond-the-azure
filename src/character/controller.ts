@@ -360,7 +360,7 @@ export const CAM = {
   pad: 0.3,
   headClear: 0.55,
   /** part of a crown's radius that counts as "leaves in the way" (crowns are not solid balls) */
-  softFill: 0.8,
+  softFill: 1,
   /** at most this many soft objects are faded at once */
   softMax: 5,
   /** seconds an object stays faded after the line of sight is clear again (no flicker) */
@@ -454,6 +454,9 @@ export class FollowCamera {
             const u = clamp(((o.c[0] - P[0]) * ab[0] + (o.c[1] - P[1]) * ab[1] + (o.c[2] - P[2]) * ab[2]) / L2, 0, 0.93);
             const dx = P[0] + ab[0] * u - o.c[0], dy = P[1] + ab[1] * u - o.c[1], dz = P[2] + ab[2] * u - o.c[2];
             if (dx * dx + dy * dy + dz * dz < o.r * o.r * CAM.softFill * CAM.softFill) hit = true;
+            // the camera itself sitting in the outer leaves (cards reach a little past the nominal crown)
+            const cx = P[0] - o.c[0], cy = P[1] - o.c[1], cz = P[2] - o.c[2];
+            if (cx * cx + cy * cy + cz * cz < o.r * o.r * 1.3) hit = true;
           } else if (o.h) {
             const c = Math.cos(o.yaw ?? 0), sn = Math.sin(o.yaw ?? 0);
             for (let k = 0; k <= 12 && !hit; k++) {
