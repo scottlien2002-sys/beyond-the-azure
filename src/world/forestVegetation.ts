@@ -79,7 +79,7 @@ export interface VegetationInfo {
 }
 
 /** opacity of the leaves of a tree that stands between the follow camera and the character */
-export const FADE_ALPHA = 0.18;
+export const FADE_ALPHA = 0.08;
 
 export class ForestVegetation {
   readonly meshes: Mesh[] = [];
