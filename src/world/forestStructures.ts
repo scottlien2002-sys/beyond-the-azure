@@ -134,6 +134,39 @@ export class ForestStructures {
   }
 
   /** LOD0 mesh with an LOD1 swap at `dist` (both registered for residency / prewarm) */
+  // ---- Stage 4-R1.3 camera: banners and the mill roof may hide the character; they are faded one by one
+  private softList: { id: string; meshes: Mesh[]; c: [number, number, number]; h: [number, number, number]; vis: number }[] | null = null;
+  softOccluders(): { id: string; c: [number, number, number]; h: [number, number, number]; yaw: number }[] {
+    if (!this.softList) {
+      const groups = new Map<string, Mesh[]>();
+      for (const m of this.meshes) {
+        const k = /^forest:banner:\d+$/.test(m.name) ? m.name : m.name.startsWith("forest:mill:roof") ? "forest:mill:roof" : null;
+        if (k) groups.set(k, [...(groups.get(k) ?? []), m]);
+      }
+      this.softList = [...groups].map(([id, meshes]) => {
+        const m = meshes[0]!;
+        m.computeWorldMatrix(true);
+        const bb = m.getBoundingInfo().boundingBox, c = bb.centerWorld, e = bb.extendSizeWorld;
+        return { id: `mesh:${id}`, meshes, c: [c.x, c.y, c.z], h: [e.x, e.y, e.z], vis: 1 };
+      });
+    }
+    return this.softList.map((s) => ({ id: s.id, c: s.c, h: s.h, yaw: 0 }));
+  }
+  /** ease the listed objects to see-through and everything else back to solid */
+  applyFade(ids: Set<string>, dt: number): number {
+    if (!this.softList) return 0;
+    const k = 1 - Math.exp(-9 * dt);
+    let n = 0;
+    for (const s of this.softList) {
+      const want = ids.has(s.id) ? 0.22 : 1;
+      if (want < 1) n++;
+      s.vis += (want - s.vis) * k;
+      const v = s.vis > 0.995 ? 1 : s.vis;
+      for (const m of s.meshes) m.visibility = v;
+    }
+    return n;
+  }
+
   private lodPair(name: string, k0: MeshKit, k1: MeshKit, mat: PBRMaterial, dist: number): void {
     const hi = this.kitMesh(name, k0, mat, true);
     const lo = this.kitMesh(`${name}:lod1`, k1, mat, false);
@@ -524,6 +557,7 @@ export class ForestStructures {
       m.dispose(false, false);
     }
     this.meshes.length = 0;
+    this.softList = null;
     this.shaftMeshes.length = 0;
     for (const m of this.materials) m.dispose(false, false);
     this.materials.length = 0;

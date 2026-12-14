@@ -217,6 +217,12 @@ export class RenderingLab {
     const applyDetail = () => this.forest.setDetail({ lodScale: tierDetail.lodScale * (this.character.playing ? PLAY_LOD_SCALE : 1), groundRadiusScale: tierDetail.groundRadiusScale });
     this.quality.setVegetationDetail = (d) => { tierDetail = { ...d }; applyDetail(); };
     this.character.onPlayingChanged = applyDetail;
+    // Stage 4-R1.3: only the objects between the follow camera and the character are faded
+    scene.onBeforeRenderObservable.add(() => {
+      this.setLabelsLive(this.activeArea !== "forest");
+      if (this.activeArea !== "forest" || !this.forest.query) return;
+      this.cameraFade = this.forest.applyCameraFade(this.character.fadeIds(), Math.min(0.1, scene.getEngine().getDeltaTime() / 1000));
+    });
     // Stage 4.10: trees beyond the active shadow distance do not need to be drawn into the shadow map
     scene.onBeforeRenderObservable.add(() => {
       const v = this.forest.vegetation;
@@ -439,7 +445,22 @@ export class RenderingLab {
     c.radius = v.r;
   }
 
-  private label(name: string, lines: string[], x: number, y: number, width: number, z = 0.6, group: "lab" | "shadow" = "lab", rotY = 0): void {
+  /** Stage 4-R1.2: the nine lab label textures (9 MB uncompressed) are not needed in the forest — they are freed
+   * while the forest is the active area and drawn again on the way back */
+  private labelSpecs: { name: string; lines: string[]; mat: StandardMaterial }[] = [];
+  private labelsLive = true;
+  private setLabelsLive(on: boolean): void {
+    if (on === this.labelsLive) return;
+    this.labelsLive = on;
+    for (const s of this.labelSpecs) {
+      if (on) s.mat.emissiveTexture = this.drawLabel(s.name, s.lines);
+      else {
+        s.mat.emissiveTexture?.dispose();
+        s.mat.emissiveTexture = null;
+      }
+    }
+  }
+  private drawLabel(name: string, lines: string[]): DynamicTexture {
     const h = 256;
     const dt = new DynamicTexture(`label:${name}`, { width: 1024, height: h }, this.scene, false);
     const ctx = dt.getContext() as unknown as CanvasRenderingContext2D;
@@ -457,11 +478,17 @@ export class RenderingLab {
     }
     lines.forEach((l, i) => ctx.fillText(l, 24, fs * (i + 1.05)));
     dt.update();
+    return dt;
+  }
+
+  private label(name: string, lines: string[], x: number, y: number, width: number, z = 0.6, group: "lab" | "shadow" = "lab", rotY = 0): void {
+    const dt = this.drawLabel(name, lines);
     const mat = new StandardMaterial(`labelMat:${name}`, this.scene);
     mat.emissiveTexture = dt;
     mat.disableLighting = true;
     mat.backFaceCulling = true;
     this.labelMats.push(mat);
+    this.labelSpecs.push({ name, lines, mat });
     const p = MeshBuilder.CreatePlane(`label:${name}`, { width, height: width / 4 }, this.scene);
     p.position.set(x, y, z);
     p.rotation.y = rotY;
@@ -773,6 +800,27 @@ export class RenderingLab {
       zoneIsForest: FOREST_VIEWS.some((z) => z.id === this.state.zone),
       busy: this.busy(),
     };
+  }
+
+  cameraFade = { trees: 0, objects: 0 };
+
+  // ---- Stage 4-R1.1: switches for the on-device A/B bottleneck test (each one is restored by the caller)
+  private abSaved: { ground?: { lodScale: number; groundRadiusScale: number } } = {};
+  abGroundCover(on: boolean): void {
+    const v = this.forest.vegetation;
+    if (!v) return;
+    if (!on) { this.abSaved.ground = { ...v.detail }; this.forest.setDetail({ lodScale: v.detail.lodScale, groundRadiusScale: 0 }); }
+    else if (this.abSaved.ground) { this.forest.setDetail(this.abSaved.ground); delete this.abSaved.ground; }
+  }
+  abMeshes(prefix: string, on: boolean): number {
+    let n = 0;
+    for (const m of this.scene.meshes) if (m.name.startsWith(prefix)) { m.setEnabled(on); n++; }
+    return n;
+  }
+  abWater(on: boolean): number {
+    const ms = this.forest.water?.meshes ?? [];
+    for (const m of ms) m.setEnabled(on);
+    return ms.length;
   }
 
   resetCamera(): void {

@@ -140,7 +140,12 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   // render-resolution cap: MAX_HARDWARE_SCALING_DPR (accepted Stage 0/1.1 value) unless a Stage 1.5
   // quality tier lowers it; re-applied on every resize / rotation
   let dprCap = MAX_HARDWARE_SCALING_DPR;
-  const applyScaling = () => engine.setHardwareScalingLevel(1 / Math.max(1, Math.min(window.devicePixelRatio || 1, dprCap)));
+  // Stage 4-R1.2: render scale — a factor on the 3D resolution only, on top of the tier's own resolution (1 = 100 %)
+  let renderScale = 1;
+  const applyScaling = () => {
+    const level = 1 / (Math.max(1, Math.min(window.devicePixelRatio || 1, dprCap)) * renderScale);
+    if (Math.abs(engine.getHardwareScalingLevel() - level) > 1e-6) engine.setHardwareScalingLevel(level);
+  };
   applyScaling();
 
   const scene = new Scene(engine);
@@ -174,6 +179,10 @@ export function bootEngine(canvas: HTMLCanvasElement, perf: PerfSampler, tel: Te
   const lab = new RenderingLab(scene, camera, sun, shadows, baseUrl);
   lab.quality.setDprCap = (cap: number) => {
     dprCap = Math.min(cap, MAX_HARDWARE_SCALING_DPR);
+    applyScaling();
+  };
+  lab.quality.setRenderScale = (s: number) => {
+    renderScale = Math.min(1, Math.max(0.5, s));
     applyScaling();
   };
 

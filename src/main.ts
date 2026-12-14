@@ -17,6 +17,7 @@ import { FOREST_VIEWS } from "./world/emeraldViews.ts";
 import { WindPlugin } from "./world/windMaterial.ts";
 import { tourAt } from "./lab/showcaseLayout.ts";
 import { mb } from "./rendering/gpuMemory.ts";
+import { DynamicResolution, clampScale } from "./rendering/dynamicResolution.ts";
 import { initPlayMode } from "./game/playMode.ts";
 
 type BtaWindow = Window & {
@@ -909,9 +910,42 @@ if (!report.pass) {
         },
       });
       // ---------- Stage 4: play mode HUD + Character Lab ----------
+      // ---- Stage 4-R1.2 render scale: applies to the game only (the Rendering Lab keeps the tier's resolution)
+      const dyn = new DynamicResolution();
+      const RS_KEY = "bta.renderScale";
+      let rsMode: "dynamic" | "fixed" = "dynamic", rsFixed = 1;
+      try {
+        const v = localStorage.getItem(RS_KEY);
+        if (v && v !== "dynamic" && Number.isFinite(Number(v))) { rsMode = "fixed"; rsFixed = clampScale(Number(v)); }
+      } catch { /* private mode: defaults */ }
+      const applyRS = () => b.lab.quality.useRenderScale(!b.lab.character.playing ? 1 : rsMode === "dynamic" ? dyn.scale : rsFixed);
+      const setRS = (m: "dynamic" | number, persist: boolean) => {
+        if (m === "dynamic") { rsMode = "dynamic"; dyn.reset(dyn.scale); }
+        else { rsMode = "fixed"; rsFixed = clampScale(m); }
+        if (persist) { try { localStorage.setItem(RS_KEY, m === "dynamic" ? "dynamic" : String(rsFixed)); } catch { /* ignore */ } }
+        applyRS();
+      };
+      const rsInfo = () => {
+        const st = b.status();
+        return { mode: rsMode, scale: b.lab.quality.renderScale, adjustments: dyn.adjustments, ups: dyn.ups, downs: dyn.downs, size: `${st.renderWidth}×${st.renderHeight}`, megapixels: (st.renderWidth * st.renderHeight) / 1e6, smoothedFps: Math.round(dyn.fps * 10) / 10 };
+      };
       const play = initPlayMode(document, {
         character: b.lab.character,
         enterForest: () => { if (b.lab.activeArea !== "forest") b.lab.setZone("fRoad" as never); },
+        renderScale: () => rsInfo(),
+        setRenderScale: (m) => setRS(m, true),
+        abVariants: () => {
+          const tech = b.lab.shadows.config.technique;
+          const scale = (s: number): { id: string; label: string; apply(): void; restore(): void } => ({ id: s === 1 ? "base" : `scale${Math.round(s * 100)}`, label: s === 1 ? "基準（解析度 100%）" : `解析度 ${Math.round(s * 100)}%`, apply: () => setRS(s, false), restore: () => setRS(1, false) });
+          return [
+            scale(1), scale(0.9), scale(0.85), scale(0.8), scale(0.75),
+            { id: "noShadow", label: "關閉陰影", apply: async () => { await b.lab.shadows.apply({ technique: "off" }); }, restore: async () => { await b.lab.shadows.apply({ technique: tech }); } },
+            { id: "noGround", label: "關閉草與地被", apply: () => b.lab.abGroundCover(false), restore: () => b.lab.abGroundCover(true) },
+            { id: "noTrees", label: "隱藏樹木", apply: () => { b.lab.abMeshes("forest:tree:", false); }, restore: () => { b.lab.abMeshes("forest:tree:", true); b.lab.forest.vegetation?.invalidate(); } },
+            { id: "noWater", label: "隱藏水面", apply: () => { b.lab.abWater(false); }, restore: () => { b.lab.abWater(true); } },
+            { id: "noCape", label: "關閉披風模擬", apply: () => b.lab.character.setCapePhysics(false), restore: () => b.lab.character.setCapePhysics(true) },
+          ];
+        },
         world: () => b.lab.worldState(),
         retryCharacter: () => b.lab.retryCharacter(),
         diagnostics: () => {
@@ -952,6 +986,10 @@ if (!report.pass) {
         },
       });
       b.lab.character.assetVersion = BUILD.commit.slice(0, 12);
+      b.scene.onBeforeRenderObservable.add(() => {
+        if (b.lab.character.playing && rsMode === "dynamic") dyn.update(b.engine.getDeltaTime());
+        applyRS();
+      });
       // ?play=1 → the game, ?charlab=1 → Character Lab. Both go through the entry state machine, which waits for the
       // lab to finish booting (before HF1 the request was issued here, too early, and was then lost).
       const qs = new URLSearchParams(location.search);
@@ -969,6 +1007,18 @@ if (!report.pass) {
           info: () => b.lab.character.info(),
           run: (on: boolean) => play.setRun(on),
           perfTest: (seconds: number) => play.perfTest(seconds),
+          abTest: (seconds: number) => play.abTest(seconds),
+          renderScale: () => rsInfo(),
+          setRenderScale: (m: "dynamic" | number) => setRS(m, true),
+          dynRes: () => ({ scale: dyn.scale, adjustments: dyn.adjustments, ups: dyn.ups, downs: dyn.downs, fps: dyn.fps }),
+          jump: () => b.lab.character.pressJump(),
+          attack: () => b.lab.character.pressAttack(),
+          dummy: (on: boolean) => b.lab.character.setDummy(on),
+          cameraFade: () => ({ ...b.lab.cameraFade, ids: b.lab.character.fadeIds() }),
+          setCameraFade: (on: boolean) => { b.lab.character.fadeEnabled = on; },
+          timeScale: (v: number) => { b.lab.character.debugTimeScale = Math.max(0.0005, Math.min(1, v)); },
+          softNear: (r: number) => { const c = b.lab.character.info().pos; return b.lab.forest.worldQuery().soft?.(c[0]!, c[2]!, r) ?? []; },
+          softAt: (x: number, z: number, r: number) => b.lab.forest.worldQuery().soft?.(x, z, r) ?? [],
           entry: () => play.entryState(),
           input: (x: number, y: number, run: boolean) => { const i = b.lab.character.input; i.x = x; i.y = y; play.setRun(run); },
           fov: (deg: number) => { b.lab.character.playFovDeg = deg; },

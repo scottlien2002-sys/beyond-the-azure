@@ -445,7 +445,19 @@ export class EmeraldForest {
         return out;
       },
       boxes: () => this.structures?.colliderBoxes() ?? [],
+      soft: (x, z, radius) => [
+        ...(this.vegetation?.canopies(x, z, radius) ?? []),
+        ...(this.structures?.softOccluders() ?? []).filter((o) => Math.abs(o.c[0] - x) < radius + o.h[0] && Math.abs(o.c[2] - z) < radius + o.h[2]),
+      ],
     };
+  }
+
+  /** Stage 4-R1.3: fade exactly the objects the follow camera reports (ids from `soft`), restore all others */
+  applyCameraFade(ids: string[], dt: number): { trees: number; objects: number } {
+    const trees = ids.filter((i) => i.startsWith("tree:")).map((i) => Number(i.slice(5)));
+    this.vegetation?.setFaded(trees, dt);
+    const objects = this.structures?.applyFade(new Set(ids.filter((i) => i.startsWith("mesh:"))), dt) ?? 0;
+    return { trees: trees.length, objects };
   }
 
   /** every mesh including LOD levels (shader prewarm / release) */

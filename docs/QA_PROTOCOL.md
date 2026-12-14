@@ -177,3 +177,11 @@
 ## 20. Stage 4 人工驗收
 
 清單與步驟見 `docs/stage4/STAGE4_IPHONE_ACCEPTANCE.md`（28 項目視＋遊戲內 60 秒效能量測）。全部 PENDING，等待使用者 iPhone Safari 實測。
+
+## 21. Stage 4-R1 驗收
+
+- 自動測試：單元測試 `tests/stage4r1.test.ts`（R-01～R-19，60 Hz 模擬）；瀏覽器測試 `scripts/e2e-r1.ts`（R01～R23，行動裝置模擬、觸控）。兩者都不是 iPhone 證據。
+- 效能：iPhone 基準（R1 前）平均 34.5 FPS／1% Low 22.7。R1 後的 iPhone 數據 PENDING；門檻不變（平均 ≥45、1% Low ≥30、Draw Calls ≤250、三角形 ≤300,000、貼圖 ≤128 MB、Context Lost／JS Error／NaN 0）。
+- Safari 沒有 GPU 計時器：瓶頸以遊戲內「瓶頸 A/B 測試」在裝置上量測，不得以推論或軟體渲染數據代替。
+- 動作品質（跳躍、三段攻擊）由人工目視驗收；程式產生的動作自評 PARTIAL。
+- 人工清單：`docs/stage4/STAGE4_R1_IPHONE_CHECKLIST.md`。全部 PENDING。

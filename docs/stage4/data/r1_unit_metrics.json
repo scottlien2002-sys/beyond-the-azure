@@ -1,0 +1,202 @@
+{
+ "jump": {
+  "apexM": 0.8999,
+  "airTimeS": 0.8567,
+  "startS": 0.1,
+  "landingS": 0.16,
+  "recoveryS": 0.14,
+  "bufferS": 0.1,
+  "coyoteS": 0.08
+ },
+ "landing": {
+  "levelLandSpeed": 4.2021,
+  "dropLandSpeed": 5.9349
+ },
+ "jumpAnim": {
+  "crouchM": 0.1436,
+  "hipDropBeforeTakeoffM": 0.143,
+  "kneeBendCrouchRad": 1.2113,
+  "tuckM": 0.2392,
+  "kneeBendAirRad": 1.5345,
+  "landingDipM": 0.2026,
+  "maxHeadStepPerFrameM": 0.0567
+ },
+ "airControl": {
+  "airDistanceM": 0.9733,
+  "groundDistanceSameTimeM": 2.5442
+ },
+ "A1": {
+  "durationS": 0.6,
+  "activeS": 0.1667,
+  "tipPathM": 5.343,
+  "twistFromToRad": [
+   -0.8,
+   0.7
+  ]
+ },
+ "A2": {
+  "durationS": 0.68,
+  "startsAtS": 0.45,
+  "tipPathM": 4.8314,
+  "handRiseM": 0.72
+ },
+ "A3": {
+  "durationS": 0.92,
+  "tipPathM": 4.0019,
+  "hipDropM": 0.17,
+  "leanRad": 0.36
+ },
+ "combo": {
+  "mashedPresses": 120,
+  "attacksStartedIn4s": 7,
+  "dropped": 113,
+  "bufferS": 0.25,
+  "handOver": {
+   "A1": 0.74,
+   "A2": 0.76
+  }
+ },
+ "autoDraw": {
+  "a1StartsAfterPressS": 1.2,
+  "maxSwordStepPerFrameM": 0.2635
+ },
+ "attackMove": {
+  "a1StepM": 0.2188,
+  "yawChangeWhileAttackingRad": 0,
+  "plantedFootSlideM": 0
+ },
+ "bladeQA": {
+  "clearanceHeadM": 0.1905,
+  "clearanceChestM": 0.3725,
+  "perAttack": {
+   "A1": {
+    "head": 0.5724,
+    "chest": 0.3725
+   },
+   "A2": {
+    "head": 0.5845,
+    "chest": 0.3831
+   },
+   "A3": {
+    "head": 0.1905,
+    "chest": 0.4966
+   }
+  },
+  "hiltToHandSocketM": 0,
+  "elbowAngleRad": [
+   1.0965,
+   3.032
+  ],
+  "wristFromRestRad": 1.9988,
+  "scabbardToHipDriftM": 0
+ },
+ "hitSweep": {
+  "perCut": {
+   "A1": 1,
+   "A2": 1,
+   "A3": 1
+  },
+  "byFrameRate": {
+   "60Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   },
+   "30Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   },
+   "20Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   },
+   "10Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   }
+  }
+ },
+ "capeJump": {
+  "hemLagM": 0.2324,
+  "hemLiftM": 0.1139,
+  "maxStretch": 1.06,
+  "maxPenetrationM": 0,
+  "nanResets": 0
+ },
+ "capeAttack": {
+  "hemSwayM": {
+   "A1": 0.2263,
+   "A2": 0.3541,
+   "A3": 0.721
+  },
+  "maxStretch": 1.06,
+  "maxPenetrationM": 0,
+  "nanResets": 0,
+  "enabled": true
+ },
+ "camera": {
+  "fadedOnSightLine": 2,
+  "softMax": 5,
+  "holdS": 0.4,
+  "retractedToM": 1.2714,
+  "distAfterOneFrameM": 1.4154
+ },
+ "dynRes": {
+  "modelBaselineFps": 34.5,
+  "settlesAtScale": 0.8,
+  "changesToSettle": 4,
+  "changesIn5minBorderline": 11,
+  "sizesFor1748x696": {
+   "75": [
+    1311,
+    522
+   ],
+   "80": [
+    1398,
+    556
+   ],
+   "85": [
+    1485,
+    591
+   ],
+   "90": [
+    1573,
+    626
+   ]
+  }
+ },
+ "stress": {
+  "jumps100": {
+   "finalY": 0,
+   "capeMaxStretch": 1.0585
+  },
+  "combos100": {
+   "A1": 100,
+   "A2": 100,
+   "A3": 100,
+   "capeMaxStretch": 1.0308,
+   "maxSwordStepPerFrameM": 0.2637
+  },
+  "mixed": {
+   "jumps": 35,
+   "attacks": 51,
+   "weaponTransitions": 24,
+   "capeMaxStretch": 1.06
+  },
+  "lowFps10": {
+   "capeMaxStretch": 1.0563,
+   "jumps": 20
+  },
+  "tenMinutes": {
+   "travelledM": 759,
+   "jumps": 130,
+   "attacks": 234,
+   "capeMaxStretch": 1.0649,
+   "capeMaxPenetrationM": 0,
+   "nanResets": 0
+  }
+ }
+}
