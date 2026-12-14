@@ -1,0 +1,286 @@
+{
+ "generatedAt": "2026-12-14T11:04:37.462Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；此處的 FPS 是軟體渲染，不是 iPhone 效能。",
+ "total": 2,
+ "pictures": [
+  "jump_start",
+  "jump_rising",
+  "jump_falling",
+  "jump_landing",
+  "attack_A1_windup",
+  "attack_A1",
+  "attack_A1_recovery",
+  "attack_A2_windup",
+  "attack_A2",
+  "attack_A2_recovery",
+  "attack_A3_windup",
+  "attack_A3",
+  "attack_A3_recovery"
+ ],
+ "cameraFade": {
+  "tree": {
+   "id": "tree:114",
+   "c": [
+    -22.392955780029297,
+    7.94096050321291,
+    6.4855146408081055
+   ],
+   "r": 3.8155890608080876,
+   "h": 2.568297466159918
+  },
+  "camera": {
+   "yaw": 0,
+   "pitch": 0.2,
+   "dist": 4.8,
+   "tx": -21.2429557800293,
+   "ty": 6.767879869461137,
+   "tz": 8.385514640808106,
+   "px": -21.2429557800293,
+   "py": 7.72149265727743,
+   "pz": 3.6811950671701466,
+   "hit": "",
+   "fade": [
+    "tree:106",
+    "tree:114",
+    "tree:128",
+    "tree:158"
+   ]
+  },
+  "softWithin6m": [
+   {
+    "id": "tree:1",
+    "c": [
+     -12.830241203308105,
+     15.780355730856702,
+     -4.660910606384277
+    ],
+    "r": 10.044139431319907
+   },
+   {
+    "id": "tree:1",
+    "c": [
+     -12.830241203308105,
+     10.699316082723723,
+     -4.660910606384277
+    ],
+    "r": 9.039725488187917
+   },
+   {
+    "id": "tree:106",
+    "c": [
+     -22.704317092895508,
+     17.269366954870584,
+     -0.8559750914573669
+    ],
+    "r": 7.010036414759373
+   },
+   {
+    "id": "tree:106",
+    "c": [
+     -22.704317092895508,
+     11.324793944036855,
+     -0.8559750914573669
+    ],
+    "r": 6.309032773283436
+   },
+   {
+    "id": "tree:114",
+    "c": [
+     -22.392955780029297,
+     10.426575673032838,
+     6.4855146408081055
+    ],
+    "r": 4.239543400897875
+   },
+   {
+    "id": "tree:114",
+    "c": [
+     -22.392955780029297,
+     7.94096050321291,
+     6.4855146408081055
+    ],
+    "r": 3.8155890608080876
+   },
+   {
+    "id": "tree:128",
+    "c": [
+     -16.98482894897461,
+     17.716618778830146,
+     1.4603949785232544
+    ],
+    "r": 7.186559837848852
+   },
+   {
+    "id": "tree:128",
+    "c": [
+     -16.98482894897461,
+     11.622352340660102,
+     1.4603949785232544
+    ],
+    "r": 6.467903854063968
+   },
+   {
+    "id": "tree:158",
+    "c": [
+     -29.061298370361328,
+     15.98906967913465,
+     9.414602279663086
+    ],
+    "r": 9.948153503221429
+   },
+   {
+    "id": "tree:158",
+    "c": [
+     -29.061298370361328,
+     10.956586535983117,
+     9.414602279663086
+    ],
+    "r": 8.953338152899287
+   },
+   {
+    "id": "tree:177",
+    "c": [
+     -28.292768478393555,
+     15.745813133234565,
+     -0.5703012943267822
+    ],
+    "r": 6.263425944351621
+   },
+   {
+    "id": "tree:177",
+    "c": [
+     -28.292768478393555,
+     10.434372418639292,
+     -0.5703012943267822
+    ],
+    "r": 5.637083349916459
+   }
+  ],
+  "openPlace": {
+   "x": 24,
+   "z": -24,
+   "n": 2
+  },
+  "before": {
+   "trees": 0,
+   "objects": 0,
+   "ids": []
+  },
+  "faded": {
+   "trees": 4,
+   "objects": 0,
+   "ids": [
+    "tree:106",
+    "tree:114",
+    "tree:128",
+    "tree:158"
+   ]
+  },
+  "capePixels": {
+   "before": 0,
+   "after": 77,
+   "positionsTried": [
+    {
+     "dx": 0.45,
+     "red": 101
+    },
+    {
+     "dx": 0.8,
+     "red": 1
+    },
+    {
+     "dx": 1.15,
+     "red": 0
+    },
+    {
+     "dx": -0.6,
+     "red": 0
+    }
+   ]
+  },
+  "cameraDist": 4.8,
+  "clear": {
+   "trees": 0,
+   "objects": 0,
+   "ids": []
+  },
+  "trees": {
+   "before": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 127,
+    "visibleTrees": 65,
+    "lod": [
+     9,
+     26,
+     30
+    ],
+    "culled": 265,
+    "visibleGround": 581,
+    "treeTriangles": 46408,
+    "groundTriangles": 11838,
+    "updates": 528,
+    "lastUpdateMs": 11.799999999813735,
+    "groundVisited": 6994,
+    "groundByKind": {
+     "grassTuft": 449,
+     "shrub": 15,
+     "shrubFar": 37,
+     "fern": 54,
+     "flowers0": 16,
+     "flowers1": 1,
+     "flowers2": 9
+    }
+   },
+   "after": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 127,
+    "visibleTrees": 65,
+    "lod": [
+     9,
+     26,
+     30
+    ],
+    "culled": 265,
+    "visibleGround": 581,
+    "treeTriangles": 46408,
+    "groundTriangles": 11838,
+    "updates": 566,
+    "lastUpdateMs": 7.600000000093132,
+    "groundVisited": 6994,
+    "groundByKind": {
+     "grassTuft": 449,
+     "shrub": 15,
+     "shrubFar": 37,
+     "fern": 54,
+     "flowers0": 16,
+     "flowers1": 1,
+     "flowers2": 9
+    }
+   }
+  },
+  "drawCalls": 134
+ },
+ "checks": [
+  {
+   "id": "R13b",
+   "name": "截圖（慢動作，僅供目視）",
+   "kind": "render-evidence",
+   "pass": true,
+   "detail": "取得 13/13 張：jump_start、jump_rising、jump_falling、jump_landing、A1_windup、A1、A1_recovery、A2_windup、A2、A2_recovery、A3_windup、A3、A3_recovery"
+  },
+  {
+   "id": "R14",
+   "name": "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "關閉時淡化 0 棵 → 開啟後 4 棵（tree:106, tree:114, tree:128, tree:158）｜畫面中可見的披風（紅色）像素 0 → 77｜鏡頭距離 4.80 m｜離開後 0 棵｜Draw Calls 134"
+  }
+ ],
+ "passed": 2,
+ "partialRun": [
+  "R13b",
+  "R14"
+ ]
+}
