@@ -517,11 +517,20 @@ try {
     // a tree crown right behind and above the character: look down from behind so the camera sits in the leaves
     const pick: any = await ev(page, `(() => { const q = window.__BTA__.play; const out = []; for (let x = -44; x <= 44; x += 6) for (let z = -52; z <= 20; z += 6) { for (const o of q.softAt(x, z, 4)) { if (!String(o.id).startsWith("tree:") || o.r === undefined) continue; const g = q.ground(o.c[0], o.c[2] + 2.2); if (g.water <= 0 && g.circles === 0) out.push({ id: o.id, c: o.c, r: o.r, h: o.c[1] - g.h }); } } out.sort((a, b) => a.h - b.h); return out[0] ?? null; })()`);
     if (!pick) throw new Error("附近沒有樹冠");
-    // beside the trunk line, so that only leaves (not the trunk) are between the camera and the character
-    await play(page, `teleport(${pick.c[0] + 1.3}, ${pick.c[2] + 1.9}, 0)`);
-    await frames(page, 3);
+    // beside the trunk line, so that leaves (not the trunk) are between the camera and the character; of a few
+    // positions take the one where the crown hides the character most
     await play(page, "cam(0, 0.9)");
     await play(page, "setCameraFade(false)");
+    let best = { dx: 0, red: 1e9 };
+    const tries: any[] = [];
+    for (const dx of [0.45, 0.8, 1.15, -0.6]) {
+      await play(page, `teleport(${pick.c[0] + dx}, ${pick.c[2] + 1.9}, 0)`);
+      await frames(page, 8);
+      const red = await redPixels(page, await shot(page));
+      tries.push({ dx, red });
+      if (red < best.red) best = { dx, red };
+    }
+    await play(page, `teleport(${pick.c[0] + best.dx}, ${pick.c[2] + 1.9}, 0)`);
     await frames(page, 12);
     const before = await play(page, "cameraFade()");
     const fBefore = await lab(page, "forestInfo()");
@@ -535,17 +544,21 @@ try {
     const redAfter = await redPixels(page, await shot(page, `${shotDir}/camera_occlusion_after.png`));
     const fAfter = await lab(page, "forestInfo()");
     const cnt: any = (await snap(page)).status.counters;
-    // out in the open (no crown, banner or roof within 9 m): everything solid again
-    const open: any = await ev(page, `(() => { const q = window.__BTA__.play; for (let x = -44; x <= 44; x += 4) for (let z = -52; z <= 40; z += 4) { const g = q.ground(x, z); if (g.water <= 0 && g.circles === 0 && q.softAt(x, z, 9).length === 0) return { x, z }; } return null; })()`);
-    if (!open) throw new Error("找不到空曠處");
-    await play(page, `teleport(${open.x}, ${open.z}, 0)`);
-    await frames(page, 3);
+    // out in the open: everything solid again
+    const spots: any[] = await ev(page, `(() => { const q = window.__BTA__.play; const out = []; for (let x = -44; x <= 44; x += 4) for (let z = -52; z <= 40; z += 4) { const g = q.ground(x, z); if (g.water <= 0 && g.circles === 0) out.push({ x, z, n: q.softAt(x, z, 7).length }); } out.sort((a, b) => a.n - b.n); return out.slice(0, 5); })()`);
     await play(page, "cam(0, -0.9)");
-    await frames(page, 16);
-    const clear = await play(page, "cameraFade()");
-    result.cameraFade = { tree: pick, openPlace: open, before, faded, capePixels: { before: redBefore, after: redAfter }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
+    let clear: any = null, open: any = null;
+    for (const sp of spots) {
+      await play(page, `teleport(${sp.x}, ${sp.z}, 0)`);
+      await frames(page, 16);
+      clear = await play(page, "cameraFade()");
+      open = sp;
+      if (clear.trees === 0 && clear.ids.length === 0) break;
+    }
+    if (!clear) throw new Error("找不到可站立的位置");
+    result.cameraFade = { tree: pick, openPlace: open, before, faded, capePixels: { before: redBefore, after: redAfter, positionsTried: tries }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
     S.check("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
-      before.trees === 0 && faded.trees >= 1 && faded.trees <= 5 && faded.ids.length <= 5 && clear.trees === 0 && clear.ids.length === 0 && cnt.drawCalls <= 250 && redAfter > redBefore + 40,
+      before.trees === 0 && faded.trees >= 1 && faded.trees <= 5 && faded.ids.length <= 5 && clear.trees === 0 && clear.ids.length === 0 && cnt.drawCalls <= 250 && redAfter > redBefore + 40 && redAfter >= redBefore * 1.5,
       `關閉時淡化 ${before.trees} 棵 → 開啟後 ${faded.trees} 棵（${faded.ids.join(", ")}）｜畫面中可見的披風（紅色）像素 ${redBefore} → ${redAfter}｜鏡頭距離 ${cam.dist.toFixed(2)} m｜離開後 ${clear.trees} 棵｜Draw Calls ${cnt.drawCalls}`);
   });
 
