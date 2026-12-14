@@ -142,6 +142,8 @@ export class CharacterSystem {
   /** attack button: one press, consumed by the next frame */
   pressAttack(): void { this.attackPressed = true; }
   /** soft occluders the follow camera wants faded this frame (tree crowns, banners, roof) */
+  /** slow motion for screenshots of short moments (tests only; 1 in the game) */
+  debugTimeScale = 1;
   /** camera-occlusion fading (R1.3); off only for before/after comparison */
   fadeEnabled = true;
   fadeIds(): string[] { return this.fadeEnabled && this.playing && this.follow ? this.follow.s.fade : []; }
@@ -638,7 +640,7 @@ export class CharacterSystem {
     if (!this.loaded || !this.active) return;
     const t0 = performance.now();
     const engine = this.scene.getEngine();
-    const dt = Math.min(0.1, engine.getDeltaTime() / 1000);
+    const dt = Math.min(0.1, engine.getDeltaTime() / 1000) * this.debugTimeScale;
     const ctl = this.controller!, an = this.anim!, cs = ctl.s;
     // ---------------- controller
     let speed = 0, moveLocal: V3 = [0, 0, 1], turn = 0, accel = 0;

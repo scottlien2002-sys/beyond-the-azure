@@ -1016,6 +1016,7 @@ if (!report.pass) {
           dummy: (on: boolean) => b.lab.character.setDummy(on),
           cameraFade: () => ({ ...b.lab.cameraFade, ids: b.lab.character.fadeIds() }),
           setCameraFade: (on: boolean) => { b.lab.character.fadeEnabled = on; },
+          timeScale: (v: number) => { b.lab.character.debugTimeScale = Math.max(0.01, Math.min(1, v)); },
           softNear: (r: number) => { const c = b.lab.character.info().pos; return b.lab.forest.worldQuery().soft?.(c[0]!, c[2]!, r) ?? []; },
           softAt: (x: number, z: number, r: number) => b.lab.forest.worldQuery().soft?.(x, z, r) ?? [],
           entry: () => play.entryState(),

@@ -12,7 +12,7 @@ import { Suite, startServer, lab, ev, settle, frames, shot, snap, sleep, loseAnd
 const out = process.argv[2] ?? "reports/stage4-r1-e2e.json";
 const shotDir = process.argv[3] ?? "reports/stage4/r1";
 const S = new Suite();
-const TOTAL = 23;
+const TOTAL = 24;
 const server = startServer();
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const VIEW = { width: 640, height: 296 };
@@ -72,7 +72,17 @@ const until = async (page: Page, cond: string, maxFrames: number): Promise<numbe
   return -1;
 };
 const I = "window.__BTA__.play.info()";
-const idle = (page: Page, max = 200) => until(page, `(() => { const i = ${I}; return i.jump.phase === "Grounded" && !i.combat.busy && i.combat.phase === "Ready"; })()`, max);
+/** standing, nothing running and nothing buffered — for three frames in a row (a buffered press starts one frame after the previous cut ends) */
+const idle = async (page: Page, max = 300): Promise<number> => {
+  let calm = 0;
+  for (let i = 0; i < max; i++) {
+    const ok = await ev(page, `(() => { const i = ${I}; return i.jump.phase === "Grounded" && !i.combat.busy && !i.combat.queued && i.combat.phase === "Ready"; })()`);
+    calm = ok ? calm + 1 : 0;
+    if (calm >= 3) return i;
+    await frames(page, 1);
+  }
+  return -1;
+};
 const uniq = (a: any[]) => a.filter((v, i) => i === 0 || v !== a[i - 1]);
 const rect = (page: Page, sel: string) => page.evaluate((s) => { const e = document.querySelector(s) as HTMLElement | null; if (!e) return null; const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) as HTMLElement | null; return { x: r.left, y: r.top, w: r.width, h: r.height, hit: t ? t.id || t.tagName : "", shown: getComputedStyle(e).display !== "none" }; }, sel);
 const centre = async (page: Page, sel: string) => { const r = await rect(page, sel); if (!r) throw new Error(`${sel} 不存在`); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
@@ -317,11 +327,19 @@ try {
     const cyc = ["A1", "A2", "A3"];
     const inOrder = mseq.every((id, k) => k === 0 ? id === "A1" : id === cyc[(cyc.indexOf(mseq[k - 1]) + 1) % 3]);
     const started = m1.A1 - m0.A1 + m1.A2 - m0.A2 + m1.A3 - m0.A3;
+    // game time that passed while mashing (the frame step is clamped to 0.1 s) and the fastest the cuts may follow
+    // each other: each one has to reach its hand-over point (A1 0.444 s, A2 0.517 s, A3 0.92 s)
+    const gameT = mashRows.reduce((acc, r, k) => acc + (k ? Math.min(0.1, (r.t - mashRows[k - 1].t) / 1000) : 0), 0);
+    const maxCuts = Math.ceil(gameT / ((0.6 * 0.74 + 0.68 * 0.76 + 0.92) / 3)) + 1;
+    // every cut of the mash run shows its live phase: none is cut short
+    const inst: string[][] = [];
+    for (const r of mashRows) { if (!r.atk) continue; if (!inst.length || inst[inst.length - 1]![0] !== r.atk) inst.push([r.atk]); inst[inst.length - 1]!.push(r.phase); }
+    const mashLive = inst.slice(0, -1).every((p) => p.includes("Active"));
     await idle(page);
-    result.combo = { presses, sequence: seq, perAttackPhases: perAtk, count: c1, dropped: c1.dropped - c0.dropped, mash: { taps: mash, started, sequence: mseq, dropped: m1.dropped - m0.dropped } };
+    result.combo = { presses, sequence: seq, perAttackPhases: perAtk, count: c1, dropped: c1.dropped - c0.dropped, mash: { taps: mash, gameSeconds: gameT, maxCutsAllowed: maxCuts, started, sequence: mseq, everyCutLive: mashLive, dropped: m1.dropped - m0.dropped } };
     S.check("R08", "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加",
-      seq.join(",") === "A1,A2,A3" && presses === 3 && c1.A1 - c0.A1 === 1 && c1.A2 - c0.A2 === 1 && c1.A3 - c0.A3 === 1 && c1.combos - c0.combos === 1 && noSkip && inOrder && started >= 3 && started <= 10 && m1.dropped - m0.dropped > 0,
-      `按 3 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（約 3.5 秒）→ 只出 ${started} 刀，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
+      seq.join(",") === "A1,A2,A3" && presses === 3 && c1.A1 - c0.A1 === 1 && c1.A2 - c0.A2 === 1 && c1.A3 - c0.A3 === 1 && c1.combos - c0.combos === 1 && noSkip && inOrder && mashLive && started >= 3 && started <= maxCuts && m1.dropped - m0.dropped > 0,
+      `按 3 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（遊戲時間 ${gameT.toFixed(1)} 秒）→ 只出 ${started} 刀（動畫長度允許的上限 ${maxCuts}），每刀都有完整有效段=${mashLive}，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
   });
 
   await S.guard("R09", "Attack Recovery：A3 打完完整收招回到待機；收招後可正常移動、再次攻擊", async () => {
@@ -432,6 +450,36 @@ try {
     result.cape = { maxStretch: stretch, maxPenetrationM: pen, hemTravelJumpM: hemJ, hemTravelComboM: hemA, info: c };
     S.check("R13", "Cape Jump／Cape Attack：跳躍與三段攻擊時披風有反應，不過度拉伸、不穿入身體、無 NaN", c.physics && c.nanResets === 0 && stretch < 1.15 && pen < 0.03 && hemJ > 0.01 && hemA > 0.01,
       `模擬開啟=${c.physics}｜最大拉伸 ${stretch.toFixed(3)}｜最大穿入 ${(pen * 100).toFixed(1)} cm｜下襬前後移動：跳躍 ${(hemJ * 100).toFixed(1)} cm、連段 ${(hemA * 100).toFixed(1)} cm｜NaN 重置 ${c.nanResets}`);
+  });
+
+  // ------------------------------------------------------------------ pictures (slow motion, test hook only)
+  await S.guard("R13b", "截圖（慢動作，僅供目視）", async () => {
+    await home();
+    await armed();
+    await play(page, "timeScale(0.12)");
+    const got: string[] = [];
+    try {
+      await play(page, "jump()");
+      for (const [ph, name] of [["JumpStart", "jump_start"], ["Rising", "jump_rising"], ["Falling", "jump_falling"], ["Landing", "jump_landing"]] as const) {
+        if ((await until(page, `${I}.jump.phase === "${ph}"`, 120)) >= 0) { if (ph === "Rising" || ph === "Falling") await frames(page, 3); await shot(page, `${shotDir}/${name}.png`); got.push(name); }
+      }
+      await play(page, "timeScale(1)");
+      await idle(page);
+      await play(page, "timeScale(0.12)");
+      const next: Record<string, string> = { A1: "A2", A2: "A3" };
+      await play(page, "attack()");
+      for (const id of ["A1", "A2", "A3"]) {
+        if ((await until(page, `${I}.combat.attack === "${id}" && ${I}.combat.phase === "Windup" && ${I}.combat.u > 0.2`, 200)) >= 0) { await shot(page, `${shotDir}/attack_${id}_windup.png`); got.push(`${id}_windup`); }
+        if ((await until(page, `${I}.combat.attack === "${id}" && ${I}.combat.active`, 200)) >= 0) { await frames(page, 2); await shot(page, `${shotDir}/attack_${id}.png`); got.push(id); }
+        if (next[id]) await play(page, "attack()");
+        if ((await until(page, `${I}.combat.attack === "${id}" && ${I}.combat.phase === "Recovery"`, 200)) >= 0) { await shot(page, `${shotDir}/attack_${id}_recovery.png`); got.push(`${id}_recovery`); }
+      }
+    } finally {
+      await play(page, "timeScale(1)");
+    }
+    await idle(page);
+    result.pictures = got;
+    S.check("R13b", "截圖（慢動作，僅供目視）", got.length === 13, `取得 ${got.length}/13 張：${got.join("、")}`, "render-evidence");
   });
 
   // ------------------------------------------------------------------ camera
@@ -718,7 +766,7 @@ try {
   result.checks = S.checks;
   result.passed = passed;
   result.total = S.checks.length;
-  exit = passed === S.checks.length && S.checks.length === 23 ? 0 : 1;
+  exit = passed === S.checks.length && S.checks.length === 24 ? 0 : 1;
   console.log(`\n${passed}/${S.checks.length} passed`);
 } catch (e) {
   console.error("FATAL", e);
