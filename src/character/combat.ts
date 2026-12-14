@@ -383,14 +383,58 @@ export function segSegDist(p1: V3, q1: V3, p2: V3, q2: V3): number {
  * frame that no gap is wider than the target, tested against a capsule. Catches fast swings that would step over a
  * thin target between two frames.
  */
-export function bladeSweepHits(prev: { base: V3; tip: V3 } | null, cur: { base: V3; tip: V3 }, target: Capsule, bladeRadius = 0.03): boolean {
+export function bladeSweepHits(prev: { base: V3; tip: V3 } | null, cur: { base: V3; tip: V3 }, target: Capsule, bladeRadius = 0.03, pivot: V3 | null = null): boolean {
   const reach = target.r + bladeRadius;
   const travel = prev ? Math.max(dist3(prev.base, cur.base), dist3(prev.tip, cur.tip)) : 0;
   const steps = prev ? Math.min(24, Math.max(1, Math.ceil(travel / Math.max(0.02, reach)))) : 1;
   for (let k = 1; k <= steps; k++) {
     const t = k / steps;
-    const b = prev ? lerp3(prev.base, cur.base, t) : cur.base, tp = prev ? lerp3(prev.tip, cur.tip, t) : cur.tip;
+    const b = prev ? arcLerp(prev.base, cur.base, t, pivot) : cur.base, tp = prev ? arcLerp(prev.tip, cur.tip, t, pivot) : cur.tip;
     if (segSegDist(b, tp, target.a, target.b) <= reach) return true;
   }
   return false;
+}
+
+/**
+ * In-between position of a point of the blade. With a pivot (the swinging shoulder) the point travels on an arc
+ * around it — direction turned, distance blended — instead of the straight chord, which at a low frame rate would
+ * cut the corner and pass well inside the real swing.
+ */
+export function arcLerp(a: V3, b: V3, t: number, pivot: V3 | null): V3 {
+  if (!pivot) return lerp3(a, b, t);
+  const da: V3 = [a[0] - pivot[0], a[1] - pivot[1], a[2] - pivot[2]], db: V3 = [b[0] - pivot[0], b[1] - pivot[1], b[2] - pivot[2]];
+  const la = Math.hypot(da[0], da[1], da[2]), lb = Math.hypot(db[0], db[1], db[2]);
+  if (la < 1e-6 || lb < 1e-6) return lerp3(a, b, t);
+  const cos = clamp((da[0] * db[0] + da[1] * db[1] + da[2] * db[2]) / (la * lb), -1, 1);
+  const ang = Math.acos(cos);
+  if (ang < 1e-3 || ang > Math.PI - 1e-3) return lerp3(a, b, t);
+  const sn = Math.sin(ang), wa = Math.sin((1 - t) * ang) / sn, wb = Math.sin(t * ang) / sn;
+  const len = la + (lb - la) * t;
+  return [pivot[0] + (da[0] / la * wa + db[0] / lb * wb) * len, pivot[1] + (da[1] / la * wa + db[1] / lb * wb) * len, pivot[2] + (da[2] / la * wa + db[2] / lb * wb) * len];
+}
+
+/**
+ * One hit per swing against one test target, robust at low frame rates: the sweep from the previous frame to this
+ * one is tested whenever the live part of the cut (Windup end → Active end) overlaps the time between the two
+ * frames, even when neither frame itself falls inside it.
+ */
+export class HitTracker {
+  private prev: { attack: AttackId; u: number; blade: { base: V3; tip: V3 } } | null = null;
+  private hitAttack: AttackId | null = null;
+  reset(): void { this.prev = null; this.hitAttack = null; }
+  /** returns the attack that has just hit, or null */
+  update(co: CombatOut, blade: { base: V3; tip: V3 }, target: Capsule | null, pivot: V3 | null): AttackId | null {
+    if (!co.attack) { this.reset(); return null; }
+    const d = ATTACKS[co.attack];
+    const p = this.prev && this.prev.attack === co.attack ? this.prev : null;
+    if (!p) this.hitAttack = null;
+    let hit: AttackId | null = null;
+    const live = co.active || (!!p && p.u < d.activeEnd && co.u >= d.windupEnd);
+    if (live && target && this.hitAttack !== co.attack && bladeSweepHits(p ? p.blade : null, blade, target, 0.03, pivot)) {
+      this.hitAttack = co.attack;
+      hit = co.attack;
+    }
+    this.prev = { attack: co.attack, u: co.u, blade };
+    return hit;
+  }
 }

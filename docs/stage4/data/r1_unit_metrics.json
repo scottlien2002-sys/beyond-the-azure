@@ -1,6 +1,6 @@
 {
  "jump": {
-  "apexM": 0.8653,
+  "apexM": 0.8999,
   "airTimeS": 0.8567,
   "startS": 0.1,
   "landingS": 0.16,
@@ -10,7 +10,7 @@
  },
  "landing": {
   "levelLandSpeed": 4.2021,
-  "dropLandSpeed": 5.7714
+  "dropLandSpeed": 5.9349
  },
  "jumpAnim": {
   "crouchM": 0.1436,
@@ -18,11 +18,11 @@
   "kneeBendCrouchRad": 1.2113,
   "tuckM": 0.2392,
   "kneeBendAirRad": 1.5345,
-  "landingDipM": 0.1948,
+  "landingDipM": 0.2026,
   "maxHeadStepPerFrameM": 0.0567
  },
  "airControl": {
-  "airDistanceM": 0.9467,
+  "airDistanceM": 0.9733,
   "groundDistanceSameTimeM": 2.5442
  },
  "A1": {
@@ -91,13 +91,37 @@
   "scabbardToHipDriftM": 0
  },
  "hitSweep": {
-  "A1": 1,
-  "A2": 1,
-  "A3": 1
+  "perCut": {
+   "A1": 1,
+   "A2": 1,
+   "A3": 1
+  },
+  "byFrameRate": {
+   "60Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   },
+   "30Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   },
+   "20Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   },
+   "10Hz": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+   }
+  }
  },
  "capeJump": {
-  "hemLagM": 0.2229,
-  "hemLiftM": 0.108,
+  "hemLagM": 0.2324,
+  "hemLiftM": 0.1139,
   "maxStretch": 1.06,
   "maxPenetrationM": 0,
   "nanResets": 0
@@ -147,7 +171,7 @@
  "stress": {
   "jumps100": {
    "finalY": 0,
-   "capeMaxStretch": 1.0592
+   "capeMaxStretch": 1.0585
   },
   "combos100": {
    "A1": 100,
@@ -163,15 +187,15 @@
    "capeMaxStretch": 1.06
   },
   "lowFps10": {
-   "capeMaxStretch": 1.0599,
+   "capeMaxStretch": 1.0563,
    "jumps": 20
   },
   "tenMinutes": {
-   "travelledM": 756,
+   "travelledM": 759,
    "jumps": 130,
-   "attacks": 236,
-   "capeMaxStretch": 1.065,
-   "capeMaxPenetrationM": 0.0009,
+   "attacks": 234,
+   "capeMaxStretch": 1.0649,
+   "capeMaxPenetrationM": 0,
    "nanResets": 0
   }
  }

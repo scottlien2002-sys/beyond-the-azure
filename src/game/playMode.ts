@@ -212,13 +212,15 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   let run = false;
   let charLab = false;
   const body = doc.body;
+  const keys = new Set<string>();
   const sync = () => {
     bRun.classList.toggle("on", run);
     const w = ch.weapon.state;
     bSword.textContent = w === "Sheathed" ? "拔劍" : w === "Drawn" ? "收劍" : "…";
     bSword.classList.toggle("on", w === "Drawn");
     bAtk.classList.toggle("on", ch.combat.busy);
-    ch.input.run = run;
+    // Shift held on a keyboard runs too (before R1 this line dropped it again every 200 ms)
+    ch.input.run = run || keys.has("shift");
   };
   // ---- Stage 4.10-HF1: game entry -------------------------------------------------------------------------------
   // One state machine for the three ways in (home button, ?play=1, ?charlab=1). It waits for what actually has to
@@ -699,7 +701,6 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   };
 
   // ---- keyboard (desktop)
-  const keys = new Set<string>();
   const kb = () => {
     const x = (keys.has("d") || keys.has("arrowright") ? 1 : 0) - (keys.has("a") || keys.has("arrowleft") ? 1 : 0);
     const y = (keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0);

@@ -23,7 +23,7 @@ import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
 import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
 import type { LinesMesh } from "@babylonjs/core/Meshes/linesMesh";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
-import { CombatMachine, bladeSweepHits, type CombatOut } from "./combat.ts";
+import { CombatMachine, HitTracker, type CombatOut } from "./combat.ts";
 import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
 import { Skeleton, SkinnedPoint, type RigJson } from "./skeleton.ts";
 import { Animator, type FitJson } from "./animator.ts";
@@ -135,8 +135,7 @@ export class CharacterSystem {
   private dummy: Mesh | null = null;
   private dummyMat: StandardMaterial | null = null;
   private dummyFlash = 0;
-  private lastBlade: { base: V3; tip: V3 } | null = null;
-  private hitThisSwing = false;
+  private readonly hitTracker = new HitTracker();
   hits = { total: 0, A1: 0, A2: 0, A3: 0 };
   /** jump button: one press, consumed by the next frame */
   pressJump(): void { this.jumpPressed = true; }
@@ -504,18 +503,16 @@ export class CharacterSystem {
       const f = this.dummyFlash / 0.25;
       this.dummyMat.emissiveColor.set(0.9 * f, 0.35 * f, 0.1 * f);
     }
-    if (!co.active) { this.lastBlade = null; this.hitThisSwing = false; return; }
-    const d = this.dummy;
-    if (d && d.isEnabled() && !this.hitThisSwing && co.attack) {
-      const p = d.position;
-      if (bladeSweepHits(this.lastBlade, blade, { a: [p.x, p.y - 0.85, p.z], b: [p.x, p.y + 0.85, p.z], r: 0.15 })) {
-        this.hitThisSwing = true;
-        this.hits.total++;
-        this.hits[co.attack]++;
-        this.dummyFlash = 0.25;
-      }
+    const d = this.dummy, cs = this.controller?.s;
+    const on = !!d && d.isEnabled();
+    const p = d?.position;
+    const target = on && p ? { a: [p.x, p.y - 0.85, p.z] as V3, b: [p.x, p.y + 0.85, p.z] as V3, r: 0.15 } : null;
+    const hit = this.hitTracker.update(co, blade, target, cs ? [cs.x, cs.y + 1.4, cs.z] : null);
+    if (hit) {
+      this.hits.total++;
+      this.hits[hit]++;
+      this.dummyFlash = 0.25;
     }
-    this.lastBlade = blade;
   }
 
   replaceTexture(o: Texture, n: Texture): void {

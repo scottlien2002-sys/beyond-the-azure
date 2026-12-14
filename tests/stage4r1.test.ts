@@ -12,7 +12,7 @@ import { Animator, type FitJson } from "../src/character/animator.ts";
 import { WeaponMachine } from "../src/character/weapon.ts";
 import { CapeSim, CAPE_TIERS, type CapeJson, type Capsule } from "../src/character/cape.ts";
 import { CharacterController, FollowCamera, planarFrame, JUMP, JUMP_V0, MOVE, CAM, airborne, type WorldQuery, type SoftOccluder, type Box, type Circle } from "../src/character/controller.ts";
-import { CombatMachine, ATTACKS, COMBAT, sampleAttack, segSegDist, bladeSweepHits, type AttackId } from "../src/character/combat.ts";
+import { CombatMachine, ATTACKS, COMBAT, sampleAttack, segSegDist, bladeSweepHits, HitTracker, type AttackId } from "../src/character/combat.ts";
 import { DynamicResolution, DYNRES, fitPixelCost, scaledSize, clampScale } from "../src/rendering/dynamicResolution.ts";
 import { mPoint, qAngle, qMul, qConj, sub, dot, norm, type V3 } from "../src/character/mathx.ts";
 
@@ -47,6 +47,8 @@ class Sim {
   private readonly binds: SkinnedPoint[] = [];
   private readonly targets: Float64Array;
   t = 0;
+  /** Character Lab: the attack step is not applied (the character stays on the stage) */
+  inPlace = false;
   maxSwordStep = 0;
   maxJointStep = 0;
   private lastSword: V3 | null = null;
@@ -68,7 +70,7 @@ class Sim {
     const co = this.cm.update({ dt, attack: !!inp.attack, weapon: this.wm.state, grounded: onGround });
     if (co.wantDraw && this.wm.state === "Sheathed") this.wm.toggle();
     for (const e of this.cm.events) if (e.startsWith("start:")) this.attacks.push({ id: e.slice(6), at: this.t });
-    this.ctl.update(dt, { x: inp.x ?? 0, y: inp.y ?? 0, run: !!inp.run, camYaw: 0, jump: !!inp.jump, noJump: this.cm.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge });
+    this.ctl.update(dt, { x: inp.x ?? 0, y: inp.y ?? 0, run: !!inp.run, camYaw: 0, jump: !!inp.jump, noJump: this.cm.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: this.inPlace ? 0 : co.lunge });
     const wp = this.wm.update(dt);
     const fr = planarFrame(s.x, s.z, s.yaw);
     this.an.update({ dt, speed: s.speed, moveLocal: this.ctl.moveLocal(), turnRate: -s.turnRate, accel: s.accel, weapon: wp, frame: fr, ground: () => ({ h: 0, n: [0, 1, 0] }), jump: { phase: s.jump, t: s.jumpT, vy: s.vy, air: s.air, landSpeed: s.landSpeed }, combat: co });
@@ -460,8 +462,33 @@ test("R-14 hit sweep: catches a thin target between two frames of a fast swing; 
     } else { last = null; hitThis = false; }
     return { attack: once(0)(t) || once(0.2)(t) || once(0.7)(t) };
   });
-  MET.hitSweep = hits;
   assert.deepEqual(hits, { A1: 1, A2: 1, A3: 1 }, "each cut of the combo hits the dummy once");
+  // the game's own tracker, at 60, 30, 20 and 10 frames per second (10 = the 0.1 s step clamp, the worst case)
+  const byRate: Record<string, Record<string, number>> = {};
+  for (const hz of [60, 30, 20, 10]) {
+    const g = new Sim(world(), false, true);
+    g.inPlace = true; // as in the Character Lab, where the dummy stands
+    g.run(0.3);
+    const tr = new HitTracker();
+    const h: Record<string, number> = { A1: 0, A2: 0, A3: 0 };
+    let t = 0, pressed = 0;
+    while (t < 3.4) {
+      // one press at the start, then one whenever the next cut can be queued
+      const o0 = g.cm.out();
+      const want = pressed === 0 || (o0.attack !== null && !o0.queued && pressed < 3 && o0.attack === (["A1", "A2"] as const)[pressed - 1]);
+      if (want) pressed++;
+      g.step(1 / hz, { attack: want });
+      t += 1 / hz;
+      const o = g.cm.out();
+      const fr = planarFrame(g.ctl.s.x, g.ctl.s.z, g.ctl.s.yaw);
+      const tw = (p: V3): V3 => { const [a, c] = fr.toWorld(p[0], p[2]); return [a, p[1] + g.ctl.s.y, c]; };
+      const got = tr.update(o, { base: tw(g.an.state.bladeBase), tip: tw(g.an.state.bladeTip) }, dummy, [g.ctl.s.x, g.ctl.s.y + 1.4, g.ctl.s.z]);
+      if (got) h[got]!++;
+    }
+    byRate[`${hz}Hz`] = h;
+    assert.deepEqual(h, { A1: 1, A2: 1, A3: 1 }, `one hit per cut at ${hz} frames per second`);
+  }
+  MET.hitSweep = { perCut: hits, byFrameRate: byRate };
 });
 
 // ------------------------------------------------------------------------------------------------- cape

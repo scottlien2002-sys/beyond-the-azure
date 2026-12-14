@@ -300,8 +300,9 @@ export class CharacterController {
     }
     const g = this.groundAt(s.x, s.z, s.y);
     if (inAir) {
+      // exact for constant gravity, so the jump height does not depend on the frame rate
+      s.y += s.vy * dt - 0.5 * JUMP.gravity * dt * dt;
       s.vy -= JUMP.gravity * dt;
-      s.y += s.vy * dt;
       if (s.jump === "Rising" && s.vy <= 0) { s.jump = "Falling"; s.jumpT = 0; }
       if (s.y <= g.y && s.vy <= 0) {
         s.y = g.y;

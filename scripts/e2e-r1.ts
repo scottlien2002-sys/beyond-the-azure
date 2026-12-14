@@ -56,7 +56,7 @@ const REC = `(() => {
     if (w.__rec.on) {
       const i = w.__BTA__.play.info();
       w.__rec.rows.push({ t: performance.now(), jump: i.jump.phase, y: i.pos[1], x: i.pos[0], z: i.pos[2], yaw: i.yawDeg, air: i.jump.airWeight, crouch: i.jump.crouch, grounded: i.jump.grounded,
-        atk: i.combat.attack, phase: i.combat.phase, active: i.combat.active, aw: i.combat.weight, weapon: i.weapon, parent: i.swordParent, trail: i.combat.trail.on, stretch: i.cape.stretch, pen: i.cape.penetration, hem: i.cape.hem, speed: i.speed, tip: i.combat.bladeTip });
+        atk: i.combat.attack, phase: i.combat.phase, active: i.combat.active, aw: i.combat.weight, weapon: i.weapon, parent: i.swordParent, trail: i.combat.trail.on, stretch: i.cape.stretch, pen: i.cape.penetration, hem: i.cape.hemBackM, speed: i.speed, tip: i.combat.bladeTip });
     }
     requestAnimationFrame(f);
   };
@@ -145,8 +145,8 @@ try {
     result.jump = { sequence: seq, apexM: apex, frames: jumpRows.length, count: i1.jump.count - n0 };
     // the frame step of software rendering is 0.1 s: the short phases may fall between two frames, the long ones may not
     S.check("R02", "Jump State Test：點「跳」→ JumpStart → Rising → Falling → Landing → Recovery → Grounded，高度 0.8–1.0 m",
-      seq.includes("Rising") && seq.includes("Falling") && (seq.includes("Landing") || seq.includes("Recovery")) && ordered && seq[seq.length - 1] === "Grounded" && apex > 0.7 && apex <= 1.0 && i1.jump.count - n0 === 1,
-      `狀態 ${seq.join("→")}｜取樣最高點 ${apex.toFixed(3)} m（每格 0.1 s 取樣，真實頂點 0.865 m 見單元測試）｜跳躍次數 +${i1.jump.count - n0}`);
+      seq.includes("Rising") && seq.includes("Falling") && (seq.includes("Landing") || seq.includes("Recovery")) && ordered && seq[seq.length - 1] === "Grounded" && apex >= 0.8 && apex <= 1.0 && i1.jump.count - n0 === 1,
+      `狀態 ${seq.join("→")}｜最高點 ${apex.toFixed(3)} m（此處每格 0.1 s）｜跳躍次數 +${i1.jump.count - n0}`);
   });
 
   await S.guard("R03", "跳躍動畫：起跳前下蹲、空中身體姿勢改變、落地緩衝；空中停用 Foot IK、落地後恢復", async () => {
@@ -285,11 +285,12 @@ try {
     const a = await centre(page, "#playAttack");
     await recStart(page);
     const shots: Record<string, boolean> = {};
+    // one tap per cut: the first starts A1, the next two are each given while the previous cut is still running
     let presses = 0;
+    const need: (string | null)[] = [null, "A1", "A2"];
     for (let i = 0; i < 160; i++) {
-      // a finger mashing the button on every frame until the third cut has started
       const c = (await play(page, "info()")).combat;
-      if (c.attack !== "A3" && (c.count.A3 - c0.A3) === 0) { await page.touchscreen.tap(a.x, a.y); presses++; }
+      if (presses < 3 && c.attack === need[presses] && !c.queued && (presses === 0 || c.u > 0.15)) { await page.touchscreen.tap(a.x, a.y); presses++; }
       await frames(page, 1);
       const d = (await play(page, "info()")).combat;
       if (d.attack && d.active && !shots[d.attack]) { shots[d.attack] = true; if (d.attack !== "A1") await shot(page, `${shotDir}/attack_${d.attack}.png`).catch(() => undefined); }
@@ -301,10 +302,26 @@ try {
     // recovery is never skipped: every attack shows its Active phase before the next one starts
     const perAtk = ["A1", "A2", "A3"].map((id) => uniq(comboRows.filter((r) => r.atk === id).map((r) => r.phase)));
     const noSkip = perAtk.every((p) => p.includes("Active") || p.includes("Recovery") || p.includes("Combo Transition") || p.includes("ComboTransition"));
-    result.combo = { presses, sequence: seq, perAttackPhases: perAtk, count: c1, dropped: c1.dropped - c0.dropped };
+    // mashing: a tap on every frame for 3.5 s of game time. Cuts must still come in order, one at a time, each with
+    // its live phase, and never faster than the animation allows
+    await idle(page);
+    await frames(page, 4);
+    const m0 = (await play(page, "info()")).combat.count;
+    await ev(page, "(window.__rec.rows = [], window.__rec.on = true)");
+    let mash = 0;
+    for (let i = 0; i < 35; i++) { await page.touchscreen.tap(a.x, a.y); mash++; await frames(page, 1); }
+    await until(page, `!${I}.combat.busy`, 80);
+    const mashRows: any[] = await recStop(page);
+    const m1 = (await play(page, "info()")).combat.count;
+    const mseq = uniq(mashRows.map((r) => r.atk).filter(Boolean));
+    const cyc = ["A1", "A2", "A3"];
+    const inOrder = mseq.every((id, k) => k === 0 ? id === "A1" : id === cyc[(cyc.indexOf(mseq[k - 1]) + 1) % 3]);
+    const started = m1.A1 - m0.A1 + m1.A2 - m0.A2 + m1.A3 - m0.A3;
+    await idle(page);
+    result.combo = { presses, sequence: seq, perAttackPhases: perAtk, count: c1, dropped: c1.dropped - c0.dropped, mash: { taps: mash, started, sequence: mseq, dropped: m1.dropped - m0.dropped } };
     S.check("R08", "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加",
-      seq.join(",") === "A1,A2,A3" && c1.A1 - c0.A1 === 1 && c1.A2 - c0.A2 === 1 && c1.A3 - c0.A3 === 1 && c1.combos - c0.combos === 1 && noSkip,
-      `按 ${presses} 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}，多餘輸入丟棄 ${c1.dropped - c0.dropped}）`);
+      seq.join(",") === "A1,A2,A3" && presses === 3 && c1.A1 - c0.A1 === 1 && c1.A2 - c0.A2 === 1 && c1.A3 - c0.A3 === 1 && c1.combos - c0.combos === 1 && noSkip && inOrder && started >= 3 && started <= 10 && m1.dropped - m0.dropped > 0,
+      `按 3 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（約 3.5 秒）→ 只出 ${started} 刀，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
   });
 
   await S.guard("R09", "Attack Recovery：A3 打完完整收招回到待機；收招後可正常移動、再次攻擊", async () => {
@@ -637,10 +654,13 @@ try {
     // Context Lost in the middle of an attack
     await play(page, "attack()");
     await frames(page, 2);
-    const rec0: any = (await snap(page)).totals.testRecovered;
+    // the loss is asked for by the test; when a software-rendered frame takes longer than the request's time limit the
+    // engine files it as a "natural" loss — either way the context was lost and has to come back
+    const t0: any = (await snap(page)).totals;
     await loseAndRestore(page);
     await settle(page);
-    const lost = (await snap(page)).totals.testRecovered > rec0;
+    const t1: any = (await snap(page)).totals;
+    const lost = t1.testRecovered + t1.naturalRecovered > t0.testRecovered + t0.naturalRecovered && t1.unrecovered === 0;
     await idle(page);
     await play(page, "jump()");
     await until(page, `${I}.jump.phase === "Grounded" && ${I}.jump.count > ${i1.jump.count}`, 80);
@@ -655,7 +675,7 @@ try {
       note: "100 次跳躍／100 次完整連段／10 分鐘混合操作在單元測試 R-19 以 60 Hz 模擬執行；瀏覽器內因軟體渲染速度只跑 12 次／6 次。" };
     S.check("R22", "壓力與穩定性：連續跳躍 12 次、完整連段 6 次、拔劍收劍、Context Lost 還原；Engine／Scene／Loop 1/1/1，JS Error 0，NaN 0",
       i1.jump.count - i0.jump.count === 12 && i1.combat.count.combos - i0.combat.count.combos === 6 && lost && i2.loaded && i2.jump.count > i1.jump.count && i2.combat.count.A1 > i1.combat.count.A1 && finite && i2.cape.nanResets === 0 &&
-        s.lifecycle.engineInits === 1 && s.lifecycle.sceneInits === 1 && s.status.activeRenderLoops === 1 && s.totals.jsErrors === 0 && s.totals.rejections === 0 && s.totals.nonFinite === 0 && g.pageErrors.length === 0,
+        s.lifecycle.engineInits === 1 && s.lifecycle.sceneInits === 1 && s.status.activeRenderLoops === 1 && s.totals.jsErrors === 0 && s.totals.rejections === 0 && s.totals.nonFinite === 0 && s.totals.unrecovered === 0 && g.pageErrors.length === 0,
       `跳躍 ${i1.jump.count - i0.jump.count}／連段 ${i1.combat.count.combos - i0.combat.count.combos}｜Context Lost 模擬=${lost}，還原後可跳可攻擊｜Engine/Scene/Loop ${s.lifecycle.engineInits}/${s.lifecycle.sceneInits}/${s.status.activeRenderLoops}｜JS Error ${s.totals.jsErrors}，Rejection ${s.totals.rejections}，NaN ${s.totals.nonFinite}，pageerror ${g.pageErrors.length}`);
     void base0;
   });
