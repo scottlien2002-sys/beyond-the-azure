@@ -1,0 +1,41 @@
+{
+ "generatedAt": "2026-12-14T09:12:18.618Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；此處的 FPS 是軟體渲染，不是 iPhone 效能。",
+ "total": 2,
+ "pictures": [
+  "jump_start",
+  "jump_rising",
+  "jump_falling",
+  "jump_landing",
+  "attack_A1_windup",
+  "attack_A1",
+  "attack_A1_recovery",
+  "attack_A2_windup",
+  "attack_A2",
+  "attack_A2_recovery",
+  "attack_A3_windup",
+  "attack_A3",
+  "attack_A3_recovery"
+ ],
+ "checks": [
+  {
+   "id": "R13b",
+   "name": "截圖（慢動作，僅供目視）",
+   "kind": "render-evidence",
+   "pass": true,
+   "detail": "取得 13/13 張：jump_start、jump_rising、jump_falling、jump_landing、A1_windup、A1、A1_recovery、A2_windup、A2、A2_recovery、A3_windup、A3、A3_recovery"
+  },
+  {
+   "id": "R14",
+   "name": "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
+   "kind": "browser-sim",
+   "pass": false,
+   "detail": "exception: Error: 找不到空曠處"
+  }
+ ],
+ "passed": 1,
+ "partialRun": [
+  "R13b",
+  "R14"
+ ]
+}
