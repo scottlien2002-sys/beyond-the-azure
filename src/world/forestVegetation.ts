@@ -181,6 +181,9 @@ export class ForestVegetation {
       const base = leafMat(n);
       const m = this.material(`forest:leaves:${n}:fade`, base.albedoTexture as Texture, base.bumpTexture as Texture, { cutoff: card(n).cutoff, roughness: 0.78, wind: WIND_TREE, ...(LEAF_TINT[n] ? { tint: LEAF_TINT[n] } : {}) });
       m.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATESTANDBLEND;
+      // depth is still written: of the many leaf layers of one crown only the front ones are blended, which keeps
+      // the cost of a faded tree close to that of a solid one
+      m.forceDepthWrite = true;
       fadeMats.set(n, m);
       return m;
     };

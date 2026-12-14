@@ -22,6 +22,9 @@ const result: Record<string, unknown> = {
   total: TOTAL,
 };
 let exit = 1;
+/** iteration aid: R1_ONLY=R13b,R14 runs just those checks (such a run never counts as a pass of the suite) */
+const ONLY = process.env.R1_ONLY ? process.env.R1_ONLY.split(",").map((x) => x.trim()).filter(Boolean) : null;
+const G = (id: string, name: string, fn: () => Promise<void>): Promise<void> => (ONLY && !ONLY.includes(id) ? Promise.resolve() : S.guard(id, name, fn));
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const play = (page: Page, call: string) => ev(page, `window.__BTA__.play.${call}`);
 
@@ -125,7 +128,7 @@ try {
   const base0: any = await snap(page);
 
   // ------------------------------------------------------------------ HUD
-  await S.guard("R01", "HUD：左搖桿＋右側攻擊／跳躍／跑步／拔劍收劍＋⚙，全部在畫面內、可被手指點到，攻擊鍵最大", async () => {
+  await G("R01", "HUD：左搖桿＋右側攻擊／跳躍／跑步／拔劍收劍＋⚙，全部在畫面內、可被手指點到，攻擊鍵最大", async () => {
     const ids = ["#playStickZone", "#playAttack", "#playJump", "#playRun", "#playSword", "#playMenuBtn"];
     const r: Record<string, any> = {};
     for (const id of ids) r[id] = await rect(page, id);
@@ -146,7 +149,7 @@ try {
 
   // ------------------------------------------------------------------ jump
   let jumpRows: any[] = [];
-  await S.guard("R02", "Jump State Test：點「跳」→ JumpStart → Rising → Falling → Landing → Recovery → Grounded，高度 0.8–1.0 m", async () => {
+  await G("R02", "Jump State Test：點「跳」→ JumpStart → Rising → Falling → Landing → Recovery → Grounded，高度 0.8–1.0 m", async () => {
     await home();
     const c = await centre(page, "#playJump");
     const n0 = (await play(page, "info()")).jump.count;
@@ -174,7 +177,7 @@ try {
       `狀態 ${seq.join("→")}｜最高點 ${apex.toFixed(3)} m（此處每格 0.1 s）｜跳躍次數 +${i1.jump.count - n0}`);
   });
 
-  await S.guard("R03", "跳躍動畫：起跳前下蹲、空中身體姿勢改變、落地緩衝；空中停用 Foot IK、落地後恢復", async () => {
+  await G("R03", "跳躍動畫：起跳前下蹲、空中身體姿勢改變、落地緩衝；空中停用 Foot IK、落地後恢復", async () => {
     const crouch = Math.max(...jumpRows.map((r) => r.crouch));
     const air = Math.max(...jumpRows.map((r) => r.air));
     const endAir = jumpRows[jumpRows.length - 1]?.air ?? 1;
@@ -184,7 +187,7 @@ try {
       `下蹲量最大 ${crouch.toFixed(3)} m｜空中權重最大 ${air.toFixed(2)}（≥0.5 時 Foot IK 停用）｜落地當格 ${endAir.toFixed(2)} → 之後 ${after.jump.airWeight.toFixed(2)}`);
   });
 
-  await S.guard("R04", "禁止空中連跳：空中再按跳躍不會再起跳；落地後才可再跳", async () => {
+  await G("R04", "禁止空中連跳：空中再按跳躍不會再起跳；落地後才可再跳", async () => {
     await home();
     const n0 = (await play(page, "info()")).jump.count;
     await play(page, "jump()");
@@ -205,7 +208,7 @@ try {
     S.check("R04", "禁止空中連跳：空中再按跳躍不會再起跳；落地後才可再跳", n1 - n0 === 1 && n2 - n1 === 1 && vyFall <= 0.01, `空中連按 2 次 → 跳躍次數 +${n1 - n0}｜落地後再按 → +${n2 - n1}`);
   });
 
-  await S.guard("R05", "多點觸控 移動＋跳躍／跑步＋跳躍：左手搖桿不放，右手點跳，空中仍向前移動，落地後繼續走", async () => {
+  await G("R05", "多點觸控 移動＋跳躍／跑步＋跳躍：左手搖桿不放，右手點跳，空中仍向前移動，落地後繼續走", async () => {
     await home(-13, -34, 0);
     const z = await rect(page, "#playStickZone");
     const sx = z!.x + z!.w / 2, sy = z!.y + z!.h / 2;
@@ -248,7 +251,7 @@ try {
       `行走 ${a.speed.toFixed(2)} m/s，空中前進 ${airMove.toFixed(2)} m，落地後 ${b.speed.toFixed(2)} m/s｜跑步 ${run.speed.toFixed(2)} m/s 再跳一次（共 ${c.jump.count - n0} 次）｜放開後 ${stopped.speed.toFixed(2)} m/s`);
   });
 
-  await S.guard("R06", "Jump Collision Test：對著岩石／樹幹跳躍不會穿過去，也不會卡住；跳完仍在地面上", async () => {
+  await G("R06", "Jump Collision Test：對著岩石／樹幹跳躍不會穿過去，也不會卡住；跳完仍在地面上", async () => {
     // find a solid obstacle near the spawn road and jump at it while pushing forward
     const obs: any = await ev(page, `(() => { const q = window.__BTA__.play; let best = null; for (let x = -40; x <= 40 && !best; x += 4) for (let z = -50; z <= 0 && !best; z += 4) { const g = q.ground(x, z); if (g.circles > 0 && g.water <= 0) best = { x, z }; } return best; })()`);
     if (!obs) throw new Error("找不到障礙物");
@@ -280,7 +283,7 @@ try {
   // ------------------------------------------------------------------ attacks
   const armed = async () => { if ((await play(page, "info()")).weapon !== "Drawn") { await play(page, "weapon()"); await until(page, `${I}.weapon === "Drawn"`, 120); } };
   const sheathed = async () => { if ((await play(page, "info()")).weapon !== "Sheathed") { await play(page, "weapon()"); await until(page, `${I}.weapon === "Sheathed"`, 120); } };
-  await S.guard("R07", "Attack A1：點一次「攻擊」→ 只打出 A1（Windup → Active → Recovery），打完回到 Ready", async () => {
+  await G("R07", "Attack A1：點一次「攻擊」→ 只打出 A1（Windup → Active → Recovery），打完回到 Ready", async () => {
     await home();
     await armed();
     const c0 = (await play(page, "info()")).combat.count;
@@ -303,7 +306,7 @@ try {
   });
 
   let comboRows: any[] = [];
-  await S.guard("R08", "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加", async () => {
+  await G("R08", "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加", async () => {
     await home();
     await armed();
     const c0 = (await play(page, "info()")).combat.count;
@@ -357,7 +360,7 @@ try {
       `按 3 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（遊戲時間 ${gameT.toFixed(1)} 秒）→ 只出 ${started} 刀（動畫長度允許的上限 ${maxCuts}），每刀都有完整有效段=${mashLive}，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
   });
 
-  await S.guard("R09", "Attack Recovery：A3 打完完整收招回到待機；收招後可正常移動、再次攻擊", async () => {
+  await G("R09", "Attack Recovery：A3 打完完整收招回到待機；收招後可正常移動、再次攻擊", async () => {
     const last = comboRows[comboRows.length - 1];
     await frames(page, 4);
     const i0 = await play(page, "info()");
@@ -375,7 +378,7 @@ try {
       `收招後 phase=${i0.combat.phase}，攻擊姿勢權重 ${i0.combat.weight.toFixed(2)}｜之後行走 ${i1.speed.toFixed(2)} m/s｜再次攻擊 A1 +${n1 - n0}`);
   });
 
-  await S.guard("R10", "Auto Draw Attack：收劍狀態點攻擊 → 先完整拔劍，再接 A1；長劍沒有瞬間移到手上", async () => {
+  await G("R10", "Auto Draw Attack：收劍狀態點攻擊 → 先完整拔劍，再接 A1；長劍沒有瞬間移到手上", async () => {
     await home();
     await sheathed();
     await frames(page, 4);
@@ -405,7 +408,7 @@ try {
       `武器狀態 ${weapons.join("→")}｜拔劍動畫 ${drawFrames} 格（每格 0.1 s）後才出現 A1｜A1 +${c1 - c0}｜劍相對人物單格最大位移 ${step.toFixed(2)} m（0.1 s 取樣；60 Hz 連續性見單元測試 R-11）`);
   });
 
-  await S.guard("R11", "互斥規則：空中不能攻擊；攻擊中不能跳、不能收劍；攻擊中轉向受限（不會瞬間 180°）", async () => {
+  await G("R11", "互斥規則：空中不能攻擊；攻擊中不能跳、不能收劍；攻擊中轉向受限（不會瞬間 180°）", async () => {
     await home();
     await armed();
     const c0 = (await play(page, "info()")).combat.count;
@@ -444,7 +447,7 @@ try {
       `空中按攻擊：A1 +${c1.A1 - c0.A1}（拒絕 ${c1.refusedAir - c0.refusedAir} 次）｜攻擊中按跳：${jumped ? "跳了" : "沒跳"}（之後跳躍次數 +${j1 - j0}）｜攻擊中按收劍：${wState}｜攻擊中反向推搖桿最多轉 ${maxTurn.toFixed(0)}°`);
   });
 
-  await S.guard("R12", "Sword Trail：只在揮擊有效段出現，結束後消失；片段數在品質上限內", async () => {
+  await G("R12", "Sword Trail：只在揮擊有效段出現，結束後消失；片段數在品質上限內", async () => {
     const withTrail = comboRows.filter((r) => r.trail).length;
     const activeRows = comboRows.filter((r) => r.active).length;
     const t = (await play(page, "info()")).combat.trail;
@@ -455,7 +458,7 @@ try {
       `連段中有刀光的畫格 ${withTrail}（有效段畫格 ${activeRows}）｜累計顯示 ${t.shown} 格，非揮擊時顯示 ${t.shownWhileInactive} 格｜最多 ${t.maxSegments} 段｜結束後 on=${off.on}`);
   });
 
-  await S.guard("R13", "Cape Jump／Cape Attack：跳躍與三段攻擊時披風有反應，不過度拉伸、不穿入身體、無 NaN", async () => {
+  await G("R13", "Cape Jump／Cape Attack：跳躍與三段攻擊時披風有反應，不過度拉伸、不穿入身體、無 NaN", async () => {
     const all = [...jumpRows, ...comboRows];
     const stretch = Math.max(...all.map((r) => r.stretch));
     const pen = Math.max(...all.map((r) => r.pen));
@@ -468,41 +471,54 @@ try {
   });
 
   // ------------------------------------------------------------------ pictures (slow motion, test hook only)
-  await S.guard("R13b", "截圖（慢動作，僅供目視）", async () => {
+  await G("R13b", "截圖（慢動作，僅供目視）", async () => {
     await home();
     await armed();
-    await play(page, "timeScale(0.12)");
     const got: string[] = [];
+    const SLOW = 0.12;
+    // run in slow motion until the moment is there, freeze the character clock, take the picture, go on
+    const snapAt = async (cond: string, name: string, max = 150): Promise<boolean> => {
+      if ((await until(page, cond, max)) < 0) return false;
+      await play(page, "timeScale(0)");
+      await shot(page, `${shotDir}/${name}.png`);
+      await play(page, `timeScale(${SLOW})`);
+      got.push(name);
+      return true;
+    };
+    await play(page, `timeScale(${SLOW})`);
     try {
       await play(page, "jump()");
-      for (const [ph, name] of [["JumpStart", "jump_start"], ["Rising", "jump_rising"], ["Falling", "jump_falling"], ["Landing", "jump_landing"]] as const) {
-        if ((await until(page, `${I}.jump.phase === "${ph}"`, 120)) >= 0) { if (ph === "Rising" || ph === "Falling") await frames(page, 3); await shot(page, `${shotDir}/${name}.png`); got.push(name); }
-      }
+      await snapAt(`${I}.jump.phase === "JumpStart" && ${I}.jump.crouch > 0.03`, "jump_start");
+      await snapAt(`${I}.jump.phase === "Rising" && ${I}.jump.vy < 2.6`, "jump_rising");
+      await snapAt(`${I}.jump.phase === "Falling" && ${I}.jump.vy < -1.5`, "jump_falling");
+      await snapAt(`${I}.jump.phase === "Landing"`, "jump_landing");
       await play(page, "timeScale(1)");
       await idle(page);
-      await play(page, "timeScale(0.12)");
+      await play(page, `timeScale(${SLOW})`);
       const next: Record<string, string> = { A1: "A2", A2: "A3" };
+      const mid: Record<string, number> = { A1: 0.42, A2: 0.44, A3: 0.5 };
       await play(page, "attack()");
       for (const id of ["A1", "A2", "A3"]) {
-        if ((await until(page, `${I}.combat.attack === "${id}" && ${I}.combat.phase === "Windup" && ${I}.combat.u > 0.2`, 200)) >= 0) { await shot(page, `${shotDir}/attack_${id}_windup.png`); got.push(`${id}_windup`); }
-        if ((await until(page, `${I}.combat.attack === "${id}" && ${I}.combat.active`, 200)) >= 0) { await frames(page, 2); await shot(page, `${shotDir}/attack_${id}.png`); got.push(id); }
+        await snapAt(`${I}.combat.attack === "${id}" && ${I}.combat.phase === "Windup" && ${I}.combat.u > 0.24`, `attack_${id}_windup`);
         if (next[id]) await play(page, "attack()");
-        if ((await until(page, `${I}.combat.attack === "${id}" && ${I}.combat.phase === "Recovery"`, 200)) >= 0) { await shot(page, `${shotDir}/attack_${id}_recovery.png`); got.push(`${id}_recovery`); }
+        await snapAt(`${I}.combat.attack === "${id}" && ${I}.combat.active && ${I}.combat.u >= ${mid[id]}`, `attack_${id}`);
+        await snapAt(`${I}.combat.attack === "${id}" && ${I}.combat.phase === "Recovery"`, `attack_${id}_recovery`);
       }
     } finally {
       await play(page, "timeScale(1)");
     }
     await idle(page);
     result.pictures = got;
-    S.check("R13b", "截圖（慢動作，僅供目視）", got.length === 13, `取得 ${got.length}/13 張：${got.join("、")}`, "render-evidence");
+    S.check("R13b", "截圖（慢動作，僅供目視）", got.length === 13, `取得 ${got.length}/13 張：${got.map((x) => x.replace("attack_", "")).join("、")}`, "render-evidence");
   });
 
   // ------------------------------------------------------------------ camera
-  await S.guard("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復", async () => {
+  await G("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復", async () => {
     // a tree crown right behind and above the character: look down from behind so the camera sits in the leaves
     const pick: any = await ev(page, `(() => { const q = window.__BTA__.play; const out = []; for (let x = -44; x <= 44; x += 6) for (let z = -52; z <= 20; z += 6) { for (const o of q.softAt(x, z, 4)) { if (!String(o.id).startsWith("tree:") || o.r === undefined) continue; const g = q.ground(o.c[0], o.c[2] + 2.2); if (g.water <= 0 && g.circles === 0) out.push({ id: o.id, c: o.c, r: o.r, h: o.c[1] - g.h }); } } out.sort((a, b) => a.h - b.h); return out[0] ?? null; })()`);
     if (!pick) throw new Error("附近沒有樹冠");
-    await play(page, `teleport(${pick.c[0]}, ${pick.c[2] + 2.2}, 0)`);
+    // beside the trunk line, so that only leaves (not the trunk) are between the camera and the character
+    await play(page, `teleport(${pick.c[0] + 1.3}, ${pick.c[2] + 1.9}, 0)`);
     await frames(page, 3);
     await play(page, "cam(0, 0.9)");
     await play(page, "setCameraFade(false)");
@@ -519,25 +535,28 @@ try {
     const redAfter = await redPixels(page, await shot(page, `${shotDir}/camera_occlusion_after.png`));
     const fAfter = await lab(page, "forestInfo()");
     const cnt: any = (await snap(page)).status.counters;
-    // walk out into the open: everything solid again
-    await home();
+    // out in the open (no crown, banner or roof within 9 m): everything solid again
+    const open: any = await ev(page, `(() => { const q = window.__BTA__.play; for (let x = -44; x <= 44; x += 4) for (let z = -52; z <= 40; z += 4) { const g = q.ground(x, z); if (g.water <= 0 && g.circles === 0 && q.softAt(x, z, 9).length === 0) return { x, z }; } return null; })()`);
+    if (!open) throw new Error("找不到空曠處");
+    await play(page, `teleport(${open.x}, ${open.z}, 0)`);
+    await frames(page, 3);
     await play(page, "cam(0, -0.9)");
     await frames(page, 16);
     const clear = await play(page, "cameraFade()");
-    result.cameraFade = { tree: pick, before, faded, capePixels: { before: redBefore, after: redAfter }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
+    result.cameraFade = { tree: pick, openPlace: open, before, faded, capePixels: { before: redBefore, after: redAfter }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
     S.check("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
       before.trees === 0 && faded.trees >= 1 && faded.trees <= 5 && faded.ids.length <= 5 && clear.trees === 0 && clear.ids.length === 0 && cnt.drawCalls <= 250 && redAfter > redBefore + 40,
       `關閉時淡化 ${before.trees} 棵 → 開啟後 ${faded.trees} 棵（${faded.ids.join(", ")}）｜畫面中可見的披風（紅色）像素 ${redBefore} → ${redAfter}｜鏡頭距離 ${cam.dist.toFixed(2)} m｜離開後 ${clear.trees} 棵｜Draw Calls ${cnt.drawCalls}`);
   });
 
-  await S.guard("R15", "鏡頭水平 FOV 維持 70°；鏡頭碰撞仍會把鏡頭往前收（不穿牆）", async () => {
+  await G("R15", "鏡頭水平 FOV 維持 70°；鏡頭碰撞仍會把鏡頭往前收（不穿牆）", async () => {
     await home();
     const i = await play(page, "info()");
     S.check("R15", "鏡頭水平 FOV 維持 70°；鏡頭碰撞仍會把鏡頭往前收（不穿牆）", Math.abs(i.camera.fovXDeg - 70) < 0.5 && i.camera.dist > 0.5, `水平 FOV ${i.camera.fovXDeg.toFixed(1)}°｜鏡頭距離 ${i.camera.dist.toFixed(2)} m`);
   });
 
   // ------------------------------------------------------------------ render scale
-  await S.guard("R16", "Render Scale 100／90／85／80／75%：3D 解析度依比例改變，畫布與 HUD 的 CSS 尺寸不變", async () => {
+  await G("R16", "Render Scale 100／90／85／80／75%：3D 解析度依比例改變，畫布與 HUD 的 CSS 尺寸不變", async () => {
     await home();
     const rows: any[] = [];
     const hud0 = await rect(page, "#playAttack");
@@ -566,7 +585,7 @@ try {
     S.check("R16", "Render Scale 100／90／85／80／75%：3D 解析度依比例改變，畫布與 HUD 的 CSS 尺寸不變", ok, rows.map((r) => `${Math.round(r.scale * 100)}%=${r.renderSize}`).join("，"));
   });
 
-  await S.guard("R17", "Dynamic Resolution：預設為動態、可手動關閉、設定會保存；異常長畫格（>250 ms）不觸發調整", async () => {
+  await G("R17", "Dynamic Resolution：預設為動態、可手動關閉、設定會保存；異常長畫格（>250 ms）不觸發調整", async () => {
     await play(page, "setRenderScale('dynamic')");
     await frames(page, 12);
     const d: any = await play(page, "renderScale()");
@@ -581,7 +600,7 @@ try {
       `動態：mode=${d.mode} scale=${d.scale} 調整 ${d.adjustments} 次｜固定 85%：mode=${fx.mode} scale=${fx.scale}｜localStorage ${stored} → ${stored2}`);
   });
 
-  await S.guard("R18", "效能報告新增欄位（Render Scale、Render Size、Dynamic Resolution、調整次數、跳躍／攻擊次數、動畫／披風 CPU）＋瓶頸 A/B 工具跑完會還原設定", async () => {
+  await G("R18", "效能報告新增欄位（Render Scale、Render Size、Dynamic Resolution、調整次數、跳躍／攻擊次數、動畫／披風 CPU）＋瓶頸 A/B 工具跑完會還原設定", async () => {
     await home();
     const shadow0 = (await lab(page, "shadowInfo()")).config.technique;
     const pr = page.evaluate(() => (window as any).__BTA__.play.perfTest(3));
@@ -605,7 +624,7 @@ try {
       `報告缺少欄位：${missing.length ? missing.join("、") : "無"}｜A/B ${ab.rows.length} 項｜還原：解析度 ${rs.mode} ${rs.scale}、陰影 ${shadow0}→${shadow1}、披風模擬 ${capeOn}`);
   });
 
-  await S.guard("R19", "預算：GPU 貼圖估算 < 128 MB、Draw Calls ≤ 250、三角形 ≤ 300,000（含淡化用的替身網格）", async () => {
+  await G("R19", "預算：GPU 貼圖估算 < 128 MB、Draw Calls ≤ 250、三角形 ≤ 300,000（含淡化用的替身網格）", async () => {
     await home();
     await settle(page);
     const audit: any = await lab(page, "memoryAudit()");
@@ -624,7 +643,7 @@ try {
   });
 
   // ------------------------------------------------------------------ input robustness
-  await S.guard("R20", "多點觸控 移動＋鏡頭／移動＋攻擊；切到背景時放開所有輸入（回來不會自己走）", async () => {
+  await G("R20", "多點觸控 移動＋鏡頭／移動＋攻擊；切到背景時放開所有輸入（回來不會自己走）", async () => {
     await home();
     await armed();
     const z = await rect(page, "#playStickZone");
@@ -664,7 +683,7 @@ try {
       `搖桿＋拖鏡頭：行走 ${a.speed.toFixed(2)} m/s、鏡頭轉 ${(cam1 - cam0).toFixed(2)} rad｜搖桿＋攻擊：A1 +${b.combat.count.A1 - n0}，點攻擊時鏡頭轉 ${(cam2 - cam1).toFixed(3)} rad｜攻擊後繼續走 ${c.speed.toFixed(2)} m/s｜切背景後 ${d.speed.toFixed(2)} m/s`);
   });
 
-  await S.guard("R21", "桌面鍵盤：WASD 移動、Space 跳、J 攻擊、Shift 跑、R 拔劍／收劍（既有除錯操作保留）", async () => {
+  await G("R21", "桌面鍵盤：WASD 移動、Space 跳、J 攻擊、Shift 跑、R 拔劍／收劍（既有除錯操作保留）", async () => {
     await home();
     await armed();
     const i0 = await play(page, "info()");
@@ -694,7 +713,7 @@ try {
       `W ${w.speed.toFixed(2)} m/s｜Shift ${r.speed.toFixed(2)} m/s｜Space 跳 +${j.jump.count - i0.jump.count}｜J 攻擊 +${a.combat.count.A1 - i0.combat.count.A1}｜R → ${s.weapon}`);
   });
 
-  await S.guard("R22", "壓力與穩定性：連續跳躍 12 次、完整連段 6 次、拔劍收劍、Context Lost 還原；Engine／Scene／Loop 1/1/1，JS Error 0，NaN 0", async () => {
+  await G("R22", "壓力與穩定性：連續跳躍 12 次、完整連段 6 次、拔劍收劍、Context Lost 還原；Engine／Scene／Loop 1/1/1，JS Error 0，NaN 0", async () => {
     await home();
     const i0 = await play(page, "info()");
     for (let k = 0; k < 12; k++) {
@@ -744,7 +763,7 @@ try {
   });
 
   // ------------------------------------------------------------------ Character Lab
-  await S.guard("R23", "Character Lab（?charlab=1）：跳躍／攻擊按鈕可用，測試木樁每一刀各判定一次命中；正式場景沒有木樁", async () => {
+  await G("R23", "Character Lab（?charlab=1）：跳躍／攻擊按鈕可用，測試木樁每一刀各判定一次命中；正式場景沒有木樁", async () => {
     const inGameDummy = (await play(page, "info()")).combat.dummy;
     await g.context.close();
     const c = await open(browser, `${BASE}?charlab=1`);
@@ -782,6 +801,7 @@ try {
   result.passed = passed;
   result.total = S.checks.length;
   exit = passed === S.checks.length && S.checks.length === 24 ? 0 : 1;
+  if (ONLY) result.partialRun = ONLY;
   console.log(`\n${passed}/${S.checks.length} passed`);
 } catch (e) {
   console.error("FATAL", e);
