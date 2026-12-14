@@ -1,0 +1,4 @@
+PASS  R13b [render-evidence] 截圖（慢動作，僅供目視）  — 取得 13/13 張：jump_start、jump_rising、jump_falling、jump_landing、A1_windup、A1、A1_recovery、A2_windup、A2、A2_recovery、A3_windup、A3、A3_recovery
+FAIL  R14 [browser-sim] Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復  — 關閉時淡化 0 棵 → 開啟後 1 棵（tree:187）｜畫面中可見的披風（紅色）像素 0 → 0｜鏡頭距離 4.80 m｜離開後 0 棵｜Draw Calls 172
+
+1/2 passed

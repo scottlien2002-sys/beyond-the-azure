@@ -1,0 +1,155 @@
+{
+ "generatedAt": "2026-12-14T09:35:46.845Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；此處的 FPS 是軟體渲染，不是 iPhone 效能。",
+ "total": 2,
+ "pictures": [
+  "jump_start",
+  "jump_rising",
+  "jump_falling",
+  "jump_landing",
+  "attack_A1_windup",
+  "attack_A1",
+  "attack_A1_recovery",
+  "attack_A2_windup",
+  "attack_A2",
+  "attack_A2_recovery",
+  "attack_A3_windup",
+  "attack_A3",
+  "attack_A3_recovery"
+ ],
+ "cameraFade": {
+  "tree": {
+   "id": "tree:187",
+   "c": [
+    14.869938850402832,
+    4.823089919604444,
+    -49.876197814941406
+   ],
+   "r": 2.1945904482354814,
+   "h": 0.5646506096678534
+  },
+  "openPlace": {
+   "x": 24,
+   "z": -24,
+   "n": 2
+  },
+  "before": {
+   "trees": 0,
+   "objects": 0,
+   "ids": []
+  },
+  "faded": {
+   "trees": 1,
+   "objects": 0,
+   "ids": [
+    "tree:187"
+   ]
+  },
+  "capePixels": {
+   "before": 0,
+   "after": 0,
+   "positionsTried": [
+    {
+     "dx": 0.45,
+     "red": 0
+    },
+    {
+     "dx": 0.8,
+     "red": 0
+    },
+    {
+     "dx": 1.15,
+     "red": 192
+    },
+    {
+     "dx": -0.6,
+     "red": 0
+    }
+   ]
+  },
+  "cameraDist": 4.8,
+  "clear": {
+   "trees": 0,
+   "objects": 0,
+   "ids": []
+  },
+  "trees": {
+   "before": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 127,
+    "visibleTrees": 157,
+    "lod": [
+     5,
+     19,
+     133
+    ],
+    "culled": 173,
+    "visibleGround": 683,
+    "treeTriangles": 42454,
+    "groundTriangles": 10930,
+    "updates": 524,
+    "lastUpdateMs": 5.399999999906868,
+    "groundVisited": 5182,
+    "groundByKind": {
+     "grassTuft": 445,
+     "shrub": 9,
+     "shrubFar": 36,
+     "fern": 63,
+     "flowers0": 92,
+     "flowers1": 31,
+     "flowers2": 7
+    }
+   },
+   "after": {
+    "trees": 330,
+    "ground": 19395,
+    "meshes": 127,
+    "visibleTrees": 155,
+    "lod": [
+     5,
+     19,
+     131
+    ],
+    "culled": 175,
+    "visibleGround": 652,
+    "treeTriangles": 42186,
+    "groundTriangles": 9854,
+    "updates": 557,
+    "lastUpdateMs": 6.699999999953434,
+    "groundVisited": 5182,
+    "groundByKind": {
+     "grassTuft": 439,
+     "shrub": 8,
+     "shrubFar": 32,
+     "fern": 52,
+     "flowers0": 84,
+     "flowers1": 30,
+     "flowers2": 7
+    }
+   }
+  },
+  "drawCalls": 172
+ },
+ "checks": [
+  {
+   "id": "R13b",
+   "name": "截圖（慢動作，僅供目視）",
+   "kind": "render-evidence",
+   "pass": true,
+   "detail": "取得 13/13 張：jump_start、jump_rising、jump_falling、jump_landing、A1_windup、A1、A1_recovery、A2_windup、A2、A2_recovery、A3_windup、A3、A3_recovery"
+  },
+  {
+   "id": "R14",
+   "name": "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
+   "kind": "browser-sim",
+   "pass": false,
+   "detail": "關閉時淡化 0 棵 → 開啟後 1 棵（tree:187）｜畫面中可見的披風（紅色）像素 0 → 0｜鏡頭距離 4.80 m｜離開後 0 棵｜Draw Calls 172"
+  }
+ ],
+ "passed": 1,
+ "partialRun": [
+  "R13b",
+  "R14"
+ ]
+}
