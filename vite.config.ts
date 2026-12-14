@@ -15,7 +15,7 @@ export default defineConfig({
   base: process.env.GITHUB_PAGES === "true" ? "/beyond-the-azure/" : "/",
   define: {
     __BTA_COMMIT__: JSON.stringify(commitHash()),
-    __BTA_STAGE__: JSON.stringify("Stage 4.10-HF1"),
+    __BTA_STAGE__: JSON.stringify("Stage 4-R1"),
     __BTA_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
   build: {

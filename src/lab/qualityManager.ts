@@ -37,6 +37,16 @@ export class QualityManager {
   private busy = false;
   /** set by the engine boot: applies the render-resolution cap (and keeps it across resize / rotation) */
   setDprCap: (cap: number) => void = () => {};
+  /** Stage 4-R1.2: 3D render scale on top of the tier's resolution (set by the engine boot) */
+  private applyRenderScale: (s: number) => void = () => {};
+  renderScale = 1;
+  set setRenderScale(fn: (s: number) => void) { this.applyRenderScale = fn; }
+  /** 1 = the tier's own resolution; the tier itself (materials, geometry, shadows) is not touched */
+  useRenderScale(s: number): void {
+    if (Math.abs(s - this.renderScale) < 1e-6) return;
+    this.renderScale = s;
+    this.applyRenderScale(s);
+  }
   /** set by the lab: Stage 2 forest vegetation detail (LOD distances, ground-cover radius) */
   setVegetationDetail: (d: { lodScale: number; groundRadiusScale: number }) => void = () => {};
   /** set by the lab: Stage 3 world features that scale by tier (water ripples, particles, light shafts) */
@@ -105,7 +115,7 @@ export class QualityManager {
       tier: this.tier,
       label: p.label,
       hardwareScaling: e.getHardwareScalingLevel(),
-      expectedScaling: hardwareScaling(window.devicePixelRatio || 1, this.tier),
+      expectedScaling: hardwareScaling(window.devicePixelRatio || 1, this.tier) / this.renderScale,
       renderWidth: e.getRenderWidth(),
       renderHeight: e.getRenderHeight(),
       anisotropy: this.cache.anisotropy,

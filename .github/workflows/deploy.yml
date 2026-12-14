@@ -73,6 +73,9 @@ jobs:
           - group: entry
             run: |
               npx tsx scripts/e2e-entry.ts reports/deploy-entry-e2e.json reports/deploy-entry
+          - group: r1
+            run: |
+              npx tsx scripts/e2e-r1.ts reports/deploy-r1-e2e.json reports/deploy-r1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

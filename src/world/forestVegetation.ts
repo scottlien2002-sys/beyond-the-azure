@@ -56,6 +56,9 @@ interface Bucket {
   count: number;
   /** LOD1 instances that stand outside the shadow reach: same geometry, not a shadow caster (Stage 4.10) */
   far?: boolean;
+  /** Stage 4-R1.3: the single trees that hide the character from the follow camera — same geometry and the same
+   * shared materials, drawn through a twin mesh whose leaves are see-through. No other tree changes. */
+  faded?: boolean;
 }
 
 export interface VegetationInfo {
@@ -74,6 +77,9 @@ export interface VegetationInfo {
   updates: number;
   lastUpdateMs: number;
 }
+
+/** opacity of the leaves of a tree that stands between the follow camera and the character */
+export const FADE_ALPHA = 0.18;
 
 export class ForestVegetation {
   readonly meshes: Mesh[] = [];
@@ -176,6 +182,13 @@ export class ForestVegetation {
           const b = this.mesh(`forest:tree:${sp}:${v}:lod${lod}:bark`, g.positions, g.normals, g.uvs, g.wind, barkIdx, barkMat(P.bark), lod < 2);
           const l = this.mesh(`forest:tree:${sp}:${v}:lod${lod}:leaves`, g.positions, g.normals, g.uvs, g.wind, leafIdx, leafMat(P.card), lod < 2);
           this.buckets.push({ bark: b, leaves: l, lod, species: sp, variant: v, triangles: g.triangles, height: g.height, crown: g.crownRadius, matrices: new Float32Array(16 * 64), count: 0 });
+          if (lod < 2) {
+            const bx = this.mesh(`forest:tree:${sp}:${v}:lod${lod}fade:bark`, g.positions, g.normals, g.uvs, g.wind, barkIdx, barkMat(P.bark), true);
+            const lx = this.mesh(`forest:tree:${sp}:${v}:lod${lod}fade:leaves`, g.positions, g.normals, g.uvs, g.wind, leafIdx, leafMat(P.card), false);
+            lx.visibility = FADE_ALPHA;
+            this.fadeLeaves.push(lx);
+            this.buckets.push({ bark: bx, leaves: lx, lod, species: sp, variant: v, triangles: g.triangles, height: g.height, crown: g.crownRadius, matrices: new Float32Array(16 * 8), count: 0, faded: true });
+          }
           if (lod === 1) {
             // Stage 4.10: the shadow pass drew every camera-visible LOD1 tree, also the ones far outside the shadow
             // distance. Those go to a twin mesh that is not a caster — the picture is unchanged, the pass is smaller.
@@ -293,6 +306,48 @@ export class ForestVegetation {
   }
 
   /** force a re-bucket on the next frame (quality change) */
+  /** Stage 4-R1.3 camera: crowns near a point, as spheres (`tree:<index>`) */
+  canopies(x: number, z: number, radius: number): { id: string; c: [number, number, number]; r: number }[] {
+    const out: { id: string; c: [number, number, number]; r: number }[] = [];
+    if (!this.crowns.length && this.trees.length) {
+      const proto = new Map<string, Bucket>();
+      for (const b of this.buckets) if (b.lod === 0 && !b.faded) proto.set(`${b.species}:${b.variant}`, b);
+      this.crowns = this.trees.map((tr) => {
+        const pb = proto.get(`${tr.kind}:${tr.variant}`);
+        const H = (pb?.height ?? 8) * tr.scale, R = Math.max(pb?.crown ?? 2, H * 0.22) * tr.scale;
+        // the leafy part: upper ~55 % of the tree
+        return { x: tr.x, y: tr.y + H * 0.64, z: tr.z, r: Math.max(R, H * 0.3) };
+      });
+    }
+    for (const [i, c] of this.crowns.entries()) {
+      if (Math.abs(c.x - x) > radius + c.r || Math.abs(c.z - z) > radius + c.r) continue;
+      out.push({ id: `tree:${i}`, c: [c.x, c.y, c.z], r: c.r });
+    }
+    return out;
+  }
+
+  /** which trees are see-through right now (indices from `canopies`), and the eased opacity of their leaves */
+  setFaded(ids: number[], dt: number): void {
+    let same = ids.length === this.faded.size;
+    if (same) for (const i of ids) if (!this.faded.has(i)) { same = false; break; }
+    if (!same) {
+      this.faded = new Set(ids);
+      this.invalidate();
+      // a tree that has just joined starts from solid so it eases out instead of popping
+      if (ids.length && this.fadeVis < FADE_ALPHA + 0.02) this.fadeVis = Math.min(1, FADE_ALPHA + 0.35);
+    }
+    const k = 1 - Math.exp(-9 * dt);
+    this.fadeVis += ((this.faded.size ? FADE_ALPHA : 1) - this.fadeVis) * k;
+    for (const m of this.fadeLeaves) m.visibility = Math.min(0.99, this.fadeVis);
+  }
+  fadedCount(): number {
+    return this.faded.size;
+  }
+  private faded = new Set<number>();
+  private fadeVis = 1;
+  private fadeLeaves: Mesh[] = [];
+  private crowns: { x: number; y: number; z: number; r: number }[] = [];
+
   invalidate(): void {
     this.lastTime = -1e9;
     this.lastCam.set(1e9, 0, 0);
@@ -325,11 +380,11 @@ export class ForestVegetation {
     let culled = 0, tris = 0, farNoCast = 0;
     const m = new Matrix(), q = new Quaternion(), s = new Vector3(), t = new Vector3(), c = new Vector3();
     const bucketOf = new Map<string, Bucket>();
-    for (const b of this.buckets) bucketOf.set(`${b.species}:${b.variant}:${b.lod}${b.far ? "f" : ""}`, b);
+    for (const b of this.buckets) bucketOf.set(`${b.species}:${b.variant}:${b.lod}${b.faded ? "x" : b.far ? "f" : ""}`, b);
     // shadow focus: the orbit / follow camera target (single shadow map) and the camera itself (cascades)
     const tgt = (cam as unknown as { target?: Vector3 }).target ?? p;
     const reach = this.shadowReach, fall = this.shadowFall;
-    for (const tr of this.trees) {
+    for (const [ti, tr] of this.trees.entries()) {
       const sp = tr.kind as Species;
       const proto = bucketOf.get(`${sp}:${tr.variant}:0`)!;
       const H = proto.height * tr.scale, R = Math.max(proto.crown, H * 0.3) * tr.scale;
@@ -359,7 +414,8 @@ export class ForestVegetation {
         };
         farLod1 = Math.min(segDist(tgt.x, tgt.z), segDist(p.x, p.z)) - R > reach + 2;
       }
-      const b = bucketOf.get(`${sp}:${tr.variant}:${lod}${farLod1 ? "f" : ""}`)!;
+      const fadedTree = lod < 2 && this.faded.has(ti);
+      const b = bucketOf.get(`${sp}:${tr.variant}:${lod}${fadedTree ? "x" : farLod1 ? "f" : ""}`)!;
       if (farLod1) farNoCast++;
       if ((b.count + 1) * 16 > b.matrices.length) {
         const n = new Float32Array(b.matrices.length * 2);
@@ -451,6 +507,10 @@ export class ForestVegetation {
     for (const t of this.acquired) this.cache.release(t);
     this.acquired.length = 0;
     this.trees = [];
+    this.crowns = [];
+    this.faded = new Set();
+    this.fadeLeaves = [];
+    this.fadeVis = 1;
     this.groundPlants = [];
   }
 }

@@ -22,6 +22,8 @@ import { CreateLineSystem } from "@babylonjs/core/Meshes/Builders/linesBuilder";
 import { CreateBox } from "@babylonjs/core/Meshes/Builders/boxBuilder";
 import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
 import type { LinesMesh } from "@babylonjs/core/Meshes/linesMesh";
+import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
+import { CombatMachine, bladeSweepHits, type CombatOut } from "./combat.ts";
 import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
 import { Skeleton, SkinnedPoint, type RigJson } from "./skeleton.ts";
 import { Animator, type FitJson } from "./animator.ts";
@@ -56,6 +58,9 @@ export interface CharacterInfo {
   blocked: string;
   onDeck: boolean;
   weapon: string;
+  jump: { phase: string; vy: number; air: number; count: number; airWeight: number; crouch: number; tuck: number; grounded: boolean };
+  combat: { phase: string; attack: string | null; u: number; active: boolean; weight: number; queued: boolean; busy: boolean; count: Record<string, number>; hits: Record<string, number>; dummy: boolean; trail: { shown: number; maxSegments: number; shownWhileInactive: number; on: boolean }; bladeTip: number[] };
+  fade: string[];
   swordParent: string;
   anim: { phase: number; weights: Record<string, number>; slidePerM: number; reachError: number; swordReachError: number; pelvisOffset: number; footIK: boolean; override: AnimOverride; speedScale: number };
   cape: { tier: CapeTierId; physics: boolean; stretch: number; penetration: number; meanSpeed: number; resets: number; nanResets: number; teleportResets: number; steps: number; hemBackM: number; windScale: number };
@@ -113,6 +118,56 @@ export class CharacterSystem {
   private obs: Observer<Scene> | null = null;
   private world: WorldQuery | null = null;
   input: MoveInput = { x: 0, y: 0, run: false, camYaw: 0 };
+  // ---- Stage 4-R1: jump / attack
+  readonly combat = new CombatMachine();
+  combatOut: CombatOut = this.combat.out();
+  private jumpPressed = false;
+  private attackPressed = false;
+  /** sword trail on / off and how many blade samples it keeps (quality tier) */
+  trailEnabled = true;
+  private trailMax = 12;
+  private trailMesh: Mesh | null = null;
+  private trailHist: { b: V3; t: V3; age: number }[] = [];
+  private trailPos = new Float32Array(0);
+  private trailCol = new Float32Array(0);
+  trailStats = { shown: 0, maxSegments: 0, shownWhileInactive: 0 };
+  /** Character Lab: test dummy for the hit sweep */
+  private dummy: Mesh | null = null;
+  private dummyMat: StandardMaterial | null = null;
+  private dummyFlash = 0;
+  private lastBlade: { base: V3; tip: V3 } | null = null;
+  private hitThisSwing = false;
+  hits = { total: 0, A1: 0, A2: 0, A3: 0 };
+  /** jump button: one press, consumed by the next frame */
+  pressJump(): void { this.jumpPressed = true; }
+  /** attack button: one press, consumed by the next frame */
+  pressAttack(): void { this.attackPressed = true; }
+  /** soft occluders the follow camera wants faded this frame (tree crowns, banners, roof) */
+  /** camera-occlusion fading (R1.3); off only for before/after comparison */
+  fadeEnabled = true;
+  fadeIds(): string[] { return this.fadeEnabled && this.playing && this.follow ? this.follow.s.fade : []; }
+  setDummy(on: boolean): boolean {
+    if (!this.loaded || !this.controller) return false;
+    if (on && !this.dummy) {
+      const d = CreateCylinder("char:lab:dummy", { height: 1.7, diameterTop: 0.22, diameterBottom: 0.3, tessellation: 10 }, this.scene);
+      const m = new StandardMaterial("char:lab:dummyMat", this.scene);
+      m.diffuseColor = new Color3(0.45, 0.33, 0.2);
+      m.specularColor = new Color3(0.05, 0.05, 0.05);
+      d.material = m;
+      d.isPickable = false;
+      this.dummy = d; this.dummyMat = m;
+    }
+    if (this.dummy) {
+      const c = this.controller.s, yaw = c.yaw;
+      // one sword-length in front of the character
+      const x = c.x + Math.sin(yaw) * 1.15, z = c.z + Math.cos(yaw) * 1.15;
+      this.dummy.position.set(x, (this.world?.height(x, z) ?? c.y) + 0.85, z);
+      this.dummy.setEnabled(on && this.active);
+    }
+    this.hits = { total: 0, A1: 0, A2: 0, A3: 0 };
+    return on;
+  }
+  dummyOn(): boolean { return !!this.dummy && this.dummy.isEnabled(); }
   lodMode: "auto" | 0 | 1 | 2 = "auto";
   private lod = 0;
   animOverride: AnimOverride = "auto";
@@ -380,6 +435,89 @@ export class CharacterSystem {
     return a;
   }
 
+  /**
+   * Stage 4-R1.6 sword trail: a ribbon between the last few blade positions, only while the blade is live, cool
+   * white, additive-looking alpha that dies out towards the tail and after the cut. One small dynamic mesh.
+   */
+  private updateTrail(dt: number, co: CombatOut, blade: { base: V3; tip: V3 }): void {
+    const N = this.trailMax, h = this.trailHist;
+    for (const s of h) s.age += dt;
+    const LIFE = 0.16;
+    while (h.length && h[0]!.age > LIFE) h.shift();
+    if (co.active && this.trailEnabled && this.wpose.parent === "hand") {
+      // the outer 70 % of the blade draws the arc
+      const b: V3 = [blade.base[0] + (blade.tip[0] - blade.base[0]) * 0.3, blade.base[1] + (blade.tip[1] - blade.base[1]) * 0.3, blade.base[2] + (blade.tip[2] - blade.base[2]) * 0.3];
+      h.push({ b, t: blade.tip, age: 0 });
+      while (h.length > N) h.shift();
+    }
+    const show = h.length >= 2 && this.trailEnabled;
+    if (!this.trailMesh) {
+      if (!show) return;
+      const MAXN = 16;
+      const mesh = new Mesh("char:trail", this.scene);
+      this.trailPos = new Float32Array(MAXN * 2 * 3);
+      this.trailCol = new Float32Array(MAXN * 2 * 4);
+      const idx: number[] = [];
+      for (let i = 0; i < MAXN - 1; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+      const vd = new VertexData();
+      vd.positions = this.trailPos;
+      vd.colors = this.trailCol;
+      vd.indices = idx;
+      vd.applyToMesh(mesh, true);
+      const m = new StandardMaterial("char:trailMat", this.scene);
+      m.disableLighting = true;
+      m.emissiveColor = new Color3(0.86, 0.94, 1.0);
+      m.diffuseColor = new Color3(0, 0, 0);
+      m.specularColor = new Color3(0, 0, 0);
+      m.backFaceCulling = false;
+      m.disableDepthWrite = true;
+      mesh.hasVertexAlpha = true;
+      mesh.useVertexColors = true;
+      mesh.material = m;
+      mesh.isPickable = false;
+      mesh.alwaysSelectAsActiveMesh = true;
+      mesh.receiveShadows = false;
+      this.trailMesh = mesh;
+    }
+    const mesh = this.trailMesh;
+    mesh.setEnabled(show && this.active);
+    if (!show) return;
+    const P = this.trailPos, C = this.trailCol, n = h.length, MAXN = P.length / 6;
+    for (let i = 0; i < MAXN; i++) {
+      const s = h[Math.min(i, n - 1)]!;
+      P.set(s.b, i * 6); P.set(s.t, i * 6 + 3);
+      // newest sample brightest; the base edge is fainter than the tip edge
+      const a = i < n ? Math.max(0, 1 - s.age / LIFE) * (0.25 + 0.75 * (i / Math.max(1, n - 1))) : 0;
+      C.set([0.86, 0.94, 1, 0.1 * a], i * 8); C.set([0.9, 0.97, 1, 0.5 * a], i * 8 + 4);
+    }
+    mesh.updateVerticesData(VertexBuffer.PositionKind, P, false, false);
+    mesh.updateVerticesData(VertexBuffer.ColorKind, C, false, false);
+    this.trailStats.shown++;
+    this.trailStats.maxSegments = Math.max(this.trailStats.maxSegments, n - 1);
+    if (!co.active && !h.some((s) => s.age < LIFE)) this.trailStats.shownWhileInactive++;
+  }
+
+  /** test hit detection against the Character Lab dummy: one hit per swing, flash on contact */
+  private updateHits(dt: number, co: CombatOut, blade: { base: V3; tip: V3 }): void {
+    if (this.dummyFlash > 0 && this.dummyMat) {
+      this.dummyFlash = Math.max(0, this.dummyFlash - dt);
+      const f = this.dummyFlash / 0.25;
+      this.dummyMat.emissiveColor.set(0.9 * f, 0.35 * f, 0.1 * f);
+    }
+    if (!co.active) { this.lastBlade = null; this.hitThisSwing = false; return; }
+    const d = this.dummy;
+    if (d && d.isEnabled() && !this.hitThisSwing && co.attack) {
+      const p = d.position;
+      if (bladeSweepHits(this.lastBlade, blade, { a: [p.x, p.y - 0.85, p.z], b: [p.x, p.y + 0.85, p.z], r: 0.15 })) {
+        this.hitThisSwing = true;
+        this.hits.total++;
+        this.hits[co.attack]++;
+        this.dummyFlash = 0.25;
+      }
+    }
+    this.lastBlade = blade;
+  }
+
   replaceTexture(o: Texture, n: Texture): void {
     // the replacement is the PNG / JPG fallback (flipped at upload): no v mirroring
     if (this.acquired.includes(o)) n.vScale = 1;
@@ -399,6 +537,7 @@ export class CharacterSystem {
     if (!this.loaded) return;
     for (const m of this.meshes) m.setEnabled(on);
     if (on) this.applyLod();
+    if (!on) { this.trailMesh?.setEnabled(false); this.dummy?.setEnabled(false); }
     if (!on && this.playing) this.setPlaying(false);
   }
 
@@ -410,6 +549,10 @@ export class CharacterSystem {
     this.weapon.reset(false);
     this.wpose = this.weapon.pose();
     this.anim?.reset();
+    this.combat.reset();
+    this.combatOut = this.combat.out();
+    this.jumpPressed = this.attackPressed = false;
+    this.trailHist.length = 0;
     this.needCapeReset = true;
   }
   private needCapeReset = true;
@@ -447,6 +590,7 @@ export class CharacterSystem {
   }
 
   toggleWeapon(): boolean {
+    if (this.combat.busy) return false; // no sheathing in the middle of a cut
     return this.weapon.toggle();
   }
   rotateCamera(dYaw: number, dPitch: number): void {
@@ -458,6 +602,8 @@ export class CharacterSystem {
 
   setTier(t: CapeTierId): void {
     this.capeTier = t;
+    // sword trail: fewer blade samples on the lower tiers
+    this.trailMax = t === "low" ? 7 : t === "medium" ? 11 : 15;
     this.applyLod();
   }
 
@@ -499,12 +645,22 @@ export class CharacterSystem {
     const ctl = this.controller!, an = this.anim!, cs = ctl.s;
     // ---------------- controller
     let speed = 0, moveLocal: V3 = [0, 0, 1], turn = 0, accel = 0;
+    // ---------------- combat: buffered presses, combo, auto-draw (no attacks in the air)
+    const onGround = cs.jump === "Grounded" || cs.jump === "Recovery";
+    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed, weapon: this.weapon.state, grounded: onGround });
+    if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
+    this.combatOut = co;
+    const act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge };
+    this.jumpPressed = this.attackPressed = false;
     if (this.playing && !this.labStage) {
       this.input.camYaw = this.follow!.s.yaw;
-      ctl.update(dt, this.input);
+      ctl.update(dt, { ...this.input, ...act });
       speed = cs.speed; moveLocal = ctl.moveLocal(); turn = -cs.turnRate; accel = cs.accel;
-    } else if (this.labStage && this.turntable) {
-      cs.yaw += this.turntable * dt;
+    } else if (this.labStage) {
+      // Character Lab: on the spot — jumps and attacks work, the stick does not
+      const yaw0 = cs.yaw;
+      ctl.update(dt, { x: 0, y: 0, run: false, camYaw: 0, ...act, lunge: 0 });
+      cs.yaw = yaw0 + this.turntable * dt;
     }
     if (this.animOverride !== "auto") {
       const o = this.animOverride;
@@ -534,7 +690,7 @@ export class CharacterSystem {
       return { h: h - baseY, n: nm };
     };
     const ta = performance.now();
-    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame });
+    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed }, combat: co });
     const pose = an.pose;
     if (!pose.finite()) {
       this.nonFinite++;
@@ -575,6 +731,9 @@ export class CharacterSystem {
       const jm = mMul(M, pose.world[j]!);
       caps.push({ a: mPoint(jm, c.a), b: mPoint(jm, c.b), r: c.r, core: CORE.test(c.name) });
     }
+    // the drawn blade pushes the cloth too (a thin capsule along the blade)
+    const bladeW = { base: mPoint(M, an.state.bladeBase), tip: mPoint(M, an.state.bladeTip) };
+    if (this.wpose.parent === "hand") caps.push({ a: bladeW.base, b: bladeW.tip, r: 0.035, core: true });
     this.windT += dt;
     const wv = this.wind();
     const gust = 0.55 + 0.45 * Math.sin(this.windT * 0.9) * Math.sin(this.windT * 0.37 + 1.3);
@@ -604,6 +763,8 @@ export class CharacterSystem {
       c.beta = Math.acos(Math.max(-1, Math.min(1, oy / r)));
       c.alpha = Math.atan2(oz, ox);
     }
+    this.updateTrail(dt, co, bladeW);
+    this.updateHits(dt, co, bladeW);
     this.updateDebug(M, caps);
     this.t.total = performance.now() - t0;
   }
@@ -768,6 +929,9 @@ export class CharacterSystem {
       blocked: cs?.blocked ?? "",
       onDeck: cs?.onDeck ?? false,
       weapon: this.wpose.state,
+      jump: { phase: this.controller?.s.jump ?? "Grounded", vy: this.controller?.s.vy ?? 0, air: this.controller?.s.air ?? 0, count: this.controller?.s.jumps ?? 0, airWeight: this.anim?.state.airWeight ?? 0, crouch: this.anim?.state.jumpCrouch ?? 0, tuck: this.anim?.state.jumpTuck ?? 0, grounded: this.controller?.s.grounded ?? true },
+      combat: { phase: this.combatOut.phase, attack: this.combatOut.attack, u: this.combatOut.u, active: this.combatOut.active, weight: this.anim?.state.attackWeight ?? 0, queued: this.combatOut.queued, busy: this.combat.busy, count: { ...this.combat.count }, hits: { ...this.hits }, dummy: this.dummyOn(), trail: { ...this.trailStats, on: !!this.trailMesh && this.trailMesh.isEnabled() }, bladeTip: this.anim?.state.bladeTip ?? [0, 0, 0] },
+      fade: this.fadeIds(),
       swordParent: this.wpose.parent,
       anim: { phase: an?.state.phase ?? 0, weights: { ...(an?.state.weights ?? {}) }, slidePerM: an && an.state.travelled > 0.5 ? an.state.slide / an.state.travelled : 0, reachError: an?.state.reachError ?? 0, swordReachError: an?.state.swordReachError ?? 0, pelvisOffset: an?.state.pelvisOffset ?? 0, footIK: an?.ikEnabled ?? false, override: this.animOverride, speedScale: this.animSpeed },
       cape: { tier: this.capeTier, physics: cape?.enabled ?? false, stretch: cape?.stats.maxStretch ?? 0, penetration: cape?.stats.maxPenetration ?? 0, meanSpeed: cape?.stats.meanSpeed ?? 0, resets: cape?.stats.resets ?? 0, nanResets: cape?.stats.nanResets ?? 0, teleportResets: cape?.stats.teleportResets ?? 0, steps: cape?.stats.steps ?? 0, hemBackM: hem, windScale: cape?.windScale ?? 1 },
@@ -785,6 +949,14 @@ export class CharacterSystem {
     this.obs = null;
     if (this.playing) this.setPlaying(false);
     for (const k of ["skeleton", "capeGrid", "sockets", "proxies"] as const) this.setDebug(k, false);
+    this.trailMesh?.material?.dispose();
+    this.trailMesh?.dispose();
+    this.trailMesh = null;
+    this.trailHist.length = 0;
+    this.dummy?.dispose();
+    this.dummyMat?.dispose();
+    this.dummy = null; this.dummyMat = null;
+    this.combat.reset();
     for (const m of this.meshes) {
       this.unregister(m);
       m.dispose(false, false);

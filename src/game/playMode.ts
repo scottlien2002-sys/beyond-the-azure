@@ -5,6 +5,7 @@
  * and are hidden by default while playing. Desktop: WASD / arrows, Shift = run, F or Space = sword, drag = camera,
  * wheel = zoom.
  */
+import { fitPixelCost } from "../rendering/dynamicResolution.ts";
 import type { CharacterSystem, AnimOverride } from "../character/characterSystem.ts";
 
 export interface PlayHost {
@@ -22,10 +23,32 @@ export interface PlayHost {
   retryCharacter(): Promise<void>;
   /** everything worth copying into a bug report */
   diagnostics(): Record<string, unknown>;
+  /** Stage 4-R1.2 render scale: "dynamic" or a fixed factor (1 = 100 % of the tier's resolution) */
+  renderScale(): RenderScaleInfo;
+  setRenderScale(mode: "dynamic" | number): void;
+  /** Stage 4-R1.1 bottleneck analysis: settings that can be switched for an A/B measurement on the device */
+  abVariants(): AbVariant[];
   /** per-frame render counters (cheap) */
   counters(): { drawCalls: number; triangles: number; activeMeshes: number };
   /** end-of-run totals: GPU texture estimate, context losses, JS errors, non-finite values, engine / loop instances */
   health(): { textureMB: number; contextLost: number; jsErrors: number; nonFinite: number; engines: number; scenes: number; loops: number; tier: string; build: string; renderSize: string; mapId: string };
+}
+
+export interface RenderScaleInfo { mode: "dynamic" | "fixed"; scale: number; adjustments: number; ups: number; downs: number; size: string; megapixels: number; smoothedFps: number }
+export interface AbVariant { id: string; label: string; apply(): void | Promise<void>; restore(): void | Promise<void> }
+export interface AbRow { id: string; label: string; avgFps: number; low1Fps: number; frameMs: number; renderSize: string; megapixels: number; frames: number }
+export interface AbResult {
+  measured: boolean;
+  sceneMode: string;
+  build: string;
+  tier: string;
+  secondsPerVariant: number;
+  rows: AbRow[];
+  /** frame time = fixed + perMegapixel × megapixels, fitted over the render-scale rows */
+  pixelFit: { fixedMs: number; perMegapixelMs: number; r2: number; pixelSharePercent: number } | null;
+  /** the display refresh limit hides differences when the base case already runs at it */
+  capped: boolean;
+  text: string;
 }
 
 export type EntryTarget = "play" | "charlab";
@@ -63,6 +86,13 @@ export interface PerfResult {
   build: string;
   renderSize: string;
   distanceM: number;
+  /** Stage 4-R1.9 */
+  renderScale: number;
+  renderScaleMin: number;
+  dynamicResolution: boolean;
+  resolutionAdjustments: number;
+  jumpCount: number;
+  attackCount: number;
   /** where the numbers were taken — a report is only a game measurement when sceneMode is "Game" */
   sceneMode: "Game" | "Character Lab" | "Rendering Lab";
   mapId: string;
@@ -93,8 +123,13 @@ body.bta-play #playHud { display: block; }
 #playKnob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(255,255,255,.55); }
 .playBtn { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); background: rgba(12,24,38,.55); color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .playBtn.on { background: rgba(214,168,60,.8); border-color: #ffe9a8; color: #1b1405; }
-#playSword { right: calc(max(18px, env(safe-area-inset-right)) + 8px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 84px); }
-#playRun { right: calc(max(18px, env(safe-area-inset-right)) + 84px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 12px); }
+/* Stage 4-R1.7: right-hand cluster — attack is the largest and sits under the thumb; all inside the safe area */
+#playAttack { width: 88px; height: 88px; font-size: 17px; right: calc(max(14px, env(safe-area-inset-right)) + 4px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 6px); background: rgba(120,28,28,.6); border-color: rgba(255,210,200,.7); }
+#playAttack.on { background: rgba(214,90,60,.85); }
+#playJump { width: 66px; height: 66px; right: calc(max(14px, env(safe-area-inset-right)) + 102px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 4px); }
+#playRun { width: 56px; height: 56px; right: calc(max(14px, env(safe-area-inset-right)) + 92px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 80px); }
+#playSword { width: 56px; height: 56px; font-size: 13px; right: calc(max(14px, env(safe-area-inset-right)) + 16px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 104px); }
+.playBtn { touch-action: none; -webkit-tap-highlight-color: transparent; }
 #playMenuBtn { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,.4); background: rgba(12,24,38,.55); color: #fff; font-size: 18px; }
 #playStatus { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 9px); text-shadow: 0 1px 2px #000; opacity: .9; pointer-events: none; }
 #playPerf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 92vw; max-height: 86vh; overflow: auto; display: none; background: rgba(8,14,22,.95); border: 1px solid #3a5068; border-radius: 8px; padding: 10px 12px; color: #e8eef5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; -webkit-user-select: text; user-select: text; z-index: 60; }
@@ -136,6 +171,8 @@ export interface PlayMode {
   entryState(): { active: boolean; target: EntryTarget | null; stage: EntryStage | null; failure: EntryFailure | null; last: { target: EntryTarget; ok: boolean; ms: number; log: { stage: EntryStage; atMs: number }[]; failure: EntryFailure | null } | null };
   /** record the frame times of the next `seconds` of play and return the 4.10 report */
   perfTest(seconds: number): Promise<PerfResult>;
+  /** Stage 4-R1.1 */
+  abTest(secondsPerVariant: number): Promise<AbResult>;
   hudState(): { play: boolean; charLab: boolean; debug: boolean; stickVisible: boolean; buttons: string[]; run: boolean; status: string };
 }
 
@@ -160,10 +197,14 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   bSword.className = "playBtn";
   const bRun = el("button", "playRun", "跑");
   bRun.className = "playBtn";
+  const bAtk = el("button", "playAttack", "攻擊");
+  bAtk.className = "playBtn";
+  const bJump = el("button", "playJump", "跳");
+  bJump.className = "playBtn";
   const bMenu = el("button", "playMenuBtn", "⚙");
   const status = el("div", "playStatus", "");
   const menu = el("div", "playMenu");
-  hud.append(look, zone, stick, bSword, bRun, bMenu, status, menu);
+  hud.append(look, zone, stick, bSword, bRun, bJump, bAtk, bMenu, status, menu);
   doc.body.appendChild(hud);
   const enterBtn = el("button", "playEnter", "▶ 進入遊戲（第三人稱探索）");
   doc.body.appendChild(enterBtn);
@@ -176,6 +217,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     const w = ch.weapon.state;
     bSword.textContent = w === "Sheathed" ? "拔劍" : w === "Drawn" ? "收劍" : "…";
     bSword.classList.toggle("on", w === "Drawn");
+    bAtk.classList.toggle("on", ch.combat.busy);
     ch.input.run = run;
   };
   // ---- Stage 4.10-HF1: game entry -------------------------------------------------------------------------------
@@ -403,14 +445,19 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   };
   zone.addEventListener("pointerup", endStick);
   zone.addEventListener("pointercancel", endStick);
+  // the capture can be taken away without an up / cancel (system gesture): never leave the stick pushed
+  zone.addEventListener("lostpointercapture", endStick);
 
   // ---- camera drag (anywhere outside the stick zone and the buttons) + pinch / wheel zoom
   const drags = new Map<number, { x: number; y: number }>();
   let pinch = 0;
+  // desktop: a left click that does not turn into a drag is an attack
+  let click: { id: number; x: number; y: number; moved: boolean } | null = null;
   look.addEventListener("pointerdown", (e) => {
     look.setPointerCapture(e.pointerId);
     drags.set(e.pointerId, { x: e.clientX, y: e.clientY });
     pinch = 0;
+    click = e.pointerType === "mouse" && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false } : null;
   });
   look.addEventListener("pointermove", (e) => {
     const d = drags.get(e.pointerId);
@@ -423,17 +470,28 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
       pinch = dist;
       return;
     }
+    if (click && click.id === e.pointerId && Math.hypot(e.clientX - click.x, e.clientY - click.y) > 6) click.moved = true;
     const k = 0.0052;
     ch.rotateCamera((e.clientX - d.x) * k, (e.clientY - d.y) * k * 0.8);
     d.x = e.clientX; d.y = e.clientY;
   });
-  const endDrag = (e: PointerEvent) => { drags.delete(e.pointerId); pinch = 0; };
+  const endDrag = (e: PointerEvent) => {
+    drags.delete(e.pointerId);
+    pinch = 0;
+    if (click && click.id === e.pointerId && !click.moved && e.type === "pointerup" && ch.playing) ch.pressAttack();
+    if (click && click.id === e.pointerId) click = null;
+  };
+  look.addEventListener("lostpointercapture", (e) => { drags.delete(e.pointerId); pinch = 0; });
   look.addEventListener("pointerup", endDrag);
   look.addEventListener("pointercancel", endDrag);
   look.addEventListener("wheel", (e) => ch.zoomCamera(e.deltaY * 0.004), { passive: true });
 
   bSword.addEventListener("pointerdown", (e) => { e.stopPropagation(); ch.toggleWeapon(); sync(); });
   bRun.addEventListener("pointerdown", (e) => { e.stopPropagation(); run = !run; sync(); });
+  // attack / jump: one press = one request (the controllers buffer it); a held finger does not repeat
+  bAtk.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressAttack(); });
+  bJump.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressJump(); });
+  for (const b of [bSword, bRun, bAtk, bJump]) b.addEventListener("contextmenu", (e) => e.preventDefault());
 
   // ---- ⚙ menu
   const item = (label: string, fn: () => void) => { const b = el("button", undefined, label); b.onclick = () => { menu.style.display = "none"; fn(); }; menu.appendChild(b); return b; };
@@ -441,6 +499,18 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   item("顯示／隱藏除錯 HUD", () => body.classList.toggle("bta-debug"));
   item("回到出生點", () => ch.respawn());
   item("效能量測（60 秒，請邊走邊跑）", () => { void perfTest(60); });
+  // Stage 4-R1.2: render scale — 3D resolution only; the HUD stays sharp
+  const scaleLabel = () => { const r = host.renderScale(); return `解析度：${r.mode === "dynamic" ? `動態（目前 ${Math.round(r.scale * 100)}%）` : `固定 ${Math.round(r.scale * 100)}%`}｜點擊切換`; };
+  const scaleBtn = item(scaleLabel(), () => {
+    const r = host.renderScale();
+    const order: ("dynamic" | number)[] = ["dynamic", 1, 0.9, 0.85, 0.8, 0.75];
+    const cur = r.mode === "dynamic" ? 0 : Math.max(1, order.indexOf(r.scale));
+    host.setRenderScale(order[(cur + 1) % order.length]!);
+    scaleBtn.textContent = scaleLabel();
+    host.toast(scaleLabel().split("｜")[0]!);
+  });
+  bMenu.addEventListener("pointerdown", () => { scaleBtn.textContent = scaleLabel(); });
+  item("瓶頸 A/B 測試（約 80 秒，請站著不動）", () => { void abTest(5); });
   item("Character Lab（角色檢視）", () => { exit(); openCharLab(true); });
   item("返回 Rendering Lab", exit);
 
@@ -461,11 +531,14 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
         perfEl.append(doc.createElement("br"), close);
         perfEl.style.display = "block";
         host.toast("目前不是正式遊戲模式，無法量測遊戲效能");
-        resolve({ seconds: 0, frames: 0, avgFps: 0, medianFps: 0, low1Fps: 0, frameMsAvg: 0, frameMsMax: 0, cpuUpdateMsAvg: 0, animMsAvg: 0, capeMsAvg: 0, gpuTime: "Unsupported", drawCallsMax: 0, trianglesMax: 0, activeMeshesMax: 0, activeBones: 0, textureMB: 0, jsHeapMB: "Unsupported", contextLost: h.contextLost, jsErrors: h.jsErrors, nonFinite: h.nonFinite, engines: h.engines, scenes: h.scenes, loops: h.loops, tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: 0, sceneMode: mode(), mapId: h.mapId, characterLoaded: ch.loaded, controllerActive: false, capeSimulationActive: false, measured: false, stabilityPass: false, performancePass: false, pass: false, text });
+        resolve({ seconds: 0, frames: 0, avgFps: 0, medianFps: 0, low1Fps: 0, frameMsAvg: 0, frameMsMax: 0, cpuUpdateMsAvg: 0, animMsAvg: 0, capeMsAvg: 0, gpuTime: "Unsupported", drawCallsMax: 0, trianglesMax: 0, activeMeshesMax: 0, activeBones: 0, textureMB: 0, jsHeapMB: "Unsupported", contextLost: h.contextLost, jsErrors: h.jsErrors, nonFinite: h.nonFinite, engines: h.engines, scenes: h.scenes, loops: h.loops, tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: 0, renderScale: host.renderScale().scale, renderScaleMin: host.renderScale().scale, dynamicResolution: host.renderScale().mode === "dynamic", resolutionAdjustments: 0, jumpCount: 0, attackCount: 0, sceneMode: mode(), mapId: h.mapId, characterLoaded: ch.loaded, controllerActive: false, capeSimulationActive: false, measured: false, stabilityPass: false, performancePass: false, pass: false, text });
         return;
       }
       let leftGame = false;
       recording = true;
+      const rs0 = host.renderScale(), i0 = ch.info();
+      let minScale = rs0.scale;
+      const atk0 = i0.combat.count.A1! + i0.combat.count.A2! + i0.combat.count.A3!, jump0 = i0.jump.count;
       perfEl.style.display = "none";
       const dts: number[] = [];
       let last = 0, t0 = 0, dc = 0, tri = 0, meshes = 0, anim = 0, cape = 0, total = 0, n = 0, dist = 0;
@@ -477,6 +550,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
         last = now;
         const c = host.counters(), t = ch.timings();
         if (!ch.playing) leftGame = true;
+        minScale = Math.min(minScale, host.renderScale().scale);
         dc = Math.max(dc, c.drawCalls); tri = Math.max(tri, c.triangles); meshes = Math.max(meshes, c.activeMeshes);
         anim += t.anim; cape += t.cape; total += t.total; n++;
         if (n % 30 === 0) {
@@ -490,6 +564,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
         const q = (f: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * f))]!;
         const h = host.health();
         const ci = ch.info();
+        const rs1 = host.renderScale();
         const heap = (view.performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
         const r1 = (x: number) => Math.round(x * 10) / 10, r2 = (x: number) => Math.round(x * 100) / 100;
         const res: PerfResult = {
@@ -502,6 +577,8 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
           textureMB: r1(h.textureMB), jsHeapMB: heap ? r1(heap.usedJSHeapSize / 1048576) : "Unsupported",
           contextLost: h.contextLost, jsErrors: h.jsErrors, nonFinite: h.nonFinite, engines: h.engines, scenes: h.scenes, loops: h.loops,
           tier: h.tier, build: h.build, renderSize: h.renderSize, distanceM: r1(dist),
+          renderScale: rs1.scale, renderScaleMin: minScale, dynamicResolution: rs1.mode === "dynamic", resolutionAdjustments: rs1.adjustments - rs0.adjustments,
+          jumpCount: ci.jump.count - jump0, attackCount: ci.combat.count.A1! + ci.combat.count.A2! + ci.combat.count.A3! - atk0,
           sceneMode: leftGame ? mode() : "Game", mapId: h.mapId, characterLoaded: ch.loaded, controllerActive: ch.playing && !leftGame, capeSimulationActive: ci.cape.physics && ci.cape.steps > 0,
           measured: true, stabilityPass: false, performancePass: false, pass: false, text: "",
         };
@@ -534,11 +611,13 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
         const line = (r: [string, string, boolean | null]) => `${r[2] === null ? "　" : r[2] ? "✓" : "✗"} ${r[0]}：${r[1]}`;
         const yn = (b: boolean) => (b ? "是" : "否");
         res.text = [
-          `正式遊戲效能量測（Stage 4.10）`,
+          `正式遊戲效能量測（Stage 4-R1）`,
           `效能達標：${!valid ? "無效（量測期間不在正式遊戲模式）" : res.performancePass ? "PASS" : "FAIL"}｜工程穩定性：${res.stabilityPass ? "PASS" : "FAIL"}`,
           `Scene Mode：${res.sceneMode}｜Map ID：${res.mapId}｜Build Version：${res.build}｜Quality Tier：${res.tier}`,
           `Character Loaded：${yn(res.characterLoaded)}｜Character Controller Active：${yn(res.controllerActive)}｜Cape Simulation Active：${yn(res.capeSimulationActive)}`,
-          `${res.renderSize}｜${res.seconds} 秒、${res.frames} 幀、移動 ${res.distanceM} m`,
+          `Render Scale：${Math.round(res.renderScale * 100)}%${res.renderScaleMin < res.renderScale ? `（期間最低 ${Math.round(res.renderScaleMin * 100)}%）` : ""}｜Render Size：${res.renderSize}｜Dynamic Resolution Active：${yn(res.dynamicResolution)}｜Resolution Adjustment Count：${res.resolutionAdjustments}`,
+          `${res.seconds} 秒、${res.frames} 幀、移動 ${res.distanceM} m｜Jump Count：${res.jumpCount}｜Attack Count：${res.attackCount}`,
+          `Animation CPU Time：${res.animMsAvg} ms｜Cape CPU Time：${res.capeMsAvg} ms`,
           `— 效能 —`,
           ...perfRows.map(line),
           `— 工程穩定性 —`,
@@ -555,6 +634,70 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
       view.requestAnimationFrame(frame);
     });
 
+  // ---- Stage 4-R1.1: A/B bottleneck test. Safari gives no GPU timer, so the only honest way to find the bottleneck
+  // on the phone is to switch one thing at a time and measure the frame rate of each case on the device itself.
+  let abRunning = false;
+  const abTest = async (secondsPerVariant: number): Promise<AbResult> => {
+    const h0 = host.health();
+    const modeNow = ch.playing ? "Game" : charLab ? "Character Lab" : "Rendering Lab";
+    const empty: AbResult = { measured: false, sceneMode: modeNow, build: h0.build, tier: h0.tier, secondsPerVariant, rows: [], pixelFit: null, capped: false, text: "" };
+    if (abRunning || recording) { host.toast("量測進行中"); return empty; }
+    if (!ch.playing) {
+      empty.text = `瓶頸 A/B 測試 — 未執行\n目前不是正式遊戲模式（Scene Mode：${modeNow}）。請先進入遊戲。`;
+      perfEl.textContent = empty.text;
+      const close = el("button", undefined, "關閉"); close.onclick = () => { perfEl.style.display = "none"; };
+      perfEl.append(doc.createElement("br"), close);
+      perfEl.style.display = "block";
+      return empty;
+    }
+    abRunning = true;
+    perfEl.style.display = "none";
+    const view = doc.defaultView!;
+    const before = host.renderScale();
+    const wait = (ms: number) => new Promise<void>((res) => { const t0 = view.performance.now(); const f = (n: number) => (n - t0 >= ms ? res() : view.requestAnimationFrame(f)); view.requestAnimationFrame(f); });
+    const sample = (ms: number) => new Promise<number[]>((res) => {
+      const dts: number[] = []; let last = 0, t0 = 0;
+      const f = (n: number) => { if (!t0) t0 = n; if (last) dts.push(n - last); last = n; if (n - t0 >= ms && dts.length >= 2) res(dts); else view.requestAnimationFrame(f); };
+      view.requestAnimationFrame(f);
+    });
+    const rows: AbRow[] = [];
+    const variants = host.abVariants();
+    try {
+      for (const [k, v] of variants.entries()) {
+        status.textContent = `A/B 測試 ${k + 1}/${variants.length}：${v.label}`;
+        await v.apply();
+        await wait(Math.min(1200, secondsPerVariant * 300));
+        const dts = await sample(secondsPerVariant * 1000);
+        const sorted = [...dts].sort((a, b) => a - b), sum = dts.reduce((a, b) => a + b, 0);
+        const rs = host.renderScale();
+        rows.push({ id: v.id, label: v.label, avgFps: Math.round((dts.length * 10000) / sum) / 10, low1Fps: Math.round(10000 / sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.99))]!) / 10, frameMs: Math.round((sum / dts.length) * 100) / 100, renderSize: rs.size, megapixels: rs.megapixels, frames: dts.length });
+        await v.restore();
+      }
+    } finally {
+      host.setRenderScale(before.mode === "dynamic" ? "dynamic" : before.scale);
+      abRunning = false;
+    }
+    const base = rows.find((r) => r.id === "base");
+    const fit = fitPixelCost(rows.filter((r) => r.id === "base" || r.id.startsWith("scale")).map((r) => ({ megapixels: r.megapixels, frameMs: r.frameMs })));
+    const capped = !!base && base.avgFps >= 57;
+    const pixelFit = fit && base ? { fixedMs: Math.round(fit.fixedMs * 100) / 100, perMegapixelMs: Math.round(fit.perMegapixelMs * 100) / 100, r2: Math.round(fit.r2 * 1000) / 1000, pixelSharePercent: Math.round(Math.max(0, Math.min(1, (fit.perMegapixelMs * base.megapixels) / base.frameMs)) * 100) } : null;
+    const gain = (r: AbRow) => (base ? `${r.frameMs - base.frameMs <= 0 ? "" : "+"}${Math.round((r.frameMs - base.frameMs) * 100) / 100} ms` : "");
+    const res: AbResult = { measured: true, sceneMode: "Game", build: h0.build, tier: h0.tier, secondsPerVariant, rows, pixelFit, capped, text: "" };
+    res.text = [
+      `瓶頸 A/B 測試（每項 ${secondsPerVariant} 秒，裝置實測，非 GPU 計時器）`,
+      `Scene Mode：Game｜Map ID：${h0.mapId}｜Build Version：${h0.build}｜Quality Tier：${h0.tier}`,
+      ...rows.map((r) => `${r.label}：${r.avgFps} FPS｜1% Low ${r.low1Fps}｜${r.frameMs} ms${r.id === "base" ? "" : `（${gain(r)}）`}｜${r.renderSize}`),
+      pixelFit ? `像素成本估算：Frame Time ≈ ${pixelFit.fixedMs} ms ＋ ${pixelFit.perMegapixelMs} ms × 百萬像素（R² ${pixelFit.r2}）→ 100% 解析度時約 ${pixelFit.pixelSharePercent}% 的時間與像素數成正比` : "像素成本估算：資料不足",
+      capped ? "注意：基準已接近螢幕更新率上限，各項差異會被上限蓋住，結果只能當下限參考。" : "",
+    ].filter(Boolean).join("\n");
+    perfEl.textContent = res.text;
+    const close = el("button", undefined, "關閉"); close.onclick = () => { perfEl.style.display = "none"; };
+    const copy = el("button", undefined, "複製結果"); copy.onclick = () => { void view.navigator.clipboard?.writeText(res.text).then(() => host.toast("已複製")).catch(() => host.toast("無法複製，請截圖")); };
+    perfEl.append(doc.createElement("br"), copy, close);
+    perfEl.style.display = "block";
+    return res;
+  };
+
   // ---- keyboard (desktop)
   const keys = new Set<string>();
   const kb = () => {
@@ -566,19 +709,25 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   doc.addEventListener("keydown", (e) => {
     if (!ch.playing) return;
     const k = e.key.toLowerCase();
-    if (k === "f" || k === " ") { if (!e.repeat) { ch.toggleWeapon(); sync(); } return; }
+    // Stage 4-R1.7: Space jump, R (or F, as before) draw / sheathe, J attack (also: left mouse click)
+    if (k === " ") { e.preventDefault(); if (!e.repeat) ch.pressJump(); return; }
+    if (k === "r" || k === "f") { if (!e.repeat) { ch.toggleWeapon(); sync(); } return; }
+    if (k === "j") { if (!e.repeat) ch.pressAttack(); return; }
     keys.add(k);
     kb();
   });
   doc.addEventListener("keyup", (e) => { keys.delete(e.key.toLowerCase()); if (ch.playing) kb(); });
   // stop moving when the page is hidden (no stuck keys / touches after a tab switch)
-  doc.addEventListener("visibilitychange", () => { keys.clear(); stickId = -1; drags.clear(); setStick(0, 0); });
+  const releaseAll = () => { keys.clear(); stickId = -1; drags.clear(); click = null; setStick(0, 0); stick.style.left = ""; stick.style.top = ""; stick.style.bottom = ""; stick.style.marginTop = ""; };
+  doc.addEventListener("visibilitychange", releaseAll);
+  doc.defaultView?.addEventListener("blur", releaseAll);
+  doc.defaultView?.addEventListener("pagehide", releaseAll);
 
   setInterval(() => {
     if (!ch.playing) return;
     sync();
     const i = ch.info();
-    status.textContent = `${i.weapon === "Drawn" ? "持劍" : i.weapon === "Sheathed" ? "收劍" : i.weapon === "Drawing" ? "拔劍中" : "收劍中"}・${i.speed > 2.4 ? "奔跑" : i.speed > 0.2 ? "行走" : "待機"}${i.blocked === "water" ? "・水太深" : i.blocked === "slope" ? "・坡太陡" : ""}`;
+    status.textContent = `${i.weapon === "Drawn" ? "持劍" : i.weapon === "Sheathed" ? "收劍" : i.weapon === "Drawing" ? "拔劍中" : "收劍中"}・${i.combat.attack ? `${i.combat.attack} ${i.combat.phase}` : i.jump.phase !== "Grounded" ? "跳躍" : i.speed > 2.4 ? "奔跑" : i.speed > 0.2 ? "行走" : "待機"}${i.blocked === "water" ? "・水太深" : i.blocked === "slope" ? "・坡太陡" : ""}`;
   }, 200);
 
   // ================================================================== Character Lab
@@ -633,6 +782,16 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   slider(cr, "風力", 0, 3, 1, (v) => ch.setWindScale(v));
   const wr = section("武器");
   const wb = el("button", undefined, "拔劍／收劍"); wb.onclick = () => ch.toggleWeapon(); wr.appendChild(wb);
+  // Stage 4-R1: jump / attack tests on the spot, the hit dummy and the sword trail
+  const r1 = section("跳躍／攻擊（R1）");
+  const jb = el("button", "labJump", "跳躍"); jb.onclick = () => ch.pressJump(); r1.appendChild(jb);
+  const ab = el("button", "labAttack", "攻擊（連點＝三段）"); ab.onclick = () => ch.pressAttack(); r1.appendChild(ab);
+  toggle(r1, "測試木樁", (on) => { ch.setDummy(on); });
+  toggle(r1, "劍光", (on) => { ch.trailEnabled = on; }, true);
+  const hitInfo = el("div", "labHits", "");
+  hitInfo.style.cssText = "width:100%;font-size:11px;opacity:.85";
+  r1.appendChild(hitInfo);
+  setInterval(() => { if (charLab) { const c = ch.info().combat; hitInfo.textContent = `狀態 ${c.attack ?? "—"} ${c.phase}｜命中 ${c.hits.total}（A1 ${c.hits.A1}／A2 ${c.hits.A2}／A3 ${c.hits.A3}）`; } }, 150);
   const sr = section("場景");
   const play = el("button", undefined, "切換到正式森林（遊戲模式）"); play.onclick = enter; sr.appendChild(play);
   const rs = el("button", undefined, "回到出生點"); rs.onclick = () => { ch.respawn(); stage(); }; sr.appendChild(rs);
@@ -677,6 +836,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     setRun: (on: boolean) => { run = on; sync(); },
     entryState: () => ({ active: !!entry, target: entry?.target ?? null, stage: entry?.stage ?? null, failure: entry?.failure ?? null, last: lastEntry }),
     perfTest,
-    hudState: () => ({ play: body.classList.contains("bta-play"), charLab, debug: body.classList.contains("bta-debug"), stickVisible: getComputedStyle(hud).display !== "none", buttons: [bSword.textContent ?? "", bRun.textContent ?? ""], run, status: status.textContent ?? "" }),
+    abTest,
+    hudState: () => ({ play: body.classList.contains("bta-play"), charLab, debug: body.classList.contains("bta-debug"), stickVisible: getComputedStyle(hud).display !== "none", buttons: [bSword.textContent ?? "", bRun.textContent ?? "", bJump.textContent ?? "", bAtk.textContent ?? ""], run, status: status.textContent ?? "" }),
   };
 }

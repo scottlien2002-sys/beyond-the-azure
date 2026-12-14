@@ -12,6 +12,12 @@ import { type M4, type Q, type V3, add, clamp, damp, lerp, lerp3, mCompose, mInv
 import { Pose, type Skeleton } from "./skeleton.ts";
 import { Body, WalkClip, armIK, blendPose, procedural, twoBone, type GaitDebug } from "./locomotion.ts";
 import type { WeaponPose } from "./weapon.ts";
+import { combatFrame, type CombatOut } from "./combat.ts";
+import { JUMP, JUMP_V0, airborne, type JumpPhase } from "./controller.ts";
+import { legIK } from "./locomotion.ts";
+
+/** what the animator needs from the controller's jump state */
+export interface JumpAnim { phase: JumpPhase; t: number; vy: number; air: number; landSpeed: number }
 
 export interface FitJson {
   sockets: Record<string, { joint: string; local: number[]; bindWorld: number[] }>;
@@ -35,6 +41,9 @@ export interface AnimInput {
   /** planar model ↔ world mapping of the character root (stance lock, slide metric); see controller.planarFrame */
   frame?: PlanarFrame;
   footIK?: boolean;
+  /** Stage 4-R1 */
+  jump?: JumpAnim;
+  combat?: CombatOut;
 }
 
 export interface PlanarFrame {
@@ -54,7 +63,18 @@ export interface AnimState {
   pelvisOffset: number;
   reachError: number;
   swordReachError: number;
+  /** Stage 4-R1: 0 on the ground … 1 in the air (foot IK is off by this much), and the pose drivers of the jump */
+  airWeight: number;
+  jumpCrouch: number;
+  jumpTuck: number;
+  /** attack pose weight and the blade's base / tip in model space (for the trail, the hit sweep and the QA) */
+  attackWeight: number;
+  bladeBase: V3;
+  bladeTip: V3;
 }
+
+/** how far the authored cutting-edge direction may turn the grip away from its natural roll (rad) */
+const ROLL_LIMIT = 0.55;
 
 const SPEED = { walkTo: 0.55, runFrom: 2.0, runFull: 3.0 } as const;
 
@@ -62,7 +82,12 @@ export class Animator {
   readonly body: Body;
   readonly pose: Pose;
   readonly clip: WalkClip;
-  readonly state: AnimState = { phase: 0, cycleTime: 1.17, weights: { idle: 1, clip: 0, gait: 0, run: 0, step: 0 }, stance: [true, true], slide: 0, travelled: 0, pelvisOffset: 0, reachError: 0, swordReachError: 0 };
+  readonly state: AnimState = { phase: 0, cycleTime: 1.17, weights: { idle: 1, clip: 0, gait: 0, run: 0, step: 0 }, stance: [true, true], slide: 0, travelled: 0, pelvisOffset: 0, reachError: 0, swordReachError: 0, airWeight: 0, jumpCrouch: 0, jumpTuck: 0, attackWeight: 0, bladeBase: [0, 0, 0], bladeTip: [0, 0, 0] };
+  /** smoothed jump pose drivers: crouch (m), tuck (m), leg extension, arm swing, lean (rad), feet forward (m) */
+  private jv = { crouch: 0, tuck: 0, ext: 0, arm: 0, lean: 0, fwd: 0 };
+  private airW = 0;
+  /** blade geometry in the sword's own frame (m along +Y from the grip): where the blade starts and ends */
+  blade = { base: 0.26, tip: 0.997 };
   private readonly pA: Pose;
   private readonly pB: Pose;
   private readonly pC: Pose;
@@ -124,6 +149,8 @@ export class Animator {
     this.lastAnkleW = [null, null];
     this.state.slide = 0;
     this.state.travelled = 0;
+    this.jv = { crouch: 0, tuck: 0, ext: 0, arm: 0, lean: 0, fwd: 0 };
+    this.airW = 0;
   }
 
   update(inp: AnimInput): void {
@@ -196,13 +223,21 @@ export class Animator {
       }
     }
     if (out !== this.pose) this.pose.copyFrom(out);
+    // in the air the legs do not keep walking: the locomotion pose gives way to the standing pose under the jump layer
+    const jmp = inp.jump;
+    const inAir = !!jmp && airborne(jmp.phase);
+    this.airW = lerp(this.airW, inAir ? 1 : 0, damp(inAir ? 16 : 22, dt));
+    if (this.airW < 0.003) this.airW = 0;
+    if (this.airW > 0 && wMove > 0.001) blendPose(this.pose, this.pose, this.pA, this.airW);
+    st.airWeight = this.airW;
     this.pose.fk();
+    if (jmp) this.jumpLayer(jmp, dt, armed > 0.5 || inp.weapon.reach > 0.05);
     st.stance = [this.dbg.stance[0], this.dbg.stance[1]];
     st.reachError = this.dbg.reachErr;
     // ---------------- weapon layer
-    this.weaponLayer(inp.weapon, armed, wMove, wRun);
+    this.weaponLayer(inp.weapon, armed, wMove, wRun, inp.combat);
     // ---------------- foot IK
-    if (this.ikEnabled && inp.footIK !== false) this.footIK(inp, dt, wMove);
+    if (this.ikEnabled && inp.footIK !== false && this.airW < 0.5) this.footIK(inp, dt, wMove);
     else {
       this.pelvisOff = lerp(this.pelvisOff, 0, damp(10, dt));
       this.lock[0].on = this.lock[1].on = false;
@@ -213,6 +248,8 @@ export class Animator {
     // sword follows its current parent socket
     if (inp.weapon.parent === "hand") this.sword = this.socket("SOCKET_Hand_R");
     else this.sword = this.storedFrame(inp.weapon.slide);
+    st.bladeBase = mPoint(this.sword, [0, this.blade.base, 0]);
+    st.bladeTip = mPoint(this.sword, [0, this.blade.tip, 0]);
   }
 
   private clipFootY(u: number): [number, number] {
@@ -245,10 +282,126 @@ export class Animator {
     return { pos, rot: mRot(m) };
   }
 
-  private weaponLayer(w: WeaponPose, armed: number, wMove: number, wRun: number): void {
+  /**
+   * Stage 4-R1.4 jump pose. Not a vertical slide of the standing model: crouch with bent knees before take-off, legs
+   * push straight and toes point as the feet leave the ground, knees tuck towards the apex, legs reach down for the
+   * ground while falling, knees absorb the landing and straighten again. Arms swing back, up and out for balance.
+   */
+  private jumpLayer(j: JumpAnim, dt: number, rightArmBusy: boolean): void {
+    const pose = this.pose, body = this.body, v = this.jv;
+    let crouch = 0, tuck = 0, ext = 0, arm = 0, lean = 0, fwd = 0;
+    const impact = clamp(j.landSpeed / JUMP_V0, 0.45, 1.35);
+    if (j.phase === "JumpStart") {
+      const p = clamp(j.t / JUMP.start, 0, 1);
+      crouch = 0.19 * p; lean = 0.24 * p; arm = -0.75 * p;
+    } else if (j.phase === "Rising") {
+      ext = 1 - smoothstep(0.04, 0.2, j.t);
+      tuck = 0.24 * smoothstep(0.1, 0.34, j.t);
+      arm = lerp(-0.75, 1.0, smoothstep(0, 0.16, j.t));
+      lean = lerp(0.2, -0.06, smoothstep(0, 0.2, j.t));
+    } else if (j.phase === "Falling") {
+      // legs open again and reach forward-down as the ground comes up
+      const near = 1 - smoothstep(0.12, 0.6, j.air);
+      tuck = lerp(0.24, 0.05, Math.max(smoothstep(0.05, 0.32, j.t), near));
+      fwd = 0.1 * Math.max(smoothstep(0, 0.3, j.t), near);
+      arm = 0.55; lean = 0.1; ext = 0.25 * near;
+    } else if (j.phase === "Landing") {
+      const p = clamp(j.t / JUMP.landing, 0, 1);
+      crouch = 0.2 * impact * smoothstep(0, 0.55, p); lean = 0.26 * smoothstep(0, 0.6, p); arm = 0.25 * (1 - p);
+    } else if (j.phase === "Recovery") {
+      const p = clamp(j.t / JUMP.recovery, 0, 1);
+      crouch = 0.2 * impact * (1 - smoothstep(0, 1, p)); lean = 0.26 * (1 - smoothstep(0, 0.9, p));
+    }
+    const k = damp(26, dt), kc = damp(j.phase === "Landing" ? 46 : 30, dt);
+    v.crouch = lerp(v.crouch, crouch, kc); v.tuck = lerp(v.tuck, tuck, k); v.ext = lerp(v.ext, ext, damp(34, dt));
+    v.arm = lerp(v.arm, arm, damp(20, dt)); v.lean = lerp(v.lean, lean, k); v.fwd = lerp(v.fwd, fwd, k);
+    this.state.jumpCrouch = v.crouch; this.state.jumpTuck = v.tuck;
+    if (Math.abs(v.crouch) + Math.abs(v.tuck) + Math.abs(v.ext) + Math.abs(v.arm) + Math.abs(v.lean) + Math.abs(v.fwd) < 1e-3) return;
+    const ankles = body.legs.map((l) => pose.pos(l.foot)) as [V3, V3];
+    const hip = pose.pos(body.hip);
+    body.setHipPos(pose, [hip[0], hip[1] - v.crouch, hip[2] - 0.05 * v.crouch]);
+    for (const [jn, share] of [[body.waist, 0.45], [body.spine1, 0.35], [body.spine2, 0.2]] as [number, number][]) pose.setWorldRot(jn, qMul(qAxis([1, 0, 0], v.lean * share), pose.rot(jn)));
+    // arms: back in the crouch, forward-up on the way up, out to the sides coming down
+    for (const a of body.arms) {
+      if (a.side < 0 && rightArmBusy) continue;
+      const out = Math.max(0, v.arm) * 0.5 * a.side;
+      pose.setWorldRot(a.upper, qMul(qMul(qAxis([0, 0, 1], out), qAxis([1, 0, 0], -v.arm * 0.95)), pose.rot(a.upper)));
+      pose.setWorldRot(a.fore, qMul(qAxis([1, 0, 0], -Math.abs(v.arm) * 0.45), pose.rot(a.fore)));
+    }
+    pose.fkFrom(body.hip);
+    for (let i = 0; i < 2; i++) {
+      const leg = body.legs[i]!, a = ankles[i]!;
+      // the leading (left) knee comes up a little more than the trailing one
+      const t = v.tuck * (i === 0 ? 1 : 0.72);
+      const target: V3 = [a[0], a[1] + t, a[2] + v.fwd * (i === 0 ? 1 : 0.6) - 0.35 * t];
+      legIK(pose, body, leg, target, 0, -0.7 * v.ext - 0.9 * t, [0, 0, 1]);
+    }
+    pose.fkFrom(body.hip);
+  }
+
+  /**
+   * Stage 4-R1.5 attack pose: the body under the cut. Pelvis shift and turn, spine twist / lean spread over the hips,
+   * waist and chest, feet stepping to the authored offsets (leg IK), the head held towards the front. Returns the
+   * sword frame the right arm has to reach.
+   */
+  private attackBody(o: CombatOut, carry: Q): { pos: V3; rot: Q; pole: V3; twoHand: number; w: number; twist: number } | null {
+    const f = combatFrame(o);
+    const w = o.weight;
+    this.state.attackWeight = f ? w : 0;
+    if (!f || w <= 0.001) return null;
+    const pose = this.pose, body = this.body;
+    const ankles = body.legs.map((l) => pose.pos(l.foot)) as [V3, V3];
+    const tw = f.twist * w, lean = f.lean * w, side = f.side * w;
+    const hip = pose.pos(body.hip);
+    body.setHipPos(pose, [hip[0] + f.pelvis[0] * w, hip[1] + f.pelvis[1] * w, hip[2] + f.pelvis[2] * w]);
+    pose.setWorldRot(body.hip, qMul(qYaw(tw * 0.3), pose.rot(body.hip)));
+    for (const [jn, ys, ls] of [[body.waist, 0.2, 0.4], [body.spine1, 0.25, 0.35], [body.spine2, 0.25, 0.25]] as [number, number, number][])
+      pose.setWorldRot(jn, qMul(qMul(qYaw(tw * ys), qMul(qAxis([1, 0, 0], lean * ls), qAxis([0, 0, 1], side * ls))), pose.rot(jn)));
+    // eyes stay on the target: the head takes back part of the turn
+    pose.setWorldRot(body.neck, qMul(qYaw(-tw * 0.5), pose.rot(body.neck)));
+    pose.fkFrom(body.hip);
+    const offs = [f.footL, f.footR];
+    for (let i = 0; i < 2; i++) {
+      const a = ankles[i]!, d = offs[i]!;
+      // the planted foot stays where it is on the ground while the body steps forward over it, then is lifted
+      // and brought back under the body
+      const planted = i === o.stance && !o.chain;
+      const back = planted ? o.lungeDone * (1 - o.stepIn) : 0;
+      const lift = d[1] + (planted ? Math.sin(Math.PI * o.stepIn) * 0.055 : 0);
+      legIK(pose, body, body.legs[i]!, [a[0] + d[0] * w, a[1] + lift * w, a[2] + (d[2] - back) * w], 0, -1.2 * lift * w, [0, 0, 1]);
+    }
+    pose.fkFrom(body.hip);
+    const arm = body.arms[1];
+    const sh = pose.pos(arm.upper);
+    const R = qMul(qYaw(tw), qAxis([1, 0, 0], lean * 0.6));
+    let g = qRot(R, f.grip);
+    const reach = (body.a1 + body.a2) * 0.97, gl = Math.hypot(g[0], g[1], g[2]);
+    if (gl > reach) g = scale(g, reach / gl);
+    const tip = norm(qRot(R, f.tip)), edge0 = qRot(R, f.edge);
+    // Roll of the blade about its own axis. The grip is carried over from the guard by the shortest turn (least
+    // wrist twist); the authored cutting-edge direction may then pull it by a limited angle. The blade has two
+    // edges, so whichever of them is nearer is used — the wrist is never asked to flip the sword over.
+    const tipC = qRot(carry, [0, 1, 0]);
+    const nat = qMul(qFromTo(tipC, tip), carry);
+    let xn = qRot(nat, [1, 0, 0]);
+    xn = norm(sub(xn, scale(tip, xn[0] * tip[0] + xn[1] * tip[1] + xn[2] * tip[2])), [1, 0, 0]);
+    let xa = norm(sub(edge0, scale(tip, edge0[0] * tip[0] + edge0[1] * tip[1] + edge0[2] * tip[2])), xn);
+    if (xa[0] * xn[0] + xa[1] * xn[1] + xa[2] * xn[2] < 0) xa = scale(xa, -1);
+    const cr = cross(xn, xa);
+    const ang = Math.atan2(cr[0] * tip[0] + cr[1] * tip[1] + cr[2] * tip[2], xa[0] * xn[0] + xa[1] * xn[1] + xa[2] * xn[2]);
+    const xs = qRot(qAxis(tip, clamp(ang, -ROLL_LIMIT, ROLL_LIMIT)), xn);
+    const zs = cross(xs, tip);
+    const m = [xs[0], xs[1], xs[2], 0, tip[0], tip[1], tip[2], 0, zs[0], zs[1], zs[2], 0, 0, 0, 0, 1];
+    return { pos: add(sh, g), rot: mRot(m), pole: qRot(R, f.pole), twoHand: f.twoHand * w, w, twist: tw };
+  }
+
+  private weaponLayer(w: WeaponPose, armed: number, wMove: number, wRun: number, combat?: CombatOut): void {
     const pose = this.pose, body = this.body;
     const st = this.state;
     st.swordReachError = 0;
+    st.attackWeight = 0;
+    const atk = combat && armed > 0.5 ? this.attackBody(combat, this.armedSword(wMove, wRun).rot) : null;
+    let swordM: M4 | null = null;
     // finger grip
     if (w.grip > 0) for (const g of this.gripR) pose.r[g.j] = qNlerp(pose.skel.restR[g.j]!, g.q, w.grip);
     if (w.reach <= 0 && armed <= 0) return;
@@ -265,7 +418,13 @@ export class Animator {
     let pole: V3 = norm([-0.35, 0.1, -1]);
     if (armed > 0) {
       const a = this.armedSword(wMove, wRun);
-      const target = mMul(mCompose(a.pos, a.rot), this.handSocketInv);
+      if (atk) {
+        a.pos = lerp3(a.pos, atk.pos, atk.w);
+        a.rot = qNlerp(a.rot, atk.rot, atk.w);
+        pole = norm(lerp3(pole, atk.pole, atk.w));
+      }
+      swordM = mCompose(a.pos, a.rot);
+      const target = mMul(swordM, this.handSocketInv);
       wrist = lerp3(wrist, mPos(target), armed);
       hand = qNlerp(hand, mRot(target), armed);
     }
@@ -278,6 +437,16 @@ export class Animator {
     const err = armIK(pose, arm, wrist, pole, hand);
     if (w.reach > 0.99) st.swordReachError = err;
     // left hand steadies the scabbard throat while drawing / sheathing
+    if (atk && swordM) {
+      // left arm: on the hilt under the right hand for the heavy cut, otherwise out to the side as a counter-weight
+      const la = body.arms[0];
+      const cur = pose.pos(la.hand);
+      const lsh = pose.pos(la.upper);
+      const free = add(lsh, qRot(qYaw(atk.twist * 0.6), [0.2, -0.42, 0.08 - 0.25 * Math.sin(atk.twist)]));
+      const hilt = mPoint(swordM, [0, -0.085, 0]);
+      const tgt = lerp3(free, hilt, clamp(atk.twoHand / Math.max(atk.w, 1e-3), 0, 1));
+      armIK(pose, la, lerp3(cur, tgt, 0.9 * atk.w), norm([0.7, -0.5, -0.5]));
+    }
     if (w.twist > 0.05) {
       const la = body.arms[0];
       const sc = this.socket("SOCKET_Scabbard");
