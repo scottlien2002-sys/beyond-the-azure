@@ -91,6 +91,19 @@ type Pt = { x: number; y: number; id: number };
 const touch = (cdp: CDPSession, type: "touchStart" | "touchMove" | "touchEnd", pts: Pt[]) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: p.id, radiusX: 6, radiusY: 6, force: 1 })) });
 /** lift every finger that is not in `rest` (touchEnd itself always lifts all of them) */
 const lift = (cdp: CDPSession, rest: Pt[]) => (rest.length ? touch(cdp, "touchMove", rest) : touch(cdp, "touchEnd", []));
+/** pixels of the character's red cape in a screenshot (decoded in the page): strongly red, not foliage green */
+const redPixels = (page: Page, png: Buffer): Promise<number> => page.evaluate(async (b64) => {
+  const img = new Image();
+  await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("png")); img.src = "data:image/png;base64," + b64; });
+  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+  const x = c.getContext("2d")!; x.drawImage(img, 0, 0);
+  // the middle of the picture only: the attack button on the right is red too
+  const x0 = Math.floor(img.width * 0.3), x1 = Math.floor(img.width * 0.66);
+  const d = x.getImageData(x0, 0, x1 - x0, img.height).data;
+  let n = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i]! > 70 && d[i]! > 1.7 * d[i + 1]! && d[i]! > 1.7 * d[i + 2]!) n++;
+  return n;
+}, png.toString("base64"));
 const pngShot = async (page: Page, file: string) => { await frames(page, 2); writeFileSync(file, await page.screenshot({ type: "png", timeout: 180_000 })); };
 
 try {
@@ -119,14 +132,16 @@ try {
     const inside = ids.every((id) => r[id] && r[id].shown && r[id].x >= 0 && r[id].y >= 0 && r[id].x + r[id].w <= VIEW.width + 0.5 && r[id].y + r[id].h <= VIEW.height + 0.5);
     const hit = ["#playAttack", "#playJump", "#playRun", "#playSword", "#playMenuBtn"].every((id) => r[id]?.hit === id.slice(1));
     const btn = ["#playAttack", "#playJump", "#playRun", "#playSword"].map((id) => r[id]);
-    const overlap = btn.some((a, i) => btn.some((b, j) => j > i && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h));
+    const mm = await rect(page, "#forestMinimap");
+    const all = mm && mm.shown ? [...btn, mm] : btn;
+    const overlap = all.some((a, i) => all.some((b, j) => j > i && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h));
     const biggest = btn.slice(1).every((b) => r["#playAttack"].w * r["#playAttack"].h > b.w * b.h);
     const right = btn.every((b) => b.x > VIEW.width / 2) && r["#playStickZone"].x + r["#playStickZone"].w <= VIEW.width / 2 + 1;
     const h = await play(page, "hud()");
     await pngShot(page, `${shotDir}/hud.png`);
     result.hud = { rects: r, hud: h };
     S.check("R01", "HUD：左搖桿＋右側攻擊／跳躍／跑步／拔劍收劍＋⚙，全部在畫面內、可被手指點到，攻擊鍵最大", inside && hit && !overlap && biggest && right && h.play,
-      `畫面內=${inside} 可點擊=${hit} 按鍵重疊=${overlap} 攻擊鍵最大=${biggest}（${Math.round(r["#playAttack"].w)}px）左右分區=${right}`);
+      `畫面內=${inside} 可點擊=${hit} 按鍵彼此或與小地圖重疊=${overlap} 攻擊鍵最大=${biggest}（${Math.round(r["#playAttack"].w)}px）左右分區=${right}`);
   });
 
   // ------------------------------------------------------------------ jump
@@ -494,14 +509,14 @@ try {
     await frames(page, 12);
     const before = await play(page, "cameraFade()");
     const fBefore = await lab(page, "forestInfo()");
-    await shot(page, `${shotDir}/camera_occlusion_before.png`);
+    const redBefore = await redPixels(page, await shot(page, `${shotDir}/camera_occlusion_before.png`));
     await play(page, "setCameraFade(true)");
     let faded: any = null;
     for (let i = 0; i < 40; i++) { await frames(page, 1); faded = await play(page, "cameraFade()"); if (faded.trees > 0) break; }
     await frames(page, 14);
     faded = await play(page, "cameraFade()");
     const cam = await play(page, "camState()");
-    await shot(page, `${shotDir}/camera_occlusion_after.png`);
+    const redAfter = await redPixels(page, await shot(page, `${shotDir}/camera_occlusion_after.png`));
     const fAfter = await lab(page, "forestInfo()");
     const cnt: any = (await snap(page)).status.counters;
     // walk out into the open: everything solid again
@@ -509,10 +524,10 @@ try {
     await play(page, "cam(0, -0.9)");
     await frames(page, 16);
     const clear = await play(page, "cameraFade()");
-    result.cameraFade = { tree: pick, before, faded, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
+    result.cameraFade = { tree: pick, before, faded, capePixels: { before: redBefore, after: redAfter }, cameraDist: cam.dist, clear, trees: { before: fBefore.vegetation, after: fAfter.vegetation }, drawCalls: cnt.drawCalls };
     S.check("R14", "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
-      before.trees === 0 && faded.trees >= 1 && faded.trees <= 5 && faded.ids.length <= 5 && clear.trees === 0 && clear.ids.length === 0 && cnt.drawCalls <= 250,
-      `關閉時淡化 ${before.trees} 棵 → 開啟後 ${faded.trees} 棵（${faded.ids.join(", ")}）｜鏡頭距離 ${cam.dist.toFixed(2)} m｜離開後 ${clear.trees} 棵｜Draw Calls ${cnt.drawCalls}`);
+      before.trees === 0 && faded.trees >= 1 && faded.trees <= 5 && faded.ids.length <= 5 && clear.trees === 0 && clear.ids.length === 0 && cnt.drawCalls <= 250 && redAfter > redBefore + 40,
+      `關閉時淡化 ${before.trees} 棵 → 開啟後 ${faded.trees} 棵（${faded.ids.join(", ")}）｜畫面中可見的披風（紅色）像素 ${redBefore} → ${redAfter}｜鏡頭距離 ${cam.dist.toFixed(2)} m｜離開後 ${clear.trees} 棵｜Draw Calls ${cnt.drawCalls}`);
   });
 
   await S.guard("R15", "鏡頭水平 FOV 維持 70°；鏡頭碰撞仍會把鏡頭往前收（不穿牆）", async () => {

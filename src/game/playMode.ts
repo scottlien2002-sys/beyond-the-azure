@@ -128,7 +128,8 @@ body.bta-play #playHud { display: block; }
 #playAttack.on { background: rgba(214,90,60,.85); }
 #playJump { width: 66px; height: 66px; right: calc(max(14px, env(safe-area-inset-right)) + 102px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 4px); }
 #playRun { width: 56px; height: 56px; right: calc(max(14px, env(safe-area-inset-right)) + 92px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 80px); }
-#playSword { width: 56px; height: 56px; font-size: 13px; right: calc(max(14px, env(safe-area-inset-right)) + 16px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 104px); }
+/* left of the jump button, clear of the minimap above the attack button on short screens */
+#playSword { width: 56px; height: 56px; font-size: 13px; right: calc(max(14px, env(safe-area-inset-right)) + 176px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); }
 .playBtn { touch-action: none; -webkit-tap-highlight-color: transparent; }
 #playMenuBtn { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,.4); background: rgba(12,24,38,.55); color: #fff; font-size: 18px; }
 #playStatus { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 9px); text-shadow: 0 1px 2px #000; opacity: .9; pointer-events: none; }

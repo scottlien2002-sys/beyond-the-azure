@@ -465,7 +465,8 @@ export class FollowCamera {
           }
           if (hit) break;
         }
-        if (hit) hits.push({ id: o.id, d: Math.hypot(o.c[0] - P[0], o.c[2] - P[2]) });
+        // one object may be described by several shapes (a tree: upper and lower crown)
+        if (hit && !hits.some((h) => h.id === o.id)) hits.push({ id: o.id, d: Math.hypot(o.c[0] - P[0], o.c[2] - P[2]) });
       }
       // nearest few only: never a whole stand of trees
       hits.sort((a, b) => a.d - b.d);

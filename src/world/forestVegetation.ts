@@ -172,6 +172,19 @@ export class ForestVegetation {
     const barkMat = (id: string) => barkMats.get(id) ?? barkMats.set(id, this.material(`forest:bark:${id}`, this.tex(bark(id).files.albedo!, "color"), this.tex(bark(id).files.normal!, "normal"), { roughness: 0.92, wind: WIND_TREE })).get(id)!;
     const leafMat = (n: string) => leafMats.get(n) ?? leafMats.set(n, this.material(`forest:leaves:${n}`, this.tex(card(n).files.albedo, "color"), this.tex(card(n).files.normal, "normal"), { cutoff: card(n).cutoff, roughness: 0.78, wind: WIND_TREE, ...(LEAF_TINT[n] ? { tint: LEAF_TINT[n] } : {}) })).get(n)!;
 
+    // Stage 4-R1.3: the few trees that hide the character use their own see-through copy of the leaf material
+    // (cut-out + blending, same textures). The shared leaf material stays an opaque cut-out for every other tree.
+    const fadeMats = new Map<string, PBRMaterial>();
+    const fadeLeafMat = (n: string): PBRMaterial => {
+      const had = fadeMats.get(n);
+      if (had) return had;
+      const base = leafMat(n);
+      const m = this.material(`forest:leaves:${n}:fade`, base.albedoTexture as Texture, base.bumpTexture as Texture, { cutoff: card(n).cutoff, roughness: 0.78, wind: WIND_TREE, ...(LEAF_TINT[n] ? { tint: LEAF_TINT[n] } : {}) });
+      m.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATESTANDBLEND;
+      fadeMats.set(n, m);
+      return m;
+    };
+
     const species = Object.keys(SPECIES) as Species[];
     for (const sp of species)
       for (let v = 0; v < TREE_VARIANTS; v++)
@@ -184,7 +197,7 @@ export class ForestVegetation {
           this.buckets.push({ bark: b, leaves: l, lod, species: sp, variant: v, triangles: g.triangles, height: g.height, crown: g.crownRadius, matrices: new Float32Array(16 * 64), count: 0 });
           if (lod < 2) {
             const bx = this.mesh(`forest:tree:${sp}:${v}:lod${lod}fade:bark`, g.positions, g.normals, g.uvs, g.wind, barkIdx, barkMat(P.bark), true);
-            const lx = this.mesh(`forest:tree:${sp}:${v}:lod${lod}fade:leaves`, g.positions, g.normals, g.uvs, g.wind, leafIdx, leafMat(P.card), false);
+            const lx = this.mesh(`forest:tree:${sp}:${v}:lod${lod}fade:leaves`, g.positions, g.normals, g.uvs, g.wind, leafIdx, fadeLeafMat(P.card), false);
             lx.visibility = FADE_ALPHA;
             this.fadeLeaves.push(lx);
             this.buckets.push({ bark: bx, leaves: lx, lod, species: sp, variant: v, triangles: g.triangles, height: g.height, crown: g.crownRadius, matrices: new Float32Array(16 * 8), count: 0, faded: true });
@@ -316,12 +329,14 @@ export class ForestVegetation {
         const pb = proto.get(`${tr.kind}:${tr.variant}`);
         const H = (pb?.height ?? 8) * tr.scale, R = Math.max(pb?.crown ?? 2, H * 0.22) * tr.scale;
         // the leafy part: upper ~55 % of the tree
-        return { x: tr.x, y: tr.y + H * 0.64, z: tr.z, r: Math.max(R, H * 0.3) };
+        // …and the lower branches, which on the conifers hang down to head height
+        return { x: tr.x, y: tr.y + H * 0.64, z: tr.z, r: Math.max(R, H * 0.3), lowY: tr.y + H * 0.34, lowR: Math.max(R * 0.9, H * 0.2) };
       });
     }
     for (const [i, c] of this.crowns.entries()) {
       if (Math.abs(c.x - x) > radius + c.r || Math.abs(c.z - z) > radius + c.r) continue;
       out.push({ id: `tree:${i}`, c: [c.x, c.y, c.z], r: c.r });
+      out.push({ id: `tree:${i}`, c: [c.x, c.lowY, c.z], r: c.lowR });
     }
     return out;
   }
@@ -346,7 +361,7 @@ export class ForestVegetation {
   private faded = new Set<number>();
   private fadeVis = 1;
   private fadeLeaves: Mesh[] = [];
-  private crowns: { x: number; y: number; z: number; r: number }[] = [];
+  private crowns: { x: number; y: number; z: number; r: number; lowY: number; lowR: number }[] = [];
 
   invalidate(): void {
     this.lastTime = -1e9;
