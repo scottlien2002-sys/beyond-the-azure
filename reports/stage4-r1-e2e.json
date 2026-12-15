@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T11:49:49.395Z",
+ "generatedAt": "2026-12-15T15:43:37.481Z",
  "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；此處的 FPS 是軟體渲染，不是 iPhone 效能。",
  "total": 24,
  "hud": {
@@ -73,13 +73,14 @@
    "Grounded",
    "JumpStart",
    "Rising",
+   "Apex",
    "Falling",
    "Landing",
    "Recovery",
    "Grounded"
   ],
-  "apexM": 0.8998265221193051,
-  "frames": 24,
+  "apexM": 0.6396345521713735,
+  "frames": 26,
   "count": 1
  },
  "moveJump": {
@@ -100,13 +101,13 @@
    -40.2
   ],
   "end": [
-   -39.573396155981904,
-   5.9227151770451805,
-   -23.83259183472987
+   -39.49170545350181,
+   5.952287127302942,
+   -23.469067605700957
   ],
   "blocked": "obstacle",
   "groundError": 0,
-  "walkedAwayM": 1.148947193588897
+  "walkedAwayM": 1.1799999999999748
  },
  "a1": {
   "phases": [
@@ -161,7 +162,7 @@
   "dropped": 0,
   "mash": {
    "taps": 35,
-   "gameSeconds": 10.902100000000072,
+   "gameSeconds": 10.773300000000257,
    "maxCutsAllowed": 19,
    "started": 15,
    "sequence": [
@@ -182,7 +183,7 @@
     "A3"
    ],
    "everyCutLive": true,
-   "dropped": 18
+   "dropped": 16
   }
  },
  "autoDraw": {
@@ -191,9 +192,9 @@
    "Drawing",
    "Drawn"
   ],
-  "drawFrames": 12,
-  "firstA1Frame": 15,
-  "maxSwordStepPerFrameM": 0.81262450942566
+  "drawFrames": 11,
+  "firstA1Frame": 13,
+  "maxSwordStepPerFrameM": 0.9617946013453702
  },
  "exclusion": {
   "airAttack": {
@@ -209,7 +210,7 @@
     "A2": 6,
     "A3": 6,
     "combos": 6,
-    "dropped": 18,
+    "dropped": 16,
     "refusedAir": 1
    },
    "hits": {
@@ -220,16 +221,29 @@
    },
    "dummy": false,
    "trail": {
-    "shown": 19,
-    "maxSegments": 2,
+    "shown": 17,
+    "maxSegments": 1,
     "shownWhileInactive": 0,
     "on": false
    },
    "bladeTip": [
-    -0.3847174409187662,
-    0.7247292375920906,
-    1.043846041189107
-   ]
+    -0.38685079792978766,
+    0.7674773267545822,
+    1.0438283595630062
+   ],
+   "body": {
+    "twist": 0,
+    "chestTurn": 0,
+    "elbow": 0,
+    "reach": 0,
+    "wristSwing": 0,
+    "wristTwist": 0,
+    "bladeErr": 0,
+    "footLag": [
+     0,
+     0
+    ]
+   }
   },
   "refusedAir": 1,
   "maxTurnDegDuringAttack": 19.050846688099874,
@@ -240,34 +254,34 @@
   "framesWithTrail": 2,
   "activeFrames": 5,
   "stats": {
-   "shown": 20,
-   "maxSegments": 2,
+   "shown": 18,
+   "maxSegments": 1,
    "shownWhileInactive": 0,
    "on": false
   },
   "afterwards": {
-   "shown": 20,
-   "maxSegments": 2,
+   "shown": 18,
+   "maxSegments": 1,
    "shownWhileInactive": 0,
    "on": false
   }
  },
  "cape": {
-  "maxStretch": 1.0668563098575763,
-  "maxPenetrationM": 0.009637721534582595,
-  "hemTravelJumpM": 0.2203974383804237,
-  "hemTravelComboM": 0.6158835921451029,
+  "maxStretch": 1.205425193460391,
+  "maxPenetrationM": 0.012464757538687414,
+  "hemTravelJumpM": 0.16582787443037716,
+  "hemTravelComboM": 0.6745481635294155,
   "info": {
    "tier": "medium",
    "physics": true,
-   "stretch": 1.060115846219074,
+   "stretch": 1.0600000011701503,
    "penetration": 0,
-   "meanSpeed": 0.18749452794691293,
-   "resets": 7,
+   "meanSpeed": 0.19850578269983818,
+   "resets": 5,
    "nanResets": 0,
-   "teleportResets": 6,
-   "steps": 2224,
-   "hemBackM": 0.18444433946217784,
+   "teleportResets": 4,
+   "steps": 2275,
+   "hemBackM": 0.13903309596525945,
    "windScale": 1
   }
  },
@@ -447,11 +461,11 @@
   },
   "capePixels": {
    "before": 0,
-   "after": 74,
+   "after": 81,
    "positionsTried": [
     {
      "dx": 0.45,
-     "red": 65
+     "red": 83
     },
     {
      "dx": 0.8,
@@ -488,8 +502,8 @@
     "visibleGround": 581,
     "treeTriangles": 46408,
     "groundTriangles": 11838,
-    "updates": 1049,
-    "lastUpdateMs": 11.799999999813735,
+    "updates": 1058,
+    "lastUpdateMs": 14.899999999441206,
     "groundVisited": 6994,
     "groundByKind": {
      "grassTuft": 449,
@@ -515,8 +529,8 @@
     "visibleGround": 581,
     "treeTriangles": 46408,
     "groundTriangles": 11838,
-    "updates": 1085,
-    "lastUpdateMs": 7.2999999998137355,
+    "updates": 1094,
+    "lastUpdateMs": 6.5,
     "groundVisited": 6994,
     "groundByKind": {
      "grassTuft": 449,
@@ -538,21 +552,21 @@
     "scale": 1,
     "renderSize": "640×296",
     "megapixels": 0.18944,
-    "softwareFps": 0.38,
+    "softwareFps": 0.42,
     "ok": true
    },
    {
     "scale": 0.9,
     "renderSize": "576×266",
     "megapixels": 0.153216,
-    "softwareFps": 0.45,
+    "softwareFps": 0.35,
     "ok": true
    },
    {
     "scale": 0.85,
     "renderSize": "544×251",
     "megapixels": 0.136544,
-    "softwareFps": 0.39,
+    "softwareFps": 0.29,
     "ok": true
    },
    {
@@ -566,7 +580,7 @@
     "scale": 0.75,
     "renderSize": "480×222",
     "megapixels": 0.10656,
-    "softwareFps": 0.49,
+    "softwareFps": 0.41,
     "ok": true
    }
   ]
@@ -580,7 +594,7 @@
    "downs": 0,
    "size": "640×296",
    "megapixels": 0.18944,
-   "smoothedFps": 27.8
+   "smoothedFps": 20.7
   },
   "fixed": {
    "mode": "fixed",
@@ -590,12 +604,12 @@
    "downs": 0,
    "size": "544×251",
    "megapixels": 0.136544,
-   "smoothedFps": 27.8
+   "smoothedFps": 20.7
   },
   "note": "軟體渲染每格遠超過 250 ms，動態解析度依設計忽略這些畫格；升降邏輯（平滑、遲滯、冷卻、反悔保護）由單元測試 R-18 以模擬畫格時間驗證。iPhone 上的實際調整次數待實機量測。"
  },
  "perfReport": {
-  "text": "正式遊戲效能量測（Stage 4-R1）\n效能達標：FAIL｜工程穩定性：PASS\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 4-R1 82f0f96｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\nRender Scale：100%｜Render Size：640×296｜Dynamic Resolution Active：否｜Resolution Adjustment Count：0\n6.5 秒、2 幀、移動 0 m｜Jump Count：0｜Attack Count：1\nAnimation CPU Time：0.37 ms｜Cape CPU Time：1.43 ms\n— 效能 —\n✗ 平均 FPS：0.3（目標 ≥ 45）\n　 Median FPS：0.3\n✗ 1% Low：0.3（目標 ≥ 30）\n　 Frame Time：平均 3274.85 ms／最長 3283.2 ms\n　 CPU Update（角色）：2.2 ms（動畫 0.37／披風 1.43）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：177（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：250674（目標 ≤ 300000）\n　 Active Meshes（最大）：127\n　 Active Bones：78\n✓ GPU 貼圖估算：118.4 MB（目標 ≤ 128）\n　 JavaScript Heap：132.6 MB\n— 工程穩定性 —\n✓ Context Lost：0（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）",
+  "text": "正式遊戲效能量測（Stage 4-R1）\n效能達標：FAIL｜工程穩定性：PASS\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 4-R3 7ef44f1｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\nRender Scale：100%｜Render Size：640×296｜Dynamic Resolution Active：否｜Resolution Adjustment Count：0\n7.8 秒、2 幀、移動 0 m｜Jump Count：0｜Attack Count：1\nAnimation CPU Time：3.77 ms｜Cape CPU Time：1.77 ms\n— 效能 —\n✗ 平均 FPS：0.3（目標 ≥ 45）\n　 Median FPS：0.3\n✗ 1% Low：0.3（目標 ≥ 30）\n　 Frame Time：平均 3899.85 ms／最長 3916.5 ms\n　 CPU Update（角色）：5.7 ms（動畫 3.77／披風 1.77）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：177（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：250674（目標 ≤ 300000）\n　 Active Meshes（最大）：127\n　 Active Bones：78\n✓ GPU 貼圖估算：118.4 MB（目標 ≤ 128）\n　 JavaScript Heap：110.6 MB\n— 工程穩定性 —\n✓ Context Lost：0（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）",
   "missing": []
  },
  "abTool": {
@@ -604,9 +618,9 @@
    {
     "id": "base",
     "label": "基準（解析度 100%）",
-    "avgFps": 0.6,
+    "avgFps": 0.3,
     "low1Fps": 0.3,
-    "frameMs": 1649.9,
+    "frameMs": 3908.15,
     "renderSize": "640×296",
     "megapixels": 0.18944,
     "frames": 2
@@ -614,9 +628,9 @@
    {
     "id": "scale90",
     "label": "解析度 90%",
-    "avgFps": 0.2,
-    "low1Fps": 0.2,
-    "frameMs": 4899.8,
+    "avgFps": 0.5,
+    "low1Fps": 0.3,
+    "frameMs": 1941.55,
     "renderSize": "576×266",
     "megapixels": 0.153216,
     "frames": 2
@@ -624,9 +638,9 @@
    {
     "id": "scale85",
     "label": "解析度 85%",
-    "avgFps": 0.3,
-    "low1Fps": 0.3,
-    "frameMs": 3299.9,
+    "avgFps": 0.2,
+    "low1Fps": 0.1,
+    "frameMs": 5874.75,
     "renderSize": "544×251",
     "megapixels": 0.136544,
     "frames": 2
@@ -635,8 +649,8 @@
     "id": "scale80",
     "label": "解析度 80%",
     "avgFps": 0.2,
-    "low1Fps": 0.2,
-    "frameMs": 4249.85,
+    "low1Fps": 0.1,
+    "frameMs": 5066.5,
     "renderSize": "512×236",
     "megapixels": 0.120832,
     "frames": 2
@@ -644,9 +658,9 @@
    {
     "id": "scale75",
     "label": "解析度 75%",
-    "avgFps": 0.4,
-    "low1Fps": 0.4,
-    "frameMs": 2624.9,
+    "avgFps": 0.6,
+    "low1Fps": 0.3,
+    "frameMs": 1574.95,
     "renderSize": "480×222",
     "megapixels": 0.10656,
     "frames": 2
@@ -656,7 +670,7 @@
     "label": "關閉陰影",
     "avgFps": 0.4,
     "low1Fps": 0.4,
-    "frameMs": 2374.85,
+    "frameMs": 2483.2,
     "renderSize": "640×296",
     "megapixels": 0.18944,
     "frames": 2
@@ -664,9 +678,9 @@
    {
     "id": "noGround",
     "label": "關閉草與地被",
-    "avgFps": 0.8,
+    "avgFps": 0.7,
     "low1Fps": 0.4,
-    "frameMs": 1208.2,
+    "frameMs": 1433.3,
     "renderSize": "640×296",
     "megapixels": 0.18944,
     "frames": 2
@@ -674,9 +688,9 @@
    {
     "id": "noTrees",
     "label": "隱藏樹木",
-    "avgFps": 0.5,
-    "low1Fps": 0.5,
-    "frameMs": 2166.6,
+    "avgFps": 0.4,
+    "low1Fps": 0.2,
+    "frameMs": 2591.55,
     "renderSize": "640×296",
     "megapixels": 0.18944,
     "frames": 2
@@ -684,9 +698,9 @@
    {
     "id": "noWater",
     "label": "隱藏水面",
-    "avgFps": 0.5,
+    "avgFps": 0.3,
     "low1Fps": 0.3,
-    "frameMs": 1933.25,
+    "frameMs": 3566.5,
     "renderSize": "640×296",
     "megapixels": 0.18944,
     "frames": 2
@@ -696,17 +710,17 @@
     "label": "關閉披風模擬",
     "avgFps": 0.3,
     "low1Fps": 0.3,
-    "frameMs": 2966.55,
+    "frameMs": 3774.85,
     "renderSize": "640×296",
     "megapixels": 0.18944,
     "frames": 2
    }
   ],
   "pixelFit": {
-   "fixedMs": 5283.92,
-   "perMegapixelMs": -13721.16,
-   "r2": 0.117,
-   "pixelSharePercent": 0
+   "fixedMs": 2827.56,
+   "perMegapixelMs": 5983.8,
+   "r2": 0.01,
+   "pixelSharePercent": 29
   }
  },
  "budget": {
@@ -716,11 +730,11 @@
   "trianglesMax": 271889
  },
  "multiTouch": {
-  "walkSpeed": 1.5999999999999999,
+  "walkSpeed": 1.5999999999999963,
   "camYawChange": 0.3744000000000005,
   "camYawChangeOnAttackTap": 0,
   "attackStarted": 1,
-  "speedAfterAttack": 1.5999931672230898,
+  "speedAfterAttack": 1.5999739975443852,
   "speedAfterBlur": 0,
   "speedAfterRelease": 0
  },
@@ -770,8 +784,8 @@
    "naturalRecovered": 1,
    "testRecovered": 0,
    "unrecovered": 0,
-   "lastRecoveryMs": 872.0999999996275,
-   "maxRecoveryMs": 872.0999999996275,
+   "lastRecoveryMs": 908.3000000007451,
+   "maxRecoveryMs": 908.3000000007451,
    "duplicateLostCallbacks": 0,
    "orphanRestoreCallbacks": 0,
    "engineLostWithoutDom": 0,
@@ -825,17 +839,17 @@
   },
   {
    "id": "R02",
-   "name": "Jump State Test：點「跳」→ JumpStart → Rising → Falling → Landing → Recovery → Grounded，高度 0.8–1.0 m",
+   "name": "Jump State Test（Stage 4-R2 規格）：點「跳」→ JumpStart → Takeoff → Rising → Apex → Falling → Landing → Recovery → Grounded，原地跳高度 0.65 m",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "狀態 Grounded→JumpStart→Rising→Falling→Landing→Recovery→Grounded｜最高點 0.900 m（此處每格 0.1 s）｜跳躍次數 +1"
+   "detail": "狀態 Grounded→JumpStart→Rising→Apex→Falling→Landing→Recovery→Grounded｜最高點 0.640 m（此處每格 0.1 s 取樣，頂點附近誤差 ≤ 1.2 cm）｜跳躍次數 +1"
   },
   {
    "id": "R03",
    "name": "跳躍動畫：起跳前下蹲、空中身體姿勢改變、落地緩衝；空中停用 Foot IK、落地後恢復",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "下蹲量最大 0.203 m｜空中權重最大 1.00（≥0.5 時 Foot IK 停用）｜落地當格 0.00 → 之後 0.00"
+   "detail": "下蹲量最大 0.123 m｜空中權重最大 1.00（≥0.5 時 Foot IK 停用）｜落地當格 0.00 → 之後 0.00"
   },
   {
    "id": "R04",
@@ -856,7 +870,7 @@
    "name": "Jump Collision Test：對著岩石／樹幹跳躍不會穿過去，也不會卡住；跳完仍在地面上",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "障礙 (-40, -38)｜被擋住=obstacle｜落點高度誤差 0.000 m｜之後可走開 1.15 m"
+   "detail": "障礙 (-40, -38)｜被擋住=obstacle｜落點高度誤差 0.000 m｜之後可走開 1.18 m"
   },
   {
    "id": "R07",
@@ -870,7 +884,7 @@
    "name": "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "按 3 次 → A1→A2→A3（A1 +1／A2 +1／A3 +1，完整連段 +1）｜狂按 35 次（遊戲時間 10.9 秒）→ 只出 15 刀（動畫長度允許的上限 19），每刀都有完整有效段=true，順序 A1→A2→A3→A1→A2→A3→A1→A2→A3→A1→A2→A3→A1→A2→A3，丟棄 18 次輸入"
+   "detail": "按 3 次 → A1→A2→A3（A1 +1／A2 +1／A3 +1，完整連段 +1）｜狂按 35 次（遊戲時間 10.8 秒）→ 只出 15 刀（動畫長度允許的上限 19），每刀都有完整有效段=true，順序 A1→A2→A3→A1→A2→A3→A1→A2→A3→A1→A2→A3→A1→A2→A3，丟棄 16 次輸入"
   },
   {
    "id": "R09",
@@ -884,7 +898,7 @@
    "name": "Auto Draw Attack：收劍狀態點攻擊 → 先完整拔劍，再接 A1；長劍沒有瞬間移到手上",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "武器狀態 Sheathed→Drawing→Drawn｜拔劍動畫 12 格（每格 0.1 s）後才出現 A1｜A1 +1｜劍相對人物單格最大位移 0.81 m（0.1 s 取樣；60 Hz 連續性見單元測試 R-11）"
+   "detail": "武器狀態 Sheathed→Drawing→Drawn｜拔劍動畫 11 格（每格 0.1 s）後才出現 A1｜A1 +1｜劍相對人物單格最大位移 0.96 m（0.1 s 取樣；60 Hz 連續性見單元測試 R-11）"
   },
   {
    "id": "R11",
@@ -898,14 +912,14 @@
    "name": "Sword Trail：只在揮擊有效段出現，結束後消失；片段數在品質上限內",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "連段中有刀光的畫格 2（有效段畫格 5）｜累計顯示 20 格，非揮擊時顯示 0 格｜最多 2 段｜結束後 on=false"
+   "detail": "連段中有刀光的畫格 2（有效段畫格 5）｜累計顯示 18 格，非揮擊時顯示 0 格｜最多 1 段｜結束後 on=false"
   },
   {
    "id": "R13",
    "name": "Cape Jump／Cape Attack：跳躍與三段攻擊時披風有反應，不過度拉伸、不穿入身體、無 NaN",
    "kind": "browser-sim",
-   "pass": true,
-   "detail": "模擬開啟=true｜最大拉伸 1.067｜最大穿入 1.0 cm｜下襬前後移動：跳躍 22.0 cm、連段 61.6 cm｜NaN 重置 0"
+   "pass": false,
+   "detail": "模擬開啟=true｜最大拉伸 1.205｜最大穿入 1.2 cm｜下襬前後移動：跳躍 16.6 cm、連段 67.5 cm｜NaN 重置 0"
   },
   {
    "id": "R13b",
@@ -919,7 +933,7 @@
    "name": "Camera Obstruction Test：樹冠擋住鏡頭時只淡化擋住的那幾棵（≤5），其餘森林不變；離開後恢復",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "關閉時淡化 0 棵 → 開啟後 4 棵（tree:106, tree:114, tree:128, tree:158）｜畫面中可見的披風（紅色）像素 0 → 74｜鏡頭距離 4.80 m｜離開後 0 棵｜Draw Calls 136"
+   "detail": "關閉時淡化 0 棵 → 開啟後 4 棵（tree:106, tree:114, tree:128, tree:158）｜畫面中可見的披風（紅色）像素 0 → 81｜鏡頭距離 4.80 m｜離開後 0 棵｜Draw Calls 136"
   },
   {
    "id": "R15",
@@ -985,5 +999,5 @@
    "detail": "跳躍=true｜命中 A1 1／A2 1／A3 1（共 3）｜正式場景木樁=false｜JS Error 0"
   }
  ],
- "passed": 24
+ "passed": 23
 }
