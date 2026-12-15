@@ -58,7 +58,7 @@ const REC = `(() => {
   const f = () => {
     if (w.__rec.on) {
       const i = w.__BTA__.play.info();
-      w.__rec.rows.push({ t: performance.now(), jump: i.jump.phase, y: i.pos[1], x: i.pos[0], z: i.pos[2], yaw: i.yawDeg, air: i.jump.airWeight, crouch: i.jump.crouch, grounded: i.jump.grounded,
+      w.__rec.rows.push({ t: performance.now(), jump: i.jump.phase, y: i.pos[1], x: i.pos[0], z: i.pos[2], yaw: i.yawDeg, air: i.jump.airWeight, crouch: Math.max(0, -i.jump.pelvisDy), grounded: i.jump.grounded,
         atk: i.combat.attack, phase: i.combat.phase, active: i.combat.active, aw: i.combat.weight, weapon: i.weapon, parent: i.swordParent, trail: i.combat.trail.on, stretch: i.cape.stretch, pen: i.cape.penetration, hem: i.cape.hemBackM, speed: i.speed, tip: i.combat.bladeTip });
     }
     requestAnimationFrame(f);
@@ -149,7 +149,7 @@ try {
 
   // ------------------------------------------------------------------ jump
   let jumpRows: any[] = [];
-  await G("R02", "Jump State Test：點「跳」→ JumpStart → Rising → Falling → Landing → Recovery → Grounded，高度 0.8–1.0 m", async () => {
+  await G("R02", "Jump State Test（Stage 4-R2 規格）：點「跳」→ JumpStart → Takeoff → Rising → Apex → Falling → Landing → Recovery → Grounded，原地跳高度 0.65 m", async () => {
     await home();
     const c = await centre(page, "#playJump");
     const n0 = (await play(page, "info()")).jump.count;
@@ -168,13 +168,13 @@ try {
     const seq = uniq(jumpRows.map((r) => r.jump));
     const apex = Math.max(...jumpRows.map((r) => r.y)) - y0;
     const i1 = await play(page, "info()");
-    const order = ["JumpStart", "Rising", "Falling", "Landing", "Recovery"].filter((p) => seq.includes(p));
+    const order = ["JumpStart", "Takeoff", "Rising", "Apex", "Falling", "Landing", "Recovery"].filter((p) => seq.includes(p));
     const ordered = order.every((p, k) => k === 0 || seq.indexOf(p) > seq.indexOf(order[k - 1]!));
     result.jump = { sequence: seq, apexM: apex, frames: jumpRows.length, count: i1.jump.count - n0 };
     // the frame step of software rendering is 0.1 s: the short phases may fall between two frames, the long ones may not
-    S.check("R02", "Jump State Test：點「跳」→ JumpStart → Rising → Falling → Landing → Recovery → Grounded，高度 0.8–1.0 m",
-      seq.includes("Rising") && seq.includes("Falling") && (seq.includes("Landing") || seq.includes("Recovery")) && ordered && seq[seq.length - 1] === "Grounded" && apex >= 0.8 && apex <= 1.0 && i1.jump.count - n0 === 1,
-      `狀態 ${seq.join("→")}｜最高點 ${apex.toFixed(3)} m（此處每格 0.1 s）｜跳躍次數 +${i1.jump.count - n0}`);
+    S.check("R02", "Jump State Test（Stage 4-R2 規格）：點「跳」→ JumpStart → Takeoff → Rising → Apex → Falling → Landing → Recovery → Grounded，原地跳高度 0.65 m",
+      seq.includes("Rising") && seq.includes("Falling") && (seq.includes("Landing") || seq.includes("Recovery")) && ordered && seq[seq.length - 1] === "Grounded" && seq.includes("Apex") && apex >= 0.62 && apex <= 0.66 && i1.jump.count - n0 === 1,
+      `狀態 ${seq.join("→")}｜最高點 ${apex.toFixed(3)} m（此處每格 0.1 s 取樣，頂點附近誤差 ≤ 1.2 cm）｜跳躍次數 +${i1.jump.count - n0}`);
   });
 
   await G("R03", "跳躍動畫：起跳前下蹲、空中身體姿勢改變、落地緩衝；空中停用 Foot IK、落地後恢復", async () => {
@@ -488,7 +488,7 @@ try {
     await play(page, `timeScale(${SLOW})`);
     try {
       await play(page, "jump()");
-      await snapAt(`${I}.jump.phase === "JumpStart" && ${I}.jump.crouch > 0.03`, "jump_start");
+      await snapAt(`${I}.jump.phase === "JumpStart" && ${I}.jump.pelvisDy < -0.08`, "jump_start");
       await snapAt(`${I}.jump.phase === "Rising" && ${I}.jump.vy < 2.6`, "jump_rising");
       await snapAt(`${I}.jump.phase === "Falling" && ${I}.jump.vy < -1.5`, "jump_falling");
       await snapAt(`${I}.jump.phase === "Landing"`, "jump_landing");

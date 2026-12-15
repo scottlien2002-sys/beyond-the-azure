@@ -1023,6 +1023,7 @@ if (!report.pass) {
           pause: (on: boolean) => { b.lab.character.paused = on; },
           step: () => { b.lab.character.stepFrame(); },
           jumpMarkers: (on: boolean) => { b.lab.character.setDebug("jumpMarkers", on); },
+          jumpMarkerCount: () => b.scene.meshes.filter((m) => m.name.startsWith("char:dbg:jump:") && m.isEnabled()).length,
           softNear: (r: number) => { const c = b.lab.character.info().pos; return b.lab.forest.worldQuery().soft?.(c[0]!, c[2]!, r) ?? []; },
           softAt: (x: number, z: number, r: number) => b.lab.forest.worldQuery().soft?.(x, z, r) ?? [],
           entry: () => play.entryState(),
