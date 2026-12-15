@@ -1,0 +1,109 @@
+{
+ "generatedAt": "2026-12-15T06:31:07.058Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間。",
+ "total": 3,
+ "kinds": {
+  "idle": {
+   "sequence": [
+    "Grounded",
+    "JumpStart",
+    "Rising",
+    "Apex",
+    "Falling",
+    "Landing",
+    "Recovery",
+    "Grounded"
+   ],
+   "apexM": 0.6396345521713735,
+   "kind": "idle",
+   "speedBefore": 0,
+   "rows": 21
+  },
+  "walk": {
+   "sequence": [
+    "Grounded",
+    "JumpStart",
+    "Takeoff",
+    "Rising",
+    "Apex",
+    "Falling",
+    "Landing",
+    "Recovery",
+    "Grounded"
+   ],
+   "apexM": 0.7489785233004653,
+   "kind": "walk",
+   "speedBefore": 0.9411764705751661,
+   "rows": 23
+  },
+  "run": {
+   "sequence": [
+    "Grounded",
+    "JumpStart",
+    "Takeoff",
+    "Rising",
+    "Apex",
+    "Falling",
+    "Landing",
+    "Recovery",
+    "Grounded"
+   ],
+   "apexM": 0.899310886187517,
+   "kind": "run",
+   "speedBefore": 3.99999997992144,
+   "rows": 20
+  }
+ },
+ "weights": {
+  "footIKWhileReaching": 0.9329287142941785,
+  "noLiftBeforeTakeoff": true,
+  "crouchM": 0.1181657101337635,
+  "footIKMaxInAir": 0.006733905443484291,
+  "jumpLayerMinInAir": 1,
+  "footIKAfter": 1,
+  "layerAfter": 0
+ },
+ "camera": {
+  "idle": {
+   "rise": 0.23237111641433472,
+   "apex": 0.6396345521713735,
+   "share": 0.36328731089573296,
+   "dipBelowBase": 0
+  },
+  "run": {
+   "rise": 0.303411612277535,
+   "apex": 0.8927850012019967,
+   "share": 0.33984846504929883,
+   "dipBelowBase": 0
+  }
+ },
+ "checks": [
+  {
+   "id": "B01",
+   "name": "遊戲中三種跳躍：原地／行走／奔跑依速度自動選擇，高度 0.65／0.75／0.9 m，階段含 Takeoff 與 Apex",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "idle：idle，0.640 m，Grounded→JumpStart→Rising→Apex→Falling→Landing→Recovery→Grounded｜walk：walk，0.749 m，Grounded→JumpStart→Takeoff→Rising→Apex→Falling→Landing→Recovery→Grounded｜run：run，0.899 m，Grounded→JumpStart→Takeoff→Rising→Apex→Falling→Landing→Recovery→Grounded"
+  },
+  {
+   "id": "B02",
+   "name": "離地才給速度、空中 Foot IK 0／跳躍層 1、落地後 Foot IK 回到 1、骨盆預備下沉",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "預備期高度不變=true｜骨盆下沉 11.8 cm｜空中（伸腳迎地前）Foot IK 最大 0.01、迎地時 0.93、跳躍層最小 1.00｜落地後 Foot IK 1.00、跳躍層 0.00"
+  },
+  {
+   "id": "B04",
+   "name": "鏡頭：只跟隨部分跳躍高度，落地後不下沉、不震動",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "idle：鏡頭上升 0.23 m／人物 0.64 m（36%），落地後低於原位 0.0 cm｜run：鏡頭上升 0.30 m／人物 0.89 m（34%），落地後低於原位 0.0 cm"
+  }
+ ],
+ "passed": 3,
+ "partialRun": [
+  "B01",
+  "B02",
+  "B04"
+ ]
+}

@@ -1,0 +1,5 @@
+PASS  B01 [browser-sim] 遊戲中三種跳躍：原地／行走／奔跑依速度自動選擇，高度 0.65／0.75／0.9 m，階段含 Takeoff 與 Apex  — idle：idle，0.640 m，Grounded→JumpStart→Rising→Apex→Falling→Landing→Recovery→Grounded｜walk：walk，0.749 m，Grounded→JumpStart→Takeoff→Rising→Apex→Falling→Landing→Recovery→Grounded｜run：run，0.899 m，Grounded→JumpStart→Takeoff→Rising→Apex→Falling→Landing→Recovery→Grounded
+PASS  B02 [browser-sim] 離地才給速度、空中 Foot IK 0／跳躍層 1、落地後 Foot IK 回到 1、骨盆預備下沉  — 預備期高度不變=true｜骨盆下沉 11.8 cm｜空中（伸腳迎地前）Foot IK 最大 0.01、迎地時 0.93、跳躍層最小 1.00｜落地後 Foot IK 1.00、跳躍層 0.00
+PASS  B04 [browser-sim] 鏡頭：只跟隨部分跳躍高度，落地後不下沉、不震動  — idle：鏡頭上升 0.23 m／人物 0.64 m（36%），落地後低於原位 0.0 cm｜run：鏡頭上升 0.30 m／人物 0.89 m（34%），落地後低於原位 0.0 cm
+
+3/3 passed
