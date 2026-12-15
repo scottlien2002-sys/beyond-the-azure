@@ -38,6 +38,8 @@ export const MOVE = {
   runStick: 0.6,
   accel: 9,
   decel: 12,
+  /** Stage 4-R3: braking (m/s²) when an attack slows the body down */
+  attackPlant: 18,
   turnRate: 9.5, // rad/s cap for turning towards the move direction
   maxSlopeDeg: 40,
   maxWade: 0.28,
@@ -307,7 +309,11 @@ export class CharacterController {
     const tvx = dx * top, tvz = dz * top;
     const sp0 = s.speed;
     // in the air: limited steering, and letting go of the stick does not brake
-    const rate = inAir ? (mag > 0 ? JUMP.airAccel : 0.6) : mag > 0 ? MOVE.accel : MOVE.decel;
+    // Stage 4-R3: an attack slowing the body (speedScale < 1 below the current speed) plants it quickly. R1 braked a
+    // run into an attack with the stick's acceleration (9 m/s²) while the stick was held: the body glided on for about
+    // half a second under a standing cut.
+    const planting = !inAir && (inp.speedScale ?? 1) < 1 && Math.hypot(tvx, tvz) < Math.hypot(s.vx, s.vz) - 1e-3;
+    const rate = inAir ? (mag > 0 ? JUMP.airAccel : 0.6) : planting ? MOVE.attackPlant : mag > 0 ? MOVE.accel : MOVE.decel;
     const ddx = tvx - s.vx, ddz = tvz - s.vz, dl = Math.hypot(ddx, ddz), maxD = rate * dt;
     if (dl <= maxD) { s.vx = tvx; s.vz = tvz; } else { s.vx += (ddx / dl) * maxD; s.vz += (ddz / dl) * maxD; }
     // ---- heading turns towards the travel direction

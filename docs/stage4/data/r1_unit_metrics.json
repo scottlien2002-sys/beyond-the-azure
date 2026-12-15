@@ -53,21 +53,21 @@
  "A1": {
   "durationS": 0.6,
   "activeS": 0.1667,
-  "tipPathM": 5.343,
+  "tipPathM": 5.0368,
   "twistFromToRad": [
-   -0.8,
-   0.7
+   -0.7,
+   0.6993
   ]
  },
  "A2": {
   "durationS": 0.68,
   "startsAtS": 0.45,
-  "tipPathM": 4.8314,
-  "handRiseM": 0.72
+  "tipPathM": 4.4817,
+  "handRiseM": 0.5209
  },
  "A3": {
   "durationS": 0.92,
-  "tipPathM": 4.0019,
+  "tipPathM": 4.2586,
   "hipDropM": 0.17,
   "leanRad": 0.36
  },
@@ -83,7 +83,7 @@
  },
  "autoDraw": {
   "a1StartsAfterPressS": 1.2,
-  "maxSwordStepPerFrameM": 0.2635
+  "maxSwordStepPerFrameM": 0.2634
  },
  "attackMove": {
   "a1StepM": 0.2188,
@@ -91,28 +91,28 @@
   "plantedFootSlideM": 0
  },
  "bladeQA": {
-  "clearanceHeadM": 0.1905,
-  "clearanceChestM": 0.3725,
+  "clearanceHeadM": 0.1944,
+  "clearanceChestM": 0.4516,
   "perAttack": {
    "A1": {
-    "head": 0.5724,
-    "chest": 0.3725
+    "head": 0.5953,
+    "chest": 0.4516
    },
    "A2": {
-    "head": 0.5845,
-    "chest": 0.3831
+    "head": 0.6087,
+    "chest": 0.4554
    },
    "A3": {
-    "head": 0.1905,
-    "chest": 0.4966
+    "head": 0.1944,
+    "chest": 0.4823
    }
   },
   "hiltToHandSocketM": 0,
   "elbowAngleRad": [
-   1.0965,
-   3.032
+   1.1052,
+   2.6997
   ],
-  "wristFromRestRad": 1.9988,
+  "wristFromRestRad": 1.5384,
   "scabbardToHipDriftM": 0
  },
  "hitSweep": {
@@ -153,9 +153,9 @@
  },
  "capeAttack": {
   "hemSwayM": {
-   "A1": 0.2263,
-   "A2": 0.3541,
-   "A3": 0.721
+   "A1": 0.2033,
+   "A2": 0.2902,
+   "A3": 0.6638
   },
   "maxStretch": 1.06,
   "maxPenetrationM": 0,
@@ -202,7 +202,7 @@
    "A1": 100,
    "A2": 100,
    "A3": 100,
-   "capeMaxStretch": 1.0308,
+   "capeMaxStretch": 1.0354,
    "maxSwordStepPerFrameM": 0.2637
   },
   "mixed": {
@@ -216,10 +216,10 @@
    "jumps": 22
   },
   "tenMinutes": {
-   "travelledM": 772,
+   "travelledM": 756,
    "jumps": 129,
    "attacks": 250,
-   "capeMaxStretch": 1.0636,
+   "capeMaxStretch": 1.0604,
    "capeMaxPenetrationM": 0,
    "nanResets": 0
   }

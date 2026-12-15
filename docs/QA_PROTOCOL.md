@@ -192,3 +192,10 @@
 - 量測：`scripts/stage4r2-jump-trace.ts`（逐格數據）、`scripts/stage4r2-jump-frames.ts`（依階段對齊的關鍵幀，配合 `render_poses.py` 產生 R1／R2 正側背比較圖）。
 - **功能正常不等於動作品質通過**：動作品質只由使用者目視驗收決定；程式生成動畫自評 PARTIAL。
 - 人工清單：`docs/stage4/STAGE4_R2_IPHONE_CHECKLIST.md`。全部 PENDING。
+
+## 23. Stage 4-R3 驗收（三段攻擊）
+
+- 自動測試：`tests/stage4r3.test.ts`（R3-01～R3-11，60 Hz 模擬：上身實際轉角、頭部方向、手肘、手腕、時間曲線、劍身不抖、腳步、劍與身體／劍鞘／披風距離、連段交接、邊走／邊跑／收劍出刀、低幀率命中）；`scripts/e2e-r3.ts`（C01～C06，瀏覽器模擬＋Character Lab）。皆不是 iPhone 證據。
+- 量測：`scripts/stage4r3-attack-trace.ts`（逐格數據，可在舊版程式上跑同一份做比較）、`scripts/stage4r3-attack-frames.ts`（依攻擊進度對齊的關鍵幀，配合 `render_poses.py` 產生修正前／後正側背比較圖）、`scripts/stage4r3-hit-lowfps.ts`（低幀率命中統計）。
+- **功能正常不等於動作品質通過**：動作品質只由使用者目視驗收決定；程式生成動畫自評 PARTIAL。
+- 人工清單：`docs/stage4/STAGE4_R3_IPHONE_CHECKLIST.md`。全部 PENDING。

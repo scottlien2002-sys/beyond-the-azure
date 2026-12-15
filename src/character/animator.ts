@@ -8,7 +8,7 @@
  *   2. weapon layer      torso twist + right-arm IK onto the stored sword (draw / sheathe), finger grip, armed carry.
  *   3. foot IK           per-foot ground height, pelvis compensation, foot aligned to the ground normal, stance lock.
  */
-import { type M4, type Q, type V3, add, clamp, damp, lerp, lerp3, mCompose, mInvAffine, mMul, mPoint, mPos, mRot, norm, qAxis, qFromTo, qMul, qNlerp, qRot, qYaw, scale, smoothstep, sub, cross } from "./mathx.ts";
+import { type M4, type Q, type V3, add, clamp, damp, lerp, lerp3, mCompose, mInvAffine, mMul, mPoint, mPos, mRot, norm, qAxis, qConj, qFrame, qFromTo, qMul, qNlerp, qRot, qYaw, scale, smoothstep, sub, cross, dot } from "./mathx.ts";
 import { Pose, type Skeleton } from "./skeleton.ts";
 import { Body, WalkClip, armIK, blendPose, procedural, twoBone, type GaitDebug } from "./locomotion.ts";
 import type { WeaponPose } from "./weapon.ts";
@@ -80,10 +80,41 @@ export interface AnimState {
   jump: JumpDebug;
   /** foot-IK weight actually used this frame (1 on the ground, 0 in the air) */
   footIKWeight: number;
+  /** where the attack keys put the sword grip this frame (model space; null outside an attack) */
+  attackGripTarget: V3 | null;
+  /** Stage 4-R3: right wrist bend and forearm roll used by the attack arm this frame (rad) */
+  wristSwing: number;
+  wristTwist: number;
+  wristSwingAsked: number;
+  wristTwistAsked: number;
+  /** Stage 4-R3: how far each foot is (m) from where the attack keys want it (held on the ground / still stepping) */
+  attackFootLag: [number, number];
+  /** Stage 4-R3: angle (rad) between the blade and the direction the attack keys ask for */
+  attackBladeErr: number;
+  /** Stage 4-R3: upper-body turn asked for by the attack keys and the turn the chest really made this frame (rad) */
+  attackTwist: number;
+  attackChestTurn: number;
+  /** Stage 4-R3: right elbow bend (rad, 0 = straight) and wrist-to-shoulder distance / arm length of the attack arm */
+  attackElbow: number;
+  attackReach: number;
 }
 
 /** how far the authored cutting-edge direction may turn the grip away from its natural roll (rad) */
 const ROLL_LIMIT = 0.55;
+/** Stage 4-R3: cumulative [yaw, lean] shares of the attack turn from the pelvis up (hip, waist, spine1, spine2) */
+export const ATTACK_TRUNK: readonly (readonly [number, number])[] = [[0.35, 0.3], [0.55, 0.55], [0.8, 0.8], [1, 1]];
+/** how much of the chest's turn / lean the head keeps (world), and the neck base below it */
+export const ATTACK_HEAD = { yaw: 0.35, lean: 0.5, neckYaw: 0.9, neckLean: 0.85 } as const;
+/** Stage 4-R3 attack arm: clavicle follow (share of the reach, max turn rad), soft reach (share of arm length where it
+ *  starts / its limit), how much the elbow is placed for a straight wrist, wrist bend / forearm roll limits (rad) */
+export const ATTACK_ARM = { clavFollow: 0.06, clavMax: 0.05, softFrom: 0.86, reachMax: 0.965, swingMax: 1.3, twistMin: -0.35, twistMax: 3.0, swingEasy: 0.75, twistEasy: [-0.1, 1.6] as const, comboMax: 2.02, rollMax: 1.4, rollCost: 0.35 } as const;
+type ArmIdsT = Body["arms"][0];
+/** fastest a stepping foot travels (m/s) when it is at least 3 cm off the ground; slower the lower it is */
+const ATTACK_STEP_SPEED = 4.5;
+/** catch-up step of a held foot: starts when the foot is this far (m) from where the keys want it; step height (m) */
+const ATTACK_CATCHUP = { from: 0.1, lift: 0.06 } as const;
+/** half the guard stance width (m): the standing idle's ankles, measured from the idle pose (±0.092, z 0) */
+const ATTACK_STANCE_X = 0.092;
 
 const SPEED = { walkTo: 0.55, runFrom: 2.0, runFull: 3.0 } as const;
 
@@ -91,7 +122,7 @@ export class Animator {
   readonly body: Body;
   readonly pose: Pose;
   readonly clip: WalkClip;
-  readonly state: AnimState = { phase: 0, cycleTime: 1.17, weights: { idle: 1, clip: 0, gait: 0, run: 0, step: 0 }, stance: [true, true], slide: 0, travelled: 0, pelvisOffset: 0, reachError: 0, swordReachError: 0, airWeight: 0, jumpCrouch: 0, jumpTuck: 0, attackWeight: 0, bladeBase: [0, 0, 0], bladeTip: [0, 0, 0], jump: { w: 0, ik: 1, kind: "idle", lead: 0, u: 0, prep: 0, pelvisDy: 0, lean: 0, locked: [false, false] }, footIKWeight: 1 };
+  readonly state: AnimState = { phase: 0, cycleTime: 1.17, weights: { idle: 1, clip: 0, gait: 0, run: 0, step: 0 }, stance: [true, true], slide: 0, travelled: 0, pelvisOffset: 0, reachError: 0, swordReachError: 0, airWeight: 0, jumpCrouch: 0, jumpTuck: 0, attackWeight: 0, bladeBase: [0, 0, 0], bladeTip: [0, 0, 0], jump: { w: 0, ik: 1, kind: "idle", lead: 0, u: 0, prep: 0, pelvisDy: 0, lean: 0, locked: [false, false] }, footIKWeight: 1, attackGripTarget: null, wristSwing: 0, wristTwist: 0, wristSwingAsked: 0, wristTwistAsked: 0, attackFootLag: [0, 0], attackBladeErr: 0, attackTwist: 0, attackChestTurn: 0, attackElbow: 0, attackReach: 0 };
   /** smoothed jump pose drivers: crouch (m), tuck (m), leg extension, arm swing, lean (rad), feet forward (m) */
   private jv = { crouch: 0, tuck: 0, ext: 0, arm: 0, lean: 0, fwd: 0 };
   private airW = 0;
@@ -116,6 +147,25 @@ export class Animator {
   private lastAnkleW: [V3 | null, V3 | null] = [null, null];
   private readonly socketLocal = new Map<string, { joint: number; local: M4 }>();
   private readonly gripR: { j: number; q: Q }[] = [];
+  /** right forearm twist bones (−1 if the rig has none) */
+  private readonly twistR: [number, number];
+  /** forearm roll of the attack arm last frame (null outside an attack) */
+  private lastTwist: number | null = null;
+  /** elbow angle around the shoulder→wrist line chosen last frame (attack arm) */
+  private lastPhi: number | null = null;
+  private lastRho: number | null = null;
+  /** forearm twist-bone rotations before the attack arm added its roll this frame */
+  private twistSaved: [Q, Q] | null = null;
+  /** blade edge chosen for the current attack (see attackBody) */
+  private edgeSet = false;
+  /** Stage 4-R3: world xz where each foot is held during an attack while it is on the ground */
+  private atkLock: [[number, number] | null, [number, number] | null] = [null, null];
+  private atkStep: [{ from: [number, number]; dist: number; done: number } | null, { from: [number, number]; dist: number; done: number } | null] = [null, null];
+  private frameNow: PlanarFrame | null = null;
+  private dtNow = 0;
+  private speedNow = 0;
+  private lastRoll: number | null = null;
+  private edgeSign: 1 | -1 = 1;
   private readonly gripL: { j: number; q: Q }[] = [];
   private readonly handSocketInv: M4;
   private readonly dbg: GaitDebug = { ankle: [[0, 0, 0], [0, 0, 0]], lift: [0, 0], reachErr: 0, stance: [true, true] };
@@ -134,6 +184,8 @@ export class Animator {
     this.clip = new WalkClip(this.body, skel.json.walk);
     for (const [name, s] of Object.entries(fit.sockets)) this.socketLocal.set(name, { joint: skel.id(s.joint), local: s.local });
     for (const [n, q] of Object.entries(fit.grip.R)) this.gripR.push({ j: skel.id(n), q });
+    const tid = (n: string): number => skel.names.indexOf(n);
+    this.twistR = [tid("R_ForearmTwist01"), tid("R_ForearmTwist02")];
     for (const [n, q] of Object.entries(fit.grip.L)) this.gripL.push({ j: skel.id(n), q });
     this.handSocketInv = mInvAffine(this.socketLocal.get("SOCKET_Hand_R")!.local);
     this.pose.fk();
@@ -169,6 +221,9 @@ export class Animator {
   }
 
   update(inp: AnimInput): void {
+    this.frameNow = inp.frame ?? null;
+    this.dtNow = clamp(inp.dt, 0, 0.1);
+    this.speedNow = inp.speed;
     const dt = clamp(inp.dt, 0, 0.1);
     this.time += dt;
     const st = this.state;
@@ -398,35 +453,96 @@ export class Animator {
     const f = combatFrame(o);
     const w = o.weight;
     this.state.attackWeight = f ? w : 0;
-    if (!f || w <= 0.001) return null;
+    if (!f || w <= 0.001) { this.edgeSet = false; this.lastRoll = null; this.atkLock = [null, null]; this.atkStep = [null, null]; this.state.attackFootLag = [0, 0]; return null; }
     const pose = this.pose, body = this.body;
     const ankles = body.legs.map((l) => pose.pos(l.foot)) as [V3, V3];
     const tw = f.twist * w, lean = f.lean * w, side = f.side * w;
     const hip = pose.pos(body.hip);
     body.setHipPos(pose, [hip[0] + f.pelvis[0] * w, hip[1] + f.pelvis[1] * w, hip[2] + f.pelvis[2] * w]);
-    pose.setWorldRot(body.hip, qMul(qYaw(tw * 0.3), pose.rot(body.hip)));
-    for (const [jn, ys, ls] of [[body.waist, 0.2, 0.4], [body.spine1, 0.25, 0.35], [body.spine2, 0.25, 0.25]] as [number, number, number][])
+    // Stage 4-R3: setWorldRot sets a joint's world rotation outright, so the shares have to be cumulative — the R1
+    // shares (0.3 / 0.2 / 0.25 / 0.25) were each applied on their own and the chest only turned a quarter of the way
+    // (A1: 22° of 86°); the arm did all of the cut. Pelvis → waist → chest now add up to the full authored turn.
+    const chestYaw = (): number => { const f = qRot(qMul(pose.rot(body.spine2), qConj(pose.skel.bindRot[body.spine2]!)), [0, 0, 1]); return Math.atan2(f[0], f[2]); };
+    const yaw0 = chestYaw();
+    ATTACK_TRUNK.forEach(([ys, ls], n) => {
+      const jn = [body.hip, body.waist, body.spine1, body.spine2][n]!;
       pose.setWorldRot(jn, qMul(qMul(qYaw(tw * ys), qMul(qAxis([1, 0, 0], lean * ls), qAxis([0, 0, 1], side * ls))), pose.rot(jn)));
-    // eyes stay on the target: the head takes back part of the turn
-    pose.setWorldRot(body.neck, qMul(qYaw(-tw * 0.5), pose.rot(body.neck)));
+    });
+    // head: follows the chest part of the way (eyes stay on the target in front), gives back part of the lean
+    // the neck base stays with the chest (the collar and the cape's pinned rows are skinned to it — turning it back
+    // against an 80° chest turn stretched the collar by 20%); the head itself turns back towards the front
+    pose.setWorldRot(body.neck, qMul(qMul(qYaw(tw * ATTACK_HEAD.neckYaw), qMul(qAxis([1, 0, 0], lean * ATTACK_HEAD.neckLean), qAxis([0, 0, 1], side * ATTACK_HEAD.neckLean))), pose.rot(body.neck)));
+    const headOld = pose.rot(body.head);
+    pose.fkFrom(body.neck);
+    pose.setWorldRot(body.head, qMul(qMul(qYaw(tw * ATTACK_HEAD.yaw), qMul(qAxis([1, 0, 0], lean * ATTACK_HEAD.lean), qAxis([0, 0, 1], side * ATTACK_HEAD.lean))), headOld));
     pose.fkFrom(body.hip);
+    this.state.attackTwist = tw;
+    this.state.attackChestTurn = Math.atan2(Math.sin(chestYaw() - yaw0), Math.cos(chestYaw() - yaw0));
     const offs = [f.footL, f.footR];
+    const fw = w;
+    const fr = this.frameNow;
+    const tg: V3[] = [], lifts: number[] = [];
     for (let i = 0; i < 2; i++) {
-      const a = ankles[i]!, d = offs[i]!;
+      // the attack's footwork is authored from the standing guard stance: while the attack takes over, the base
+      // goes from where the gait has the foot (possibly mid-swing) to the stance; held feet get there by stepping
+      const st: V3 = [i === 0 ? ATTACK_STANCE_X : -ATTACK_STANCE_X, body.ankleRestY, 0];
+      const a = lerp3(ankles[i]!, st, fw), d = offs[i]!;
       // the planted foot stays where it is on the ground while the body steps forward over it, then is lifted
       // and brought back under the body
       const planted = i === o.stance && !o.chain;
-      const back = planted ? o.lungeDone * (1 - o.stepIn) : 0;
-      const lift = d[1] + (planted ? Math.sin(Math.PI * o.stepIn) * 0.055 : 0);
-      legIK(pose, body, body.legs[i]!, [a[0] + d[0] * w, a[1] + lift * w, a[2] + (d[2] - back) * w], 0, -1.2 * lift * w, [0, 0, 1]);
+      // the foot comes off the ground before it travels and is down again before it stops (no sliding at either end)
+      const back = planted ? o.lungeDone * (1 - smoothstep(0.15, 0.85, o.stepIn)) : 0;
+      lifts.push(d[1] + (planted ? Math.sin(Math.PI * o.stepIn) * 0.055 : 0));
+      tg.push([a[0] + d[0] * w, a[1] + lifts[i]! * w, a[2] + (d[2] - back) * w]);
+    }
+    for (let i = 0; i < 2; i++) {
+      let tgt = tg[i]!, lift = lifts[i]!;
+      // Stage 4-R3: a foot on the ground stays where it is in the world while the body lunges over it (R1 carried it
+      // along with the root: up to 2.5 cm per frame of sliding). Off the ground it travels to its key position, but
+      // only as fast as its height allows — low to the ground it slows down, so it never skids in to touch down.
+      // When the body has moved too far from a held foot (an attack started on the move, the root still gliding to a
+      // stop), that foot takes a catch-up step of its own — one foot at a time.
+      if (fr) {
+        const lk = this.atkLock[i];
+        const want = fr.toWorld(tgt[0], tgt[2]);
+        let cur: [number, number];
+        const other = 1 - i;
+        if (lk && lift < 0.008 && !this.atkStep[i] && !this.atkStep[other] && lifts[other]! < 0.008 && Math.hypot(want[0] - lk[0], want[1] - lk[1]) > ATTACK_CATCHUP.from)
+          this.atkStep[i] = { from: lk, dist: Math.hypot(want[0] - lk[0], want[1] - lk[1]), done: 0 };
+        const stp = this.atkStep[i];
+        if (!lk) cur = want;
+        else if (stp) {
+          const dx = want[0] - lk[0], dz = want[1] - lk[1], dd = Math.hypot(dx, dz);
+          // eased: quick in the middle of the step, slow at lift-off and touch-down
+          const p = clamp(stp.done / Math.max(stp.dist, 1e-3), 0, 1);
+          const sp = ATTACK_STEP_SPEED * (0.25 + 0.75 * Math.sin(Math.PI * Math.min(0.999, p + 0.08)));
+          const mv = Math.min(dd, sp * this.dtNow);
+          cur = dd > 1e-6 ? [lk[0] + (dx / dd) * mv, lk[1] + (dz / dd) * mv] : lk;
+          stp.done += mv;
+          stp.dist = Math.max(stp.dist, stp.done + dd - mv);
+          const h = ATTACK_CATCHUP.lift * Math.sin(Math.PI * clamp(stp.done / Math.max(stp.dist, 1e-3), 0, 1));
+          lift = Math.max(lift, h);
+          tgt = [tgt[0], tgt[1] + h * w, tgt[2]];
+          if (dd - mv < 0.004) this.atkStep[i] = null;
+        } else if (lift < 0.008) cur = lk;
+        else {
+          const dx = want[0] - lk[0], dz = want[1] - lk[1], dd = Math.hypot(dx, dz);
+          const mv = Math.min(dd, (ATTACK_STEP_SPEED * clamp((lift - 0.008) / 0.025, 0, 1)) * this.dtNow);
+          cur = dd > 1e-6 ? [lk[0] + (dx / dd) * mv, lk[1] + (dz / dd) * mv] : lk;
+        }
+        this.atkLock[i] = cur;
+        this.state.attackFootLag[i] = Math.hypot(cur[0] - want[0], cur[1] - want[1]);
+        const [mx, mz] = fr.toModel(cur[0], cur[1]);
+        tgt = [lerp(tgt[0], mx, fw), tgt[1], lerp(tgt[2], mz, fw)];
+      }
+      legIK(pose, body, body.legs[i]!, tgt, 0, -1.2 * lift * w, [0, 0, 1]);
     }
     pose.fkFrom(body.hip);
     const arm = body.arms[1];
     const sh = pose.pos(arm.upper);
     const R = qMul(qYaw(tw), qAxis([1, 0, 0], lean * 0.6));
-    let g = qRot(R, f.grip);
-    const reach = (body.a1 + body.a2) * 0.97, gl = Math.hypot(g[0], g[1], g[2]);
-    if (gl > reach) g = scale(g, reach / gl);
+    // (R1 clamped the grip to 0.97 of the arm here, which also locked the elbow; the attack arm now eases the reach)
+    const g = qRot(R, f.grip);
     const tip = norm(qRot(R, f.tip)), edge0 = qRot(R, f.edge);
     // Roll of the blade about its own axis. The grip is carried over from the guard by the shortest turn (least
     // wrist twist); the authored cutting-edge direction may then pull it by a limited angle. The blade has two
@@ -436,13 +552,159 @@ export class Animator {
     let xn = qRot(nat, [1, 0, 0]);
     xn = norm(sub(xn, scale(tip, xn[0] * tip[0] + xn[1] * tip[1] + xn[2] * tip[2])), [1, 0, 0]);
     let xa = norm(sub(edge0, scale(tip, edge0[0] * tip[0] + edge0[1] * tip[1] + edge0[2] * tip[2])), xn);
-    if (xa[0] * xn[0] + xa[1] * xn[1] + xa[2] * xn[2] < 0) xa = scale(xa, -1);
+    // which of the two edges leads is picked once when a combo starts and then kept: R1 re-picked it every frame and,
+    // when both were about equally near, the blade roll jumped by up to 2 × ROLL_LIMIT in one frame
+    const ed = xa[0] * xn[0] + xa[1] * xn[1] + xa[2] * xn[2];
+    if (!this.edgeSet) { this.edgeSet = true; this.edgeSign = ed < 0 ? -1 : 1; }
+    if (this.edgeSign < 0) xa = scale(xa, -1);
     const cr = cross(xn, xa);
     const ang = Math.atan2(cr[0] * tip[0] + cr[1] * tip[1] + cr[2] * tip[2], xa[0] * xn[0] + xa[1] * xn[1] + xa[2] * xn[2]);
-    const xs = qRot(qAxis(tip, clamp(ang, -ROLL_LIMIT, ROLL_LIMIT)), xn);
+    // unwrapped against last frame: when the authored edge lies more than 90° off, the clamp must stay on the side it
+    // was on instead of jumping to the other limit as atan2 wraps through ±180°
+    let a2 = ang;
+    if (this.lastRoll !== null) while (Math.abs(a2 - this.lastRoll) > Math.PI) a2 += a2 < this.lastRoll ? 2 * Math.PI : -2 * Math.PI;
+    this.lastRoll = clamp(a2, -Math.PI, Math.PI);
+    const xs = qRot(qAxis(tip, clamp(a2, -ROLL_LIMIT, ROLL_LIMIT)), xn);
     const zs = cross(xs, tip);
     const m = [xs[0], xs[1], xs[2], 0, tip[0], tip[1], tip[2], 0, zs[0], zs[1], zs[2], 0, 0, 0, 0, 1];
+    this.state.attackGripTarget = add(sh, g);
     return { pos: add(sh, g), rot: mRot(m), pole: qRot(R, f.pole), twoHand: f.twoHand * w, w, twist: tw };
+  }
+
+  /** shoulder girdle: the clavicle turns a little towards where the hand is going (shrug overhead, reach forward) */
+  private clavicleFollow(arm: ArmIdsT, wrist: V3, w: number): void {
+    const pose = this.pose;
+    const c = pose.pos(arm.clav), sh = pose.pos(arm.upper);
+    const cd = sub(sh, c), cl = Math.hypot(cd[0], cd[1], cd[2]);
+    const toW = sub(wrist, sh), d = Math.hypot(toW[0], toW[1], toW[2]);
+    if (cl < 1e-4 || d < 1e-4) return;
+    const L = this.body.a1 + this.body.a2;
+    const want = norm(add(scale(cd, 1 / cl), scale(toW, (ATTACK_ARM.clavFollow * clamp(d / L, 0, 1)) / d)));
+    let q = qFromTo(scale(cd, 1 / cl), want);
+    const a = 2 * Math.acos(clamp(Math.abs(q[3]), 0, 1));
+    if (a > ATTACK_ARM.clavMax) q = qNlerp([0, 0, 0, 1], q, ATTACK_ARM.clavMax / a);
+    pose.setWorldRot(arm.clav, qMul(qNlerp([0, 0, 0, 1], q, w), pose.rot(arm.clav)));
+    pose.fkFrom(arm.clav);
+  }
+
+  private attackArm(arm: ArmIdsT, swordPos: V3, swordRot: Q, pole: V3, w: number): number {
+    const pose = this.pose, s = pose.skel, body = this.body;
+    const gripOf = (rho: number): { wrist: V3; hand: Q } => {
+      const t = mMul(mCompose(swordPos, qMul(swordRot, qAxis([0, 1, 0], rho))), this.handSocketInv);
+      return { wrist: mPos(t), hand: mRot(t) };
+    };
+    this.clavicleFollow(arm, gripOf(0).wrist, w);
+    const sh = pose.pos(arm.upper);
+    const L = body.a1 + body.a2;
+    const l1 = s.boneLength(arm.upper, arm.fore), l2 = s.boneLength(arm.fore, arm.hand);
+    const d0b = s.bindDir(arm.fore, arm.hand), n0b = norm(cross([0, 0, -1], d0b), [1, 0, 0]);
+    const dLocal = qRot(qConj(s.bindRot[arm.hand]!), d0b);
+    const ex = (v: number, lo: number, hi: number): number => (v < lo ? lo - v : v > hi ? v - hi : 0);
+    const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
+    // For one roll of the sword about its own blade (both edges cut, the roll is free within limits), the wrist
+    // target and hand; then the elbow on its circle around the shoulder→wrist line (the upper arm's own rotation).
+    // Where the elbow sits decides how far the hand must bend and roll on the forearm. Every (roll, elbow) pair is
+    // scored on wrist bend and forearm roll outside their easy range, on distance from the authored roll / elbow
+    // direction and on the change from last frame (no flipping), and the best pair is used.
+    const setup = (rho: number) => {
+      const g = gripOf(rho);
+      // soft reach: the elbow eases towards straight and never locks (R1 clamped at 0.97 L → elbow at 6°)
+      let v = sub(g.wrist, sh);
+      const d = Math.hypot(v[0], v[1], v[2]), r0 = ATTACK_ARM.softFrom * L, rMax = ATTACK_ARM.reachMax * L;
+      if (d > r0) v = scale(v, (r0 + (rMax - r0) * (1 - Math.exp(-(d - r0) / (rMax - r0)))) / d);
+      const W = add(sh, lerp3(sub(g.wrist, sh), v, w));
+      const dl0 = sub(W, sh), dlen = Math.hypot(dl0[0], dl0[1], dl0[2]);
+      const dl = scale(dl0, 1 / Math.max(dlen, 1e-6));
+      const pa = norm(sub(pole, scale(dl, dot(pole, dl))), Math.abs(dl[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]);
+      const pb = cross(dl, pa);
+      const dc = clamp(dlen, Math.abs(l1 - l2) * 1.02 + 1e-4, (l1 + l2) * 0.9985);
+      const xk = (l1 * l1 - l2 * l2 + dc * dc) / (2 * dc), hk = Math.sqrt(Math.max(0, l1 * l1 - xk * xk));
+      return { hand: g.hand, W, dl, pa, pb, xk, hk, Tw: add(sh, scale(dl, dc)) };
+    };
+    const score = (su: ReturnType<typeof setup>, rho: number, phi: number): number => {
+      const pp = add(scale(su.pa, Math.cos(phi)), scale(su.pb, Math.sin(phi)));
+      const K = add(sh, add(scale(su.dl, su.xk), scale(pp, su.hk)));
+      const d2 = norm(sub(su.Tw, K));
+      const n1 = norm(cross(pp, su.dl), [1, 0, 0]);
+      const C = qMul(qFrame(d0b, n0b, d2, n1), s.bindRot[arm.hand]!);
+      let D = qMul(su.hand, qConj(C));
+      if (D[3] < 0) D = [-D[0], -D[1], -D[2], -D[3]];
+      const tw = 2 * Math.atan2(dot([D[0], D[1], D[2]], d2), D[3]);
+      const S = qMul(D, qConj(qAxis(d2, tw)));
+      const sw = 2 * Math.acos(clamp(Math.abs(S[3]), 0, 1));
+      const dphi = this.lastPhi === null ? 0 : wrap(phi - this.lastPhi);
+      const drho = this.lastRho === null ? 0 : rho - this.lastRho;
+      return 4 * ex(sw, 0, ATTACK_ARM.swingEasy) ** 2 + 2 * ex(tw, ATTACK_ARM.twistEasy[0], ATTACK_ARM.twistEasy[1]) ** 2
+        + 0.25 * phi * phi + 1.5 * dphi * dphi + ATTACK_ARM.rollCost * rho * rho + 1.5 * drho * drho;
+    };
+    let bRho = 0, bPhi = 0, bc = Infinity;
+    const RH = ATTACK_ARM.rollMax;
+    const tryAt = (rho: number, phis: number[]): void => {
+      if (Math.abs(rho) > RH + 1e-9) return;
+      const su = setup(rho);
+      for (const phi of phis) { const c = score(su, rho, phi); if (c < bc) { bc = c; bRho = rho; bPhi = phi; } }
+    };
+    if (this.lastPhi === null || this.lastRho === null) {
+      // first frame of the arm: coarse search over everything
+      const phis = Array.from({ length: 18 }, (_, k) => ((k - 9) / 9) * Math.PI);
+      for (let i = -3; i <= 3; i++) tryAt((i / 3) * RH, phis);
+    } else {
+      // afterwards the answer moves little from frame to frame: search around last frame's choice
+      const r0 = this.lastRho, p0 = this.lastPhi;
+      const phis = Array.from({ length: 9 }, (_, k) => p0 + ((k - 4) * Math.PI) / 18);
+      for (const dr of [-RH / 4, -RH / 8, 0, RH / 8, RH / 4]) tryAt(r0 + dr, phis);
+    }
+    // refine around the best
+    for (const st of [RH / 16, RH / 32]) {
+      const r0 = bRho, p0 = bPhi;
+      for (const rho of [r0 - st, r0, r0 + st]) tryAt(rho, [p0 - Math.PI / 72, p0, p0 + Math.PI / 72]);
+    }
+    this.lastPhi = bPhi;
+    this.lastRho = bRho;
+    const su = setup(bRho * w);
+    const hand = su.hand, W = su.W;
+    const phiW = bPhi * w;
+    const P = add(scale(su.pa, Math.cos(phiW)), scale(su.pb, Math.sin(phiW)));
+    const err = twoBone(pose, arm.upper, arm.fore, arm.hand, W, P, [0, 0, -1]);
+    {
+      const dw = sub(W, sh), dd = Math.min(Math.hypot(dw[0], dw[1], dw[2]), (l1 + l2) * 0.9985);
+      this.state.attackReach = dd / L;
+      this.state.attackElbow = Math.PI - Math.acos(clamp((l1 * l1 + l2 * l2 - dd * dd) / (2 * l1 * l2), -1, 1));
+    }
+    // wrist range: what the hand would be carried by the forearm, and the bend / twist the grip asks of the wrist
+    const C = qMul(pose.rot(arm.fore), qMul(qConj(s.bindRot[arm.fore]!), s.bindRot[arm.hand]!));
+    let D = qMul(hand, qConj(C));
+    if (D[3] < 0) D = [-D[0], -D[1], -D[2], -D[3]];
+    const fa = norm(qRot(C, dLocal));
+    const tw = 2 * Math.atan2(D[0] * fa[0] + D[1] * fa[1] + D[2] * fa[2], D[3]);
+    const T = qAxis(fa, tw);
+    const S = qMul(D, qConj(T));
+    const sa = 2 * Math.acos(clamp(Math.abs(S[3]), 0, 1));
+    const lim = ATTACK_ARM.swingMax;
+    const S2 = sa > lim ? qNlerp([0, 0, 0, 1], S, lim / sa) : S;
+    // the bind hand is palm-down (pronated): from there the forearm supinates (+) a long way but pronates little more
+    const lo = ATTACK_ARM.twistMin, hi = ATTACK_ARM.twistMax;
+    // continuous through ±180° (the roll asked for near full supination must not flip sign from one frame to the next)
+    let twc = tw;
+    if (this.lastTwist !== null) while (Math.abs(twc - this.lastTwist) > Math.PI) twc += twc < this.lastTwist ? 2 * Math.PI : -2 * Math.PI;
+    const tw2 = clamp(twc, lo, hi);
+    this.lastTwist = tw2;
+    this.state.wristTwistAsked = tw;
+    this.state.wristSwingAsked = sa;
+    // the bend and the roll together stay inside what a wrist + forearm can do (combined turn ≤ comboMax)
+    let tw3 = tw2;
+    const s2a = Math.min(sa, lim);
+    const cMax = Math.cos(ATTACK_ARM.comboMax / 2) / Math.max(1e-6, Math.cos(s2a / 2));
+    if (cMax < 1 && Math.cos(tw3 / 2) < cMax) tw3 = Math.sign(tw3) * 2 * Math.acos(clamp(cMax, -1, 1));
+    pose.setWorldRot(arm.hand, qMul(qMul(S2, qAxis(fa, tw3)), C));
+    this.state.wristSwing = Math.min(sa, lim);
+    this.state.wristTwist = tw3;
+    // forearm twist bones carry most of the roll (no candy-wrapped wrist)
+    const t1 = this.twistR[0], t2 = this.twistR[1];
+    this.twistSaved = [t1 >= 0 ? pose.r[t1]! : [0, 0, 0, 1], t2 >= 0 ? pose.r[t2]! : [0, 0, 0, 1]];
+    if (t1 >= 0) pose.r[t1] = qMul(this.twistSaved[0], qAxis([0, 1, 0], tw3 * 0.4));
+    if (t2 >= 0) pose.r[t2] = qMul(this.twistSaved[1], qAxis([0, 1, 0], tw3 * 0.35));
+    return err;
   }
 
   private weaponLayer(w: WeaponPose, armed: number, wMove: number, wRun: number, combat?: CombatOut): void {
@@ -450,6 +712,10 @@ export class Animator {
     const st = this.state;
     st.swordReachError = 0;
     st.attackWeight = 0;
+    st.attackGripTarget = null;
+    st.wristSwing = st.wristTwist = st.wristSwingAsked = st.wristTwistAsked = st.attackBladeErr = st.attackTwist = st.attackChestTurn = st.attackElbow = st.attackReach = 0;
+    // forearm twist bones: back to what the layers below gave them once the attack arm stops using them
+    if (this.twistSaved) { this.twistR.forEach((t, i) => { if (t >= 0) pose.r[t] = this.twistSaved![i]!; }); this.twistSaved = null; }
     const atk = combat && armed > 0.5 ? this.attackBody(combat, this.armedSword(wMove, wRun).rot) : null;
     let swordM: M4 | null = null;
     // finger grip
@@ -466,11 +732,13 @@ export class Animator {
     const curHand = pose.rot(arm.hand);
     let wrist = curWrist, hand = curHand;
     let pole: V3 = norm([-0.35, 0.1, -1]);
+    let a2rot: Q = [0, 0, 0, 1];
     if (armed > 0) {
       const a = this.armedSword(wMove, wRun);
       if (atk) {
         a.pos = lerp3(a.pos, atk.pos, atk.w);
         a.rot = qNlerp(a.rot, atk.rot, atk.w);
+        a2rot = a.rot;
         pole = norm(lerp3(pole, atk.pole, atk.w));
       }
       swordM = mCompose(a.pos, a.rot);
@@ -484,7 +752,21 @@ export class Animator {
       hand = qNlerp(hand, mRot(target), w.reach);
       pole = norm(lerp3(pole, [-0.9, -0.25, -0.2], w.reach));
     }
-    const err = armIK(pose, arm, wrist, pole, hand);
+    let err: number;
+    if (atk && w.reach <= 0) {
+      // Stage 4-R3: attack arm — shoulder girdle follows, soft reach (no locked elbow), elbow placed so the wrist
+      // stays in its range, the rest of the blade turn is taken by the forearm (pronation) rather than the hand
+      err = this.attackArm(arm, swordM ? mPos(swordM) : wrist, swordM ? mRot(swordM) : hand, pole, atk.w);
+      pose.fkFrom(arm.clav);
+      swordM = this.socket("SOCKET_Hand_R");
+      // how far the blade ended up from the direction the keys ask for (what the wrist limits cost)
+      const want = qRot(a2rot, [0, 1, 0]), got = norm([swordM[4]!, swordM[5]!, swordM[6]!]);
+      st.attackBladeErr = Math.acos(clamp(dot(want, got), -1, 1));
+    } else {
+      this.lastTwist = null;
+      this.lastPhi = this.lastRho = null;
+      err = armIK(pose, arm, wrist, pole, hand);
+    }
     if (w.reach > 0.99) st.swordReachError = err;
     // left hand steadies the scabbard throat while drawing / sheathing
     if (atk && swordM) {
@@ -495,6 +777,8 @@ export class Animator {
       const free = add(lsh, qRot(qYaw(atk.twist * 0.6), [0.2, -0.42, 0.08 - 0.25 * Math.sin(atk.twist)]));
       const hilt = mPoint(swordM, [0, -0.085, 0]);
       const tgt = lerp3(free, hilt, clamp(atk.twoHand / Math.max(atk.w, 1e-3), 0, 1));
+      const two = clamp(atk.twoHand / Math.max(atk.w, 1e-3), 0, 1);
+      if (two > 0.01) this.clavicleFollow(la, lerp3(cur, tgt, 0.9 * atk.w), two * atk.w);
       armIK(pose, la, lerp3(cur, tgt, 0.9 * atk.w), norm([0.7, -0.5, -0.5]));
     }
     if (w.twist > 0.05) {

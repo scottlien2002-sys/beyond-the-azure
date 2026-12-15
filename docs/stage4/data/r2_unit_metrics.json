@@ -156,8 +156,8 @@
    "footPenetrationM": 0.0074,
    "capeMaxStretch": 1.0656,
    "capeMaxPenM": 0.0092,
-   "animMsPerFrame": 0.1848,
-   "capeMsPerFrame": 0.4408
+   "animMsPerFrame": 0.2738,
+   "capeMsPerFrame": 0.5733
   },
   "walk": {
    "jumps": 100,
@@ -170,8 +170,8 @@
    "footPenetrationM": 0.0104,
    "capeMaxStretch": 1.0622,
    "capeMaxPenM": 0,
-   "animMsPerFrame": 0.1868,
-   "capeMsPerFrame": 0.4323
+   "animMsPerFrame": 0.2641,
+   "capeMsPerFrame": 0.5447
   },
   "run": {
    "jumps": 100,
@@ -184,8 +184,8 @@
    "footPenetrationM": 0.01,
    "capeMaxStretch": 1.069,
    "capeMaxPenM": 0.0049,
-   "animMsPerFrame": 0.2315,
-   "capeMsPerFrame": 0.4233
+   "animMsPerFrame": 0.2878,
+   "capeMsPerFrame": 0.4712
   }
  },
  "terrain": {
