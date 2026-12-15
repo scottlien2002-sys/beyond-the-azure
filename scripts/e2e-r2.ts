@@ -223,12 +223,14 @@ try {
   await G("B07", "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格）", async () => {
     const got: string[] = [];
     // a straight, open 14 m corridor (no trees, rocks, bushes or water) so nothing hides the character
-    const lane: any = await ev(page, `(() => { const q = window.__BTA__.play; for (let x = -40; x <= 40; x += 2) for (let z = -50; z <= 30; z += 2) { let ok = true; for (let k = -2; k <= 14 && ok; k += 1) { const g = q.ground(x, z + k); if (g.water > 0 || g.circles > 0 || q.softAt(x, z + k, 3).length > 0 || Math.abs(g.h - q.ground(x, z).h) > 0.8) ok = false; } if (ok) return { x, z }; } return null; })()`);
-    if (!lane) throw new Error("找不到空曠直線");
+    // the least obstructed straight 12 m lane in four directions: no rocks / trunks / water on it (hard rule), as few
+    // crowns and bushes near it as possible
+    const lane: any = await ev(page, `(() => { const q = window.__BTA__.play; let best = null; for (let x = -44; x <= 44; x += 2) for (let z = -52; z <= 36; z += 2) for (const yaw of [0, 90, 180, 270]) { const r = yaw * Math.PI / 180, dx = Math.sin(r), dz = Math.cos(r); let ok = true, soft = 0; const h0 = q.ground(x, z).h; for (let k = -1; k <= 12 && ok; k += 1) { const px = x + dx * k, pz = z + dz * k, g = q.ground(px, pz); if (g.water > 0 || g.circles > 0 || Math.abs(g.h - h0) > 1.2) ok = false; else soft += q.softAt(px, pz, 2).length; } if (ok && (!best || soft < best.soft)) best = { x, z, yaw, soft }; } return best; })()`);
+    if (!lane) throw new Error("找不到可跑的直線");
     result.pictureLane = lane;
     for (const kind of ["idle", "walk", "run"] as const) {
       for (const view of ["side", "back"] as const) {
-        await home(lane.x, lane.z, 0);
+        await home(lane.x, lane.z, lane.yaw);
         // side view: the follow camera a quarter round; the stick is camera-relative, so the character is steered
         // sideways on the screen and still runs straight along the corridor
         if (view === "side") await play(page, "cam(1.5708, 0)");
