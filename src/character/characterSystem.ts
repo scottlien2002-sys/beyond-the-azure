@@ -29,7 +29,7 @@ import { Skeleton, SkinnedPoint, type RigJson } from "./skeleton.ts";
 import { Animator, type FitJson } from "./animator.ts";
 import { WeaponMachine, type WeaponPose } from "./weapon.ts";
 import { CapeSim, CAPE_TIERS, capeMesh, fillCapeMesh, type CapeJson, type CapeMesh, type Capsule, type CapeTierId } from "./cape.ts";
-import { CharacterController, FollowCamera, planarFrame, CAM, type WorldQuery, type MoveInput } from "./controller.ts";
+import { CharacterController, FollowCamera, planarFrame, CAM, airborne, type JumpKind, type JumpStyle, type WorldQuery, type MoveInput } from "./controller.ts";
 import { type M4, type V3, mInvAffine, mMul, mPoint, mPos, mRot } from "./mathx.ts";
 
 interface TexMeta { ktx2?: string; fallback: string; bytes?: number; levels?: number }
@@ -58,7 +58,9 @@ export interface CharacterInfo {
   blocked: string;
   onDeck: boolean;
   weapon: string;
-  jump: { phase: string; vy: number; air: number; count: number; airWeight: number; crouch: number; tuck: number; grounded: boolean };
+  jump: { phase: string; vy: number; air: number; count: number; airWeight: number; crouch: number; tuck: number; grounded: boolean;
+    /** Stage 4-R2 read-outs */
+    kind: string; style: string; t: number; tti: number; apex: number; landSpeed: number; layer: number; footIK: number; lead: number; u: number; prep: number; pelvisDy: number; lean: number; locked: [boolean, boolean]; pelvisY: number };
   combat: { phase: string; attack: string | null; u: number; active: boolean; weight: number; queued: boolean; busy: boolean; count: Record<string, number>; hits: Record<string, number>; dummy: boolean; trail: { shown: number; maxSegments: number; shownWhileInactive: number; on: boolean }; bladeTip: number[] };
   fade: string[];
   swordParent: string;
@@ -173,8 +175,16 @@ export class CharacterSystem {
   private lod = 0;
   animOverride: AnimOverride = "auto";
   animSpeed = 1;
-  private dbg = { skeleton: false, wire: false, sockets: false, proxies: false, capeGrid: false, normalMap: true };
-  private dbgNodes: { skel: LinesMesh | null; grid: LinesMesh | null; sockets: Mesh[]; proxies: Mesh[] } = { skel: null, grid: null, sockets: [], proxies: [] };
+  private dbg = { skeleton: false, wire: false, sockets: false, proxies: false, capeGrid: false, normalMap: true, jumpMarkers: false };
+  private dbgNodes: { skel: LinesMesh | null; grid: LinesMesh | null; sockets: Mesh[]; proxies: Mesh[]; jump: Mesh[] } = { skel: null, grid: null, sockets: [], proxies: [], jump: [] };
+  // ---- Stage 4-R2 Character Lab jump tools (none of these exist outside the Lab)
+  /** kind of jump the Lab button makes ("auto" = from the speed, as in the game) */
+  labJumpKind: JumpKind | "auto" = "auto";
+  /** paused: nothing moves until `stepFrame()` */
+  paused = false;
+  private stepOnce = false;
+  /** distance the Lab's on-the-spot character would have travelled (walking / running jumps on a treadmill) */
+  private labTravel = 0;
   private t = { anim: 0, cape: 0, total: 0 };
   private nonFinite = 0;
   private savedCam: { alpha: number; beta: number; radius: number; target: Vector3; lower: number | null } | null = null;
@@ -590,6 +600,9 @@ export class CharacterSystem {
 
   toggleWeapon(): boolean {
     if (this.combat.busy) return false; // no sheathing in the middle of a cut
+    // the sword does not change hands in the middle of a jump
+    const j = this.controller?.s.jump ?? "Grounded";
+    if (j !== "Grounded" && j !== "Recovery") return false;
     return this.weapon.toggle();
   }
   rotateCamera(dYaw: number, dPitch: number): void {
@@ -640,12 +653,14 @@ export class CharacterSystem {
     if (!this.loaded || !this.active) return;
     const t0 = performance.now();
     const engine = this.scene.getEngine();
-    const dt = Math.min(0.1, engine.getDeltaTime() / 1000) * this.debugTimeScale;
+    let dt = Math.min(0.1, engine.getDeltaTime() / 1000) * this.debugTimeScale;
+    if (this.paused) { dt = this.stepOnce ? 1 / 60 : 0; this.stepOnce = false; if (dt === 0) { this.t.total = performance.now() - t0; return; } }
     const ctl = this.controller!, an = this.anim!, cs = ctl.s;
     // ---------------- controller
     let speed = 0, moveLocal: V3 = [0, 0, 1], turn = 0, accel = 0;
     // ---------------- combat: buffered presses, combo, auto-draw (no attacks in the air)
-    const onGround = cs.jump === "Grounded" || cs.jump === "Recovery";
+    // an attack can follow a landing at once (the landing gives way to it); never in the air or while pushing off
+    const onGround = cs.jump === "Grounded" || cs.jump === "Landing" || cs.jump === "Recovery";
     const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed, weapon: this.weapon.state, grounded: onGround });
     if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
     this.combatOut = co;
@@ -658,7 +673,8 @@ export class CharacterSystem {
     } else if (this.labStage) {
       // Character Lab: on the spot — jumps and attacks work, the stick does not
       const yaw0 = cs.yaw;
-      ctl.update(dt, { x: 0, y: 0, run: false, camYaw: 0, ...act, lunge: 0 });
+      const jk = this.labJumpKind === "auto" ? undefined : this.labJumpKind;
+      ctl.update(dt, { x: 0, y: 0, run: false, camYaw: 0, ...act, lunge: 0, ...(jk ? { jumpKind: jk } : {}) });
       cs.yaw = yaw0 + this.turntable * dt;
     }
     if (this.animOverride !== "auto") {
@@ -675,7 +691,11 @@ export class CharacterSystem {
     const Minv = mInvAffine(M);
     // ---------------- animation
     this.wpose = this.weapon.update(dt * this.animSpeed);
-    const frame = planarFrame(cs.x, cs.z, cs.yaw);
+    // Lab treadmill: the character stays on the stage, but the animation (locked feet) sees the ground pass by
+    if (this.labStage && speed > 0) this.labTravel += speed * dt * this.animSpeed;
+    else if (!this.labStage) this.labTravel = 0;
+    const lt = this.labStage ? this.labTravel : 0;
+    const frame = planarFrame(cs.x + Math.sin(cs.yaw) * lt, cs.z + Math.cos(cs.yaw) * lt, cs.yaw);
     const w = this.world!;
     const baseY = cs.y;
     const ground = (mx: number, mz: number) => {
@@ -689,7 +709,7 @@ export class CharacterSystem {
       return { h: h - baseY, n: nm };
     };
     const ta = performance.now();
-    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed }, combat: co });
+    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed, kind: cs.jumpKind, v0: cs.jumpV0, tti: cs.tti, style: ctl.style }, combat: co });
     const pose = an.pose;
     if (!pose.finite()) {
       this.nonFinite++;
@@ -711,6 +731,7 @@ export class CharacterSystem {
       const p = mPoint(M, this.capeBind[i]!.at(pose));
       tg[i * 3] = p[0]; tg[i * 3 + 1] = p[1]; tg[i * 3 + 2] = p[2];
     }
+    cape.airborne = airborne(cs.jump);
     if (this.needCapeReset) {
       cape.reset(tg);
       this.needCapeReset = false;
@@ -778,8 +799,17 @@ export class CharacterSystem {
       if (k === "capeGrid") { this.dbgNodes.grid?.dispose(); this.dbgNodes.grid = null; }
       if (k === "sockets") { this.dbgNodes.sockets.forEach((m) => m.dispose()); this.dbgNodes.sockets = []; }
       if (k === "proxies") { this.dbgNodes.proxies.forEach((m) => m.dispose()); this.dbgNodes.proxies = []; }
+      if (k === "jumpMarkers") { this.dbgNodes.jump.forEach((m) => m.dispose()); this.dbgNodes.jump = []; }
     }
   }
+  /** Stage 4-R2 Lab: R1 (old) or R2 (new) jump — Character Lab comparison only */
+  setJumpStyle(st: JumpStyle): void {
+    if (this.controller) this.controller.style = st;
+    this.anim?.jumpPoser.reset();
+  }
+  jumpStyle(): JumpStyle { return this.controller?.style ?? "r2"; }
+  /** Lab: one frame of 1/60 s while paused */
+  stepFrame(): void { this.stepOnce = true; }
   setCapePhysics(on: boolean): void {
     if (this.cape) this.cape.enabled = on;
   }
@@ -803,6 +833,37 @@ export class CharacterSystem {
 
   private updateDebug(M: M4, caps: Capsule[]): void {
     const d = this.dbg, pose = this.anim!.pose, sk = this.skel!;
+    if (d.jumpMarkers) {
+      // pelvis (centre of mass stand-in) and the two feet: green = planted / held, orange = in the air
+      const an = this.anim!;
+      if (!this.dbgNodes.jump.length) {
+        const mk = (name: string, dia: number, c: Color3) => {
+          const m = CreateSphere(`char:dbg:jump:${name}`, { diameter: dia, segments: 8 }, this.scene);
+          m.material = this.dbgMat(`jump:${name}`, c);
+          m.renderingGroupId = 1;
+          m.isPickable = false;
+          this.dbgNodes.jump.push(m);
+          return m;
+        };
+        mk("pelvis", 0.11, new Color3(0.3, 0.6, 1));
+        mk("footL", 0.08, new Color3(0.2, 1, 0.3));
+        mk("footR", 0.08, new Color3(0.2, 1, 0.3));
+        mk("ground", 0.05, new Color3(0.3, 0.6, 1));
+      }
+      const [pm, fl, fr, gm] = this.dbgNodes.jump;
+      const hp = mPoint(M, pose.pos(an.body.hip));
+      pm!.position.set(hp[0], hp[1], hp[2]);
+      // pelvis projected onto the ground under it
+      gm!.position.set(hp[0], (this.controller?.s.y ?? 0) - (this.controller?.s.air ?? 0) + 0.01, hp[2]);
+      const air = airborne(this.controller?.s.jump ?? "Grounded");
+      const lk = an.state.jump.locked;
+      [fl, fr].forEach((m, i) => {
+        const p = mPoint(M, pose.pos(an.body.legs[i]!.foot));
+        m!.position.set(p[0], p[1], p[2]);
+        const on = !air || lk[i]!;
+        (m!.material as StandardMaterial).emissiveColor = on ? new Color3(0.2, 1, 0.3) : new Color3(1, 0.55, 0.1);
+      });
+    }
     if (d.skeleton) {
       const lines: Vector3[][] = [];
       for (let i = 0; i < sk.count; i++) {
@@ -928,7 +989,13 @@ export class CharacterSystem {
       blocked: cs?.blocked ?? "",
       onDeck: cs?.onDeck ?? false,
       weapon: this.wpose.state,
-      jump: { phase: this.controller?.s.jump ?? "Grounded", vy: this.controller?.s.vy ?? 0, air: this.controller?.s.air ?? 0, count: this.controller?.s.jumps ?? 0, airWeight: this.anim?.state.airWeight ?? 0, crouch: this.anim?.state.jumpCrouch ?? 0, tuck: this.anim?.state.jumpTuck ?? 0, grounded: this.controller?.s.grounded ?? true },
+      jump: (() => {
+        const c = this.controller?.s, jd = an?.state.jump;
+        const hip = an && cs ? an.pose.pos(an.body.hip)[1] + cs.y : 0;
+        return { phase: c?.jump ?? "Grounded", vy: c?.vy ?? 0, air: c?.air ?? 0, count: c?.jumps ?? 0, airWeight: an?.state.airWeight ?? 0, crouch: an?.state.jumpCrouch ?? 0, tuck: an?.state.jumpTuck ?? 0, grounded: c?.grounded ?? true,
+          kind: c?.jumpKind ?? "idle", style: this.controller?.style ?? "r2", t: c?.jumpT ?? 0, tti: Number.isFinite(c?.tti ?? 0) ? (c?.tti ?? 0) : -1, apex: c?.jumpApex ?? 0, landSpeed: c?.landSpeed ?? 0,
+          layer: jd?.w ?? 0, footIK: an?.state.footIKWeight ?? 1, lead: jd?.lead ?? 0, u: jd?.u ?? 0, prep: jd?.prep ?? 0, pelvisDy: jd?.pelvisDy ?? 0, lean: jd?.lean ?? 0, locked: [jd?.locked[0] ?? false, jd?.locked[1] ?? false] as [boolean, boolean], pelvisY: hip };
+      })(),
       combat: { phase: this.combatOut.phase, attack: this.combatOut.attack, u: this.combatOut.u, active: this.combatOut.active, weight: this.anim?.state.attackWeight ?? 0, queued: this.combatOut.queued, busy: this.combat.busy, count: { ...this.combat.count }, hits: { ...this.hits }, dummy: this.dummyOn(), trail: { ...this.trailStats, on: !!this.trailMesh && this.trailMesh.isEnabled() }, bladeTip: this.anim?.state.bladeTip ?? [0, 0, 0] },
       fade: this.fadeIds(),
       swordParent: this.wpose.parent,

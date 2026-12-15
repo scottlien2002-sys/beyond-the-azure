@@ -1,0 +1,271 @@
+{
+ "kinds": {
+  "apexPoseRmsM": {
+   "idleWalk": 0.1164,
+   "idleRun": 0.1853,
+   "walkRun": 0.2866
+  },
+  "legSplitAirM": {
+   "idle": 0.0498,
+   "walk": 0.3296,
+   "run": 0.5217
+  }
+ },
+ "takeoff": {
+  "idle": {
+   "anticipationS": 0.1333,
+   "pushOffS": 0.0667,
+   "pelvisSpeedStepAtTakeoff": 0.3157,
+   "largestPelvisSpeedStep": 3.1798,
+   "lockedFootSlideMaxM": 0.0005,
+   "takeoffSpeed": 3.5711
+  },
+  "walk": {
+   "anticipationS": 0.1,
+   "pushOffS": 0.05,
+   "pelvisSpeedStepAtTakeoff": 1.3104,
+   "largestPelvisSpeedStep": 4.6891,
+   "lockedFootSlideMaxM": 0.003,
+   "takeoffSpeed": 3.836
+  },
+  "run": {
+   "anticipationS": 0.0667,
+   "pushOffS": 0.05,
+   "pelvisSpeedStepAtTakeoff": 1.3846,
+   "largestPelvisSpeedStep": 4.1132,
+   "lockedFootSlideMaxM": 0.0052,
+   "takeoffSpeed": 4.2021
+  }
+ },
+ "physics": {
+  "idle": {
+   "expectedAirS": 0.7281,
+   "60Hz": {
+    "apexM": 0.6499,
+    "airS": 0.7333
+   },
+   "30Hz": {
+    "apexM": 0.6492,
+    "airS": 0.7333
+   },
+   "20Hz": {
+    "apexM": 0.6499,
+    "airS": 0.75
+   },
+   "10Hz": {
+    "apexM": 0.6396,
+    "airS": 0.8
+   }
+  },
+  "walk": {
+   "expectedAirS": 0.7821,
+   "60Hz": {
+    "apexM": 0.7497,
+    "airS": 0.7667
+   },
+   "30Hz": {
+    "apexM": 0.7497,
+    "airS": 0.7667
+   },
+   "20Hz": {
+    "apexM": 0.7496,
+    "airS": 0.8
+   },
+   "10Hz": {
+    "apexM": 0.7417,
+    "airS": 0.8
+   }
+  },
+  "run": {
+   "expectedAirS": 0.8567,
+   "60Hz": {
+    "apexM": 0.8999,
+    "airS": 0.8667
+   },
+   "30Hz": {
+    "apexM": 0.8999,
+    "airS": 0.8667
+   },
+   "20Hz": {
+    "apexM": 0.8993,
+    "airS": 0.85
+   },
+   "10Hz": {
+    "apexM": 0.8928,
+    "airS": 0.8
+   }
+  }
+ },
+ "landing": {
+  "idle": {
+   "landingS": 0.2167,
+   "recoveryS": 0.24,
+   "dipM": 0.1188,
+   "kneeAtTouchDeg": 31.806,
+   "footPenetrationM": 0.0072,
+   "lockedFootSlideMaxM": 0.0005
+  },
+  "walk": {
+   "landingS": 0.2167,
+   "recoveryS": 0.22,
+   "dipM": 0.0853,
+   "kneeAtTouchDeg": 51.0135,
+   "footPenetrationM": 0.0104,
+   "lockedFootSlideMaxM": 0.003
+  },
+  "run": {
+   "landingS": 0.1333,
+   "recoveryS": 0.18,
+   "dipM": 0.1829,
+   "kneeAtTouchDeg": 80.0399,
+   "footPenetrationM": 0.009,
+   "lockedFootSlideMaxM": 0.0052
+  }
+ },
+ "moving": {
+  "walk": {
+   "speedBefore": 1.6,
+   "minSpeedAir": 1.6,
+   "minSpeedAfterLanding": 1.444,
+   "maxSpeedAfterLanding": 1.6,
+   "maxAccelAfterLanding": 2.3326,
+   "leadFoot": "L",
+   "maxJointStepAtSwitch": 0.0876,
+   "maxJointStepOtherwise": 0.1255
+  },
+  "run": {
+   "speedBefore": 4,
+   "minSpeedAir": 4,
+   "minSpeedAfterLanding": 3.8191,
+   "maxSpeedAfterLanding": 4,
+   "maxAccelAfterLanding": 2.5056,
+   "leadFoot": "R",
+   "maxJointStepAtSwitch": 0.1197,
+   "maxJointStepOtherwise": 0.1255
+  }
+ },
+ "stress100": {
+  "idle": {
+   "jumps": 100,
+   "apexMinM": 0.6499,
+   "apexMaxM": 0.6499,
+   "maxHeadStepM": 0.0508,
+   "maxJointStepAtSwitchM": 0.1089,
+   "switchStepWhere": "Takeoff→Rising R_Mid3",
+   "maxJointStepOtherwiseM": 0.1308,
+   "footPenetrationM": 0.0074,
+   "capeMaxStretch": 1.0656,
+   "capeMaxPenM": 0.0092,
+   "animMsPerFrame": 0.1848,
+   "capeMsPerFrame": 0.4408
+  },
+  "walk": {
+   "jumps": 100,
+   "apexMinM": 0.7497,
+   "apexMaxM": 0.7497,
+   "maxHeadStepM": 0.0434,
+   "maxJointStepAtSwitchM": 0.0884,
+   "switchStepWhere": "Takeoff→Rising R_Index3",
+   "maxJointStepOtherwiseM": 0.1255,
+   "footPenetrationM": 0.0104,
+   "capeMaxStretch": 1.0622,
+   "capeMaxPenM": 0,
+   "animMsPerFrame": 0.1868,
+   "capeMsPerFrame": 0.4323
+  },
+  "run": {
+   "jumps": 100,
+   "apexMinM": 0.8999,
+   "apexMaxM": 0.8999,
+   "maxHeadStepM": 0.0593,
+   "maxJointStepAtSwitchM": 0.1629,
+   "switchStepWhere": "JumpStart→Takeoff R_Mid3",
+   "maxJointStepOtherwiseM": 0.191,
+   "footPenetrationM": 0.01,
+   "capeMaxStretch": 1.069,
+   "capeMaxPenM": 0.0049,
+   "animMsPerFrame": 0.2315,
+   "capeMsPerFrame": 0.4233
+  }
+ },
+ "terrain": {
+  "slopeDeg": 15,
+  "slopeFootPenetrationM": 0.0305,
+  "slopeGaitOnlyPenetrationM": 0.0349,
+  "bridgeLandY": 1.2,
+  "bridgeJumpFootPenetrationM": 0.01,
+  "bridgeWholeRunFootPenetrationM": 0.0174,
+  "rockJumps": 4
+ },
+ "air": {
+  "airTurnDeg": 0,
+  "forwardSpeedAtLanding": 1.2267,
+  "mashJumpsIn3s": 3
+ },
+ "handover": {
+  "runSpeedAfter1s": 4,
+  "attackDelayAfterTouchDownS": 0.0167
+ },
+ "weapon": {
+  "idle": {
+   "bladeClearanceM": 0.1921
+  },
+  "walk": {
+   "bladeClearanceM": 0.1986
+  },
+  "run": {
+   "bladeClearanceM": 0.1817
+  }
+ },
+ "cape": {
+  "idle": {
+   "hemLagAtTakeoffM": 0.0791,
+   "hemBehindAirMaxM": 0.2506,
+   "maxStretch": 1.0641,
+   "maxPenetrationM": 0.0017,
+   "hemStepMaxM": 0.0815,
+   "resetsDuringJump": 0
+  },
+  "run": {
+   "hemLagAtTakeoffM": 0.0028,
+   "hemBehindAirMaxM": 1.1015,
+   "maxStretch": 1.0636,
+   "maxPenetrationM": 0,
+   "hemStepMaxM": 0.0956,
+   "resetsDuringJump": 0
+  }
+ },
+ "camera": {
+  "idle": {
+   "cameraRiseM": 0.2366,
+   "jumpApexM": 0.6499,
+   "followShare": 0.364,
+   "dipAfterLandingM": 0,
+   "maxCamAccel": 5.5928,
+   "headScreenMaxDeg": 8.5898,
+   "feetScreenMinDeg": -15.5267
+  },
+  "walk": {
+   "cameraRiseM": 0.2761,
+   "jumpApexM": 0.7497,
+   "followShare": 0.3683,
+   "dipAfterLandingM": 0,
+   "maxCamAccel": 6.0731,
+   "headScreenMaxDeg": 9.4381,
+   "feetScreenMinDeg": -15.059
+  },
+  "run": {
+   "cameraRiseM": 0.3357,
+   "jumpApexM": 0.8999,
+   "followShare": 0.3731,
+   "dipAfterLandingM": 0,
+   "maxCamAccel": 6.7181,
+   "headScreenMaxDeg": 10.6551,
+   "feetScreenMinDeg": -15.6714
+  },
+  "ledge": {
+   "dropM": 1.5,
+   "cameraTargetError": 0
+  }
+ }
+}

@@ -99,3 +99,8 @@ PCF 1024 為穩定基準；PCSS、CSM 2 層為品質候選；CSM 3 層不作預�
 - R1.1 瓶頸分析、R1.2 Render Scale／Dynamic Resolution 與貼圖記憶體、R1.3 鏡頭遮擋、R1.4 跳躍、R1.5 三段普通攻擊、R1.6 刀光與披風、R1.7 HUD、R1.8 動畫 QA、R1.9 測試、R1.10 部署。
 - 完成後停在 R1，等待使用者 iPhone Safari 實機驗收（清單：`docs/stage4/STAGE4_R1_IPHONE_CHECKLIST.md`）。
 - 禁止：正式怪物、技能、傷害數值、Stage 5；人物再次大幅減面；未經比較把人物 Base Color 降為 1K；購買資產、使用 Tripo 額度；重做已驗收的森林、人物、披風、武器美術。
+
+## Stage 4-R2（2026-12-15，自主開發）
+- 使用者 iPhone 實測後認為 R1 跳躍不自然 → 重製跳躍動畫、物理同步、Foot IK、披風、鏡頭銜接；新增 Character Lab 跳躍測試工具。
+- 完成後停止，等待使用者 iPhone Safari 實機目視驗收（`docs/stage4/STAGE4_R2_IPHONE_CHECKLIST.md`）。R1 的 iPhone 效能量測仍待回報。
+- 若程式生成動作仍不足：需要 Jump_Idle／Jump_Walk_L/R／Jump_Run_L/R 動畫資產（見報告第 5 節），由使用者決定來源。

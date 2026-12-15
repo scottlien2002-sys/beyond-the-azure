@@ -185,3 +185,10 @@
 - Safari 沒有 GPU 計時器：瓶頸以遊戲內「瓶頸 A/B 測試」在裝置上量測，不得以推論或軟體渲染數據代替。
 - 動作品質（跳躍、三段攻擊）由人工目視驗收；程式產生的動作自評 PARTIAL。
 - 人工清單：`docs/stage4/STAGE4_R1_IPHONE_CHECKLIST.md`。全部 PENDING。
+
+## 22. Stage 4-R2 驗收（跳躍）
+
+- 自動測試：`tests/stage4r2.test.ts`（R2-01～R2-13，60 Hz 模擬，含 100 次×3 種、10–60 FPS、斜坡、石橋、岩石、披風、鏡頭）；`scripts/e2e-r2.ts`（B01～B12，瀏覽器模擬＋Character Lab 工具）。皆不是 iPhone 證據。
+- 量測：`scripts/stage4r2-jump-trace.ts`（逐格數據）、`scripts/stage4r2-jump-frames.ts`（依階段對齊的關鍵幀，配合 `render_poses.py` 產生 R1／R2 正側背比較圖）。
+- **功能正常不等於動作品質通過**：動作品質只由使用者目視驗收決定；程式生成動畫自評 PARTIAL。
+- 人工清單：`docs/stage4/STAGE4_R2_IPHONE_CHECKLIST.md`。全部 PENDING。

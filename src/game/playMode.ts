@@ -794,6 +794,31 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   hitInfo.style.cssText = "width:100%;font-size:11px;opacity:.85";
   r1.appendChild(hitInfo);
   setInterval(() => { if (charLab) { const c = ch.info().combat; hitInfo.textContent = `狀態 ${c.attack ?? "—"} ${c.phase}｜命中 ${c.hits.total}（A1 ${c.hits.A1}／A2 ${c.hits.A2}／A3 ${c.hits.A3}）`; } }, 150);
+  // Stage 4-R2: jump test tools (Character Lab only; the game's physics are not changed by any of them)
+  const r2 = section("跳躍測試（R2）");
+  const kindBtns = group(r2, [
+    ["原地跳", () => { ch.labJumpKind = "idle"; ch.animOverride = "idle"; }],
+    ["行走跳", () => { ch.labJumpKind = "walk"; ch.animOverride = "walk"; }],
+    ["奔跑跳", () => { ch.labJumpKind = "run"; ch.animOverride = "run"; }],
+  ]);
+  void kindBtns;
+  const go = el("button", "labJumpR2", "跳！"); go.onclick = () => ch.pressJump(); r2.appendChild(go);
+  group(r2, [["新版 R2", () => ch.setJumpStyle("r2")], ["原版 R1（比較）", () => ch.setJumpStyle("r1")]]);
+  group(r2, [["0.25×", () => { ch.debugTimeScale = 0.25; }], ["0.5×", () => { ch.debugTimeScale = 0.5; }], ["1×", () => { ch.debugTimeScale = 1; }]]);
+  toggle(r2, "暫停", (on) => { ch.paused = on; });
+  const stepB = el("button", "labStep", "下一格"); stepB.onclick = () => ch.stepFrame(); r2.appendChild(stepB);
+  toggle(r2, "骨盆／腳掌接觸點", (on) => ch.setDebug("jumpMarkers", on));
+  const jInfo = el("div", "labJumpInfo", "");
+  jInfo.style.cssText = "width:100%;font-size:11px;opacity:.85;white-space:pre";
+  r2.appendChild(jInfo);
+  setInterval(() => {
+    if (!charLab) return;
+    const j = ch.info().jump;
+    jInfo.textContent = `版本 ${j.style.toUpperCase()}・種類 ${j.kind}・狀態 ${j.phase}（${j.t.toFixed(2)} s）\n` +
+      `垂直速度 ${j.vy.toFixed(2)} m/s・離地 ${j.air.toFixed(2)} m・頂點 ${j.apex.toFixed(2)} m・觸地前 ${j.tti >= 0 ? j.tti.toFixed(2) + " s" : "—"}\n` +
+      `Foot IK 權重 ${j.footIK.toFixed(2)}・跳躍層 ${j.layer.toFixed(2)}・起跳腳 ${j.lead === 0 ? "右" : "左"}・骨盆 ${(j.pelvisDy * 100).toFixed(1)} cm・前傾 ${(j.lean * 57.3).toFixed(0)}°\n` +
+      `腳掌固定 左 ${j.locked[0] ? "●" : "○"} 右 ${j.locked[1] ? "●" : "○"}`;
+  }, 120);
   const sr = section("場景");
   const play = el("button", undefined, "切換到正式森林（遊戲模式）"); play.onclick = enter; sr.appendChild(play);
   const rs = el("button", undefined, "回到出生點"); rs.onclick = () => { ch.respawn(); stage(); }; sr.appendChild(rs);
@@ -806,6 +831,8 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     charLab = false;
     body.classList.remove("bta-charlab");
     ch.labStage = false; ch.setTurntable(0); ch.animOverride = "auto"; cmp.style.display = "none";
+    // the Lab's jump tools never leak into the game
+    ch.setJumpStyle("r2"); ch.labJumpKind = "auto"; ch.paused = false; ch.debugTimeScale = 1; ch.setDebug("jumpMarkers", false);
   }
   function openCharLab(on: boolean): void {
     if (!on) { closeCharLab(); return; }

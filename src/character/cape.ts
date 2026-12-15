@@ -33,7 +33,7 @@ export const CAPE_TIERS: Record<CapeTierId, CapeTier> = {
   // low keeps real cloth motion: half the update rate, fewer iterations, core body proxies only
   low: { hz: 30, iterations: 3, coreOnly: true },
 };
-export const CAPE = { gravity: 9.81, damping: 0.018, drag: 0.72, skin: 0.35, margin: 0.014, maxStretch: 1.045, maxSubSteps: 4, maxFrameDt: 0.1, teleportM: 0.9 } as const;
+export const CAPE = { gravity: 9.81, damping: 0.018, drag: 0.72, skin: 0.35, margin: 0.014, maxStretch: 1.045, maxSubSteps: 4, maxFrameDt: 0.1, teleportM: 0.9, airFollow: 0.15 } as const;
 
 export interface CapeStats {
   steps: number;
@@ -69,6 +69,13 @@ export class CapeSim {
   enabled = true;
   /** multiplies the aerodynamic term (Character Lab wind slider) */
   windScale = 1;
+  /** Stage 4-R2: the character is in the air. The pull of the free cloth towards its hanging rest shape (meant to let
+   * the cape settle while standing) is weakened while airborne so the hem lags behind the body by inertia instead of
+   * being carried along as one piece; it comes back over ≈ 0.3 s after landing (no snap). Collisions, stretch limits
+   * and the sub-step limits are unchanged. */
+  airborne = false;
+  /** current share of the rest-shape pull (1 on the ground) */
+  follow = 1;
   readonly stats: CapeStats = { steps: 0, resets: 0, nanResets: 0, teleportResets: 0, maxStretch: 1, maxPenetration: 0, meanSpeed: 0, lastStepMs: 0 };
 
   constructor(readonly json: CapeJson) {
@@ -162,6 +169,7 @@ export class CapeSim {
       this.acc = steps * h;
     }
     if (steps === 0) return;
+    this.follow += ((this.airborne ? CAPE.airFollow : 1) - this.follow) * (1 - Math.exp(-(this.airborne ? 14 : 4) * steps * h));
     this.tgtPrev.set(this.tgt);
     for (let i = 0; i < this.n * 3; i++) this.tgt[i] = targets[i]!;
     for (let s = 1; s <= steps; s++) this.step(h, s / steps, caps, wind, tier);
@@ -211,7 +219,7 @@ export class CapeSim {
     const T = this.tgt, T0 = this.tgtPrev;
     const attract = h * 60;
     for (let i = 0; i < n; i++) {
-      const k = i * 3, w = pin[i]!;
+      const k = i * 3, w = pin[i]! >= 1 ? 1 : pin[i]! * this.follow;
       const tx = T0[k]! + (T[k]! - T0[k]!) * f, ty = T0[k + 1]! + (T[k + 1]! - T0[k + 1]!) * f, tz = T0[k + 2]! + (T[k + 2]! - T0[k + 2]!) * f;
       if (w >= 1) { p[k] = tx; p[k + 1] = ty; p[k + 2] = tz; q[k] = tx; q[k + 1] = ty; q[k + 2] = tz; }
       else {

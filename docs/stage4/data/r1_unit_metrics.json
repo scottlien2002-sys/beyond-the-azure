@@ -1,29 +1,54 @@
 {
  "jump": {
-  "apexM": 0.8999,
-  "airTimeS": 0.8567,
-  "startS": 0.1,
-  "landingS": 0.16,
-  "recoveryS": 0.14,
+  "apexIdleM": 0.6499,
+  "apexWalkM": 0.7497,
+  "apexRunM": 0.8999,
+  "airTimeIdleS": 0.7281,
+  "profiles": {
+   "idle": {
+    "height": 0.65,
+    "start": 0.12,
+    "takeoff": 0.07,
+    "landing": 0.2,
+    "recovery": 0.24,
+    "landSlow": 1
+   },
+   "walk": {
+    "height": 0.75,
+    "start": 0.09,
+    "takeoff": 0.06,
+    "landing": 0.2,
+    "recovery": 0.22,
+    "landSlow": 0.9
+   },
+   "run": {
+    "height": 0.9,
+    "start": 0.06,
+    "takeoff": 0.05,
+    "landing": 0.12,
+    "recovery": 0.18,
+    "landSlow": 0.95
+   }
+  },
   "bufferS": 0.1,
   "coyoteS": 0.08
  },
  "landing": {
   "levelLandSpeed": 4.2021,
-  "dropLandSpeed": 5.9349
+  "dropLandSpeed": 5.356
  },
  "jumpAnim": {
-  "crouchM": 0.1436,
-  "hipDropBeforeTakeoffM": 0.143,
-  "kneeBendCrouchRad": 1.2113,
-  "tuckM": 0.2392,
-  "kneeBendAirRad": 1.5345,
-  "landingDipM": 0.2026,
-  "maxHeadStepPerFrameM": 0.0567
+  "hipDropBeforeTakeoffM": 0.1148,
+  "kneeBendCrouchRad": 1.0901,
+  "toeLiftBeforeTakeoffM": 0.0156,
+  "kneeBendApexMinRad": 0.6515,
+  "kneeBendAirMaxRad": 1.1337,
+  "landingDipM": 0.1187,
+  "maxHeadStepPerFrameM": 0.0507
  },
  "airControl": {
-  "airDistanceM": 0.9733,
-  "groundDistanceSameTimeM": 2.5442
+  "airDistanceM": 0.7867,
+  "groundDistanceSameTimeM": 2.0775
  },
  "A1": {
   "durationS": 0.6,
@@ -120,8 +145,8 @@
   }
  },
  "capeJump": {
-  "hemLagM": 0.2324,
-  "hemLiftM": 0.1139,
+  "hemLagM": 0.0915,
+  "hemLiftM": 0.0729,
   "maxStretch": 1.06,
   "maxPenetrationM": 0,
   "nanResets": 0
@@ -171,7 +196,7 @@
  "stress": {
   "jumps100": {
    "finalY": 0,
-   "capeMaxStretch": 1.0585
+   "capeMaxStretch": 1.06
   },
   "combos100": {
    "A1": 100,
@@ -182,19 +207,19 @@
   },
   "mixed": {
    "jumps": 35,
-   "attacks": 51,
+   "attacks": 52,
    "weaponTransitions": 24,
    "capeMaxStretch": 1.06
   },
   "lowFps10": {
-   "capeMaxStretch": 1.0563,
-   "jumps": 20
+   "capeMaxStretch": 1.06,
+   "jumps": 22
   },
   "tenMinutes": {
-   "travelledM": 759,
-   "jumps": 130,
-   "attacks": 234,
-   "capeMaxStretch": 1.0649,
+   "travelledM": 772,
+   "jumps": 129,
+   "attacks": 250,
+   "capeMaxStretch": 1.0636,
    "capeMaxPenetrationM": 0,
    "nanResets": 0
   }

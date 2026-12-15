@@ -6,7 +6,7 @@
  * circular obstacles = tree trunks and rocks, oriented boxes = buildings and bridge parapets). No physics
  * engine: a capsule footprint (circle) is moved with sub-steps, pushed out of obstacles and slides along them.
  */
-import { type V3, clamp, damp, lerp, wrapAngle } from "./mathx.ts";
+import { type V3, clamp, damp, lerp, smoothstep, wrapAngle } from "./mathx.ts";
 import type { PlanarFrame } from "./animator.ts";
 
 export interface Circle { x: number; z: number; r: number; h: number }
@@ -44,31 +44,58 @@ export const MOVE = {
   stepUp: 0.38,
 } as const;
 
-/** Stage 4-R1.4 jump */
+/** jump constants shared by every kind of jump */
 export const JUMP = {
-  /** apex height above the take-off point (m) */
-  height: 0.9,
   gravity: 9.81,
   /** a press this long before it becomes possible still jumps (s) */
   buffer: 0.1,
   /** a press this long after walking off an edge still jumps (s) */
   coyote: 0.08,
-  /** crouch before the feet leave the ground (s) */
-  start: 0.1,
-  /** knee-bend after touch-down, movement slowed (s) */
-  landing: 0.16,
-  /** back to the normal stance (s) */
-  recovery: 0.14,
   /** horizontal acceleration in the air (m/s²) — limited steering, the ground value is MOVE.accel */
   airAccel: 3.2,
   airTurn: 0.35,
-  landSlow: 0.45,
   /** a drop larger than this under the feet starts a fall instead of being stepped down (m) */
   ledge: 0.45,
+  /** |vertical speed| below which the body is "at the apex" (m/s) */
+  apexBand: 0.9,
+  /** below this horizontal speed a jump is a standing jump, below `runFrom` a walking jump (m/s) */
+  walkFrom: 0.5,
+  runFrom: 2.5,
 } as const;
-export const JUMP_V0 = Math.sqrt(2 * JUMP.gravity * JUMP.height);
-export type JumpPhase = "Grounded" | "JumpStart" | "Rising" | "Falling" | "Landing" | "Recovery";
-export const airborne = (p: JumpPhase): boolean => p === "Rising" || p === "Falling";
+
+export type JumpKind = "idle" | "walk" | "run";
+export interface JumpProfile {
+  /** apex height of the feet above the take-off point (m) */
+  height: number;
+  /** anticipation: the feet are planted, the body sinks (s) */
+  start: number;
+  /** push-off: legs extend, the feet are still on the ground; the body leaves the ground at its end (s) */
+  takeoff: number;
+  /** touch-down: knees absorb the impact (s) */
+  landing: number;
+  /** back to the stance / the gait (s) */
+  recovery: number;
+  /** speed limit while landing (1 = none), back to 1 during the recovery */
+  landSlow: number;
+}
+/** Stage 4-R2: one profile per kind of jump (heights from the task: 0.65 / 0.75 / 0.9 m) */
+export const JUMP_KINDS: Record<JumpKind, JumpProfile> = {
+  idle: { height: 0.65, start: 0.12, takeoff: 0.07, landing: 0.2, recovery: 0.24, landSlow: 1 },
+  walk: { height: 0.75, start: 0.09, takeoff: 0.06, landing: 0.2, recovery: 0.22, landSlow: 0.9 },
+  run: { height: 0.9, start: 0.06, takeoff: 0.05, landing: 0.12, recovery: 0.18, landSlow: 0.95 },
+};
+/** Stage 4-R1 jump, kept only for the Character Lab's before / after comparison */
+export const JUMP_R1: JumpProfile = { height: 0.9, start: 0.1, takeoff: 0, landing: 0.16, recovery: 0.14, landSlow: 0.45 };
+export type JumpStyle = "r2" | "r1";
+export const jumpV0 = (height: number): number => Math.sqrt(2 * JUMP.gravity * height);
+/** take-off speed of the Stage 4-R1 jump (comparison only) */
+export const JUMP_V0 = jumpV0(JUMP_R1.height);
+export const jumpKindFor = (speed: number): JumpKind => (speed < JUMP.walkFrom ? "idle" : speed < JUMP.runFrom ? "walk" : "run");
+export type JumpPhase = "Grounded" | "JumpStart" | "Takeoff" | "Rising" | "Apex" | "Falling" | "Landing" | "Recovery";
+/** the feet are off the ground */
+export const airborne = (p: JumpPhase): boolean => p === "Rising" || p === "Apex" || p === "Falling";
+/** a jump is under way and the feet are still planted (anticipation, push-off) */
+export const preJump = (p: JumpPhase): boolean => p === "JumpStart" || p === "Takeoff";
 
 export interface MoveInput {
   /** stick −1..1 (x = right, y = forward on screen) */
@@ -81,6 +108,8 @@ export interface MoveInput {
   jump?: boolean;
   /** jumping not allowed right now (an attack is running) */
   noJump?: boolean;
+  /** Character Lab only: which kind of jump to make when the character stands on the spot */
+  jumpKind?: JumpKind;
   /** 0…1 limit on the stick-driven speed (attacks) */
   speedScale?: number;
   /** 0…1 limit on the turn rate (attacks) */
@@ -116,6 +145,14 @@ export interface CharState {
   landSpeed: number;
   /** jumps started since the last teleport */
   jumps: number;
+  /** kind of the current / last jump, its profile and take-off speed */
+  jumpKind: JumpKind;
+  jumpV0: number;
+  /** seconds until the feet reach the ground at the current vertical speed (∞ when rising far above it) */
+  tti: number;
+  /** ground height under the take-off (m) and the highest point of the feet in the current jump (m above it) */
+  takeoffY: number;
+  jumpApex: number;
 }
 
 /** planar model ↔ world mapping for a character at (x, z) with heading yaw. Model: +Z front, +X = character's left. */
@@ -132,9 +169,14 @@ export function planarFrame(x: number, z: number, yaw: number): PlanarFrame {
 }
 
 export class CharacterController {
-  readonly s: CharState = { x: 0, y: 0, z: 0, yaw: 0, vx: 0, vz: 0, speed: 0, turnRate: 0, accel: 0, grounded: true, onDeck: false, blocked: "", stuckTime: 0, vy: 0, jump: "Grounded", jumpT: 0, air: 0, landSpeed: 0, jumps: 0 };
+  readonly s: CharState = { x: 0, y: 0, z: 0, yaw: 0, vx: 0, vz: 0, speed: 0, turnRate: 0, accel: 0, grounded: true, onDeck: false, blocked: "", stuckTime: 0, vy: 0, jump: "Grounded", jumpT: 0, air: 0, landSpeed: 0, jumps: 0, jumpKind: "idle", jumpV0: 0, tti: Infinity, takeoffY: 0, jumpApex: 0 };
+  /** "r1" = the Stage 4-R1 jump, selectable only in the Character Lab for comparison */
+  style: JumpStyle = "r2";
+  profile(): JumpProfile { return this.style === "r1" ? JUMP_R1 : JUMP_KINDS[this.s.jumpKind]; }
   travelled = 0;
   private jumpBuf = 0;
+  /** flight time left in the frame the feet left the ground (s) */
+  private carry = 0;
   private fellOff = false;
   private sinceGround = 0;
   private airMax = 0;
@@ -144,6 +186,7 @@ export class CharacterController {
     const s = this.s;
     s.x = x; s.z = z; s.yaw = yaw; s.vx = 0; s.vz = 0; s.speed = 0; s.turnRate = 0; s.accel = 0; s.stuckTime = 0; s.blocked = "";
     s.vy = 0; s.jump = "Grounded"; s.jumpT = 0; s.air = 0; s.landSpeed = 0; s.grounded = true;
+    s.tti = Infinity; s.jumpApex = 0; s.takeoffY = s.y; this.carry = 0;
     this.jumpBuf = 0; this.sinceGround = 0; this.fellOff = false;
     s.y = this.groundAt(x, z, 1e9).y;
   }
@@ -219,25 +262,44 @@ export class CharacterController {
     } else mag = 0;
     // ---- jump state machine (the vertical part; the pose is the animator's job)
     // a press shortly before touch-down is kept through the landing and used as soon as jumping is possible again
-    this.jumpBuf = inp.jump ? JUMP.buffer : s.jump === "Landing" ? this.jumpBuf : Math.max(0, this.jumpBuf - dt);
+    if (inp.jump) this.jumpBuf = JUMP.buffer;
     s.jumpT += dt;
     let inAir = airborne(s.jump);
     this.sinceGround = inAir ? this.sinceGround + dt : 0;
     const mayJump = !inp.noJump && (s.jump === "Grounded" || s.jump === "Recovery" || (s.jump === "Falling" && this.fellOff && this.sinceGround <= JUMP.coyote));
     if (this.jumpBuf > 0 && mayJump) {
       this.jumpBuf = 0;
-      if (s.jump === "Falling") { s.jump = "Rising"; s.vy = JUMP_V0; s.jumps++; } // coyote: already off the ground, no crouch
+      // the kind follows the speed the body has when the button is pressed
+      s.jumpKind = inp.jumpKind ?? jumpKindFor(Math.hypot(s.vx, s.vz));
+      const pr = this.profile();
+      s.jumpV0 = jumpV0(pr.height);
+      s.jumpApex = 0;
+      if (s.jump === "Falling") { s.jump = "Rising"; s.vy = s.jumpV0; s.jumps++; s.takeoffY = s.y; } // coyote: already off the ground, no crouch
       else s.jump = "JumpStart";
       this.fellOff = false;
       s.jumpT = 0;
     }
-    if (s.jump === "JumpStart" && s.jumpT >= JUMP.start) {
-      s.jump = "Rising"; s.jumpT = 0; s.vy = JUMP_V0; s.jumps++;
+    const pr = this.profile();
+    if (s.jump === "JumpStart" && s.jumpT >= pr.start) {
+      s.jumpT -= pr.start;
+      s.jump = this.style === "r1" ? "Rising" : "Takeoff";
+    }
+    if (s.jump === "Takeoff" && s.jumpT >= pr.takeoff) {
+      s.jumpT -= pr.takeoff;
+      s.jump = "Rising";
+    }
+    if (s.jump === "Rising" && s.vy === 0) {
+      // the feet leave the ground only now, at the end of the push-off: the take-off speed is applied here
+      s.vy = s.jumpV0; s.jumps++; s.takeoffY = s.y;
       this.airMax = Math.max(MOVE.walk, Math.hypot(s.vx, s.vz));
-    } else if (s.jump === "Landing" && s.jumpT >= JUMP.landing) { s.jump = "Recovery"; s.jumpT = 0; }
-    else if (s.jump === "Recovery" && s.jumpT >= JUMP.recovery) { s.jump = "Grounded"; s.jumpT = 0; }
+      // the rest of this frame is already flight
+      const tf = Math.min(s.jumpT, dt);
+      s.jumpT = 0;
+      this.carry = tf;
+    } else if (s.jump === "Landing" && s.jumpT >= pr.landing) { s.jumpT -= pr.landing; s.jump = "Recovery"; }
+    else if (s.jump === "Recovery" && s.jumpT >= pr.recovery) { s.jump = "Grounded"; s.jumpT = 0; }
     inAir = airborne(s.jump);
-    const slow = s.jump === "Landing" ? JUMP.landSlow : s.jump === "Recovery" ? lerp(JUMP.landSlow, 1, s.jumpT / JUMP.recovery) : 1;
+    const slow = s.jump === "Landing" ? pr.landSlow : s.jump === "Recovery" ? lerp(pr.landSlow, 1, smoothstep(0, 1, s.jumpT / pr.recovery)) : 1;
     let top = inp.run && mag > MOVE.runStick ? lerp(MOVE.walk, MOVE.run, (mag - MOVE.runStick) / (1 - MOVE.runStick)) : MOVE.walk * Math.min(1, mag / (inp.run ? MOVE.runStick : 0.85));
     top *= clamp(inp.speedScale ?? 1, 0, 1) * slow;
     if (inAir) top = Math.min(top, this.airMax);
@@ -283,6 +345,7 @@ export class CharacterController {
         if (g.y < s.y - JUMP.ledge) {
           // the ground fell away (edge of the bridge deck, a terrain step): fall, with a short coyote window
           inAir = true; s.jump = "Falling"; s.jumpT = 0; s.vy = 0; this.fellOff = true; this.sinceGround = 0;
+          s.jumpKind = jumpKindFor(Math.hypot(s.vx, s.vz)); s.jumpV0 = jumpV0(this.profile().height); s.takeoffY = s.y; s.jumpApex = 0;
           this.airMax = Math.max(MOVE.walk, Math.hypot(s.vx, s.vz));
           return true;
         }
@@ -300,10 +363,19 @@ export class CharacterController {
     }
     const g = this.groundAt(s.x, s.z, s.y);
     if (inAir) {
-      // exact for constant gravity, so the jump height does not depend on the frame rate
-      s.y += s.vy * dt - 0.5 * JUMP.gravity * dt * dt;
-      s.vy -= JUMP.gravity * dt;
-      if (s.jump === "Rising" && s.vy <= 0) { s.jump = "Falling"; s.jumpT = 0; }
+      // exact for constant gravity, so the jump height does not depend on the frame rate; the frame the feet leave
+      // the ground only flies for the part of it after the push-off ended
+      const fdt = this.carry > 0 ? this.carry : dt;
+      this.carry = 0;
+      s.y += s.vy * fdt - 0.5 * JUMP.gravity * fdt * fdt;
+      s.vy -= JUMP.gravity * fdt;
+      s.jumpApex = Math.max(s.jumpApex, s.y - s.takeoffY);
+      // rising / apex / falling follow the vertical speed, not a clock
+      if (this.style === "r1") { if (s.jump === "Rising" && s.vy <= 0) { s.jump = "Falling"; s.jumpT = 0; } }
+      else {
+        const ph: JumpPhase = s.vy > JUMP.apexBand ? "Rising" : s.vy > -JUMP.apexBand ? "Apex" : "Falling";
+        if (ph !== s.jump && !(s.jump === "Falling" && ph !== "Falling")) { s.jump = ph; s.jumpT = 0; }
+      }
       if (s.y <= g.y && s.vy <= 0) {
         s.y = g.y;
         s.landSpeed = -s.vy;
@@ -316,6 +388,11 @@ export class CharacterController {
     s.onDeck = g.deck;
     s.grounded = !inAir;
     s.air = Math.max(0, s.y - g.y);
+    // the buffer runs down after the frame, except while landing (and in the frame the feet touch down): a press
+    // shortly before touch-down is used as soon as jumping is possible again
+    if (!inp.jump && s.jump !== "Landing") this.jumpBuf = Math.max(0, this.jumpBuf - dt);
+    // time to touch-down from the real height above the ground and the vertical speed
+    s.tti = inAir ? (s.vy + Math.sqrt(s.vy * s.vy + 2 * JUMP.gravity * s.air)) / JUMP.gravity : 0;
     // actual speed (after collision) drives the animation, so blocked characters do not run on the spot
     const real = moved / dt;
     s.speed = lerp(s.speed, Math.min(real, sp), damp(18, dt));
@@ -361,6 +438,12 @@ export const CAM = {
   headClear: 0.55,
   /** part of a crown's radius that counts as "leaves in the way" (crowns are not solid balls) */
   softFill: 1,
+  /** Stage 4-R2: share of the height above the take-off level that the camera follows during a jump, the smoothing
+   * time of the vertical follow (s), and how far below the take-off level the body may drop before the camera
+   * follows it fully (falling off a ledge) */
+  jumpFollow: 0.4,
+  vSmooth: 0.16,
+  dropFollow: 0.3,
   /** at most this many soft objects are faded at once */
   softMax: 5,
   /** seconds an object stays faded after the line of sight is clear again (no flicker) */
@@ -375,10 +458,15 @@ export class FollowCamera {
   private readonly fadeTtl = new Map<string, number>();
   /** distance the player asked for (pinch / wheel) */
   wantDist: number = CAM.dist;
+  /** reference height for the vertical follow (the ground the character stands on / took off from) and the
+   * vertical speed of the look-at point */
+  private base = 0;
+  private tvy = 0;
   constructor(private readonly world: WorldQuery) {}
 
   snap(ch: CharState): void {
     const s = this.s;
+    this.base = ch.y; this.tvy = 0;
     s.yaw = ch.yaw;
     s.pitch = CAM.pitchDefault;
     s.tx = ch.x; s.ty = ch.y + CAM.targetHeight; s.tz = ch.z;
@@ -491,9 +579,16 @@ export class FollowCamera {
     const s = this.s;
     dt = clamp(dt, 0, 0.1);
     // smooth follow of the look-at point (faster vertically on stairs / slopes would bob: keep it gentle)
-    const k = damp(14, dt), ky = damp(7, dt);
+    const k = damp(14, dt);
     s.tx = lerp(s.tx, ch.x, k); s.tz = lerp(s.tz, ch.z, k);
-    s.ty = lerp(s.ty, ch.y + CAM.targetHeight, ky);
+    // Stage 4-R2 vertical follow: on the ground the look-at point follows the ground; during a jump it follows only
+    // part of the arc (the character moves in the frame instead of the whole picture bobbing), and a fall below the
+    // take-off level is followed fully so the character never leaves the picture
+    const inAir = airborne(ch.jump);
+    if (!inAir) this.base = ch.y;
+    else if (ch.y < this.base - CAM.dropFollow) this.base = ch.y + CAM.dropFollow;
+    const want = this.base + CAM.jumpFollow * Math.max(0, ch.y - this.base) + CAM.targetHeight;
+    [s.ty, this.tvy] = smoothDamp(s.ty, want, this.tvy, CAM.vSmooth, dt);
     const c = this.clearDist(this.wantDist);
     s.hit = c.hit;
     // pull in immediately (never clip), ease back out slowly (no popping when the obstacle passes)
@@ -502,4 +597,21 @@ export class FollowCamera {
     this.place(s.dist);
     this.updateFade(dt, ch);
   }
+}
+
+/**
+ * Critically damped follow (no overshoot past the target): moves `cur` towards `target` with a smoothing time `time`
+ * (s), keeping the velocity continuous between frames. Returns [new value, new velocity].
+ */
+export function smoothDamp(cur: number, target: number, vel: number, time: number, dt: number): [number, number] {
+  const w = 2 / Math.max(1e-4, time);
+  const x = w * dt;
+  const e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+  const d = cur - target;
+  const tmp = (vel + w * d) * dt;
+  let v = (vel - w * tmp) * e;
+  let out = target + (d + tmp) * e;
+  // never pass the target
+  if (target - cur > 0 === out > target) { out = target; v = 0; }
+  return [out, v];
 }
