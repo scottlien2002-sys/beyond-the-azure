@@ -59,7 +59,8 @@ const REC = `(() => {
   const f = () => {
     if (w.__rec.on) {
       const i = w.__BTA__.play.info(), c = w.__BTA__.play.camState();
-      w.__rec.rows.push({ ph: i.jump.phase, kind: i.jump.kind, y: i.pos[1], vy: i.jump.vy, layer: i.jump.layer, ik: i.jump.footIK, pelvisDy: i.jump.pelvisDy, pelvisY: i.jump.pelvisY, lean: i.jump.lean, locked: i.jump.locked, speed: i.speed, camTy: c.ty, weapon: i.weapon, atk: i.combat.attack, stretch: i.cape.stretch, pen: i.cape.penetration, nan: i.nonFinite });
+      const gq = w.__BTA__.play.ground(i.pos[0], i.pos[2]);
+      w.__rec.rows.push({ g: Math.max(gq.h, gq.deck ?? -1e9), prep: i.jump.prep, ph: i.jump.phase, kind: i.jump.kind, y: i.pos[1], vy: i.jump.vy, layer: i.jump.layer, ik: i.jump.footIK, pelvisDy: i.jump.pelvisDy, pelvisY: i.jump.pelvisY, lean: i.jump.lean, locked: i.jump.locked, speed: i.speed, camTy: c.ty, weapon: i.weapon, atk: i.combat.attack, stretch: i.cape.stretch, pen: i.cape.penetration, nan: i.nonFinite });
     }
     requestAnimationFrame(f);
   };
@@ -118,7 +119,10 @@ try {
     for (const kind of ["idle", "walk", "run"] as const) {
       const { rows, y0, sp0 } = await jumpOnce(kind);
       const seq = uniq(rows.map((r) => r.ph));
-      const apex = Math.max(...rows.map((r) => r.y)) - y0;
+      // from the take-off point (a run-up crosses 5–6 m of forest ground before the feet leave it)
+      const iUp = rows.findIndex((r) => air(r.ph));
+      const yTake = iUp > 0 ? rows[iUp - 1].y : y0;
+      const apex = Math.max(...rows.map((r) => r.y)) - yTake;
       const k = rows.find((r) => r.ph !== "Grounded")?.kind;
       const good = k === kind && seq.includes("JumpStart") && seq.includes("Apex") && seq.includes("Landing") && apex >= H[kind] - 0.035 && apex <= H[kind] + 0.005;
       ok &&= good;
@@ -135,12 +139,14 @@ try {
     const noLift = pre.every((r) => Math.abs(r.y - rows[0].y) < 1e-6 && r.vy === 0);
     const crouch = Math.max(...pre.map((r) => -r.pelvisDy));
     const inAir = rows.filter((r) => air(r.ph));
-    const ikAir = Math.max(...inAir.slice(2).map((r) => r.ik));
+    // off from just after take-off until the feet reach for the ground (it follows the ground under each foot then)
+    const ikAir = Math.max(...inAir.slice(2).filter((r) => r.prep < 0.05).map((r) => r.ik));
+    const ikReach = Math.max(...inAir.filter((r) => r.prep > 0.5).map((r) => r.ik), 0);
     const layerAir = Math.min(...inAir.map((r) => r.layer));
     const end = rows[rows.length - 1];
-    result.weights = { noLiftBeforeTakeoff: noLift, crouchM: crouch, footIKMaxInAir: ikAir, jumpLayerMinInAir: layerAir, footIKAfter: end.ik, layerAfter: end.layer };
+    result.weights = { footIKWhileReaching: ikReach, noLiftBeforeTakeoff: noLift, crouchM: crouch, footIKMaxInAir: ikAir, jumpLayerMinInAir: layerAir, footIKAfter: end.ik, layerAfter: end.layer };
     S.check("B02", "離地才給速度、空中 Foot IK 0／跳躍層 1、落地後 Foot IK 回到 1、骨盆預備下沉", noLift && crouch > 0.06 && ikAir < 0.05 && layerAir > 0.99 && end.ik > 0.99 && end.layer < 0.01,
-      `預備期高度不變=${noLift}｜骨盆下沉 ${(crouch * 100).toFixed(1)} cm｜空中 Foot IK 最大 ${ikAir.toFixed(2)}、跳躍層最小 ${layerAir.toFixed(2)}｜落地後 Foot IK ${end.ik.toFixed(2)}、跳躍層 ${end.layer.toFixed(2)}`);
+      `預備期高度不變=${noLift}｜骨盆下沉 ${(crouch * 100).toFixed(1)} cm｜空中（伸腳迎地前）Foot IK 最大 ${ikAir.toFixed(2)}、迎地時 ${ikReach.toFixed(2)}、跳躍層最小 ${layerAir.toFixed(2)}｜落地後 Foot IK ${end.ik.toFixed(2)}、跳躍層 ${end.layer.toFixed(2)}`);
   });
 
   await G("B03", "行走／奔跑跳躍保持水平速度，落地後不突然停下或加速", async () => {
@@ -164,11 +170,14 @@ try {
     let ok = true;
     const cam: Record<string, unknown> = {};
     for (const kind of ["idle", "run"] as const) {
-      const { rows, y0 } = await jumpOnce(kind);
-      const base = rows[0].camTy;
-      const rise = Math.max(...rows.map((r) => r.camTy)) - base;
-      const apex = Math.max(...rows.map((r) => r.y)) - y0;
-      const dip = Math.max(0, ...rows.map((r) => base - r.camTy + (r.y - y0) * 0));
+      const { rows } = await jumpOnce(kind);
+      const iUp = rows.findIndex((r) => air(r.ph)), iL = rows.findIndex((r) => r.ph === "Landing");
+      const take = rows[iUp - 1];
+      const base = take.camTy;
+      const rise = Math.max(...rows.slice(iUp, iL).map((r) => r.camTy)) - base;
+      const apex = Math.max(...rows.slice(iUp, iL).map((r) => r.y)) - take.y;
+      // after the landing the look-at point never sinks below its resting height over the ground it landed on
+      const dip = Math.max(0, ...rows.slice(iL).map((r) => r.y + 1.42 - r.camTy));
       const good = rise > apex * 0.15 && rise < apex * 0.5 && dip < 0.01;
       ok &&= good;
       cam[kind] = { rise, apex, share: rise / apex, dipBelowBase: dip };
