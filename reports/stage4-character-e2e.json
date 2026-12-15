@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T13:19:57.023Z",
+  "generatedAt": "2026-12-15T04:02:15.099Z",
   "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader，DPR 1）；非 iPhone、非美術驗收；模擬以慢動作進行（每幀時間上限 0.1 s）",
   "load": {
     "info": {
@@ -28,6 +28,70 @@
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 0,
+        "tti": -1,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 5.9318738571635805
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.3028107532794778,
+          0.333770932784228,
+          -0.2714670404558983
+        ]
+      },
+      "fade": [],
       "swordParent": "stored",
       "anim": {
         "phase": 0,
@@ -41,7 +105,7 @@
         "slidePerM": 0,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0006392924349569108,
+        "pelvisOffset": -0.0006395438662838365,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -49,14 +113,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.060000033057244,
+        "stretch": 1.0600000346558014,
         "penetration": 0,
-        "meanSpeed": 0.014593520688651824,
+        "meanSpeed": 0.011267091061005324,
         "resets": 1,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 45,
-        "hemBackM": 0.1820467798305086,
+        "steps": 52,
+        "hemBackM": 0.1781681961981876,
         "windScale": 1
       },
       "camera": {
@@ -69,9 +133,9 @@
         "fovDefinition": "vertical"
       },
       "timeMs": {
-        "anim": 0.5,
-        "cape": 0.6999999999825377,
-        "total": 1.1999999999825377
+        "anim": 0.6999999999534339,
+        "cape": 1.900000000023283,
+        "total": 2.599999999976717
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -81,7 +145,8 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1.0000000249478846
     },
@@ -185,52 +250,52 @@
     ]
   },
   "rig": {
-    "maxErr": 0.000007688705063310387,
+    "maxErr": 0.000005631935800913557,
     "joints": {
       "Head": [
-        -13.007135388268894,
-        6.534414653799673,
-        -34.027197266994285
+        -13.00773242519932,
+        6.534062256604232,
+        -34.02772281294368
       ],
       "Hip": [
-        -13.004958706770445,
-        5.9321629542104635,
+        -13.005555743700869,
+        5.931834338959087,
         -34.01267376852941
       ],
       "L_Hand": [
-        -13.271069598625147,
-        5.8842497378204905,
-        -34.006031736149716
+        -13.271666635555572,
+        5.883887230222383,
+        -34.0063689685507
       ],
       "R_Hand": [
-        -12.74320129780826,
-        5.8842492459389,
-        -34.00603103452039
+        -12.743798334738687,
+        5.88388673925697,
+        -34.006368266279985
       ],
       "L_Foot": [
         -13.092,
-        5.021716259803348,
+        5.021715786113235,
         -34
       ],
       "R_Foot": [
         -12.908,
-        5.022583368358464,
+        5.022583842048577,
         -34
       ],
       "L_ToeBase": [
         -13.10436555582119,
-        4.929163510096697,
+        4.929163036406584,
         -33.87352196042407
       ],
       "Spine02": [
-        -13.007135768696006,
-        6.171593054447797,
-        -34.01664737819069
+        -13.007732805626432,
+        6.171265258334357,
+        -34.01677078684506
       ],
       "R_Index3": [
-        -12.785571537087948,
-        5.744000239922164,
-        -33.95481779624558
+        -12.786168574018374,
+        5.7436377332402335,
+        -33.955155028005166
       ]
     },
     "base": [
@@ -251,19 +316,20 @@
       "sockets": true,
       "proxies": true,
       "capeGrid": true,
-      "normalMap": true
+      "normalMap": true,
+      "jumpMarkers": false
     },
     "counts": {
-      "materials": 105,
-      "textures": 106,
-      "meshes": 384,
-      "engineTextures": 98
+      "materials": 108,
+      "textures": 97,
+      "meshes": 424,
+      "engineTextures": 89
     },
     "after": {
-      "materials": 103,
-      "textures": 106,
-      "meshes": 323,
-      "engineTextures": 98
+      "materials": 106,
+      "textures": 97,
+      "meshes": 363,
+      "engineTextures": 89
     },
     "runWeights": {
       "idle": 0,
@@ -281,7 +347,9 @@
       "stickVisible": true,
       "buttons": [
         "拔劍",
-        "跑"
+        "跑",
+        "跳",
+        "攻擊"
       ],
       "run": false,
       "status": ""
@@ -322,18 +390,85 @@
       },
       "bones": 78,
       "pos": [
-        -8.914357618049069,
-        4.899682093672663,
-        -32.26574770082314
+        -9.079753930116784,
+        4.899653472321314,
+        -32.335954269989834
       ],
       "yawDeg": 67.00000000000001,
-      "speed": 1.599999999999993,
+      "speed": 1.5999999999999965,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0.000007316403723756082,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 2.9831000000000945,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 5.932131001877572
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.2669787129726396,
+          0.31772635672968796,
+          -0.20830763145730916
+        ]
+      },
+      "fade": [
+        "tree:178",
+        "tree:252"
+      ],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.9631291010836993,
+        "phase": 0.8435739416592988,
         "weights": {
           "idle": 0,
           "clip": 1,
@@ -341,10 +476,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.09187844642958352,
-        "reachError": 0.008088718851597565,
+        "slidePerM": 0.11300999859187899,
+        "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.00022897078554148255,
+        "pelvisOffset": -0.0002693164231434191,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -352,14 +487,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.044999999999999,
+        "stretch": 1.0494850349808964,
         "penetration": 0,
-        "meanSpeed": 2.195174230360583,
+        "meanSpeed": 2.0607131599762747,
         "resets": 8,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 1038,
-        "hemBackM": 0.32315047221864335,
+        "steps": 1067,
+        "hemBackM": 0.33976935220886895,
         "windScale": 1
       },
       "camera": {
@@ -372,9 +507,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.39999999990686774,
-        "cape": 1.5,
-        "total": 2
+        "anim": 0.5,
+        "cape": 1.1999999999534339,
+        "total": 1.8000000000465661
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -384,7 +519,8 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1.0000000249478846
     },
@@ -405,18 +541,82 @@
       },
       "bones": 78,
       "pos": [
-        1.094475754510189,
-        4.850851392375739,
-        -28.01724999453337
+        0.7648613765870728,
+        4.849940395512976,
+        -28.157162997022343
       ],
       "yawDeg": 67.00000000000001,
       "speed": 4,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 5.709300000000276,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 5.8143421628880025
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.34902834923525533,
+          0.2863538767480719,
+          -0.24635323145430046
+        ]
+      },
+      "fade": [],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.22540230913276252,
+        "phase": 0.03617567441406511,
         "weights": {
           "idle": 0,
           "clip": 0,
@@ -424,10 +624,10 @@
           "run": 1,
           "step": 0
         },
-        "slidePerM": 0.026477935420369376,
+        "slidePerM": 0.03199985355008585,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0016317674975075234,
+        "pelvisOffset": -0.0039051630005683246,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -435,14 +635,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.060000000000001,
-        "penetration": 0,
-        "meanSpeed": 4.902150369705651,
+        "stretch": 1.0601345377026137,
+        "penetration": 0.0027518199012895803,
+        "meanSpeed": 5.020440986197481,
         "resets": 8,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 1149,
-        "hemBackM": 0.5830366432138312,
+        "steps": 1176,
+        "hemBackM": 0.5790633461382891,
         "windScale": 1
       },
       "camera": {
@@ -456,8 +656,8 @@
       },
       "timeMs": {
         "anim": 0.5,
-        "cape": 1.3999999999068677,
-        "total": 2
+        "cape": 2,
+        "total": 2.800000000046566
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -467,7 +667,8 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1.0000000249478846
     },
@@ -488,18 +689,82 @@
       },
       "bones": 78,
       "pos": [
-        1.53631808416736,
-        4.849553142569557,
-        -27.82969905285852
+        1.207189732806867,
+        4.850643769121961,
+        -27.969405749311655
       ],
       "yawDeg": 67.00000000000001,
       "speed": 0,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 6.902400000000365,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 5.880334160497519
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.29636688600869254,
+          0.32919882478014284,
+          -0.2711300971149789
+        ]
+      },
+      "fade": [],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.7904133160987212,
+        "phase": 0.5757111837693254,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -507,10 +772,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.041472452451501815,
+        "slidePerM": 0.04284368666676664,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0008906406085350245,
+        "pelvisOffset": -0.00014197919377964758,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -518,14 +783,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0599999999999803,
+        "stretch": 1.0604986261804188,
         "penetration": 0,
-        "meanSpeed": 0.14561457808136025,
+        "meanSpeed": 0.11358339880316269,
         "resets": 8,
         "nanResets": 0,
         "teleportResets": 0,
-        "steps": 1202,
-        "hemBackM": 0.17395029634446715,
+        "steps": 1224,
+        "hemBackM": 0.28880189878113466,
         "windScale": 1
       },
       "camera": {
@@ -538,9 +803,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.5,
-        "cape": 1.3999999999068677,
-        "total": 1.8999999999068677
+        "anim": 0.39999999990686774,
+        "cape": 0.7000000001862645,
+        "total": 1.4000000001396984
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -550,12 +815,13 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1.0000000249478846
     },
     "ground": {
-      "h": 4.850851392375739,
+      "h": 4.849940395512976,
       "deck": null,
       "water": 0,
       "circles": 0
@@ -579,29 +845,93 @@
       },
       "bones": 78,
       "pos": [
-        26.257610752874434,
-        1.402751280250953,
-        -14.005436670331889
+        26.231585791015664,
+        1.4229184822311118,
+        -14
       ],
       "yawDeg": 90,
-      "speed": 1.8725161614297224e-11,
+      "speed": 0.0063291614124196755,
       "blocked": "water",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0.00002906975344818541,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 2.6641999999999544,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 2.452159025102147
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.30304523854204585,
+          0.32781228837964693,
+          -0.26835254083779436
+        ]
+      },
+      "fade": [],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.8227983551285646,
+        "phase": 0.8845894038005773,
         "weights": {
-          "idle": 1,
-          "clip": 0,
+          "idle": 0.9953777244309642,
+          "clip": 0.004622275569035784,
           "gait": 0,
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.21884965852882862,
+        "slidePerM": 0.20709305286705215,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0029900935144739,
+        "pelvisOffset": -0.0021961866308896436,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -609,18 +939,18 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0600000000000083,
+        "stretch": 1.0602010937731852,
         "penetration": 0,
-        "meanSpeed": 0.158411224760617,
+        "meanSpeed": 0.25570399926290494,
         "resets": 12,
         "nanResets": 0,
         "teleportResets": 4,
-        "steps": 1297,
-        "hemBackM": 0.12326558730105219,
+        "steps": 1315,
+        "hemBackM": 0.28138989597720965,
         "windScale": 1
       },
       "camera": {
-        "dist": 0.922749350718359,
+        "dist": 0.9,
         "pitchDeg": 11.459155902616464,
         "yawDeg": 90,
         "hit": "terrain",
@@ -629,9 +959,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.30000000004656613,
-        "cape": 0.9000000001396984,
-        "total": 1.3000000000465661
+        "anim": 0.4000000001396984,
+        "cape": 1.0999999998603016,
+        "total": 1.6999999999534339
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -641,14 +971,15 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1
     },
     "gw": {
-      "h": 1.3262286871124187,
+      "h": 1.3258448033774533,
       "deck": null,
-      "water": 0.35535844338576394,
+      "water": 0.3557585957294207,
       "circles": 0
     },
     "bridge": {
@@ -668,18 +999,82 @@
       },
       "bones": 78,
       "pos": [
-        35.591795128860305,
-        3.997370998683737,
-        7.525469304021424
+        35.48012881784595,
+        3.9694987986323733,
+        7.482604623297935
       ],
       "yawDeg": 68.99999999999999,
       "speed": 3.9999999999999507,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 3.650899999999909,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 4.925371764618589
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.2514723987343383,
+          0.2738649915781566,
+          -0.3231501195970224
+        ]
+      },
+      "fade": [],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.5171159883967589,
+        "phase": 0.47042251593538525,
         "weights": {
           "idle": 0,
           "clip": 0,
@@ -687,10 +1082,10 @@
           "run": 1,
           "step": 0
         },
-        "slidePerM": 0.023319319064729307,
+        "slidePerM": 0.023511839583749295,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.03983368180805989,
+        "pelvisOffset": -0.037597269024377114,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -698,14 +1093,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0637991294835745,
-        "penetration": 0.007865750023657254,
-        "meanSpeed": 5.183939927205192,
+        "stretch": 1.0673344302387857,
+        "penetration": 0.007204213250098686,
+        "meanSpeed": 5.244872094054659,
         "resets": 13,
         "nanResets": 0,
         "teleportResets": 5,
-        "steps": 1441,
-        "hemBackM": 0.5434165223143778,
+        "steps": 1457,
+        "hemBackM": 0.5711110203527598,
         "windScale": 1
       },
       "camera": {
@@ -718,9 +1113,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.4000000001396984,
-        "cape": 1.3999999999068677,
-        "total": 2
+        "anim": 0.5999999998603016,
+        "cape": 1.9000000001396984,
+        "total": 2.6000000000931323
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -730,12 +1125,13 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -0.999999947964171
     },
     "deck": true,
-    "maxY": 4.498726014494102,
+    "maxY": 4.498893330283073,
     "mill": {
       "loaded": true,
       "status": "已載入",
@@ -758,13 +1154,77 @@
         -11
       ],
       "yawDeg": 0,
-      "speed": 0.000020344628971806774,
+      "speed": 0.0007447880553253345,
       "blocked": "obstacle",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 2.532899999999908,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 5.10178577921536
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.3031248779096374,
+          0.3312917610127891,
+          -0.2714596943873594
+        ]
+      },
+      "fade": [],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.7705955631861532,
+        "phase": 0.754064714793236,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -772,10 +1232,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.1319780481710495,
+        "slidePerM": 0.16497858353921036,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -1.398852141026997e-10,
+        "pelvisOffset": -1.6157097983863319e-9,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -783,14 +1243,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0600000000000112,
+        "stretch": 1.063230837086782,
         "penetration": 0,
-        "meanSpeed": 0.07210831867902795,
+        "meanSpeed": 0.08766427287497876,
         "resets": 14,
         "nanResets": 0,
         "teleportResets": 6,
-        "steps": 1549,
-        "hemBackM": 0.19301600921057194,
+        "steps": 1555,
+        "hemBackM": 0.18864241263277748,
         "windScale": 1
       },
       "camera": {
@@ -803,9 +1263,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 1.6999999999534339,
+        "anim": 0.5,
         "cape": 1.9000000001396984,
-        "total": 3.8999999999068677
+        "total": 2.6000000000931323
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -815,7 +1275,8 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1
     },
@@ -836,18 +1297,87 @@
       },
       "bones": 78,
       "pos": [
-        -72.932033025978,
-        12.691055530816854,
-        -59.96870966315397
+        -72.93759897930657,
+        12.662300825901939,
+        -59.96874465980591
       ],
       "yawDeg": -90,
-      "speed": 9.51906223602009e-8,
+      "speed": 7.817370679972744e-10,
       "blocked": "bound",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0.000004682180902548794,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 2.1836999999999542,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 13.671478029540914
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.2988271239621514,
+          0.30877562519006096,
+          -0.27137386045730383
+        ]
+      },
+      "fade": [
+        "tree:244",
+        "tree:279",
+        "tree:282",
+        "tree:83"
+      ],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.5504552621628023,
+        "phase": 0.567817058792492,
         "weights": {
           "idle": 1,
           "clip": 0,
@@ -855,10 +1385,10 @@
           "run": 0,
           "step": 0
         },
-        "slidePerM": 0.20074590311223994,
+        "slidePerM": 0.16282985144924267,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.03676203097752467,
+        "pelvisOffset": -0.022404252645871942,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -866,14 +1396,14 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0600000000000225,
+        "stretch": 1.0631601210300938,
         "penetration": 0,
-        "meanSpeed": 0.4491166326703922,
+        "meanSpeed": 0.15308393819275917,
         "resets": 15,
         "nanResets": 0,
         "teleportResets": 7,
-        "steps": 1630,
-        "hemBackM": 0.19179937817499138,
+        "steps": 1638,
+        "hemBackM": 0.23033645924763846,
         "windScale": 1
       },
       "camera": {
@@ -886,9 +1416,9 @@
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.19999999995343387,
-        "cape": 0.9000000001396984,
-        "total": 1.1999999999534339
+        "anim": 0.39999999990686774,
+        "cape": 3,
+        "total": 3.3999999999068677
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -898,7 +1428,8 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
       "modelToWorldDet": -1
     }
@@ -912,12 +1443,12 @@
       "Sheathing",
       "Sheathed"
     ],
-    "maxStep": 0.3781931252003743,
-    "inHand": 8.221745525346863e-7,
-    "back": 8.627442339427537e-7,
-    "dStore": 0.2672015449571632,
+    "maxStep": 0.3782054977259778,
+    "inHand": 0.000001892950774012842,
+    "back": 3.631236790677029e-7,
+    "dStore": 0.2672018470318145,
     "armedRun": {
-      "phase": 0.9338149519760589,
+      "phase": 0.10191384528232206,
       "weights": {
         "idle": 0,
         "clip": 0,
@@ -925,10 +1456,10 @@
         "run": 1,
         "step": 0
       },
-      "slidePerM": 0.06610180943607566,
+      "slidePerM": 0.0683932822344811,
       "reachError": 0,
       "swordReachError": 0,
-      "pelvisOffset": -0.004242589367723443,
+      "pelvisOffset": -0.0032773258992712852,
       "footIK": true,
       "override": "auto",
       "speedScale": 1
@@ -938,49 +1469,49 @@
     "idle": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0600000399649951,
+      "stretch": 1.0600000373209961,
       "penetration": 0,
-      "meanSpeed": 0.010397293282820522,
+      "meanSpeed": 0.010927195539164096,
       "resets": 17,
       "nanResets": 0,
       "teleportResets": 7,
-      "steps": 2091,
-      "hemBackM": 0.17579781565370833,
+      "steps": 2089,
+      "hemBackM": 0.17367412010243144,
       "windScale": 1
     },
-    "runHem": 0.6789510660390934,
+    "runHem": 0.6814273973456393,
     "stop": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0601646479404356,
+      "stretch": 1.0601620486638765,
       "penetration": 0,
-      "meanSpeed": 0.012608858647307273,
+      "meanSpeed": 0.016951057628040722,
       "resets": 17,
       "nanResets": 0,
       "teleportResets": 7,
-      "steps": 2404,
-      "hemBackM": 0.23468609430929283,
+      "steps": 2393,
+      "hemBackM": 0.23353360062752918,
       "windScale": 1
     },
-    "stretch": 1.0675486766142603,
-    "pen": 0.008515245313135696,
+    "stretch": 1.067331085755387,
+    "pen": 0.007461810047405273,
     "tiers": {
       "low": {
-        "hem": 0.7831627849359697,
+        "hem": 0.7814142626214708,
         "lod": 1,
-        "capeMs": 1.1999999999534339,
+        "capeMs": 1.3999999999068677,
         "tier": "low"
       },
       "high": {
-        "hem": 0.8765302633003047,
+        "hem": 0.8718438652149567,
         "lod": 0,
-        "capeMs": 3.8999999999068677,
+        "capeMs": 1.7000000001862645,
         "tier": "high"
       },
       "medium": {
-        "hem": 0.8917739008948978,
+        "hem": 0.8348763238012192,
         "lod": 0,
-        "capeMs": 1.5999999998603016,
+        "capeMs": 1.099999999627471,
         "tier": "medium"
       }
     }
@@ -996,7 +1527,11 @@
       "px": -17.330348999725057,
       "py": 7.271348557723927,
       "pz": -35.83812409578174,
-      "hit": ""
+      "hit": "",
+      "fade": [
+        "tree:178",
+        "tree:252"
+      ]
     },
     "wall": {
       "yaw": -3.141592653589793,
@@ -1008,7 +1543,8 @@
       "px": 15.5,
       "py": 5.677936454548822,
       "pz": -11.289938177718847,
-      "hit": "box"
+      "hit": "box",
+      "fade": []
     },
     "low": {
       "yaw": 1.1693705988362009,
@@ -1020,19 +1556,27 @@
       "px": -13.856336582805394,
       "py": 5.451080775020823,
       "pz": -34.36349331359988,
-      "hit": "terrain"
+      "hit": "terrain",
+      "fade": [
+        "tree:178",
+        "tree:252"
+      ]
     },
     "high": {
       "yaw": 1.1693705988362009,
       "pitch": 1.15,
-      "dist": 3.501911114723625,
+      "dist": 3.220445106179381,
       "tx": -13,
       "ty": 6.3177357699076335,
       "tz": -34,
-      "px": -14.3167699588546,
-      "py": 9.514153957424883,
-      "pz": -34.558935686275134,
-      "hit": ""
+      "px": -14.210934609998517,
+      "py": 9.257241934416637,
+      "pz": -34.51401124602097,
+      "hit": "",
+      "fade": [
+        "tree:178",
+        "tree:252"
+      ]
     },
     "gl": {
       "h": 4.894277097321096,
@@ -1041,7 +1585,7 @@
       "circles": 0
     },
     "fov": {
-      "dist": 3.501911114723625,
+      "dist": 3.220445106179381,
       "pitchDeg": 11.459155902616462,
       "yawDeg": 67.00000000000001,
       "hit": "",
@@ -1054,20 +1598,21 @@
     {
       "tier": "low",
       "name": "出生點／森林道路",
-      "drawCalls": 158,
-      "triangles": 175435,
+      "drawCalls": 156,
+      "triangles": 174183,
       "activeMeshes": 114,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.5,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.400000000372529,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 12548,
+        "tree:lod0": 9912,
         "tree:lod1": 9428,
         "tree:lod2": 11898,
+        "tree:lod0fade": 2636,
         "grassTuft": 1194,
         "shrub": 512,
         "shrubFar": 4752,
@@ -1092,20 +1637,21 @@
     {
       "tier": "low",
       "name": "密集樹林",
-      "drawCalls": 105,
-      "triangles": 141595,
-      "activeMeshes": 81,
+      "drawCalls": 107,
+      "triangles": 140187,
+      "activeMeshes": 83,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.8000000000465661,
+      "animMs": 2,
+      "capeMs": 0.20000000018626451,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 13456,
+        "tree:lod0": 12048,
         "tree:lod1": 4428,
         "tree:lod2": 14290,
+        "tree:lod0fade": 1408,
         "grassTuft": 1428,
         "shrub": 1280,
         "shrubFar": 1672,
@@ -1125,20 +1671,21 @@
     {
       "tier": "low",
       "name": "草地空地",
-      "drawCalls": 133,
-      "triangles": 209821,
+      "drawCalls": 131,
+      "triangles": 205189,
       "activeMeshes": 103,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 0.9000000001396984,
+      "animMs": 0.40000000037252903,
+      "capeMs": 2.2999999998137355,
       "mainPass": {
         "terrain": 98304,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 13928,
+        "tree:lod0": 9296,
         "tree:lod1": 14000,
         "tree:lod2": 14826,
+        "tree:lod0fade": 4632,
         "grassTuft": 1122,
         "shrub": 1792,
         "shrubFar": 5280,
@@ -1163,19 +1710,20 @@
     {
       "tier": "low",
       "name": "上坡",
-      "drawCalls": 106,
-      "triangles": 142830,
-      "activeMeshes": 61,
+      "drawCalls": 112,
+      "triangles": 141518,
+      "activeMeshes": 65,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.20000000018626451,
-      "capeMs": 1,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.2999999998137355,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 9184,
-        "tree:lod0": 15752,
+        "tree:lod0": 12480,
+        "tree:lod0fade": 3272,
         "grassTuft": 1344,
         "shrub": 1792,
         "shrubFar": 5192,
@@ -1200,8 +1748,8 @@
       "activeMeshes": 80,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1,
+      "animMs": 1.5,
+      "capeMs": 1.1999999997206032,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1238,8 +1786,8 @@
       "activeMeshes": 80,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.39999999990686774,
+      "capeMs": 0.7999999998137355,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1273,8 +1821,8 @@
       "activeMeshes": 85,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 1,
+      "animMs": 0.5,
+      "capeMs": 1.2999999998137355,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -1301,20 +1849,21 @@
     {
       "tier": "low",
       "name": "城堡觀景",
-      "drawCalls": 69,
+      "drawCalls": 71,
       "triangles": 111272,
-      "activeMeshes": 48,
+      "activeMeshes": 50,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999995343387,
-      "capeMs": 0.19999999995343387,
+      "animMs": 0.40000000037252903,
+      "capeMs": 0.5,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 14368,
         "tree:lod2": 212,
-        "tree:lod0": 2552,
+        "tree:lod0": 1276,
+        "tree:lod0fade": 1276,
         "grassTuft": 1542,
         "shrubFar": 3608,
         "fern": 1224,
@@ -1334,18 +1883,19 @@
     {
       "tier": "low",
       "name": "草地回望",
-      "drawCalls": 97,
-      "triangles": 151690,
-      "activeMeshes": 69,
+      "drawCalls": 99,
+      "triangles": 146762,
+      "activeMeshes": 71,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1,
+      "animMs": 0.2999999998137355,
+      "capeMs": 1.1000000000931323,
       "mainPass": {
         "terrain": 24576,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 21752,
+        "tree:lod0": 15696,
+        "tree:lod0fade": 6056,
         "tree:lod1": 18092,
         "tree:lod2": 558,
         "grassTuft": 1224,
@@ -1372,8 +1922,8 @@
       "activeMeshes": 84,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.0999999998603016,
+      "animMs": 0.40000000037252903,
+      "capeMs": 1.2999999998137355,
       "mainPass": {
         "terrain": 49152,
         "skybox": 2704,
@@ -1402,20 +1952,21 @@
     {
       "tier": "low",
       "name": "地圖中央",
-      "drawCalls": 130,
-      "triangles": 200439,
-      "activeMeshes": 84,
+      "drawCalls": 134,
+      "triangles": 197211,
+      "activeMeshes": 88,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999995343387,
-      "capeMs": 0.10000000009313226,
+      "animMs": 0.3000000002793968,
+      "capeMs": 0.5,
       "mainPass": {
         "terrain": 65536,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 31768,
+        "tree:lod0": 27108,
         "tree:lod2": 6066,
         "tree:lod1": 3632,
+        "tree:lod0fade": 4660,
         "grassTuft": 1392,
         "shrub": 3840,
         "shrubFar": 4752,
@@ -1436,18 +1987,19 @@
     {
       "tier": "low",
       "name": "南側道路",
-      "drawCalls": 145,
-      "triangles": 203782,
-      "activeMeshes": 115,
+      "drawCalls": 147,
+      "triangles": 199134,
+      "activeMeshes": 117,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.9000000001396984,
+      "animMs": 0.40000000037252903,
+      "capeMs": 1.2999999998137355,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 21780,
+        "tree:lod0": 17132,
+        "tree:lod0fade": 4648,
         "tree:lod1": 9336,
         "tree:lod2": 17970,
         "grassTuft": 1686,
@@ -1474,18 +2026,19 @@
     {
       "tier": "low",
       "name": "西南角",
-      "drawCalls": 154,
+      "drawCalls": 156,
       "triangles": 217506,
-      "activeMeshes": 120,
+      "activeMeshes": 122,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.8999999999068677,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.1999999997206032,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26480,
+        "tree:lod0": 21832,
+        "tree:lod0fade": 4648,
         "tree:lod1": 12284,
         "tree:lod2": 19076,
         "tree:lod1far": 796,
@@ -1517,8 +2070,8 @@
       "activeMeshes": 97,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.5,
-      "capeMs": 0.8000000000465661,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.3000000002793968,
       "mainPass": {
         "terrain": 90112,
         "skybox": 2704,
@@ -1549,20 +2102,21 @@
     {
       "tier": "low",
       "name": "東南角",
-      "drawCalls": 138,
-      "triangles": 216672,
+      "drawCalls": 137,
+      "triangles": 216016,
       "activeMeshes": 107,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.5,
+      "animMs": 0.39999999990686774,
+      "capeMs": 0.6000000000931323,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 6112,
         "tree:lod2": 18162,
-        "tree:lod0": 29604,
+        "tree:lod0": 28244,
+        "tree:lod0fade": 1360,
         "grassTuft": 1224,
         "shrub": 1792,
         "shrubFar": 1408,
@@ -1585,20 +2139,21 @@
     {
       "tier": "low",
       "name": "林間空地",
-      "drawCalls": 135,
-      "triangles": 187533,
+      "drawCalls": 134,
+      "triangles": 186853,
       "activeMeshes": 100,
       "charTriangles": 11695,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.8999999999068677,
+      "animMs": 0.5,
+      "capeMs": 1.3000000002793968,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 16388,
         "tree:lod2": 10424,
-        "tree:lod0": 17232,
+        "tree:lod0": 15824,
+        "tree:lod0fade": 1408,
         "grassTuft": 876,
         "shrub": 2048,
         "shrubFar": 5632,
@@ -1622,21 +2177,22 @@
     {
       "tier": "medium",
       "name": "出生點／森林道路",
-      "drawCalls": 167,
-      "triangles": 203430,
+      "drawCalls": 166,
+      "triangles": 202774,
       "activeMeshes": 126,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 2.1000000000931323,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.8999999999068677,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 15740,
+        "tree:lod0": 13104,
         "tree:lod1": 8500,
         "tree:lod1far": 6092,
         "tree:lod2": 10862,
+        "tree:lod0fade": 2636,
         "grassTuft": 2736,
         "shrub": 768,
         "shrubFar": 8624,
@@ -1662,21 +2218,22 @@
     {
       "tier": "medium",
       "name": "密集樹林",
-      "drawCalls": 130,
-      "triangles": 183360,
-      "activeMeshes": 98,
+      "drawCalls": 133,
+      "triangles": 182680,
+      "activeMeshes": 100,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 0.5999999998603016,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.1000000000931323,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 13456,
+        "tree:lod0": 12048,
         "tree:lod1": 12408,
         "tree:lod2": 12040,
         "tree:lod1far": 5040,
+        "tree:lod0fade": 1408,
         "grassTuft": 2454,
         "shrub": 1280,
         "shrubFar": 3080,
@@ -1697,21 +2254,22 @@
     {
       "tier": "medium",
       "name": "草地空地",
-      "drawCalls": 165,
-      "triangles": 252448,
-      "activeMeshes": 129,
+      "drawCalls": 168,
+      "triangles": 250416,
+      "activeMeshes": 131,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.39999999990686774,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 98304,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 21896,
+        "tree:lod0": 17264,
         "tree:lod1": 12408,
         "tree:lod1far": 7316,
         "tree:lod2": 13478,
+        "tree:lod0fade": 4632,
         "grassTuft": 2100,
         "shrub": 2304,
         "shrubFar": 10120,
@@ -1737,19 +2295,20 @@
     {
       "tier": "medium",
       "name": "上坡",
-      "drawCalls": 112,
-      "triangles": 193237,
-      "activeMeshes": 63,
+      "drawCalls": 118,
+      "triangles": 191925,
+      "activeMeshes": 67,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 1.8999999999068677,
+      "animMs": 0.5,
+      "capeMs": 1.7999999998137355,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26960,
+        "tree:lod0": 23688,
         "tree:lod1": 6796,
+        "tree:lod0fade": 3272,
         "grassTuft": 2034,
         "shrub": 4608,
         "shrubFar": 8536,
@@ -1769,13 +2328,13 @@
     {
       "tier": "medium",
       "name": "河岸",
-      "drawCalls": 135,
-      "triangles": 143610,
+      "drawCalls": 136,
+      "triangles": 144010,
       "activeMeshes": 97,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.5,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1.7999999998137355,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1813,8 +2372,8 @@
       "activeMeshes": 95,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999995343387,
-      "capeMs": 1.5,
+      "animMs": 0.5,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -1851,8 +2410,8 @@
       "activeMeshes": 110,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 1.5,
+      "animMs": 1.2999999998137355,
+      "capeMs": 1.1000000000931323,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -1882,19 +2441,20 @@
     {
       "tier": "medium",
       "name": "城堡觀景",
-      "drawCalls": 81,
-      "triangles": 148791,
-      "activeMeshes": 53,
+      "drawCalls": 83,
+      "triangles": 147515,
+      "activeMeshes": 55,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.19999999995343387,
-      "capeMs": 0.6999999999534339,
+      "animMs": 0.39999999990686774,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 13960,
-        "tree:lod0": 8544,
+        "tree:lod0": 7268,
+        "tree:lod0fade": 1276,
         "tree:lod1far": 408,
         "grassTuft": 1872,
         "shrub": 256,
@@ -1917,17 +2477,18 @@
       "tier": "medium",
       "name": "草地回望",
       "drawCalls": 110,
-      "triangles": 192757,
-      "activeMeshes": 70,
+      "triangles": 186229,
+      "activeMeshes": 72,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.39999999990686774,
-      "capeMs": 1.4000000001396984,
+      "capeMs": 2.5,
       "mainPass": {
         "terrain": 24576,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26772,
+        "tree:lod0": 20716,
+        "tree:lod0fade": 6056,
         "tree:lod1": 17980,
         "tree:lod1far": 1592,
         "grassTuft": 1800,
@@ -1955,8 +2516,8 @@
       "activeMeshes": 99,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.3999999999068677,
+      "animMs": 0.5,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 49152,
         "skybox": 2704,
@@ -1986,21 +2547,22 @@
     {
       "tier": "medium",
       "name": "地圖中央",
-      "drawCalls": 149,
-      "triangles": 238106,
-      "activeMeshes": 101,
+      "drawCalls": 154,
+      "triangles": 236110,
+      "activeMeshes": 105,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 0.5999999998603016,
+      "animMs": 0.5,
+      "capeMs": 1.8000000002793968,
       "mainPass": {
         "terrain": 65536,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 37744,
+        "tree:lod0": 33084,
         "tree:lod1far": 3724,
         "tree:lod2": 5410,
         "tree:lod1": 2428,
+        "tree:lod0fade": 4660,
         "grassTuft": 3462,
         "shrub": 6144,
         "shrubFar": 5632,
@@ -2022,18 +2584,19 @@
     {
       "tier": "medium",
       "name": "南側道路",
-      "drawCalls": 163,
-      "triangles": 243231,
-      "activeMeshes": 136,
+      "drawCalls": 165,
+      "triangles": 238583,
+      "activeMeshes": 138,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.4000000001396984,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.5,
+      "capeMs": 2,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26428,
+        "tree:lod0": 21780,
+        "tree:lod0fade": 4648,
         "tree:lod1far": 8796,
         "tree:lod2": 16318,
         "tree:lod1": 9336,
@@ -2062,18 +2625,19 @@
     {
       "tier": "medium",
       "name": "西南角",
-      "drawCalls": 179,
-      "triangles": 276389,
-      "activeMeshes": 142,
+      "drawCalls": 181,
+      "triangles": 271741,
+      "activeMeshes": 144,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.5999999998603016,
+      "animMs": 0.5,
+      "capeMs": 1.7999999998137355,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 31644,
+        "tree:lod0": 26996,
+        "tree:lod0fade": 4648,
         "tree:lod1": 10284,
         "tree:lod1far": 15684,
         "tree:lod2": 16522,
@@ -2106,8 +2670,8 @@
       "activeMeshes": 108,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 0.5,
+      "animMs": 0.40000000037252903,
+      "capeMs": 0.7999999998137355,
       "mainPass": {
         "terrain": 90112,
         "skybox": 2704,
@@ -2140,21 +2704,22 @@
     {
       "tier": "medium",
       "name": "東南角",
-      "drawCalls": 158,
-      "triangles": 280037,
+      "drawCalls": 157,
+      "triangles": 279381,
       "activeMeshes": 122,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.6000000000931323,
+      "animMs": 0.40000000037252903,
+      "capeMs": 1.8999999999068677,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 5316,
         "tree:lod2": 17584,
-        "tree:lod0": 38868,
+        "tree:lod0": 37508,
         "tree:lod1far": 2520,
+        "tree:lod0fade": 1360,
         "grassTuft": 2754,
         "shrub": 3072,
         "shrubFar": 2112,
@@ -2179,21 +2744,22 @@
     {
       "tier": "medium",
       "name": "林間空地",
-      "drawCalls": 162,
-      "triangles": 239055,
-      "activeMeshes": 118,
+      "drawCalls": 165,
+      "triangles": 238375,
+      "activeMeshes": 120,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.30000000004656613,
-      "capeMs": 1.3000000000465661,
+      "animMs": 0.5,
+      "capeMs": 1.900000000372529,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 27968,
+        "tree:lod0": 26560,
         "tree:lod1": 15184,
         "tree:lod2": 9690,
         "tree:lod1far": 2520,
+        "tree:lod0fade": 1408,
         "grassTuft": 1308,
         "shrub": 2560,
         "shrubFar": 14608,
@@ -2218,20 +2784,21 @@
     {
       "tier": "high",
       "name": "出生點／森林道路",
-      "drawCalls": 237,
-      "triangles": 271868,
+      "drawCalls": 233,
+      "triangles": 269364,
       "activeMeshes": 120,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 0.7000000001862645,
+      "animMs": 0.39999999990686774,
+      "capeMs": 2.6999999997206032,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 15740,
+        "tree:lod0": 13104,
         "tree:lod1": 14592,
         "tree:lod2": 10862,
+        "tree:lod0fade": 2636,
         "grassTuft": 2736,
         "shrub": 768,
         "shrubFar": 8624,
@@ -2257,20 +2824,21 @@
     {
       "tier": "high",
       "name": "密集樹林",
-      "drawCalls": 201,
-      "triangles": 246219,
-      "activeMeshes": 94,
+      "drawCalls": 205,
+      "triangles": 244859,
+      "activeMeshes": 96,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.09999999962747097,
-      "capeMs": 1.2000000001862645,
+      "animMs": 0.5,
+      "capeMs": 2.7999999998137355,
       "mainPass": {
         "terrain": 81920,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 13456,
+        "tree:lod0": 12048,
         "tree:lod1": 17448,
         "tree:lod2": 12040,
+        "tree:lod0fade": 1408,
         "grassTuft": 2454,
         "shrub": 1280,
         "shrubFar": 3080,
@@ -2291,20 +2859,21 @@
     {
       "tier": "high",
       "name": "草地空地",
-      "drawCalls": 230,
-      "triangles": 325711,
-      "activeMeshes": 119,
+      "drawCalls": 234,
+      "triangles": 321647,
+      "activeMeshes": 121,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.5,
-      "capeMs": 2,
+      "animMs": 0.39999999990686774,
+      "capeMs": 2.6000000000931323,
       "mainPass": {
         "terrain": 98304,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 21896,
+        "tree:lod0": 17264,
         "tree:lod1": 19724,
         "tree:lod2": 13478,
+        "tree:lod0fade": 4632,
         "grassTuft": 2100,
         "shrub": 2304,
         "shrubFar": 10120,
@@ -2330,19 +2899,20 @@
     {
       "tier": "high",
       "name": "上坡",
-      "drawCalls": 182,
-      "triangles": 258828,
-      "activeMeshes": 63,
+      "drawCalls": 190,
+      "triangles": 256204,
+      "activeMeshes": 67,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 5,
+      "animMs": 0.39999999990686774,
+      "capeMs": 1,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26960,
+        "tree:lod0": 23688,
         "tree:lod1": 6796,
+        "tree:lod0fade": 3272,
         "grassTuft": 2034,
         "shrub": 4608,
         "shrubFar": 8536,
@@ -2367,8 +2937,8 @@
       "activeMeshes": 91,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 2,
+      "animMs": 0.40000000037252903,
+      "capeMs": 4.599999999627471,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -2405,8 +2975,8 @@
       "activeMeshes": 85,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 2,
+      "animMs": 0.39999999990686774,
+      "capeMs": 0.900000000372529,
       "mainPass": {
         "terrain": 40960,
         "skybox": 2704,
@@ -2442,8 +3012,8 @@
       "activeMeshes": 98,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.3000000002793968,
-      "capeMs": 0.6999999997206032,
+      "animMs": 0.40000000037252903,
+      "capeMs": 2.6999999997206032,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
@@ -2472,19 +3042,20 @@
     {
       "tier": "high",
       "name": "城堡觀景",
-      "drawCalls": 144,
-      "triangles": 208262,
-      "activeMeshes": 51,
+      "drawCalls": 148,
+      "triangles": 207070,
+      "activeMeshes": 53,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.3000000002793968,
-      "capeMs": 2,
+      "animMs": 0.5,
+      "capeMs": 2.6000000000931323,
       "mainPass": {
         "terrain": 32768,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 14368,
-        "tree:lod0": 8544,
+        "tree:lod0": 7268,
+        "tree:lod0fade": 1276,
         "grassTuft": 1872,
         "shrub": 256,
         "shrubFar": 9152,
@@ -2505,18 +3076,19 @@
     {
       "tier": "high",
       "name": "草地回望",
-      "drawCalls": 189,
-      "triangles": 281466,
-      "activeMeshes": 66,
+      "drawCalls": 191,
+      "triangles": 276106,
+      "activeMeshes": 68,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 2,
+      "animMs": 0.40000000037252903,
+      "capeMs": 2.6999999997206032,
       "mainPass": {
         "terrain": 24576,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26772,
+        "tree:lod0": 20716,
+        "tree:lod0fade": 6056,
         "tree:lod1": 19572,
         "grassTuft": 1800,
         "shrub": 2816,
@@ -2543,8 +3115,8 @@
       "activeMeshes": 89,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.20000000018626451,
-      "capeMs": 2.1000000000931323,
+      "animMs": 0.39999999990686774,
+      "capeMs": 2.6999999997206032,
       "mainPass": {
         "terrain": 49152,
         "skybox": 2704,
@@ -2573,20 +3145,21 @@
     {
       "tier": "high",
       "name": "地圖中央",
-      "drawCalls": 222,
-      "triangles": 323009,
-      "activeMeshes": 97,
+      "drawCalls": 228,
+      "triangles": 319017,
+      "activeMeshes": 101,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.40000000037252903,
-      "capeMs": 5.199999999720603,
+      "capeMs": 2.5,
       "mainPass": {
         "terrain": 65536,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 37744,
+        "tree:lod0": 33084,
         "tree:lod1": 6152,
         "tree:lod2": 5410,
+        "tree:lod0fade": 4660,
         "grassTuft": 3462,
         "shrub": 6144,
         "shrubFar": 5632,
@@ -2608,18 +3181,19 @@
     {
       "tier": "high",
       "name": "南側道路",
-      "drawCalls": 239,
-      "triangles": 332794,
-      "activeMeshes": 124,
+      "drawCalls": 243,
+      "triangles": 328794,
+      "activeMeshes": 126,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
       "animMs": 0.39999999990686774,
-      "capeMs": 2,
+      "capeMs": 2.7000000001862645,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 26428,
+        "tree:lod0": 21780,
+        "tree:lod0fade": 4648,
         "tree:lod1": 18132,
         "tree:lod2": 16318,
         "grassTuft": 2976,
@@ -2647,18 +3221,19 @@
     {
       "tier": "high",
       "name": "西南角",
-      "drawCalls": 252,
-      "triangles": 380556,
-      "activeMeshes": 130,
+      "drawCalls": 256,
+      "triangles": 376556,
+      "activeMeshes": 132,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.3000000002793968,
-      "capeMs": 2.1000000000931323,
+      "animMs": 0.5,
+      "capeMs": 1.8999999999068677,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 31644,
+        "tree:lod0": 26996,
+        "tree:lod0fade": 4648,
         "tree:lod1": 25968,
         "tree:lod2": 16522,
         "grassTuft": 2154,
@@ -2690,8 +3265,8 @@
       "activeMeshes": 106,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.3000000002793968,
-      "capeMs": 1.8999999999068677,
+      "animMs": 1,
+      "capeMs": 3.2000000001862645,
       "mainPass": {
         "terrain": 90112,
         "skybox": 2704,
@@ -2723,20 +3298,21 @@
     {
       "tier": "high",
       "name": "東南角",
-      "drawCalls": 223,
-      "triangles": 355456,
+      "drawCalls": 221,
+      "triangles": 354144,
       "activeMeshes": 118,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.2999999998137355,
-      "capeMs": 2.1000000000931323,
+      "animMs": 0.40000000037252903,
+      "capeMs": 7.399999999906868,
       "mainPass": {
         "terrain": 114688,
         "skybox": 2704,
         "landscape": 17920,
         "tree:lod1": 7836,
         "tree:lod2": 17584,
-        "tree:lod0": 38868,
+        "tree:lod0": 37508,
+        "tree:lod0fade": 1360,
         "grassTuft": 2754,
         "shrub": 3072,
         "shrubFar": 2112,
@@ -2761,20 +3337,21 @@
     {
       "tier": "high",
       "name": "林間空地",
-      "drawCalls": 233,
-      "triangles": 335088,
-      "activeMeshes": 114,
+      "drawCalls": 237,
+      "triangles": 333728,
+      "activeMeshes": 116,
       "charTriangles": 24696,
       "charShadowTriangles": 5163,
-      "animMs": 0.39999999990686774,
-      "capeMs": 1.8999999999068677,
+      "animMs": 0.2999999998137355,
+      "capeMs": 2.7000000001862645,
       "mainPass": {
         "terrain": 73728,
         "skybox": 2704,
         "landscape": 17920,
-        "tree:lod0": 27968,
+        "tree:lod0": 26560,
         "tree:lod1": 17704,
         "tree:lod2": 9690,
+        "tree:lod0fade": 1408,
         "grassTuft": 1308,
         "shrub": 2560,
         "shrubFar": 14608,
@@ -2801,16 +3378,16 @@
     "mem": {
       "materialTextureBytes": 95072960,
       "environmentBytes": 0,
-      "labelBytes": 9437184,
+      "labelBytes": 0,
       "otherTextureBytes": 29034736,
       "renderTargetBytes": 12582912,
-      "totalBytes": 146127792,
+      "totalBytes": 136690608,
       "materialDownloadBytes": 73593586,
       "cpuDecodeTempEstimateBytes": 263739506,
       "modeEstimates": {
-        "ktx2Bytes": 63637984,
-        "originalBytes": 101386468,
-        "switchPeakBytes": 113969620,
+        "ktx2Bytes": 54200800,
+        "originalBytes": 91949284,
+        "switchPeakBytes": 104532436,
         "ktx2Family": "ASTC"
       },
       "breakdown": [
@@ -3585,46 +4162,6 @@
           "bytes": 524288
         },
         {
-          "name": "label:matrix",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:natural",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:normal",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:color",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
           "name": "shadowlab:leafmask",
           "category": "other",
           "w": 512,
@@ -3643,56 +4180,6 @@
           "format": "RGBA8（未壓縮）",
           "levels": 9,
           "bytes": 349524
-        },
-        {
-          "name": "label:sEdge",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:sContact",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:sFoliage",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:sRange",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
-        },
-        {
-          "name": "label:sColor",
-          "category": "label",
-          "w": 1024,
-          "h": 256,
-          "cube": false,
-          "format": "RGBA8（未壓縮）",
-          "levels": 1,
-          "bytes": 1048576
         },
         {
           "name": "/beyond-the-azure/assets/world/emerald-splat.png",
@@ -3807,8 +4294,8 @@
         },
         {
           "category": "uncompressedTextures",
-          "bytes": 16976144,
-          "entries": 17,
+          "bytes": 7538960,
+          "entries": 8,
           "status": "Estimated",
           "note": "未壓縮 RGBA8／RGB8（以 4 B/texel 計）"
         },
@@ -3842,7 +4329,7 @@
         },
         {
           "category": "geometry",
-          "bytes": 31978504,
+          "bytes": 40646152,
           "entries": 1,
           "status": "Estimated",
           "note": "頂點＋索引＋實例矩陣緩衝"
@@ -3862,8 +4349,8 @@
           "note": "其他（1×1 預設貼圖等）"
         }
       ],
-      "gpuTotalBytes": 180770296,
-      "textureAndTargetBytes": 146127792,
+      "gpuTotalBytes": 180000760,
+      "textureAndTargetBytes": 136690608,
       "duplicates": [],
       "noDoubleCount": true,
       "disclaimer": "全部為依 WebGL 可見尺寸推算的 Estimated 值；Apple GPU 實際記憶體用量無法由網頁取得（Unavailable）。"
@@ -3873,27 +4360,27 @@
     "before": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0600011190502767,
+      "stretch": 1.060001274840459,
       "penetration": 0,
-      "meanSpeed": 0.1037370103871882,
+      "meanSpeed": 0.06972308325023312,
       "resets": 69,
       "nanResets": 0,
       "teleportResets": 55,
-      "steps": 4870,
-      "hemBackM": 0.184293299044699,
+      "steps": 4894,
+      "hemBackM": 0.18243589602967358,
       "windScale": 1
     },
     "after": {
       "tier": "medium",
       "physics": true,
-      "stretch": 1.0600000000000027,
+      "stretch": 1.0602251312289943,
       "penetration": 0,
-      "meanSpeed": 2.0277790227903396,
+      "meanSpeed": 1.9010493584333472,
       "resets": 70,
       "nanResets": 0,
       "teleportResets": 55,
-      "steps": 5139,
-      "hemBackM": 0.4107716160495394,
+      "steps": 5170,
+      "hemBackM": 0.38437397605286544,
       "windScale": 1
     },
     "totals": {
@@ -3907,8 +4394,8 @@
       "naturalRecovered": 1,
       "testRecovered": 0,
       "unrecovered": 0,
-      "lastRecoveryMs": 897,
-      "maxRecoveryMs": 897,
+      "lastRecoveryMs": 1000.7000000001863,
+      "maxRecoveryMs": 1000.7000000001863,
       "duplicateLostCallbacks": 0,
       "orphanRestoreCallbacks": 0,
       "engineLostWithoutDom": 0,
@@ -3919,16 +4406,16 @@
     "frames": 240,
     "bad": 0,
     "c0": {
-      "materials": 103,
-      "textures": 106,
-      "meshes": 323,
-      "engineTextures": 98
+      "materials": 106,
+      "textures": 97,
+      "meshes": 363,
+      "engineTextures": 89
     },
     "c1": {
-      "materials": 103,
-      "textures": 106,
-      "meshes": 323,
-      "engineTextures": 98
+      "materials": 106,
+      "textures": 97,
+      "meshes": 363,
+      "engineTextures": 89
     },
     "m0": 78,
     "m1": 78,
@@ -3949,18 +4436,85 @@
       },
       "bones": 78,
       "pos": [
-        -9.520590134975002,
-        4.9629704703684885,
-        -37.88253790596892
+        -11.533203130712812,
+        5.016618901242412,
+        -39.182770528295684
       ],
-      "yawDeg": 166.70224852327422,
-      "speed": 3.9999965290545436,
+      "yawDeg": 166.7082251329454,
+      "speed": 3.999999641290845,
       "blocked": "",
       "onDeck": false,
       "weapon": "Sheathed",
+      "jump": {
+        "phase": "Grounded",
+        "vy": 0,
+        "air": 0.00019916328387736826,
+        "count": 0,
+        "airWeight": 0,
+        "crouch": 0,
+        "tuck": 0,
+        "grounded": true,
+        "kind": "idle",
+        "style": "r2",
+        "t": 22.580600000002477,
+        "tti": 0,
+        "apex": 0,
+        "landSpeed": 0,
+        "layer": 0,
+        "footIK": 1,
+        "lead": 0,
+        "u": 0,
+        "prep": 0,
+        "pelvisDy": 0,
+        "lean": 0,
+        "locked": [
+          false,
+          false
+        ],
+        "pelvisY": 5.9584356220328125
+      },
+      "combat": {
+        "phase": "Ready",
+        "attack": null,
+        "u": 0,
+        "active": false,
+        "weight": 0,
+        "queued": false,
+        "busy": false,
+        "count": {
+          "A1": 0,
+          "A2": 0,
+          "A3": 0,
+          "combos": 0,
+          "dropped": 0,
+          "refusedAir": 0
+        },
+        "hits": {
+          "total": 0,
+          "A1": 0,
+          "A2": 0,
+          "A3": 0
+        },
+        "dummy": false,
+        "trail": {
+          "shown": 0,
+          "maxSegments": 0,
+          "shownWhileInactive": 0,
+          "on": false
+        },
+        "bladeTip": [
+          0.26858866060230063,
+          0.2536523503427687,
+          -0.29189292727476107
+        ]
+      },
+      "fade": [
+        "tree:178",
+        "tree:31"
+      ],
       "swordParent": "stored",
       "anim": {
-        "phase": 0.778628524759746,
+        "phase": 0.7364700679211013,
         "weights": {
           "idle": 0,
           "clip": 0,
@@ -3968,10 +4522,10 @@
           "run": 1,
           "step": 0
         },
-        "slidePerM": 0.08992309422000828,
+        "slidePerM": 0.07116760902320761,
         "reachError": 0,
         "swordReachError": 0,
-        "pelvisOffset": -0.0027270159447485677,
+        "pelvisOffset": -0.007519328969015773,
         "footIK": true,
         "override": "auto",
         "speedScale": 1
@@ -3979,29 +4533,29 @@
       "cape": {
         "tier": "medium",
         "physics": true,
-        "stretch": 1.0610333475288831,
+        "stretch": 1.0607216733465261,
         "penetration": 0,
-        "meanSpeed": 5.283367288130223,
+        "meanSpeed": 4.596207715165949,
         "resets": 71,
         "nanResets": 0,
         "teleportResets": 55,
-        "steps": 6069,
-        "hemBackM": 0.6783815919585076,
+        "steps": 6154,
+        "hemBackM": 0.5068188014097449,
         "windScale": 1
       },
       "camera": {
-        "dist": 4.79999987479877,
+        "dist": 4.799999566577037,
         "pitchDeg": 3.72422566835035,
         "yawDeg": 26.721067002303066,
         "hit": "",
-        "fovYDeg": 35.88867591619562,
+        "fovYDeg": 35.838237067580636,
         "fovXDeg": 70,
         "fovDefinition": "horizontal"
       },
       "timeMs": {
-        "anim": 0.5,
-        "cape": 1.400000000372529,
-        "total": 2
+        "anim": 0.40000000037252903,
+        "cape": 1.199999999254942,
+        "total": 1.7999999998137355
       },
       "texturesReady": true,
       "nonFinite": 0,
@@ -4011,29 +4565,30 @@
         "sockets": false,
         "proxies": false,
         "capeGrid": false,
-        "normalMap": true
+        "normalMap": true,
+        "jumpMarkers": false
       },
-      "modelToWorldDet": -1.0000000486294107
+      "modelToWorldDet": -0.9999999944658138
     }
   },
   "perfTool": {
-    "seconds": 5.8,
+    "seconds": 6.5,
     "frames": 2,
     "avgFps": 0.3,
     "medianFps": 0.3,
     "low1Fps": 0.3,
-    "frameMsAvg": 2883.2,
-    "frameMsMax": 2916.5,
-    "cpuUpdateMsAvg": 2.1,
-    "animMsAvg": 0.43,
-    "capeMsAvg": 1.5,
+    "frameMsAvg": 3266.6,
+    "frameMsMax": 3299.9,
+    "cpuUpdateMsAvg": 2.97,
+    "animMsAvg": 0.73,
+    "capeMsAvg": 2.03,
     "gpuTime": "Unsupported",
     "drawCallsMax": 182,
-    "trianglesMax": 240347,
+    "trianglesMax": 238893,
     "activeMeshesMax": 134,
     "activeBones": 78,
-    "textureMB": 127.4,
-    "jsHeapMB": 149.7,
+    "textureMB": 118.4,
+    "jsHeapMB": 159.3,
     "contextLost": 1,
     "jsErrors": 0,
     "nonFinite": 0,
@@ -4041,9 +4596,15 @@
     "scenes": 1,
     "loops": 1,
     "tier": "medium",
-    "build": "Stage 4.10-HF1 b9dc74c",
-    "renderSize": "640×296",
+    "build": "Stage 4-R2 575d85e",
+    "renderSize": "576×266",
     "distanceM": 0,
+    "renderScale": 0.9,
+    "renderScaleMin": 0.9,
+    "dynamicResolution": true,
+    "resolutionAdjustments": 0,
+    "jumpCount": 0,
+    "attackCount": 0,
     "sceneMode": "Game",
     "mapId": "emerald-forest",
     "characterLoaded": true,
@@ -4053,7 +4614,7 @@
     "stabilityPass": false,
     "performancePass": false,
     "pass": false,
-    "text": "正式遊戲效能量測（Stage 4.10）\n效能達標：FAIL｜工程穩定性：FAIL\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 4.10-HF1 b9dc74c｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\n640×296｜5.8 秒、2 幀、移動 0 m\n— 效能 —\n✗ 平均 FPS：0.3（目標 ≥ 45）\n　 Median FPS：0.3\n✗ 1% Low：0.3（目標 ≥ 30）\n　 Frame Time：平均 2883.2 ms／最長 2916.5 ms\n　 CPU Update（角色）：2.1 ms（動畫 0.43／披風 1.5）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：182（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：240347（目標 ≤ 300000）\n　 Active Meshes（最大）：134\n　 Active Bones：78\n✓ GPU 貼圖估算：127.4 MB（目標 ≤ 128）\n　 JavaScript Heap：149.7 MB\n— 工程穩定性 —\n✗ Context Lost：1（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）"
+    "text": "正式遊戲效能量測（Stage 4-R1）\n效能達標：FAIL｜工程穩定性：FAIL\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 4-R2 575d85e｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\nRender Scale：90%｜Render Size：576×266｜Dynamic Resolution Active：是｜Resolution Adjustment Count：0\n6.5 秒、2 幀、移動 0 m｜Jump Count：0｜Attack Count：0\nAnimation CPU Time：0.73 ms｜Cape CPU Time：2.03 ms\n— 效能 —\n✗ 平均 FPS：0.3（目標 ≥ 45）\n　 Median FPS：0.3\n✗ 1% Low：0.3（目標 ≥ 30）\n　 Frame Time：平均 3266.6 ms／最長 3299.9 ms\n　 CPU Update（角色）：2.97 ms（動畫 0.73／披風 2.03）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：182（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：238893（目標 ≤ 300000）\n　 Active Meshes（最大）：134\n　 Active Bones：78\n✓ GPU 貼圖估算：118.4 MB（目標 ≤ 128）\n　 JavaScript Heap：159.3 MB\n— 工程穩定性 —\n✗ Context Lost：1（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）"
   },
   "manifest": {
     "ktx2": false
@@ -4078,7 +4639,7 @@
       "name": "Character Lab 實際渲染：正面／背面／左右／近距離（角色確實畫出、亮度合理）",
       "kind": "render-evidence",
       "pass": true,
-      "detail": "6 視角；線框切換造成的畫面差異 9.4（> 1.5 代表角色確實在畫面中央）；見 cmp_character_lab.png"
+      "detail": "6 視角；線框切換造成的畫面差異 9.6（> 1.5 代表角色確實在畫面中央）；見 cmp_character_lab.png"
     },
     {
       "id": "C04",
@@ -4099,14 +4660,14 @@
       "name": "移動：鏡頭相對方向、行走 1.6 m/s／奔跑 4.0 m/s、貼地、動畫權重、滑步量",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "行走 4.44 m（沿鏡頭前方 4.44）速度 1.60、walk.001 權重 1.00；奔跑速度 4.00、run 權重 1.00；離地 0.0 cm；停止後 idle 1.00；滑步 2.6 cm/m"
+      "detail": "行走 4.26 m（沿鏡頭前方 4.26）速度 1.60、walk.001 權重 1.00；奔跑速度 4.00、run 權重 1.00；離地 0.0 cm；停止後 idle 1.00；滑步 3.2 cm/m"
     },
     {
       "id": "C07",
       "name": "碰撞：河流擋住、石橋可通行（橋面高度）、水車屋牆擋住、世界邊界、不卡死",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "河岸停在 x 26.26（water；前方水深 0.36 m）；過橋後 x 35.6、橋面最高 4.50 m、onDeck true；水車屋南牆前 z -11.00（牆 −10.6）；地圖邊界 x -72.93 ≥ −73"
+      "detail": "河岸停在 x 26.23（water；前方水深 0.36 m）；過橋後 x 35.5、橋面最高 4.50 m、onDeck true；水車屋南牆前 z -11.00（牆 −10.6）；地圖邊界 x -72.94 ≥ −73"
     },
     {
       "id": "C08",
@@ -4120,7 +4681,7 @@
       "name": "披風：待機垂落、奔跑後飄、急停回落、無穿透／過度拉伸／NaN、三檔品質",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "下擺在身後：待機 0.18 m、奔跑 0.68 m、急停後 0.23 m；最大拉伸 1.068、最大穿透 0.9 cm、NaN 重設 0；Low 仍飄動 0.78 m（LOD1）、High 0.88 m；披風模擬 1.70 ms／幀（SwiftShader 主機 CPU）"
+      "detail": "下擺在身後：待機 0.17 m、奔跑 0.68 m、急停後 0.23 m；最大拉伸 1.067、最大穿透 0.7 cm、NaN 重設 0；Low 仍飄動 0.78 m（LOD1）、High 0.87 m；披風模擬 2.00 ms／幀（SwiftShader 主機 CPU）"
     },
     {
       "id": "C10",
@@ -4134,14 +4695,14 @@
       "name": "完整世界預算（含角色，遊戲鏡頭）：Draw Calls ≤ 250、可見三角形 ≤ 300k — 預設（中）與低畫質、探索路線 8 點＋額外 8 點；高畫質另列",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "低：最多 DC 158／三角形 217506；中（預設）：最多 DC 179／三角形 280037；高（選用檔，不列入通過條件）：最多 DC 252／三角形 380556 ← 超出預算；三角形計數含陰影 Pass；逐點見 JSON worldBudget（幾何計數與裝置無關；FPS 需 iPhone 實測）"
+      "detail": "低：最多 DC 156／三角形 217506；中（預設）：最多 DC 181／三角形 279381；高（選用檔，不列入通過條件）：最多 DC 256／三角形 376556 ← 超出預算；三角形計數含陰影 Pass；逐點見 JSON worldBudget（幾何計數與裝置無關；FPS 需 iPhone 實測）"
     },
     {
       "id": "C12",
       "name": "GPU 貼圖記憶體估算（含角色）≤ 128 MB，無重複計算",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "貼圖合計（壓縮＋未壓縮＋環境）127.4 MB；分類：compressedTextures 90.7、uncompressedTextures 16.2、environment 20.5、shadowTargets 12.0、postTargets 0.0、framebuffer 2.5、geometry 30.5、cpu 251.5、other 0.0；GPU 總估算 139.4 MB；重複 0"
+      "detail": "貼圖合計（壓縮＋未壓縮＋環境）118.4 MB；分類：compressedTextures 90.7、uncompressedTextures 7.2、environment 20.5、shadowTargets 12.0、postTargets 0.0、framebuffer 2.5、geometry 38.8、cpu 251.5、other 0.0；GPU 總估算 130.4 MB；重複 0"
     },
     {
       "id": "C13",
@@ -4155,21 +4716,21 @@
       "name": "Context Lost 恢復（遊戲中）：角色、披風、貼圖恢復，仍可移動",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "恢復後仍在遊戲中、貼圖就緒 true、披風重設 69→70、可移動 1.96 m、畫面亮度 82、未恢復 0"
+      "detail": "恢復後仍在遊戲中、貼圖就緒 true、披風重設 69→70、可移動 2.07 m、畫面亮度 87、未恢復 0"
     },
     {
       "id": "C15",
       "name": "長時間穩定（模擬 10 分鐘遊戲時間的隨機操作）：無 NaN、未跌出世界、資源不增長",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "瀏覽器內 240 幀隨機操作（含 4 次拔收劍）：異常 0、網格 323→323、材質 103→103、貼圖快取 78→78；完整 10 分鐘長時間在單元測試 A-16／A-19 以純邏輯執行；iPhone 10 分鐘實測 PENDING"
+      "detail": "瀏覽器內 240 幀隨機操作（含 4 次拔收劍）：異常 0、網格 363→363、材質 106→106、貼圖快取 78→78；完整 10 分鐘長時間在單元測試 A-16／A-19 以純邏輯執行；iPhone 10 分鐘實測 PENDING"
     },
     {
       "id": "C17",
       "name": "效能量測工具（⚙ 選單，供 iPhone 實測）：欄位齊全、無法取得的指標標示 Unsupported",
       "kind": "browser-sim",
       "pass": true,
-      "detail": "面板顯示 true；2 幀／5.8 s；此處 FPS 0.3（SwiftShader，非 iPhone 效能）；DC 182／三角形 240347／Meshes 134／Bones 78；貼圖 127.4 MB；GPU Time Unsupported；JS Heap 149.7；判定 FAIL（軟體渲染下 FPS 必為 FAIL，屬預期）"
+      "detail": "面板顯示 true；2 幀／6.5 s；此處 FPS 0.3（SwiftShader，非 iPhone 效能）；DC 182／三角形 238893／Meshes 134／Bones 78；貼圖 118.4 MB；GPU Time Unsupported；JS Heap 159.3；判定 FAIL（軟體渲染下 FPS 必為 FAIL，屬預期）"
     },
     {
       "id": "C16",
