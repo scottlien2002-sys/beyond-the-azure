@@ -104,3 +104,8 @@ PCF 1024 為穩定基準；PCSS、CSM 2 層為品質候選；CSM 3 層不作預�
 - 使用者 iPhone 實測後認為 R1 跳躍不自然 → 重製跳躍動畫、物理同步、Foot IK、披風、鏡頭銜接；新增 Character Lab 跳躍測試工具。
 - 完成後停止，等待使用者 iPhone Safari 實機目視驗收（`docs/stage4/STAGE4_R2_IPHONE_CHECKLIST.md`）。R1 的 iPhone 效能量測仍待回報。
 - 若程式生成動作仍不足：需要 Jump_Idle／Jump_Walk_L/R／Jump_Run_L/R 動畫資產（見報告第 5 節），由使用者決定來源。
+
+## Stage 4-R3（2026-12-15，自主開發）
+- 使用者回報三段攻擊不自然 → 以逐格量測找出原因後修正上身轉動、頭部、持劍手臂與手腕、時間曲線、腳步、跑步出刀停穩；跳躍（R2）不變。
+- 完成後停止，等待使用者 iPhone Safari 實機目視驗收（`docs/stage4/STAGE4_R3_IPHONE_CHECKLIST.md`）。R1 效能量測、R2 跳躍驗收仍待回報。
+- 若程式生成動作仍不足：需要 Attack_A1／A2／A3（及選用的持劍待機、跑動出刀）動畫資產（見報告第 5 節），由使用者決定來源。

@@ -62,12 +62,12 @@
  "A2": {
   "durationS": 0.68,
   "startsAtS": 0.45,
-  "tipPathM": 4.5,
+  "tipPathM": 4.5162,
   "handRiseM": 0.5209
  },
  "A3": {
   "durationS": 0.92,
-  "tipPathM": 4.2763,
+  "tipPathM": 4.2761,
   "hipDropM": 0.17,
   "leanRad": 0.36
  },
@@ -83,7 +83,7 @@
  },
  "autoDraw": {
   "a1StartsAfterPressS": 1.2,
-  "maxSwordStepPerFrameM": 0.2662
+  "maxSwordStepPerFrameM": 0.2665
  },
  "attackMove": {
   "a1StepM": 0.2188,
@@ -109,10 +109,10 @@
   },
   "hiltToHandSocketM": 0,
   "elbowAngleRad": [
-   1.0626,
-   2.6994
+   1.0698,
+   2.6993
   ],
-  "wristFromRestRad": 1.5273,
+  "wristFromRestRad": 1.5378,
   "scabbardToHipDriftM": 0
  },
  "hitSweep": {
@@ -153,11 +153,11 @@
  },
  "capeAttack": {
   "hemSwayM": {
-   "A1": 0.2031,
-   "A2": 0.2896,
-   "A3": 0.6558
+   "A1": 0.203,
+   "A2": 0.2892,
+   "A3": 0.6555
   },
-  "maxStretch": 1.06,
+  "maxStretch": 1.0517,
   "maxPenetrationM": 0,
   "nanResets": 0,
   "enabled": true
@@ -202,8 +202,8 @@
    "A1": 100,
    "A2": 100,
    "A3": 100,
-   "capeMaxStretch": 1.0303,
-   "maxSwordStepPerFrameM": 0.2665
+   "capeMaxStretch": 1.03,
+   "maxSwordStepPerFrameM": 0.2668
   },
   "mixed": {
    "jumps": 35,
@@ -219,7 +219,7 @@
    "travelledM": 756,
    "jumps": 129,
    "attacks": 250,
-   "capeMaxStretch": 1.06,
+   "capeMaxStretch": 1.0604,
    "capeMaxPenetrationM": 0,
    "nanResets": 0
   }

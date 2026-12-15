@@ -634,17 +634,25 @@ export class Animator {
     };
     let bRho = 0, bPhi = 0, bc = Infinity;
     const RH = ATTACK_ARM.rollMax;
-    for (let i = -6; i <= 6; i++) {
-      const rho = (i / 6) * RH, su = setup(rho);
-      for (let k = -18; k < 18; k++) {
-        const phi = (k / 18) * Math.PI, c = score(su, rho, phi);
-        if (c < bc) { bc = c; bRho = rho; bPhi = phi; }
-      }
-    }
-    for (const st of [RH / 12, RH / 24]) for (const rho of [bRho - st, bRho, bRho + st]) {
-      if (Math.abs(rho) > RH) continue;
+    const tryAt = (rho: number, phis: number[]): void => {
+      if (Math.abs(rho) > RH + 1e-9) return;
       const su = setup(rho);
-      for (const phi of [bPhi - Math.PI / 36, bPhi, bPhi + Math.PI / 36]) { const c = score(su, rho, phi); if (c < bc) { bc = c; bRho = rho; bPhi = phi; } }
+      for (const phi of phis) { const c = score(su, rho, phi); if (c < bc) { bc = c; bRho = rho; bPhi = phi; } }
+    };
+    if (this.lastPhi === null || this.lastRho === null) {
+      // first frame of the arm: coarse search over everything
+      const phis = Array.from({ length: 18 }, (_, k) => ((k - 9) / 9) * Math.PI);
+      for (let i = -3; i <= 3; i++) tryAt((i / 3) * RH, phis);
+    } else {
+      // afterwards the answer moves little from frame to frame: search around last frame's choice
+      const r0 = this.lastRho, p0 = this.lastPhi;
+      const phis = Array.from({ length: 9 }, (_, k) => p0 + ((k - 4) * Math.PI) / 18);
+      for (const dr of [-RH / 4, -RH / 8, 0, RH / 8, RH / 4]) tryAt(r0 + dr, phis);
+    }
+    // refine around the best
+    for (const st of [RH / 16, RH / 32]) {
+      const r0 = bRho, p0 = bPhi;
+      for (const rho of [r0 - st, r0, r0 + st]) tryAt(rho, [p0 - Math.PI / 72, p0, p0 + Math.PI / 72]);
     }
     this.lastPhi = bPhi;
     this.lastRho = bRho;
