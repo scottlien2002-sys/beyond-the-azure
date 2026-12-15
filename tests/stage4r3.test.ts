@@ -36,6 +36,16 @@ test("R3-01 trunk: the chest really turns and leans as far as the keys say (R1: 
   assert.ok(S.A3.chestLeanMaxDeg! > 18, `A3 folds forward over the chop (${S.A3.chestLeanMaxDeg}°)`);
 });
 
+test("R3-12 cape: the pinned collar is not stretched by the attack (shoulder follow kept small; R1 limit < 1.15)", () => {
+  for (const dt of [1 / 60, 0.1]) {
+    const t = traceCombo({ dt });
+    const ms = Math.max(...t.rows.map((x) => x.capeStretch));
+    assert.ok(ms < 1.1, `dt ${dt}: cape stretch ${ms}`);
+    (MET.capeStretch ??= {} as Record<string, number>) as Record<string, number>;
+    (MET.capeStretch as Record<string, number>)[dt === 0.1 ? "dt100ms" : "dt60Hz"] = r3(ms);
+  }
+});
+
 test("R3-02 head: follows the chest part of the way, never turns against it", () => {
   for (const id of IDS) {
     const r = full(id);

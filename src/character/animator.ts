@@ -103,11 +103,11 @@ export interface AnimState {
 const ROLL_LIMIT = 0.55;
 /** Stage 4-R3: cumulative [yaw, lean] shares of the attack turn from the pelvis up (hip, waist, spine1, spine2) */
 export const ATTACK_TRUNK: readonly (readonly [number, number])[] = [[0.35, 0.3], [0.55, 0.55], [0.8, 0.8], [1, 1]];
-/** how much of the chest's turn / lean the head keeps (world) */
-export const ATTACK_HEAD = { yaw: 0.35, lean: 0.5 } as const;
+/** how much of the chest's turn / lean the head keeps (world), and the neck base below it */
+export const ATTACK_HEAD = { yaw: 0.35, lean: 0.5, neckYaw: 0.9, neckLean: 0.85 } as const;
 /** Stage 4-R3 attack arm: clavicle follow (share of the reach, max turn rad), soft reach (share of arm length where it
  *  starts / its limit), how much the elbow is placed for a straight wrist, wrist bend / forearm roll limits (rad) */
-export const ATTACK_ARM = { clavFollow: 0.2, clavMax: 0.2, softFrom: 0.86, reachMax: 0.965, swingMax: 1.3, twistMin: -0.35, twistMax: 3.0, swingEasy: 0.75, twistEasy: [-0.1, 1.6] as const, comboMax: 2.02, rollMax: 1.4, rollCost: 0.35 } as const;
+export const ATTACK_ARM = { clavFollow: 0.06, clavMax: 0.05, softFrom: 0.86, reachMax: 0.965, swingMax: 1.3, twistMin: -0.35, twistMax: 3.0, swingEasy: 0.75, twistEasy: [-0.1, 1.6] as const, comboMax: 2.02, rollMax: 1.4, rollCost: 0.35 } as const;
 type ArmIdsT = Body["arms"][0];
 /** fastest a stepping foot travels (m/s) when it is at least 3 cm off the ground; slower the lower it is */
 const ATTACK_STEP_SPEED = 4.5;
@@ -469,7 +469,12 @@ export class Animator {
       pose.setWorldRot(jn, qMul(qMul(qYaw(tw * ys), qMul(qAxis([1, 0, 0], lean * ls), qAxis([0, 0, 1], side * ls))), pose.rot(jn)));
     });
     // head: follows the chest part of the way (eyes stay on the target in front), gives back part of the lean
-    pose.setWorldRot(body.neck, qMul(qMul(qYaw(tw * ATTACK_HEAD.yaw), qMul(qAxis([1, 0, 0], lean * ATTACK_HEAD.lean), qAxis([0, 0, 1], side * ATTACK_HEAD.lean))), pose.rot(body.neck)));
+    // the neck base stays with the chest (the collar and the cape's pinned rows are skinned to it — turning it back
+    // against an 80° chest turn stretched the collar by 20%); the head itself turns back towards the front
+    pose.setWorldRot(body.neck, qMul(qMul(qYaw(tw * ATTACK_HEAD.neckYaw), qMul(qAxis([1, 0, 0], lean * ATTACK_HEAD.neckLean), qAxis([0, 0, 1], side * ATTACK_HEAD.neckLean))), pose.rot(body.neck)));
+    const headOld = pose.rot(body.head);
+    pose.fkFrom(body.neck);
+    pose.setWorldRot(body.head, qMul(qMul(qYaw(tw * ATTACK_HEAD.yaw), qMul(qAxis([1, 0, 0], lean * ATTACK_HEAD.lean), qAxis([0, 0, 1], side * ATTACK_HEAD.lean))), headOld));
     pose.fkFrom(body.hip);
     this.state.attackTwist = tw;
     this.state.attackChestTurn = Math.atan2(Math.sin(chestYaw() - yaw0), Math.cos(chestYaw() - yaw0));

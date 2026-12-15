@@ -33,7 +33,7 @@ export interface ARow {
   twAuth: number; chestYaw: number; pelvisYaw: number; chestPitch: number; chestRoll: number; headYaw: number;
   elbow: number; shoulderElev: number; wrist: number; wSwing: number; wTwist: number; askSw: number; askTw: number; useTw: number; reach: number; wristL: number; elbowL: number;
   tipSpeed: number; tip: V3; base: V3; gripErr: number; leftOnHilt: number;
-  footSlide: number; slideFoot: number; footH: number[]; lag: number[]; bladeErr: number; capeClear: number; swordTurn: number; clear: number; clearPart: string;
+  footSlide: number; slideFoot: number; footH: number[]; lag: number[]; bladeErr: number; capeClear: number; capeStretch: number; swordTurn: number; clear: number; clearPart: string;
 }
 
 /** world yaw / pitch / roll of a joint's change from its bind orientation (how far it has turned) */
@@ -133,7 +133,7 @@ export function traceCombo(opts: { dt?: number; presses?: readonly number[]; sec
       t, atk: co.attack, u: co.u, phase: co.phase, w: co.weight, twAuth: (fk?.twist ?? 0) * co.weight,
       chestYaw: turn(an, b.spine2).yaw, pelvisYaw: turn(an, b.hip).yaw, chestPitch: turn(an, b.spine2).pitch, chestRoll: turn(an, b.spine2).roll, headYaw: turn(an, b.head).yaw,
       elbow: elbowOf(R), shoulderElev: ang(up, [0, -1, 0]) * DEG, wrist: wristOf(R), wSwing, wTwist, reach, askSw: an.state.wristSwingAsked * DEG, askTw: an.state.wristTwistAsked * DEG, useTw: an.state.wristTwist * DEG, wristL: wristOf(L), elbowL: elbowOf(L),
-      tipSpeed: sp, tip, base, gripErr, leftOnHilt, footSlide: slide, slideFoot, footH, lag: [...an.state.attackFootLag], bladeErr: an.state.attackBladeErr * DEG, capeClear, swordTurn, clear, clearPart: part,
+      tipSpeed: sp, tip, base, gripErr, leftOnHilt, footSlide: slide, slideFoot, footH, lag: [...an.state.attackFootLag], bladeErr: an.state.attackBladeErr * DEG, capeClear, capeStretch: cape.stats.maxStretch, swordTurn, clear, clearPart: part,
     });
     if (grab.includes(f)) {
       const lift = (m: ArrayLike<number>) => { const o = Array.from(m); o[13] = o[13]! + s.y; return o; };
