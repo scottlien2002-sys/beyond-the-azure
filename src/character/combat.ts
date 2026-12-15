@@ -33,7 +33,7 @@ export interface AttackDef {
 export const ATTACKS: Record<AttackId, AttackDef> = {
   A1: { id: "A1", name: "橫斬", duration: 0.6, windupEnd: 0.3, activeEnd: 0.56, cancel: 0.74, next: "A2", lunge: 0.22, lungeFrom: 0.2, lungeTo: 0.5, stance: 1, stepInFrom: 0.58, stepInTo: 0.72 },
   A2: { id: "A2", name: "反向斜上斬", duration: 0.68, windupEnd: 0.32, activeEnd: 0.58, cancel: 0.76, next: "A3", lunge: 0.18, lungeFrom: 0.22, lungeTo: 0.52, stance: 0, stepInFrom: 0.6, stepInTo: 0.74 },
-  A3: { id: "A3", name: "強力下劈", duration: 0.92, windupEnd: 0.42, activeEnd: 0.6, cancel: 1, next: null, lunge: 0.4, lungeFrom: 0.36, lungeTo: 0.58, stance: 1, stepInFrom: 0.7, stepInTo: 0.84 },
+  A3: { id: "A3", name: "強力下劈", duration: 0.92, windupEnd: 0.42, activeEnd: 0.6, cancel: 1, next: null, lunge: 0.4, lungeFrom: 0.36, lungeTo: 0.58, stance: 1, stepInFrom: 0.64, stepInTo: 0.78 },
 };
 
 export const COMBAT = {
@@ -247,11 +247,13 @@ export interface AttackKey {
   footR: V3;
   /** left hand: 0 = free (counter-balance), 1 = on the hilt below the right hand */
   twoHand: number;
+  /** Stage 4-R3: how much the motion flows through this key (1 = full speed, 0 = the body comes to rest on it) */
+  flow: number;
 }
 
-export interface AttackFrame extends Omit<AttackKey, "u"> {}
+export interface AttackFrame extends Omit<AttackKey, "u" | "flow"> {}
 
-const K = (u: number, grip: V3, tip: V3, edge: V3, pole: V3, twist: number, lean: number, side: number, pelvis: V3, footL: V3, footR: V3, twoHand = 0): AttackKey => ({ u, grip, tip: norm(tip), edge: norm(edge), pole: norm(pole), twist, lean, side, pelvis, footL, footR, twoHand });
+const K = (u: number, grip: V3, tip: V3, edge: V3, pole: V3, twist: number, lean: number, side: number, pelvis: V3, footL: V3, footR: V3, twoHand = 0, flow = 1): AttackKey => ({ u, grip, tip: norm(tip), edge: norm(edge), pole: norm(pole), twist, lean, side, pelvis, footL, footR, twoHand, flow });
 
 /** guard pose the attacks start from and return to (matches the armed idle of the animator closely enough to blend) */
 export const GUARD: AttackFrame = { grip: [-0.1, -0.5, 0.22], tip: norm([-0.1, -0.2, 0.97]), edge: norm([0, -1, 0.2]), pole: norm([-0.35, 0.1, -1]), twist: 0, lean: 0, side: 0, pelvis: [0, 0, 0], footL: [0, 0, 0], footR: [0, 0, 0], twoHand: 0 };
@@ -262,8 +264,8 @@ export const GUARD: AttackFrame = { grip: [-0.1, -0.5, 0.22], tip: norm([-0.1, -
  */
 const A1: AttackKey[] = [
   K(0.0, GUARD.grip, GUARD.tip, GUARD.edge, GUARD.pole, 0, 0, 0, [0, 0, 0], [0, 0, 0], [0, 0, 0]),
-  K(0.16, [-0.2, -0.22, 0.12], [-0.55, 0.35, 0.5], [0.4, -0.2, 0.9], [-0.5, -0.5, -0.7], -0.45, 0.03, -0.04, [-0.03, -0.03, -0.03], [0, 0, 0], [0, 0, 0]),
-  K(0.3, [-0.3, -0.1, 0.04], [-0.9, 0.22, -0.2], [0.2, 0, 1], [-0.45, -0.55, -0.7], -0.8, 0.05, -0.07, [-0.05, -0.05, -0.05], [0.02, 0.05, 0.06], [0, 0, 0]),
+  K(0.16, [-0.2, -0.2, 0.14], [-0.6, 0.35, 0.55], [0.4, -0.2, 0.9], [-0.5, -0.5, -0.7], -0.4, 0.03, -0.04, [-0.03, -0.03, -0.03], [0, 0, 0], [0, 0, 0]),
+  K(0.3, [-0.3, -0.1, 0.08], [-0.92, 0.3, 0.1], [0.15, 0, 1], [-0.45, -0.55, -0.7], -0.7, 0.05, -0.07, [-0.05, -0.05, -0.05], [0.02, 0.05, 0.06], [0, 0, 0]),
   K(0.4, [-0.2, -0.13, 0.46], [-0.55, 0.06, 0.83], [0.8, 0, 0.6], [-0.4, -0.75, -0.5], -0.25, 0.12, 0, [0, -0.07, 0.04], [0.03, 0.02, 0.14], [0, 0, 0]),
   K(0.48, [-0.04, -0.16, 0.54], [0.1, 0, 1], [1, 0, 0], [-0.3, -0.85, -0.4], 0.3, 0.14, 0.04, [0.03, -0.08, 0.07], [0.03, 0, 0.16], [0, 0, 0]),
   K(0.56, [0.16, -0.2, 0.44], [0.72, -0.06, 0.69], [0.7, 0, -0.7], [-0.2, -0.9, -0.35], 0.7, 0.12, 0.06, [0.05, -0.07, 0.08], [0.03, 0, 0.16], [0, 0, 0]),
@@ -278,12 +280,12 @@ const A1: AttackKey[] = [
  */
 const A2: AttackKey[] = [
   K(0.0, [0.24, -0.3, 0.3], [0.8, -0.2, 0.55], [0.4, -0.5, -0.75], [-0.2, -0.85, -0.45], 0.55, 0.08, 0.04, [0.03, -0.05, 0.05], [0.03, 0, 0.16], [0, 0, 0]),
-  K(0.18, [0.26, -0.46, 0.2], [0.72, -0.6, 0.1], [-0.3, -0.55, 0.78], [-0.3, -0.5, -0.8], 0.75, 0.16, 0.1, [0.06, -0.1, 0.03], [0.03, 0, 0.16], [0, 0, 0]),
-  K(0.32, [0.25, -0.52, 0.16], [0.55, -0.8, -0.15], [-0.5, -0.4, 0.75], [-0.35, -0.4, -0.85], 0.85, 0.2, 0.12, [0.07, -0.13, 0.02], [0.03, 0, 0.16], [-0.02, 0.05, 0.05]),
+  K(0.18, [0.24, -0.4, 0.3], [0.75, -0.48, 0.45], [-0.3, -0.55, 0.78], [-0.3, -0.5, -0.8], 0.75, 0.16, 0.1, [0.06, -0.1, 0.03], [0.03, 0, 0.16], [0, 0, 0]),
+  K(0.32, [0.22, -0.44, 0.3], [0.68, -0.58, 0.45], [-0.5, -0.4, 0.75], [-0.35, -0.4, -0.85], 0.85, 0.2, 0.12, [0.07, -0.13, 0.02], [0.03, 0, 0.16], [-0.02, 0.05, 0.05]),
   K(0.42, [0.04, -0.34, 0.5], [0.25, -0.3, 0.92], [-0.75, 0.55, 0.35], [-0.5, -0.65, -0.55], 0.3, 0.12, 0.03, [0.02, -0.09, 0.07], [0.03, 0, 0.16], [-0.03, 0.02, 0.16]),
   K(0.5, [-0.16, -0.08, 0.52], [-0.2, 0.42, 0.88], [-0.65, 0.72, 0.2], [-0.6, -0.6, -0.5], -0.25, 0.04, -0.04, [-0.02, -0.05, 0.09], [0.03, 0, 0.16], [-0.03, 0, 0.2]),
-  K(0.58, [-0.3, 0.2, 0.34], [-0.55, 0.78, 0.3], [-0.5, 0.3, -0.8], [-0.7, -0.45, -0.55], -0.65, -0.04, -0.08, [-0.05, -0.02, 0.08], [0.03, 0, 0.16], [-0.03, 0, 0.2]),
-  K(0.76, [-0.3, 0.14, 0.2], [-0.5, 0.82, 0.25], [-0.4, 0.2, -0.9], [-0.65, -0.5, -0.55], -0.55, -0.02, -0.06, [-0.03, -0.02, 0.05], [0.03, 0, 0], [-0.03, 0, 0.2]),
+  K(0.58, [-0.3, 0.08, 0.38], [-0.62, 0.62, 0.48], [-0.5, 0.3, -0.8], [-0.7, -0.45, -0.55], -0.65, -0.04, -0.08, [-0.05, -0.02, 0.08], [0.03, 0, 0.16], [-0.03, 0, 0.2]),
+  K(0.76, [-0.28, 0.04, 0.26], [-0.55, 0.68, 0.42], [-0.4, 0.2, -0.9], [-0.65, -0.5, -0.55], -0.55, -0.02, -0.06, [-0.03, -0.02, 0.05], [0.03, 0, 0], [-0.03, 0, 0.2]),
   K(0.88, [-0.2, -0.2, 0.22], [-0.3, 0.3, 0.9], [-0.2, -0.6, -0.75], [-0.5, -0.2, -0.85], -0.25, 0, -0.03, [-0.01, -0.01, 0.02], [0.01, 0, 0], [-0.02, 0.045, 0.1]),
   K(1.0, GUARD.grip, GUARD.tip, GUARD.edge, GUARD.pole, 0, 0, 0, [0, 0, 0], [0, 0, 0], [0, 0, 0]),
 ];
@@ -293,18 +295,42 @@ const A2: AttackKey[] = [
  * back, then the hips drop and the torso folds forward as the blade comes down in front; a short hold, then the guard.
  */
 const A3: AttackKey[] = [
-  K(0.0, [-0.3, 0.14, 0.2], [-0.5, 0.82, 0.25], [-0.4, 0.2, -0.9], [-0.65, -0.5, -0.55], -0.55, -0.02, -0.06, [-0.03, -0.02, 0.05], [0.03, 0, 0], [-0.03, 0, 0.2]),
+  K(0.0, [-0.28, 0.04, 0.26], [-0.55, 0.68, 0.42], [-0.4, 0.2, -0.9], [-0.65, -0.5, -0.55], -0.55, -0.02, -0.06, [-0.03, -0.02, 0.05], [0.03, 0, 0], [-0.03, 0, 0.2]),
   K(0.2, [0.06, 0.3, 0.16], [-0.1, 0.95, -0.2], [0, 0.3, 0.95], [-0.7, 0.1, 0.4], -0.2, -0.06, -0.02, [0, 0.0, 0], [0.02, 0, 0], [-0.02, 0, 0.2], 1),
-  K(0.42, [0.17, 0.4, 0.0], [0, 0.7, -0.7], [0, 0.7, 0.7], [-0.75, 0.15, 0.45], 0, -0.14, 0, [0, 0.02, -0.04], [0, 0.06, 0.1], [0, 0, 0.2], 1),
-  K(0.5, [0.17, 0.26, 0.46], [0, 0.72, 0.69], [0, -0.69, 0.72], [-0.75, -0.3, 0.3], 0, 0.12, 0, [0, -0.07, 0.08], [0, 0.02, 0.3], [0, 0, 0.2], 1),
+  K(0.42, [0.17, 0.4, 0.0], [0, 0.7, -0.7], [0, 0.7, 0.7], [-0.75, 0.15, 0.45], 0, -0.1, 0, [0, -0.025, -0.03], [0, 0.07, 0.12], [0, 0, 0.2], 1),
+  K(0.5, [0.17, 0.16, 0.44], [0, 0.6, 0.8], [0, -0.8, 0.6], [-0.75, -0.3, 0.3], 0, 0.12, 0, [0, -0.07, 0.08], [0, 0.045, 0.28], [0, 0, 0.2], 1),
   K(0.6, [0.17, -0.4, 0.44], [0, -0.42, 0.91], [0, -0.91, -0.42], [-0.7, -0.6, -0.2], 0, 0.36, 0, [0, -0.17, 0.12], [0, 0, 0.34], [0, 0, 0.2], 1),
   K(0.7, [0.17, -0.43, 0.42], [0, -0.46, 0.89], [0, -0.89, -0.46], [-0.7, -0.6, -0.2], 0, 0.38, 0, [0, -0.18, 0.12], [0, 0, 0.34], [0, 0, 0.2], 1),
   K(0.84, [0.06, -0.46, 0.34], [-0.04, -0.34, 0.94], [0, -0.95, -0.2], [-0.55, -0.4, -0.6], 0, 0.2, 0, [0, -0.1, 0.1], [0, 0, 0.34], [0, 0, 0], 0.6),
-  K(0.93, [-0.04, -0.48, 0.27], [-0.08, -0.26, 0.96], [0, -1, 0.1], [-0.42, -0.1, -0.9], 0, 0.07, 0, [0, -0.03, 0.04], [0, 0.05, 0.16], [0, 0, 0], 0.15),
+  K(0.93, [-0.04, -0.48, 0.27], [-0.08, -0.26, 0.96], [0, -1, 0.1], [-0.42, -0.1, -0.9], 0, 0.07, 0, [0, -0.03, 0.04], [0, 0.05, 0.12], [0, 0, 0], 0.15),
   K(1.0, GUARD.grip, GUARD.tip, GUARD.edge, GUARD.pole, 0, 0, 0, [0, 0, 0], [0, 0, 0], [0, 0, 0]),
 ];
 
 export const ATTACK_KEYS: Record<AttackId, AttackKey[]> = { A1, A2, A3 };
+
+/**
+ * Stage 4-R3: A3 steps on its own track. The heavy chop lunges 0.4 m: the left foot goes forward under the cut, the
+ * right (planted) foot follows in the recovery (stepIn 0.64–0.78), then the left foot comes back to the guard —
+ * one foot at a time (R1 lifted both feet together at u ≈ 0.8 and left the last step for the blend-out, where the
+ * held foot slid back to the guard).
+ */
+const smooth01 = (t: number): number => t * t * (3 - 2 * t);
+const FOOT_KEYS: Partial<Record<AttackId, { u: number; l: V3; r: V3 }[]>> = {
+  A3: [
+    { u: 0, l: [0.03, 0, 0], r: [-0.03, 0, 0.2] },
+    { u: 0.2, l: [0.02, 0, 0], r: [-0.02, 0, 0.2] },
+    { u: 0.3, l: [0.01, 0.035, 0.03], r: [0, 0, 0.2] },
+    { u: 0.42, l: [0, 0.07, 0.14], r: [0, 0, 0.2] },
+    { u: 0.52, l: [0, 0.035, 0.3], r: [0, 0, 0.2] },
+    { u: 0.58, l: [0, 0, 0.34], r: [0, 0, 0.2] },
+    { u: 0.64, l: [0, 0, 0.34], r: [0, 0, 0.2] },
+    { u: 0.78, l: [0, 0, 0.34], r: [0, 0, 0] },
+    { u: 0.86, l: [0, 0.055, 0.2], r: [0, 0, 0] },
+    { u: 0.93, l: [0, 0.02, 0.03], r: [0, 0, 0] },
+    { u: 0.97, l: [0, 0, 0], r: [0, 0, 0] },
+    { u: 1, l: [0, 0, 0], r: [0, 0, 0] },
+  ],
+};
 
 const mix = (a: AttackFrame, b: AttackFrame, t: number): AttackFrame => ({
   grip: lerp3(a.grip, b.grip, t),
@@ -321,19 +347,166 @@ const mix = (a: AttackFrame, b: AttackFrame, t: number): AttackFrame => ({
 });
 export { mix as mixAttackFrame };
 
-/** Catmull-Rom through the keys for positions (no corners in the blade path), eased linear for the rest */
+/**
+ * Stage 4-R3 timing. The keys say WHERE the body and blade go; when they get there is given by a speed profile laid
+ * over the real distance travelled (blade tip around the pelvis plus grip, trunk turn and lean), phase by phase:
+ *   wind-up  — from rest, a smooth bell that slows into the loaded position (near-stop, `load` × strike mean speed)
+ *   strike   — accelerates out of the load, fastest at `peakAt` of the live window (the hit), still moving at the end
+ *   recovery — the follow-through dies away (`follow` × strike mean at its start), then an eased return to the guard
+ * The phase borders stay at the same key positions, so the live (hit) window covers the same part of the cut as
+ * before. R1 timed by the key spacing alone: A1 wound up at 2/3 of its strike speed, went from 3 to 54 m/s at the
+ * tip in one frame out of the load and stopped from 33 to 6 m/s in two frames after the cut.
+ */
+export interface AttackTiming { load: number; peakAt: number; follow: number; windPeakAt: number }
+export const ATTACK_TIMING: Record<AttackId, AttackTiming> = {
+  A1: { load: 0.1, peakAt: 0.5, follow: 0.55, windPeakAt: 0.36 },
+  A2: { load: 0.1, peakAt: 0.5, follow: 0.55, windPeakAt: 0.45 },
+  A3: { load: 0.06, peakAt: 0.5, follow: 0.3, windPeakAt: 0.4 },
+};
+
+const BLADE_REACH = 0.95;
+/** a scalar "how far has everything moved" between two key samples (m-ish) */
+function keyDistance(a: AttackFrame, b: AttackFrame): number {
+  const pt = (f: AttackFrame): V3 => {
+    const g = f.grip, t = f.tip;
+    const x = g[0] + t[0] * BLADE_REACH, y = g[1] + t[1] * BLADE_REACH, z = g[2] + t[2] * BLADE_REACH;
+    const c = Math.cos(f.twist), sn = Math.sin(f.twist);
+    return [c * x + sn * z, y, -sn * x + c * z];
+  };
+  const pa = pt(a), pb = pt(b);
+  const d = (u: V3, v: V3): number => Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]);
+  return d(pa, pb) + 0.5 * d(a.grip, b.grip) + 0.35 * Math.abs(a.twist - b.twist) + 0.5 * Math.abs(a.lean - b.lean) + 0.5 * d(a.pelvis, b.pelvis);
+}
+
+/** u → key position, as a table (built once per attack) */
+const WARP_N = 480;
+const warps = new Map<AttackId, Float64Array>();
+function warpFor(id: AttackId): Float64Array {
+  let w = warps.get(id);
+  if (w) return w;
+  const M = 1200;
+  const cum = new Float64Array(M + 1);
+  let prev = sampleKeys(id, 0);
+  for (let i = 1; i <= M; i++) {
+    const f = sampleKeys(id, i / M);
+    cum[i] = cum[i - 1]! + keyDistance(prev, f);
+    prev = f;
+  }
+  const at = (sv: number): number => cum[Math.round(clamp(sv, 0, 1) * M)]!;
+  const sToU = (d: number): number => {
+    let lo = 0, hi = M;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m]! < d) lo = m; else hi = m; }
+    const d0 = cum[lo]!, d1 = cum[hi]!;
+    return (lo + (d1 > d0 ? (d - d0) / (d1 - d0) : 0)) / M;
+  };
+  const def = ATTACKS[id], tm = ATTACK_TIMING[id];
+  // an attack that hands over to the next one is also pinned at its hand-over point (the pose there is the next
+  // attack's first key) and comes to rest on it; the rest of its recovery is the way back to the guard
+  const chained = def.next !== null && def.cancel < 1;
+  const segs: (readonly [number, number])[] = chained
+    ? [[0, def.windupEnd], [def.windupEnd, def.activeEnd], [def.activeEnd, def.cancel], [def.cancel, 1]]
+    : [[0, def.windupEnd], [def.windupEnd, def.activeEnd], [def.activeEnd, 1]];
+  const L = segs.map(([a, b]) => at(b) - at(a));
+  const vAct = L[1]! / (segs[1]![1] - segs[1]![0]);
+  const ends: readonly (readonly [number, number])[] = chained
+    ? [[0, tm.load * vAct], [tm.load * vAct, tm.follow * vAct], [tm.follow * vAct, 0], [0, 0]]
+    : [[0, tm.load * vAct], [tm.load * vAct, tm.follow * vAct], [tm.follow * vAct, 0]];
+  const peaks = chained ? [tm.windPeakAt, tm.peakAt, 0.3, 0.5] : [tm.windPeakAt, tm.peakAt, 0.35];
+  // speed in a segment: a straight line between the end speeds plus a skewed bell sized to cover the distance; when
+  // the end speeds alone would cover too much (a short follow-through), the line sags (power k) instead
+  const shape = (seg: number, tau: number, T: number): number => {
+    const [va, vb] = ends[seg]!;
+    const p = Math.log(0.5) / Math.log(clamp(peaks[seg]!, 0.05, 0.95));
+    const bell = (x: number): number => Math.sin(Math.PI * Math.pow(x, p));
+    let bellInt = 0;
+    for (let i = 0; i < 200; i++) bellInt += bell((i + 0.5) / 200) / 200;
+    let k = 1;
+    const baseInt = (kk: number): number => (va + vb) / 2 * (kk === 1 ? 1 : 0) + (kk === 1 ? 0 : va / (kk + 1) + vb / (kk + 1));
+    while (baseInt(k) * T > L[seg]! && k < 12) k += 0.25;
+    const base = (x: number): number => (k === 1 ? va * (1 - x) + vb * x : va * Math.pow(1 - x, k) + vb * Math.pow(x, k));
+    const A = Math.max(0, (L[seg]! / T - baseInt(k)) / bellInt);
+    return base(tau) + A * bell(tau);
+  };
+  w = new Float64Array(WARP_N + 1);
+  for (let sgi = 0; sgi < segs.length; sgi++) {
+    const [a, b] = segs[sgi]!, T = b - a;
+    const i0 = Math.round(a * WARP_N), i1 = Math.round(b * WARP_N);
+    // integrate the speed over the segment, then scale to the exact length (the numeric bell is approximate)
+    const raw: number[] = [0];
+    for (let i = i0 + 1; i <= i1; i++) {
+      const t0 = (i - 1 - i0) / (i1 - i0), t1 = (i - i0) / (i1 - i0);
+      raw.push(raw[raw.length - 1]! + 0.5 * (shape(sgi, t0, T) + shape(sgi, t1, T)) * (T / (i1 - i0)));
+    }
+    const tot = raw[raw.length - 1]! || 1;
+    for (let i = i0; i <= i1; i++) w[i] = sToU(at(a) + (L[sgi]! * raw[i - i0]!) / tot);
+  }
+  w[0] = 0; w[WARP_N] = 1;
+  warps.set(id, w);
+  return w;
+}
+
+/** key position (0…1) shown at time u of the attack */
+export function attackWarp(id: AttackId, u: number): number {
+  const w = warpFor(id);
+  const x = clamp(u, 0, 1) * WARP_N, i = Math.min(WARP_N - 1, Math.floor(x));
+  return w[i]! + (w[i + 1]! - w[i]!) * (x - i);
+}
+
 export function sampleAttack(id: AttackId, u: number): AttackFrame {
+  const f = sampleKeys(id, attackWarp(id, u));
+  // the feet keep the attack's own clock: their steps go with the lunge (root motion), which runs on u
+  const ft = FOOT_KEYS[id];
+  if (ft) {
+    let i = 0;
+    while (i < ft.length - 2 && u > ft[i + 1]!.u) i++;
+    const a = ft[i]!, b = ft[i + 1]!;
+    const t = smooth01(clamp((u - a.u) / Math.max(1e-6, b.u - a.u), 0, 1));
+    f.footL = lerp3(a.l, b.l, t);
+    f.footR = lerp3(a.r, b.r, t);
+  } else {
+    const g = sampleKeys(id, u);
+    f.footL = g.footL;
+    f.footR = g.footR;
+  }
+  return f;
+}
+
+/**
+ * Stage 4-R3: every channel goes through a non-uniform Catmull-Rom (Hermite with tangents scaled by the real key
+ * spacing), so position AND velocity are continuous over time. R1 used a uniform Catmull-Rom on the grip only (its
+ * velocity jumped at every key because the keys are not evenly spaced) and straight lines for the blade direction,
+ * twist being the exception — the tip turned at a constant rate between keys and changed rate at once at each key.
+ */
+export function sampleKeys(id: AttackId, u: number): AttackFrame {
   const keys = ATTACK_KEYS[id];
   u = clamp(u, 0, 1);
   let i = 0;
   while (i < keys.length - 2 && u > keys[i + 1]!.u) i++;
   const a = keys[i]!, b = keys[i + 1]!;
-  const t = clamp((u - a.u) / Math.max(1e-6, b.u - a.u), 0, 1);
-  const f = mix(a, b, t);
+  const h = Math.max(1e-6, b.u - a.u);
+  const t = clamp((u - a.u) / h, 0, 1);
   const p0 = keys[Math.max(0, i - 1)]!, p3 = keys[Math.min(keys.length - 1, i + 2)]!;
-  const cr = (x0: number, x1: number, x2: number, x3: number): number => 0.5 * (2 * x1 + (-x0 + x2) * t + (2 * x0 - 5 * x1 + 4 * x2 - x3) * t * t + (-x0 + 3 * x1 - 3 * x2 + x3) * t * t * t);
-  f.grip = [cr(p0.grip[0], a.grip[0], b.grip[0], p3.grip[0]), cr(p0.grip[1], a.grip[1], b.grip[1], p3.grip[1]), cr(p0.grip[2], a.grip[2], b.grip[2], p3.grip[2])];
-  f.twist = cr(p0.twist, a.twist, b.twist, p3.twist);
+  // tangents per unit u: centred differences over the neighbouring keys; zero at the first and last key (the guard)
+  const tanA = i === 0 ? 0 : (a.flow * h) / Math.max(1e-6, b.u - p0.u);
+  const tanB = i + 2 > keys.length - 1 ? 0 : (b.flow * h) / Math.max(1e-6, p3.u - a.u);
+  const t2 = t * t, t3 = t2 * t;
+  const h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
+  const n = (x0: number, x1: number, x2: number, x3: number): number => h00 * x1 + h10 * (x2 - x0) * tanA + h01 * x2 + h11 * (x3 - x1) * tanB;
+  const v = (k: (q: AttackKey) => V3): V3 => {
+    const A = k(a), B = k(b), P = k(p0), Q3 = k(p3);
+    return [n(P[0], A[0], B[0], Q3[0]), n(P[1], A[1], B[1], Q3[1]), n(P[2], A[2], B[2], Q3[2])];
+  };
+  const f = mix(a, b, t);
+  f.grip = v((q) => q.grip);
+  f.tip = norm(v((q) => q.tip), f.tip);
+  f.edge = norm(v((q) => q.edge), f.edge);
+  f.pole = norm(v((q) => q.pole), f.pole);
+  f.pelvis = v((q) => q.pelvis);
+  f.footL = v((q) => q.footL);
+  f.footR = v((q) => q.footR);
+  f.twist = n(p0.twist, a.twist, b.twist, p3.twist);
+  f.lean = n(p0.lean, a.lean, b.lean, p3.lean);
+  f.side = n(p0.side, a.side, b.side, p3.side);
   return f;
 }
 

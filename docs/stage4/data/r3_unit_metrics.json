@@ -1,0 +1,202 @@
+{
+ "standing": {
+  "A1": {
+   "authoredTurnDeg": 80.807,
+   "chestTurnDeg": 80.887,
+   "pelvisTurnDeg": 28.283,
+   "chestLeanMaxDeg": 8.641,
+   "headTurnDeg": 28.283,
+   "elbowMinDeg": 32.896,
+   "elbowMaxDeg": 107.565,
+   "shoulderElevMaxDeg": 72.463,
+   "wristMaxDeg": 114.738,
+   "wristSwingMaxDeg": 74.551,
+   "wristTwistMaxDeg": 106.928,
+   "reachMax": 0.958,
+   "wristLMaxDeg": 0,
+   "tipSpeedPeak": 46.512,
+   "tipSpeedPeakAtU": 0.444,
+   "tipSpeedPeakPhase": "Active",
+   "tipSpeedLiveAvg": 31.334,
+   "tipSpeedWindupAvg": 16.249,
+   "gripErrMax": 0.087,
+   "leftHiltMin": 0.467,
+   "footSlideMax": 0,
+   "bothFeetUpFrames": 0,
+   "bladeErrMaxDeg": 0.891,
+   "bladeErrLiveMaxDeg": 0.891,
+   "swordTurnMaxDegPerFrame": 32.562,
+   "tipSpeedStepMax": 13.184,
+   "windupToStrikeSpeed": 0.519,
+   "capeClearMin": 0.359,
+   "capeCloseFrames": 0,
+   "footLagMax": 0.07,
+   "bladeClearMin": 0.264,
+   "bladeClearPart": "scabbard"
+  },
+  "A2": {
+   "authoredTurnDeg": 88.44,
+   "chestTurnDeg": 88.576,
+   "pelvisTurnDeg": 30.954,
+   "chestLeanMaxDeg": 12.198,
+   "headTurnDeg": 30.954,
+   "elbowMinDeg": 32.301,
+   "elbowMaxDeg": 90.012,
+   "shoulderElevMaxDeg": 104.836,
+   "wristMaxDeg": 115.737,
+   "wristSwingMaxDeg": 71.568,
+   "wristTwistMaxDeg": 106.954,
+   "reachMax": 0.959,
+   "wristLMaxDeg": 0,
+   "tipSpeedPeak": 38.454,
+   "tipSpeedPeakAtU": 0.49,
+   "tipSpeedPeakPhase": "Active",
+   "tipSpeedLiveAvg": 28.179,
+   "tipSpeedWindupAvg": 4.068,
+   "gripErrMax": 0.098,
+   "leftHiltMin": 0.461,
+   "footSlideMax": 0,
+   "bothFeetUpFrames": 0,
+   "bladeErrMaxDeg": 0.888,
+   "bladeErrLiveMaxDeg": 0.888,
+   "swordTurnMaxDegPerFrame": 26.423,
+   "tipSpeedStepMax": 10.486,
+   "windupToStrikeSpeed": 0.144,
+   "capeClearMin": 0.268,
+   "capeCloseFrames": 0,
+   "footLagMax": 0.081,
+   "bladeClearMin": 0.115,
+   "bladeClearPart": "scabbard"
+  },
+  "A3": {
+   "authoredTurnDeg": 30.992,
+   "chestTurnDeg": 31.022,
+   "pelvisTurnDeg": 10.847,
+   "chestLeanMaxDeg": 22.247,
+   "headTurnDeg": 10.847,
+   "elbowMinDeg": 31.421,
+   "elbowMaxDeg": 119.119,
+   "shoulderElevMaxDeg": 156.345,
+   "wristMaxDeg": 115.737,
+   "wristSwingMaxDeg": 61.658,
+   "wristTwistMaxDeg": 108.776,
+   "reachMax": 0.961,
+   "wristLMaxDeg": 0,
+   "tipSpeedPeak": 43.893,
+   "tipSpeedPeakAtU": 0.525,
+   "tipSpeedPeakPhase": "Active",
+   "tipSpeedLiveAvg": 27.663,
+   "tipSpeedWindupAvg": 5.493,
+   "gripErrMax": 0.119,
+   "leftHiltMin": 0.044,
+   "footSlideMax": 0.002,
+   "bothFeetUpFrames": 0,
+   "bladeErrMaxDeg": 4.184,
+   "bladeErrLiveMaxDeg": 4.184,
+   "swordTurnMaxDegPerFrame": 27.753,
+   "tipSpeedStepMax": 11.275,
+   "windupToStrikeSpeed": 0.199,
+   "capeClearMin": 0.465,
+   "capeCloseFrames": 0,
+   "footLagMax": 0.101,
+   "bladeClearMin": 0.146,
+   "bladeClearPart": "thighL"
+  }
+ },
+ "timing": {
+  "A1": {
+   "windupToStrike": 0.519,
+   "peakMs": 46.512,
+   "peakAtU": 0.444,
+   "maxStepMsPerFrame": 13.184
+  },
+  "A2": {
+   "windupToStrike": 0.144,
+   "peakMs": 38.454,
+   "peakAtU": 0.49,
+   "maxStepMsPerFrame": 10.486
+  },
+  "A3": {
+   "windupToStrike": 0.199,
+   "peakMs": 43.893,
+   "peakAtU": 0.525,
+   "maxStepMsPerFrame": 11.275
+  }
+ },
+ "pops": {
+  "swordTurnMaxDegPerFrame": {
+   "A1": 32.562,
+   "A2": 26.423,
+   "A3": 27.753
+  },
+  "forearmRollMaxDegPerFrame": 19.132
+ },
+ "feet": {
+  "slidePerFrameM": {
+   "A1": 0,
+   "A2": 0,
+   "A3": 0.002
+  },
+  "slideIncludingBlendM": 0.013,
+  "lagM": {
+   "A1": 0.07,
+   "A2": 0.081,
+   "A3": 0.101
+  }
+ },
+ "clearance": {
+  "A1": {
+   "bodyM": 0.264,
+   "part": "scabbard",
+   "capeM": 0.359
+  },
+  "A2": {
+   "bodyM": 0.115,
+   "part": "scabbard",
+   "capeM": 0.268
+  },
+  "A3": {
+   "bodyM": 0.146,
+   "part": "thighL",
+   "capeM": 0.465
+  }
+ },
+ "moving": {
+  "walk": {
+   "slideMaxM": 0.101,
+   "framesOver3cm": 2,
+   "bothFeetUpFrames": 0,
+   "frames": 115
+  },
+  "run": {
+   "slideMaxM": 0.072,
+   "framesOver3cm": 1,
+   "bothFeetUpFrames": 9,
+   "frames": 115
+  },
+  "fromSheathed": {
+   "slideMaxM": 0.018,
+   "framesOver3cm": 0,
+   "bothFeetUpFrames": 0,
+   "frames": 68
+  }
+ },
+ "lowFps": {
+  "50-100ms_seed1": {
+   "A1": 0,
+   "A2": 0,
+   "A3": 0
+  },
+  "50-100ms_seed7": {
+   "A1": 0,
+   "A2": 0,
+   "A3": 0
+  },
+  "17-50ms_seed3": {
+   "A1": 0,
+   "A2": 0,
+   "A3": 0
+  },
+  "combosEach": 150
+ }
+}

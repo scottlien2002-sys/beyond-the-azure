@@ -79,6 +79,9 @@ jobs:
           - group: r2
             run: |
               npx tsx scripts/e2e-r2.ts reports/deploy-r2-e2e.json reports/deploy-r2
+          - group: r3
+            run: |
+              npx tsx scripts/e2e-r3.ts reports/deploy-r3-e2e.json reports/deploy-r3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
