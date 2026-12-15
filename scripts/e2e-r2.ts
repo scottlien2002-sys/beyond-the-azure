@@ -222,13 +222,19 @@ try {
 
   await G("B07", "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格）", async () => {
     const got: string[] = [];
+    // a straight, open 14 m corridor (no trees, rocks, bushes or water) so nothing hides the character
+    const lane: any = await ev(page, `(() => { const q = window.__BTA__.play; for (let x = -40; x <= 40; x += 2) for (let z = -50; z <= 30; z += 2) { let ok = true; for (let k = -2; k <= 14 && ok; k += 1) { const g = q.ground(x, z + k); if (g.water > 0 || g.circles > 0 || q.softAt(x, z + k, 3).length > 0 || Math.abs(g.h - q.ground(x, z).h) > 0.8) ok = false; } if (ok) return { x, z }; } return null; })()`);
+    if (!lane) throw new Error("找不到空曠直線");
+    result.pictureLane = lane;
     for (const kind of ["idle", "walk", "run"] as const) {
       for (const view of ["side", "back"] as const) {
-        await home(-13, -34, 0);
-        // side view: turn the follow camera a quarter round
+        await home(lane.x, lane.z, 0);
+        // side view: the follow camera a quarter round; the stick is camera-relative, so the character is steered
+        // sideways on the screen and still runs straight along the corridor
         if (view === "side") await play(page, "cam(1.5708, 0)");
         await frames(page, 6);
-        if (kind !== "idle") { await play(page, `input(0, ${kind === "run" ? 1 : 0.5}, ${kind === "run"})`); await frames(page, 14); }
+        const mag = kind === "run" ? 1 : 0.5;
+        if (kind !== "idle") { await play(page, view === "side" ? `input(${-mag}, 0, ${kind === "run"})` : `input(0, ${mag}, ${kind === "run"})`); await frames(page, 10); }
         await play(page, "timeScale(0.12)");
         await play(page, "jump()");
         const snapAt = async (cond: string, name: string) => {
