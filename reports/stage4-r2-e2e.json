@@ -1,0 +1,50 @@
+{
+ "generatedAt": "2026-12-15T06:42:29.147Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間。",
+ "total": 1,
+ "pictureLane": {
+  "x": -38,
+  "z": -50,
+  "yaw": 270,
+  "soft": 0
+ },
+ "pictures": [
+  "idle_side_1_takeoff",
+  "idle_side_2_apex",
+  "idle_side_3_reach",
+  "idle_side_4_landing",
+  "idle_back_1_takeoff",
+  "idle_back_2_apex",
+  "idle_back_3_reach",
+  "idle_back_4_landing",
+  "walk_side_1_takeoff",
+  "walk_side_2_apex",
+  "walk_side_3_reach",
+  "walk_side_4_landing",
+  "walk_back_1_takeoff",
+  "walk_back_2_apex",
+  "walk_back_3_reach",
+  "walk_back_4_landing",
+  "run_side_1_takeoff",
+  "run_side_2_apex",
+  "run_side_3_reach",
+  "run_side_4_landing",
+  "run_back_1_takeoff",
+  "run_back_2_apex",
+  "run_back_3_reach",
+  "run_back_4_landing"
+ ],
+ "checks": [
+  {
+   "id": "B07",
+   "name": "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格）",
+   "kind": "render-evidence",
+   "pass": true,
+   "detail": "取得 24/24 張"
+  }
+ ],
+ "passed": 1,
+ "partialRun": [
+  "B07"
+ ]
+}
