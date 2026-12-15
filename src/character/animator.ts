@@ -13,11 +13,16 @@ import { Pose, type Skeleton } from "./skeleton.ts";
 import { Body, WalkClip, armIK, blendPose, procedural, twoBone, type GaitDebug } from "./locomotion.ts";
 import type { WeaponPose } from "./weapon.ts";
 import { combatFrame, type CombatOut } from "./combat.ts";
-import { JUMP, JUMP_V0, airborne, type JumpPhase } from "./controller.ts";
+import { JUMP_R1, JUMP_V0, JUMP_KINDS, airborne, type JumpKind, type JumpPhase, type JumpStyle } from "./controller.ts";
+import { JumpPoser, type JumpDebug } from "./jumpPose.ts";
 import { legIK } from "./locomotion.ts";
 
 /** what the animator needs from the controller's jump state */
-export interface JumpAnim { phase: JumpPhase; t: number; vy: number; air: number; landSpeed: number }
+export interface JumpAnim {
+  phase: JumpPhase; t: number; vy: number; air: number; landSpeed: number;
+  /** Stage 4-R2: kind of jump, its take-off speed and the time to touch-down; style "r1" = the old jump (Lab) */
+  kind?: JumpKind; v0?: number; tti?: number; style?: JumpStyle;
+}
 
 export interface FitJson {
   sockets: Record<string, { joint: string; local: number[]; bindWorld: number[] }>;
@@ -71,6 +76,10 @@ export interface AnimState {
   attackWeight: number;
   bladeBase: V3;
   bladeTip: V3;
+  /** Stage 4-R2 jump layer read-out (weight, foot-IK weight, lead leg, air progress, pelvis, lean, locked feet) */
+  jump: JumpDebug;
+  /** foot-IK weight actually used this frame (1 on the ground, 0 in the air) */
+  footIKWeight: number;
 }
 
 /** how far the authored cutting-edge direction may turn the grip away from its natural roll (rad) */
@@ -82,7 +91,7 @@ export class Animator {
   readonly body: Body;
   readonly pose: Pose;
   readonly clip: WalkClip;
-  readonly state: AnimState = { phase: 0, cycleTime: 1.17, weights: { idle: 1, clip: 0, gait: 0, run: 0, step: 0 }, stance: [true, true], slide: 0, travelled: 0, pelvisOffset: 0, reachError: 0, swordReachError: 0, airWeight: 0, jumpCrouch: 0, jumpTuck: 0, attackWeight: 0, bladeBase: [0, 0, 0], bladeTip: [0, 0, 0] };
+  readonly state: AnimState = { phase: 0, cycleTime: 1.17, weights: { idle: 1, clip: 0, gait: 0, run: 0, step: 0 }, stance: [true, true], slide: 0, travelled: 0, pelvisOffset: 0, reachError: 0, swordReachError: 0, airWeight: 0, jumpCrouch: 0, jumpTuck: 0, attackWeight: 0, bladeBase: [0, 0, 0], bladeTip: [0, 0, 0], jump: { w: 0, ik: 1, kind: "idle", lead: 0, u: 0, prep: 0, pelvisDy: 0, lean: 0, locked: [false, false] }, footIKWeight: 1 };
   /** smoothed jump pose drivers: crouch (m), tuck (m), leg extension, arm swing, lean (rad), feet forward (m) */
   private jv = { crouch: 0, tuck: 0, ext: 0, arm: 0, lean: 0, fwd: 0 };
   private airW = 0;
@@ -91,6 +100,9 @@ export class Animator {
   private readonly pA: Pose;
   private readonly pB: Pose;
   private readonly pC: Pose;
+  /** Stage 4-R2 jump pose and its builder */
+  private readonly pJ: Pose;
+  readonly jumpPoser: JumpPoser;
   private time = 0;
   private clipPhase = 0;
   private lean = 0;
@@ -117,6 +129,8 @@ export class Animator {
     this.pA = new Pose(skel);
     this.pB = new Pose(skel);
     this.pC = new Pose(skel);
+    this.pJ = new Pose(skel);
+    this.jumpPoser = new JumpPoser(this.body, this.pJ);
     this.clip = new WalkClip(this.body, skel.json.walk);
     for (const [name, s] of Object.entries(fit.sockets)) this.socketLocal.set(name, { joint: skel.id(s.joint), local: s.local });
     for (const [n, q] of Object.entries(fit.grip.R)) this.gripR.push({ j: skel.id(n), q });
@@ -151,6 +165,7 @@ export class Animator {
     this.state.travelled = 0;
     this.jv = { crouch: 0, tuck: 0, ext: 0, arm: 0, lean: 0, fwd: 0 };
     this.airW = 0;
+    this.jumpPoser.reset();
   }
 
   update(inp: AnimInput): void {
@@ -223,21 +238,56 @@ export class Animator {
       }
     }
     if (out !== this.pose) this.pose.copyFrom(out);
-    // in the air the legs do not keep walking: the locomotion pose gives way to the standing pose under the jump layer
     const jmp = inp.jump;
-    const inAir = !!jmp && airborne(jmp.phase);
-    this.airW = lerp(this.airW, inAir ? 1 : 0, damp(inAir ? 16 : 22, dt));
-    if (this.airW < 0.003) this.airW = 0;
-    if (this.airW > 0 && wMove > 0.001) blendPose(this.pose, this.pose, this.pA, this.airW);
-    st.airWeight = this.airW;
-    this.pose.fk();
-    if (jmp) this.jumpLayer(jmp, dt, armed > 0.5 || inp.weapon.reach > 0.05);
+    const r1 = !!jmp && jmp.style === "r1";
+    let footW = 1, jumpLayer = 0;
+    if (r1 && jmp) {
+      // Stage 4-R1 jump (Character Lab comparison only): the locomotion pose gives way to the standing pose in the air
+      const inAir = airborne(jmp.phase);
+      this.airW = lerp(this.airW, inAir ? 1 : 0, damp(inAir ? 16 : 22, dt));
+      if (this.airW < 0.003) this.airW = 0;
+      if (this.airW > 0 && wMove > 0.001) blendPose(this.pose, this.pose, this.pA, this.airW);
+      st.airWeight = this.airW;
+      footW = this.airW < 0.5 ? 1 : 0;
+      this.pose.fk();
+      this.jumpLayer(jmp, dt, armed > 0.5 || inp.weapon.reach > 0.05);
+    } else {
+      this.pose.fk();
+      if (jmp) {
+        // Stage 4-R2 jump layer, built from the standing pose and blended over the locomotion pose
+        const kind = jmp.kind ?? "idle";
+        this.pA.fk();
+        jumpLayer = this.jumpPoser.build(
+          { phase: jmp.phase, t: jmp.t, vy: jmp.vy, v0: jmp.v0 ?? JUMP_V0, air: jmp.air, tti: jmp.tti ?? 0, landSpeed: jmp.landSpeed, kind, profile: JUMP_KINDS[kind] },
+          { dt, frame: inp.frame, rightArmBusy: armed > 0.5 || inp.weapon.reach > 0.05, attack: inp.combat?.weight ?? 0, stance: this.dbg.stance },
+          this.pA, this.pose,
+        );
+        if (jumpLayer > 0) {
+          blendPose(this.pose, this.pose, this.pJ, jumpLayer);
+          this.pose.fk();
+        }
+        // the gait starts again on the foot that landed first (walking / running jumps)
+        const on = this.jumpPoser.landedOn;
+        if (on !== null) {
+          this.jumpPoser.landedOn = null;
+          if (kind !== "idle") {
+            st.phase = on === 0 ? 0.02 : 0.52;
+            this.clipPhase = (st.phase / this.clip.cycles + this.clip.leftStrike) % (1 / this.clip.cycles);
+          }
+        }
+        footW = this.jumpPoser.dbg.ik;
+        this.airW = 1 - footW;
+      } else this.airW = 0;
+      st.airWeight = this.airW;
+    }
+    st.jump = this.jumpPoser.dbg;
     st.stance = [this.dbg.stance[0], this.dbg.stance[1]];
     st.reachError = this.dbg.reachErr;
     // ---------------- weapon layer
     this.weaponLayer(inp.weapon, armed, wMove, wRun, inp.combat);
     // ---------------- foot IK
-    if (this.ikEnabled && inp.footIK !== false && this.airW < 0.5) this.footIK(inp, dt, wMove);
+    st.footIKWeight = this.ikEnabled && inp.footIK !== false ? footW : 0;
+    if (st.footIKWeight > 0.01) this.footIK(inp, dt, wMove, st.footIKWeight, jumpLayer > 0.05, !!jmp && airborne(jmp.phase));
     else {
       this.pelvisOff = lerp(this.pelvisOff, 0, damp(10, dt));
       this.lock[0].on = this.lock[1].on = false;
@@ -292,7 +342,7 @@ export class Animator {
     let crouch = 0, tuck = 0, ext = 0, arm = 0, lean = 0, fwd = 0;
     const impact = clamp(j.landSpeed / JUMP_V0, 0.45, 1.35);
     if (j.phase === "JumpStart") {
-      const p = clamp(j.t / JUMP.start, 0, 1);
+      const p = clamp(j.t / JUMP_R1.start, 0, 1);
       crouch = 0.19 * p; lean = 0.24 * p; arm = -0.75 * p;
     } else if (j.phase === "Rising") {
       ext = 1 - smoothstep(0.04, 0.2, j.t);
@@ -306,10 +356,10 @@ export class Animator {
       fwd = 0.1 * Math.max(smoothstep(0, 0.3, j.t), near);
       arm = 0.55; lean = 0.1; ext = 0.25 * near;
     } else if (j.phase === "Landing") {
-      const p = clamp(j.t / JUMP.landing, 0, 1);
+      const p = clamp(j.t / JUMP_R1.landing, 0, 1);
       crouch = 0.2 * impact * smoothstep(0, 0.55, p); lean = 0.26 * smoothstep(0, 0.6, p); arm = 0.25 * (1 - p);
     } else if (j.phase === "Recovery") {
-      const p = clamp(j.t / JUMP.recovery, 0, 1);
+      const p = clamp(j.t / JUMP_R1.recovery, 0, 1);
       crouch = 0.2 * impact * (1 - smoothstep(0, 1, p)); lean = 0.26 * (1 - smoothstep(0, 0.9, p));
     }
     const k = damp(26, dt), kc = damp(j.phase === "Landing" ? 46 : 30, dt);
@@ -457,9 +507,11 @@ export class Animator {
     pose.fkFrom(body.spine2);
   }
 
-  private footIK(inp: AnimInput, dt: number, wMove: number): void {
+  private footIK(inp: AnimInput, dt: number, wMove: number, w = 1, jumpLayer = false, inAir = false): void {
     const pose = this.pose, body = this.body, s = pose.skel;
     const ground = inp.ground;
+    // in the air the ground under the root is below the feet: only the differences between the feet count
+    const ref = inAir && ground ? ground(0, 0).h : 0;
     const org = inp.frame;
     const targets: V3[] = [];
     const tilts: (Q | undefined)[] = [];
@@ -472,7 +524,8 @@ export class Animator {
       lifts.push(lift);
       // stance lock in world space: a planted foot stays where it was planted (small corrections only)
       const lk = this.lock[i]!;
-      const planted = this.state.stance[i]! && lift < 0.03 && wMove > 0.05;
+      // (the jump layer holds its own feet in place)
+      const planted = !jumpLayer && this.state.stance[i]! && lift < 0.03 && wMove > 0.05;
       if (org && planted) {
         if (!lk.on) {
           lk.on = true;
@@ -485,18 +538,21 @@ export class Animator {
         }
       } else lk.on = false;
       const g = ground ? ground(a[0], a[2]) : { h: 0, n: [0, 1, 0] as V3 };
-      const gh = clamp(g.h, -0.45, 0.45);
-      this.footOff[i] = lerp(this.footOff[i]!, gh, damp(18, dt));
+      const gh = clamp(g.h - ref, -0.45, 0.45) * w;
+      // (a foot held by the jump layer stands still: its ground height is followed quickly)
+      this.footOff[i] = lerp(this.footOff[i]!, gh, damp(jumpLayer ? 45 : 18, dt));
+      // landing on rising ground: the smoothing never leaves a foot of the jump inside the ground
+      if (jumpLayer && this.footOff[i]! < gh) this.footOff[i] = gh;
       targets.push([a[0], body.ankleRestY + this.footOff[i]! + Math.max(lift, -0.01), a[2]]);
       const stanceW = 1 - smoothstep(0.02, 0.09, lift);
       const n = norm(g.n, [0, 1, 0]);
       const ang = Math.acos(clamp(n[1], -1, 1));
-      const lim = Math.min(ang, 0.5) * stanceW;
+      const lim = Math.min(ang, 0.5) * stanceW * w;
       tilts.push(ang > 1e-4 ? qAxis(cross([0, 1, 0], n), lim) : undefined);
       minG = i === 0 ? this.footOff[i]! : Math.min(minG, this.footOff[i]!);
     }
     // pelvis follows the lower foot so the higher leg can bend instead of the lower leg over-stretching
-    const want = clamp(minG, -0.3, 0.12);
+    const want = clamp(minG, -0.3, 0.12) * w;
     this.pelvisOff = lerp(this.pelvisOff, want, damp(9, dt));
     const hip = pose.pos(body.hip);
     body.setHipPos(pose, [hip[0], hip[1] + this.pelvisOff, hip[2]]);

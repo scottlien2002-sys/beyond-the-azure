@@ -15,6 +15,19 @@ def cape_mesh_from(X, cols, rows, sub=3):
     return bf.cape_mesh(np.array(X).reshape(rows, cols, 3), sub)
 
 
+# Stage 4-R2: framing for jumps (RP_CY, RP_ZOOM, RP_SIZE) and an optional ground plate (RP_GROUND=1) so the height
+# above the ground is visible in the pictures
+SIZE = int(os.environ.get("RP_SIZE", "360"))
+ZOOM = float(os.environ.get("RP_ZOOM", "1.25"))
+CY = float(os.environ.get("RP_CY", "0.95"))
+PITCH = float(os.environ.get("RP_PITCH", "0"))
+GROUND = None
+if os.environ.get("RP_GROUND") == "1":
+    g = np.array([[-0.9, 0.0, -0.9], [0.9, 0.0, -0.9], [0.9, 0.0, 0.9], [-0.9, 0.0, 0.9]], float)
+    gt = Image.new("RGB", (8, 8), (96, 104, 96))
+    GROUND = (g, np.array([[0, 0], [1, 0], [1, 1], [0, 1]], float), np.array([[0, 1, 2], [0, 2, 3]]), gt)
+
+
 def main():
     shots = json.load(open(sys.argv[1]))
     prefix = sys.argv[2]
@@ -41,7 +54,9 @@ def main():
                 parts.append((bf.xf(M, sw["POSITION"]), sw["TEXCOORD_0"], sw["F"], swt))
                 cP, cUV, cF = cape_mesh_from(s["cape"], cj["cols"], cj["rows"])
                 parts.append((cP, cUV, cF, calb))
-                tiles.append(np.asarray(bf.composite(parts, [yaw], size=360, zoom=1.25, center=(0, 0.95, 0.1))))
+                if GROUND:
+                    parts.append(GROUND)
+                tiles.append(np.asarray(bf.composite(parts, [yaw], size=SIZE, zoom=ZOOM, center=(0, CY, 0.1), pitch=PITCH)))
             rows.append(np.concatenate(tiles, 1))
         Image.fromarray(np.concatenate(rows, 0)).save(f"{prefix}_{g}.png")
         print("wrote", f"{prefix}_{g}.png", len(items))

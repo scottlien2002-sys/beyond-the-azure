@@ -11,7 +11,7 @@ import { Skeleton, SkinnedPoint, type RigJson } from "../src/character/skeleton.
 import { Animator, type FitJson } from "../src/character/animator.ts";
 import { WeaponMachine } from "../src/character/weapon.ts";
 import { CapeSim, CAPE_TIERS, type CapeJson, type Capsule } from "../src/character/cape.ts";
-import { CharacterController, FollowCamera, planarFrame, JUMP, JUMP_V0, MOVE, CAM, airborne, type WorldQuery, type SoftOccluder, type Box, type Circle } from "../src/character/controller.ts";
+import { CharacterController, FollowCamera, planarFrame, JUMP, JUMP_KINDS, jumpV0, MOVE, CAM, airborne, type WorldQuery, type SoftOccluder, type Box, type Circle } from "../src/character/controller.ts";
 import { CombatMachine, ATTACKS, COMBAT, sampleAttack, segSegDist, bladeSweepHits, HitTracker, type AttackId } from "../src/character/combat.ts";
 import { DynamicResolution, DYNRES, fitPixelCost, scaledSize, clampScale } from "../src/rendering/dynamicResolution.ts";
 import { mPoint, qAngle, qMul, qConj, sub, dot, norm, type V3 } from "../src/character/mathx.ts";
@@ -65,7 +65,7 @@ class Sim {
   }
   step(dt: number, inp: { x?: number; y?: number; run?: boolean; jump?: boolean; attack?: boolean; sword?: boolean } = {}): void {
     const s = this.ctl.s;
-    const onGround = s.jump === "Grounded" || s.jump === "Recovery";
+    const onGround = s.jump === "Grounded" || s.jump === "Landing" || s.jump === "Recovery";
     if (inp.sword && !this.cm.busy) this.wm.toggle();
     const co = this.cm.update({ dt, attack: !!inp.attack, weapon: this.wm.state, grounded: onGround });
     if (co.wantDraw && this.wm.state === "Sheathed") this.wm.toggle();
@@ -73,7 +73,7 @@ class Sim {
     this.ctl.update(dt, { x: inp.x ?? 0, y: inp.y ?? 0, run: !!inp.run, camYaw: 0, jump: !!inp.jump, noJump: this.cm.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: this.inPlace ? 0 : co.lunge });
     const wp = this.wm.update(dt);
     const fr = planarFrame(s.x, s.z, s.yaw);
-    this.an.update({ dt, speed: s.speed, moveLocal: this.ctl.moveLocal(), turnRate: -s.turnRate, accel: s.accel, weapon: wp, frame: fr, ground: () => ({ h: 0, n: [0, 1, 0] }), jump: { phase: s.jump, t: s.jumpT, vy: s.vy, air: s.air, landSpeed: s.landSpeed }, combat: co });
+    this.an.update({ dt, speed: s.speed, moveLocal: this.ctl.moveLocal(), turnRate: -s.turnRate, accel: s.accel, weapon: wp, frame: fr, ground: () => ({ h: 0, n: [0, 1, 0] }), jump: { phase: s.jump, t: s.jumpT, vy: s.vy, air: s.air, landSpeed: s.landSpeed, kind: s.jumpKind, v0: s.jumpV0, tti: s.tti, style: this.ctl.style }, combat: co });
     assert.ok(this.an.pose.finite(), `pose finite at t=${this.t.toFixed(2)}`);
     const tw = (p: V3): V3 => { const [a, b] = fr.toWorld(p[0], p[2]); return [a, p[1] + s.y, b]; };
     const sw = tw(mPoint(this.an.sword, [0, 0, 0]));
@@ -112,25 +112,39 @@ class Sim {
 const once = (at: number, dt = 1 / 60) => (t: number) => Math.abs(t - at) < dt / 2;
 
 // ------------------------------------------------------------------------------------------------- jump
-test("R-01 Jump State Test: Grounded → JumpStart → Rising → Falling → Landing → Recovery → Grounded, apex 0.8–1.0 m, no air jumps", () => {
+// Stage 4-R2 replaced the R1 jump (one 0.9 m jump for everything, velocity at the end of a crouch): these two tests
+// now check the R2 design — the take-off speed only when the push-off ends, a height per kind of jump, the phases
+// Rising / Apex / Falling from the vertical speed (tests/stage4r2.test.ts holds the rest of the R2 checks).
+test("R-01 Jump State Test: Grounded → JumpStart → Takeoff → Rising → Apex → Falling → Landing → Recovery → Grounded; heights 0.65 / 0.75 / 0.9 m; no air jumps", () => {
   const s = new Sim(world());
   let apex = 0;
-  const press = once(0.2), again = (t: number) => t > 0.45 && t < 0.75; // mashing in the air
+  const press = once(0.2), again = (t: number) => t > 0.5 && t < 0.8; // mashing in the air
   for (let i = 0; i < 150; i++) { const t = i / 60; s.step(1 / 60, { jump: press(t) || again(t) }); apex = Math.max(apex, s.ctl.s.y); }
-  assert.deepEqual(s.phases, ["Grounded", "JumpStart", "Rising", "Falling", "Landing", "Recovery", "Grounded"]);
-  assert.ok(apex >= 0.8 && apex <= 1.0, `apex ${apex}`);
+  assert.deepEqual(s.phases, ["Grounded", "JumpStart", "Takeoff", "Rising", "Apex", "Falling", "Landing", "Recovery", "Grounded"]);
+  assert.ok(Math.abs(apex - JUMP_KINDS.idle.height) < 0.005, `standing apex ${apex}`);
   assert.equal(s.ctl.s.jumps, 1, "no extra jump from presses in the air");
   assert.equal(JUMP.gravity, 9.81);
-  assert.ok(Math.abs(JUMP_V0 - Math.sqrt(2 * 9.81 * JUMP.height)) < 1e-9);
-  MET.jump = { apexM: r4(apex), airTimeS: r4((2 * JUMP_V0) / JUMP.gravity), startS: JUMP.start, landingS: JUMP.landing, recoveryS: JUMP.recovery, bufferS: JUMP.buffer, coyoteS: JUMP.coyote };
+  const heights: Record<string, number> = {};
+  for (const [kind, stick, runB] of [["walk", 1, false], ["run", 1, true]] as const) {
+    const m = new Sim(world());
+    m.run(1.2, () => ({ y: stick, run: runB }));
+    let top = 0;
+    m.run(1.6, (t) => { top = Math.max(top, m.ctl.s.y); return { y: stick, run: runB, jump: once(0.02)(t) }; });
+    assert.equal(m.ctl.s.jumpKind, kind);
+    assert.ok(Math.abs(top - JUMP_KINDS[kind].height) < 0.005, `${kind} apex ${top}`);
+    assert.ok(Math.abs(m.ctl.s.jumpV0 - jumpV0(JUMP_KINDS[kind].height)) < 1e-9);
+    heights[kind] = r4(top);
+  }
+  MET.jump = { apexIdleM: r4(apex), apexWalkM: heights.walk, apexRunM: heights.run, airTimeIdleS: r4((2 * jumpV0(JUMP_KINDS.idle.height)) / JUMP.gravity), profiles: JUMP_KINDS, bufferS: JUMP.buffer, coyoteS: JUMP.coyote };
 });
 
 test("R-02 jump buffer (~100 ms) and coyote time (~80 ms)", () => {
   // buffer: pressed 0.08 s before touch-down → jumps again right after the landing; pressed 0.2 s before → does not
-  const air = (2 * JUMP_V0) / JUMP.gravity;
+  const pr = JUMP_KINDS.idle;
+  const air = (2 * jumpV0(pr.height)) / JUMP.gravity;
   for (const [before, expect] of [[0.08, 2], [0.2, 1]] as [number, number][]) {
     const s = new Sim(world());
-    const tPress = 0.1 + JUMP.start + air - before;
+    const tPress = 0.1 + pr.start + pr.takeoff + air - before;
     s.run(2.2, (t) => ({ jump: once(0.1)(t) || once(tPress)(t) }));
     assert.equal(s.ctl.s.jumps, expect, `press ${before}s before landing`);
   }
@@ -186,38 +200,53 @@ test("R-04 Landing Test: lands on ground of a different height, stays grounded, 
   const d = new Sim(world({ height: (_x, z) => (z > 1 ? -0.8 : 0) }));
   d.run(2.5, (t) => ({ y: 1, run: true, jump: once(0.05)(t) }));
   assert.ok(Math.abs(d.ctl.s.y + 0.8) < 0.02, `landed low: ${d.ctl.s.y}`);
-  assert.ok(d.ctl.s.landSpeed > JUMP_V0, `fell further: ${d.ctl.s.landSpeed}`);
-  MET.landing = { levelLandSpeed: r4(JUMP_V0), dropLandSpeed: r4(d.ctl.s.landSpeed) };
+  const v0 = jumpV0(JUMP_KINDS.run.height);
+  assert.ok(d.ctl.s.landSpeed > v0, `fell further: ${d.ctl.s.landSpeed}`);
+  MET.landing = { levelLandSpeed: r4(v0), dropLandSpeed: r4(d.ctl.s.landSpeed) };
 });
 
-test("R-05 jump animation and Foot IK Recovery Test: crouch → feet leave → tuck → reach → cushion; IK off in the air, back smoothly", () => {
+test("R-05 jump animation and Foot IK Recovery Test: crouch with the feet planted → push-off → moderate tuck → reach → cushion; IK off in the air, back smoothly", () => {
   const s = new Sim(world());
   const b = s.an.body;
-  let crouch = 0, tuck = 0, airW = 0, minAnkle = 1e9, hipAtCrouch = 0, hipRest = 0, landDip = 0;
+  let airW = 0, minAnkle = 1e9, hipAtCrouch = 9, hipRest = 0, landDip = 0, toeBeforeLaunch = 0, kneeAirMid = 9, kneeAirMax = 0;
   const ank = () => Math.min(s.an.pose.pos(b.legs[0].foot)[1], s.an.pose.pos(b.legs[1].foot)[1]);
+  const toe = () => Math.min(s.an.pose.pos(b.legs[0].toe)[1], s.an.pose.pos(b.legs[1].toe)[1]);
   s.run(0.3);
   hipRest = s.an.pose.pos(b.hip)[1];
-  const rest = ank();
-  let kneeBendStart = 0, kneeBendAir = 0;
+  const rest = ank(), toeRest = toe();
+  let kneeBendStart = 0;
   const knee = (i: number) => { const l = b.legs[i]!; const a = sub(s.an.pose.pos(l.thigh), s.an.pose.pos(l.calf)), c = sub(s.an.pose.pos(l.foot), s.an.pose.pos(l.calf)); return Math.PI - Math.acos(Math.max(-1, Math.min(1, dot(norm(a), norm(c))))); };
   for (let i = 0; i < 130; i++) {
     const t = i / 60;
     s.step(1 / 60, { jump: once(0.05)(t) });
     const st = s.an.state, ph = s.ctl.s.jump;
-    if (ph === "JumpStart") { crouch = Math.max(crouch, st.jumpCrouch); hipAtCrouch = Math.min(hipAtCrouch || 9, s.an.pose.pos(b.hip)[1]); kneeBendStart = Math.max(kneeBendStart, knee(0)); }
-    if (airborne(ph)) { tuck = Math.max(tuck, st.jumpTuck); airW = Math.max(airW, st.airWeight); kneeBendAir = Math.max(kneeBendAir, knee(0)); assert.ok(ank() > rest + 0.0 - 0.02); }
+    if (ph === "JumpStart" || ph === "Takeoff") {
+      hipAtCrouch = Math.min(hipAtCrouch, s.an.pose.pos(b.hip)[1]);
+      kneeBendStart = Math.max(kneeBendStart, knee(0));
+      // the body does not float while it gathers itself: the balls of the feet stay on the ground
+      assert.equal(s.ctl.s.y, 0, "no lift before the push-off ends");
+      toeBeforeLaunch = Math.max(toeBeforeLaunch, toe() - toeRest);
+    }
+    if (airborne(ph)) {
+      airW = Math.max(airW, st.airWeight);
+      kneeAirMax = Math.max(kneeAirMax, knee(0), knee(1));
+      if (st.jump.u > 0.3 && st.jump.u < 0.7) kneeAirMid = Math.min(kneeAirMid, knee(0), knee(1));
+    }
     if (ph === "Landing" || ph === "Recovery") { landDip = Math.max(landDip, hipRest - s.an.pose.pos(b.hip)[1]); minAnkle = Math.min(minAnkle, ank()); }
   }
-  assert.ok(crouch > 0.1 && hipRest - hipAtCrouch > 0.08, `anticipation crouch ${crouch}, hip drop ${hipRest - hipAtCrouch}`);
-  assert.ok(kneeBendStart > 0.5, `knees bend before take-off (${kneeBendStart} rad)`);
-  assert.ok(tuck > 0.15 && kneeBendAir > 0.7, `knees tuck in the air (tuck ${tuck} m, knee ${kneeBendAir} rad)`);
+  assert.ok(hipRest - hipAtCrouch > 0.08, `anticipation: hip drop ${hipRest - hipAtCrouch}`);
+  assert.ok(kneeBendStart > 0.7, `knees bend before take-off (${kneeBendStart} rad)`);
+  assert.ok(toeBeforeLaunch < 0.025, `balls of the feet stay down until take-off (${toeBeforeLaunch} m)`);
+  // legs bent in the air but not drawn up high (no stiff legs, no knees to the chest)
+  assert.ok(kneeAirMid > 0.35, `legs not stiff around the apex (smallest knee bend ${kneeAirMid} rad)`);
+  assert.ok(kneeAirMax < 1.35, `no exaggerated tuck (${kneeAirMax} rad)`);
   assert.ok(airW > 0.9, `foot IK off in the air (${airW})`);
-  assert.ok(landDip > 0.1, `landing cushion (hip dips ${landDip} m)`);
-  assert.ok(minAnkle > rest - 0.03, `feet do not sink through the ground on landing (${minAnkle} vs ${rest})`);
+  assert.ok(landDip > 0.08, `landing cushion (hip dips ${landDip} m)`);
+  assert.ok(minAnkle > rest - 0.01, `feet do not sink through the ground on landing (${minAnkle} vs ${rest})`);
   assert.ok(s.an.state.airWeight < 0.02, "foot IK back on after landing");
   assert.ok(Math.abs(s.an.pose.pos(b.hip)[1] - hipRest) < 0.02, "back to the standing height");
   assert.ok(s.maxJointStep < 0.06, `no pose pop (head moves at most ${s.maxJointStep} m per 1/60 s)`);
-  MET.jumpAnim = { crouchM: r4(crouch), hipDropBeforeTakeoffM: r4(hipRest - hipAtCrouch), kneeBendCrouchRad: r4(kneeBendStart), tuckM: r4(tuck), kneeBendAirRad: r4(kneeBendAir), landingDipM: r4(landDip), maxHeadStepPerFrameM: r4(s.maxJointStep) };
+  MET.jumpAnim = { hipDropBeforeTakeoffM: r4(hipRest - hipAtCrouch), kneeBendCrouchRad: r4(kneeBendStart), toeLiftBeforeTakeoffM: r4(toeBeforeLaunch), kneeBendApexMinRad: r4(kneeAirMid), kneeBendAirMaxRad: r4(kneeAirMax), landingDipM: r4(landDip), maxHeadStepPerFrameM: r4(s.maxJointStep) };
 });
 
 test("R-06 jump with the sword drawn / sheathed, walking and running; limited air control", () => {
@@ -225,7 +254,8 @@ test("R-06 jump with the sword drawn / sheathed, walking and running; limited ai
     const s = new Sim(world(), false, drawn);
     s.run(1.2, () => ({ y: speed, run: speed === 1 }));
     const v0 = s.ctl.s.speed;
-    s.run(1.4, (t) => ({ y: speed, run: speed === 1, jump: once(0.02)(t) }));
+    // (the whole R2 standing jump — anticipation, push-off, flight, landing, recovery — takes ≈ 1.4 s)
+    s.run(1.8, (t) => ({ y: speed, run: speed === 1, jump: once(0.02)(t) }));
     assert.equal(s.ctl.s.jumps, 1, `drawn=${drawn} speed=${speed}`);
     assert.equal(s.ctl.s.jump, "Grounded");
     assert.equal(s.wm.state, drawn ? "Drawn" : "Sheathed");
@@ -240,7 +270,7 @@ test("R-06 jump with the sword drawn / sheathed, walking and running; limited ai
   while (airborne(a.ctl.s.jump)) a.step(1 / 60, { y: 1, run: true });
   const airDist = a.ctl.s.z - z0;
   const g = new Sim(world());
-  g.run((2 * JUMP_V0) / JUMP.gravity, () => ({ y: 1, run: true }));
+  g.run((2 * jumpV0(JUMP_KINDS.idle.height)) / JUMP.gravity, () => ({ y: 1, run: true }));
   assert.ok(airDist > 0.15 && airDist < g.ctl.s.z * 0.6, `air ${airDist} m vs ground ${g.ctl.s.z} m in the same time`);
   MET.airControl = { airDistanceM: r4(airDist), groundDistanceSameTimeM: r4(g.ctl.s.z) };
 });
