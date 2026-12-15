@@ -220,7 +220,7 @@ try {
       `按下後第 ${f} 格開始 A1（每格 0.1 s）｜A1 +${n1 - n0}｜3 格後跳躍層 ${i.jump.layer.toFixed(2)}`);
   });
 
-  await G("B07", "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格）", async () => {
+  await G("B07", "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格；拍攝當格暫時隱藏地被以看見腿部）", async () => {
     const got: string[] = [];
     // a straight, open 14 m corridor (no trees, rocks, bushes or water) so nothing hides the character
     // the least obstructed straight 12 m lane in four directions: no rocks / trunks / water on it (hard rule), as few
@@ -242,7 +242,11 @@ try {
         const snapAt = async (cond: string, name: string) => {
           if ((await until(page, cond, 160)) < 0) return;
           await play(page, "timeScale(0)");
+          // (knee-high ground cover hidden for the picture only, so the legs can be seen; restored at once)
+          await play(page, "groundCover(false)");
+          await frames(page, 1);
           await shot(page, `${shotDir}/${kind}_${view}_${name}.png`);
+          await play(page, "groundCover(true)");
           await play(page, "timeScale(0.12)");
           got.push(`${kind}_${view}_${name}`);
         };
@@ -260,7 +264,7 @@ try {
       }
     }
     result.pictures = got;
-    S.check("B07", "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格）", got.length === 24, `取得 ${got.length}/24 張`, "render-evidence");
+    S.check("B07", "截圖：遊戲中三種跳躍的側面／背面關鍵幀（慢動作定格；拍攝當格暫時隱藏地被以看見腿部）", got.length === 24, `取得 ${got.length}/24 張`, "render-evidence");
   });
 
   await G("B08", "穩定性：每種跳躍連續 6 次、跳躍中 Context Lost 還原；Engine／Scene／Loop 1/1/1、JS Error 0、NaN 0", async () => {
