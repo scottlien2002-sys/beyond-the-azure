@@ -5,6 +5,7 @@
 - 正式遊戲：`https://scottlien2002-sys.github.io/beyond-the-azure/?play=1`
 - Character Lab：`https://scottlien2002-sys.github.io/beyond-the-azure/?charlab=1`
 - 狀態：自動測試通過並部署；**動作品質未經使用者目視驗收，iPhone Safari 實機驗收全部 PENDING。**
+- **2026-12-17 更新：使用者已完成 iPhone Safari 實機目視驗收（版本 `958193a`）：R2 自然跳躍 10／10 PASS，FAIL 0、PARTIAL 0。** 紀錄：`STAGE4_R2_R3_VISUAL_ACCEPTANCE.md`；基準：`ACCEPTED_ANIMATION_BASELINE.md`。iPhone 數值效能量測仍為 PENDING。以下內容為驗收前撰寫的原文。
 
 證據分級（互不代替）：
 

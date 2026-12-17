@@ -199,3 +199,9 @@
 - 量測：`scripts/stage4r3-attack-trace.ts`（逐格數據，可在舊版程式上跑同一份做比較）、`scripts/stage4r3-attack-frames.ts`（依攻擊進度對齊的關鍵幀，配合 `render_poses.py` 產生修正前／後正側背比較圖）、`scripts/stage4r3-hit-lowfps.ts`（低幀率命中統計）。
 - **功能正常不等於動作品質通過**：動作品質只由使用者目視驗收決定；程式生成動畫自評 PARTIAL。
 - 人工清單：`docs/stage4/STAGE4_R3_IPHONE_CHECKLIST.md`。全部 PENDING。
+
+## 24. 已驗收動作基準（2026-12-17 起）
+
+- 跳躍（R2）與三段攻擊（R3）已由使用者 iPhone 實機目視驗收（`docs/stage4/STAGE4_R2_R3_VISUAL_ACCEPTANCE.md`）。
+- 任何會改變這些動作的修改，依 `docs/stage4/ACCEPTED_ANIMATION_BASELINE.md` 第 4 節處理：前後量測比較、既有測試原標準通過、標明需使用者重新目視確認。
+- 目視驗收與數值效能驗收分開記錄，互不代替。

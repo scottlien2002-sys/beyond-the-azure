@@ -83,3 +83,7 @@ Character Lab：`https://scottlien2002-sys.github.io/beyond-the-azure/?charlab=1
 ## 回報格式
 
 每項 PASS／FAIL＋一句說明；最想改的地方請直接描述（例如「原地跳下蹲太深」「奔跑跳手擺太大」），下一輪依此調整關鍵值。
+
+---
+
+**驗收結果（2026-12-17，使用者 iPhone Safari 實機目視，於 Stage 4-R3 `958193a` 上驗收）：R2 自然跳躍 10／10 PASS；FAIL 0、PARTIAL 0、無補充問題。** 紀錄：`STAGE4_R2_R3_VISUAL_ACCEPTANCE.md`。第 I 節效能量測仍為 PENDING。

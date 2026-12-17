@@ -57,4 +57,4 @@ Character Lab：`https://scottlien2002-sys.github.io/beyond-the-azure/?charlab=1
 | E2 | 落地立刻攻擊 | 可以，A1 立即開始 |
 | E3 | 森林、人物、披風、劍、HUD | 與之前相同，沒有變形或消失 |
 
-全部 PENDING（尚未實機驗收）。
+**驗收結果（2026-12-17，使用者 iPhone Safari 實機目視，版本 `958193a`）：三段普通攻擊 14／14 PASS；鏡頭、HUD 及整體操作 4／4 PASS；FAIL 0、PARTIAL 0、無補充問題。** 紀錄：`STAGE4_R2_R3_VISUAL_ACCEPTANCE.md`。效能（D6 的數值部分）仍待量測。
