@@ -1,0 +1,10 @@
+PASS  D01 [browser-sim] 森林裡有敵人：7 隻荊棘魔狼已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在  — 敵人 7 隻｜離出生點最近 22.0 m｜HUD 生命 100/100｜Lv 1
+PASS  D02 [browser-sim] 遭遇：靠近後魔狼發現玩家、追擊、出現攻擊預警再撲擊；站著不動會受傷（扣血、畫面回饋）  — 觀察到的狀態 Alert、Idle、Chase、Telegraph、Circle、Recover、Wander｜第 16 格首次受傷，生命 72/100｜畫面中敵人 7 隻｜浮動數字 2
+PASS  D03 [browser-sim] 擊敗：用三段攻擊砍倒一隻魔狼，取得經驗與金幣；命中有停頓（Hit Stop）與數字；存檔已寫入  — 擊殺 +1｜金幣 +7｜Lv 1、EXP 22｜命中 4 次，最長停頓 0.074 s，最低時間倍率 0.05｜存檔 kills=1
+PASS  D04 [browser-sim] 戰敗與復活：生命歸零 → 無法操作、顯示戰敗 → 約 2.6 s 後回到出生點且生命全滿  — 戰敗 true｜操作鎖定 true｜復活 true，生命 100/100｜位置 (-13.0, -34.0)｜累計戰敗 1
+PASS  D05 [browser-sim] 和平模式（測試與觀光用）：開啟後敵人不會發現玩家  — 狀態 Idle、Dead、Wander
+PASS  D06 [browser-sim] 預算：敵人在畫面中時 Draw Calls ≤ 250、三角形 ≤ 300,000；戰鬥系統每格耗時記錄  — Draw Calls 最大 176｜三角形最大 237737｜同時顯示敵人 6 隻｜戰鬥系統 1.20 ms／格（CI 軟體渲染機器，非 iPhone）
+PASS  D08 [browser-sim] 穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1  — JS Error 0｜頁面錯誤 0｜NaN 0／0｜Engine/Scene/Loop 1/1/1
+PASS  D07 [browser-sim] 存檔：重新載入頁面後等級、經驗、金幣、擊殺數保留  — 重新載入後 Lv 1、EXP 22、7 G、擊殺 1（HUD：Lv 1 7 G）
+
+8/8 passed
