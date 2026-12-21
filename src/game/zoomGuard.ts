@@ -8,6 +8,10 @@ export function installZoomGuard(): { resets: () => number } {
   const opt: AddEventListenerOptions = { passive: false };
   // Safari's own pinch events
   for (const t of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(t, stop, opt);
+  // A second finger landing (stick + attack held together) is what Safari reads as the start of a pinch: reported
+  // from an iPhone as the way the page got zoomed. Cancelling it here stops the gesture before it begins. Pointer
+  // events, which the stick and the buttons use, are still delivered.
+  document.addEventListener("touchstart", (e) => { if (e.touches.length > 1) stop(e); }, opt);
   // a second finger moving = pinch (the game's own controls use pointer events and are not affected)
   document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) stop(e); }, opt);
   // double tap: the second tap within 350 ms would zoom. Text fields and scrollable panels keep their taps.
@@ -37,6 +41,9 @@ export function installZoomGuard(): { resets: () => number } {
     window.scrollTo(0, 0);
     setTimeout(() => { meta.setAttribute("content", base); window.scrollTo(0, 0); }, 300);
   };
+  // Safari can keep the zoom across a reload: look again at start-up and once a second
+  setTimeout(check, 500);
+  setInterval(check, 1000);
   vv?.addEventListener("resize", check);
   vv?.addEventListener("scroll", check);
   window.addEventListener("orientationchange", () => setTimeout(check, 300));
