@@ -49,6 +49,7 @@ interface View {
 export class BattleSystem {
   sim: BattleSim | null = null;
   private views: View[] = [];
+  private target: Enemy | null = null;
   packCentres: { wanted: [number, number]; placed: [number, number]; cover: number }[] = [];
   private geo: WolfGeometry | null = null;
   private sparks: { mesh: Mesh; mat: StandardMaterial; t: number; dur: number; size: number }[] = [];
@@ -110,7 +111,9 @@ export class BattleSystem {
     vd.applyToMesh(mesh, true);
     mesh.buildBoundingInfo(new Vector3(-1.3, -1, -1.6), new Vector3(1.3, 2.2, 1.6));
     const mat = new PBRMaterial(`enemy:mat:${e.id}`, this.scene);
-    mat.metallic = 0; mat.roughness = 0.82;
+    mat.metallic = 0; mat.roughness = 0.9;
+    // dark fur: less of the bright sky / environment light than the default (it read as pale grey in the game)
+    mat.environmentIntensity = 0.4; mat.specularIntensity = 0.25;
     mat.albedoColor = new Color3(1, 1, 1);
     mat.emissiveColor = new Color3(0, 0, 0);
     mesh.material = mat;
@@ -185,7 +188,14 @@ export class BattleSystem {
       case "aggro": sfx.growl(); break;
       case "telegraph": sfx.telegraph(); break;
       case "pounce": sfx.pounce(); break;
-      case "playerHit": sfx.hurt(); break;
+      case "playerHit": {
+        sfx.hurt();
+        // recoil away from the attacker (which side of the body it came from)
+        const e = this.sim?.enemies.find((x) => x.id === ev.enemy), cs = this.character.controller?.s;
+        const rel = e && cs ? Math.atan2(Math.sin(Math.atan2(e.x - cs.x, e.z - cs.z) - cs.yaw), Math.cos(Math.atan2(e.x - cs.x, e.z - cs.z) - cs.yaw)) : 0;
+        this.character.flinch(-Math.sin(rel));
+        break;
+      }
       case "death": sfx.enemyDeath(); sfx.reward(); this.save(); break;
       case "levelUp": sfx.levelUp(); this.save(); break;
       case "playerDeath": sfx.playerDeath(); this.character.frozen = true; this.save(); break;
@@ -297,7 +307,8 @@ export class BattleSystem {
     // ---- HUD, periodic save
     if (this.hud) {
       const el = this.scene.getEngine().getRenderingCanvas();
-      this.hud.update(real > 0 ? real : dt, sim, ch.dodge.stamina / DODGE.stamina, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
+      this.target = sim.softTarget(cs.yaw, cs.x, cs.z, 5);
+      this.hud.update(real > 0 ? real : dt, sim, ch.dodge.stamina / DODGE.stamina, this.target, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
     }
     this.saveT += real;
     if (this.saveT > 20) { this.saveT = 0; this.save(); }
@@ -313,7 +324,7 @@ export class BattleSystem {
     return {
       ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen, dodge: { stamina: this.character.dodge.stamina, count: this.character.dodge.count, refused: this.character.dodge.refused, active: this.character.dodge.active }, slowMo: sim.slowMo,
       enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
-      packs: this.packCentres, stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
+      target: this.target?.id ?? null, packs: this.packCentres, stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
       defs: ENEMIES,
     };
   }

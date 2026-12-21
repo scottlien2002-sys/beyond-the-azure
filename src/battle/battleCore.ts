@@ -134,6 +134,8 @@ export const BATTLE = {
   comboWindow: 3,
   maxLevel: 30,
   maxAttackers: 2,
+  /** Stage 5.3: hit stop when the player is hit (s) */
+  hurtStop: 0.07,
   /** Stage 5.1 perfect dodge: damage bonus on the next hit, how long it stays ready (s), slow motion (real s) and its clock scale */
   perfectBonus: 1.6, perfectReady: 2.5, perfectSlow: 0.45, perfectScale: 0.35, perfectWindow: 0.22,
 } as const;
@@ -415,6 +417,7 @@ export class BattleSim {
           p.calm = 0;
           p.combo = 0;
           this.shake = Math.max(this.shake, 0.7);
+          this.hitStop = Math.max(this.hitStop, BATTLE.hurtStop);
           this.events.push({ type: "playerHit", enemy: e.id, damage: d.damage, pos: [inp.px, inp.py + 1.1, inp.pz] });
           if (p.hp <= 0) {
             p.dead = true;
@@ -560,6 +563,21 @@ export class BattleSim {
     this.separate();
   }
 
+  /** Stage 5.3: the enemy an attack started now would turn to (nearest roughly in front, ≤ `range`); shown on the HUD */
+  softTarget(yaw: number, px: number, pz: number, range = 4.2): Enemy | null {
+    let best: Enemy | null = null, bs = 1e9;
+    for (const e of this.enemies) {
+      if (e.phase === "Dead") continue;
+      const dx = e.x - px, dz = e.z - pz, d = Math.hypot(dx, dz);
+      if (d > range) continue;
+      const off = Math.abs(wrap(Math.atan2(dx, dz) - yaw));
+      if (off > 1.75) continue;
+      const score = d + off * 1.5;
+      if (score < bs) { bs = score; best = e; }
+    }
+    return best;
+  }
+
   private assistTarget: Enemy | null = null;
   private assistAttack: AttackId | null = null;
   /**
@@ -570,16 +588,7 @@ export class BattleSim {
     if (!co.attack) { this.assistTarget = null; this.assistAttack = null; return yaw; }
     if (co.attack !== this.assistAttack) {
       this.assistAttack = co.attack;
-      let best: Enemy | null = null, bs = 1e9;
-      for (const e of this.enemies) {
-        if (e.phase === "Dead") continue;
-        const dx = e.x - px, dz = e.z - pz, d = Math.hypot(dx, dz);
-        if (d > 4.2) continue;
-        const off = Math.abs(wrap(Math.atan2(dx, dz) - yaw));
-        if (off > 1.75) continue;
-        const score = d + off * 1.5;
-        if (score < bs) { bs = score; best = e; }
-      }
+      const best = this.softTarget(yaw, px, pz);
       this.assistTarget = best;
     }
     const t = this.assistTarget;

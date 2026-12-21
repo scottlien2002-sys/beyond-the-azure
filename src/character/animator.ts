@@ -32,6 +32,9 @@ export interface FitJson {
 }
 
 export interface AnimInput {
+  /** Stage 5.3: whole-body reaction layered over everything below the weapon layer — pelvis drop (m), trunk lean
+   *  forward (+) / back (−) and to the side (rad). Used for the dodge step and for being hit; absent = no change. */
+  react?: { crouch: number; lean: number; side: number };
   dt: number;
   /** planar speed (m/s) and unit travel direction in model space (forward = [0,0,1]) */
   speed: number;
@@ -338,6 +341,8 @@ export class Animator {
     st.jump = this.jumpPoser.dbg;
     st.stance = [this.dbg.stance[0], this.dbg.stance[1]];
     st.reachError = this.dbg.reachErr;
+    // ---------------- reaction layer (Stage 5.3; nothing happens without the input)
+    if (inp.react && Math.abs(inp.react.crouch) + Math.abs(inp.react.lean) + Math.abs(inp.react.side) > 1e-3) this.reactLayer(inp.react);
     // ---------------- weapon layer
     this.weaponLayer(inp.weapon, armed, wMove, wRun, inp.combat);
     // ---------------- foot IK
@@ -569,6 +574,19 @@ export class Animator {
     const m = [xs[0], xs[1], xs[2], 0, tip[0], tip[1], tip[2], 0, zs[0], zs[1], zs[2], 0, 0, 0, 0, 1];
     this.state.attackGripTarget = add(sh, g);
     return { pos: add(sh, g), rot: mRot(m), pole: qRot(R, f.pole), twoHand: f.twoHand * w, w, twist: tw };
+  }
+
+  /** Stage 5.3: pelvis drop with the feet kept where they are, trunk lean (cumulative up the spine), head half-way */
+  private reactLayer(r: { crouch: number; lean: number; side: number }): void {
+    const pose = this.pose, body = this.body;
+    const ankles = body.legs.map((l) => pose.pos(l.foot)) as [V3, V3];
+    const hip = pose.pos(body.hip);
+    body.setHipPos(pose, [hip[0], hip[1] - r.crouch, hip[2] - 0.3 * r.crouch]);
+    const joints: [number, number][] = [[body.waist, 0.4], [body.spine1, 0.75], [body.spine2, 1], [body.neck, 0.55]];
+    for (const [jn, share] of joints) pose.setWorldRot(jn, qMul(qMul(qAxis([1, 0, 0], r.lean * share), qAxis([0, 0, 1], r.side * share)), pose.rot(jn)));
+    pose.fkFrom(body.hip);
+    for (let i = 0; i < 2; i++) legIK(pose, body, body.legs[i]!, ankles[i]!, 0, 0, [0, 0, 1]);
+    pose.fkFrom(body.hip);
   }
 
   /** shoulder girdle: the clavicle turns a little towards where the hand is going (shrug overhead, reach forward) */

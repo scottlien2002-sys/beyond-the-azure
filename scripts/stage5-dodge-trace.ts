@@ -20,7 +20,8 @@ const capeJ = JSON.parse(readFileSync("public/assets/equipment/EQP-001_Star_Cape
 const skel = new Skeleton(rig);
 const flat = { height: () => 0, normal: (): V3 => [0, 1, 0], deck: () => null, waterDepth: () => 0, circles: () => [], boxes: () => [], bound: 1e6 } as unknown as WorldQuery;
 
-export function traceDodge(o: { back?: boolean; armed?: boolean; preSpeed?: number; grab?: number[]; dt?: number } = {}) {
+export function traceDodge(o: { back?: boolean; armed?: boolean; preSpeed?: number; grab?: number[]; dt?: number; flinchAt?: number; noDodge?: boolean } = {}) {
+  const react = { crouch: 0, lean: 0, side: 0 };
   const dt = o.dt ?? 1 / 60;
   const ctl = new CharacterController(flat), an = new Animator(skel, fit), wm = new WeaponMachine(), cm = new CombatMachine(), dm = new DodgeMachine();
   wm.reset(o.armed ?? true);
@@ -33,7 +34,7 @@ export function traceDodge(o: { back?: boolean; armed?: boolean; preSpeed?: numb
   const T0 = 0.6;
   for (let f = 0; f * dt < 2; f++) {
     const t = f * dt;
-    if (Math.abs(t - T0) < dt / 2) dm.press();
+    if (Math.abs(t - T0) < dt / 2 && !o.noDodge) dm.press();
     const co = cm.update({ dt, attack: false, weapon: wm.state, grounded: true });
     const pre = o.preSpeed ? 1 : 0;
     const dg = dm.update(dt, ctl.s.jump === "Grounded" && !cm.busy, !o.back);
@@ -41,8 +42,15 @@ export function traceDodge(o: { back?: boolean; armed?: boolean; preSpeed?: numb
     const s = ctl.s;
     let speed = s.speed, moveLocal = ctl.moveLocal(), accel = s.accel, turn = -s.turnRate;
     if (dg.active) { speed = Math.max(speed, dg.speed); moveLocal = dg.back ? [0, 0, -1] : [0, 0, 1]; accel = dg.back ? -8 : 10 * (1 - dg.k); turn = 0; }
+    {
+      let crouch = 0, lean = 0;
+      if (dg.active) { const b = Math.sin(Math.PI * Math.min(1, dg.k * 1.15)); crouch = 0.17 * b; lean = (dg.back ? -0.16 : 0.34) * b; }
+      if (o.flinchAt !== undefined && t >= o.flinchAt && t < o.flinchAt + 0.36) { const f = Math.sin(Math.PI * Math.pow((t - o.flinchAt) / 0.36, 0.6)); lean -= 0.3 * f; crouch += 0.06 * f; }
+      const k = 1 - Math.exp(-28 * dt);
+      react.crouch += (crouch - react.crouch) * k; react.lean += (lean - react.lean) * k;
+    }
     const fr = planarFrame(s.x, s.z, s.yaw);
-    an.update({ dt, speed, moveLocal, turnRate: turn, accel, weapon: wm.update(dt), combat: co, frame: fr, ground: () => ({ h: 0, n: [0, 1, 0] }), jump: { phase: s.jump, t: s.jumpT, vy: s.vy, air: s.air, landSpeed: s.landSpeed, kind: s.jumpKind, v0: s.jumpV0, tti: s.tti } });
+    an.update({ dt, react, speed, moveLocal, turnRate: turn, accel, weapon: wm.update(dt), combat: co, frame: fr, ground: () => ({ h: 0, n: [0, 1, 0] }), jump: { phase: s.jump, t: s.jumpT, vy: s.vy, air: s.air, landSpeed: s.landSpeed, kind: s.jumpKind, v0: s.jumpV0, tti: s.tti } });
     const tw = (p: V3): V3 => { const [x, z] = fr.toWorld(p[0], p[2]); return [x, p[1] + s.y, z]; };
     const targets = new Float64Array(cape.n * 3);
     binds.forEach((bp, i) => { const p = tw(bp.at(an.pose)); targets[i * 3] = p[0]; targets[i * 3 + 1] = p[1]; targets[i * 3 + 2] = p[2]; });
@@ -62,12 +70,13 @@ export function traceDodge(o: { back?: boolean; armed?: boolean; preSpeed?: numb
     }
   }
   const act = rows.filter((r) => r.active);
+  if (!act.length) return { rows, shots, distance: 0, duration: 0, slideMax: 0, nan: rows.some((r) => r.nan), DODGE };
   return { rows, shots, distance: Math.abs(act[act.length - 1]!.z - act[0]!.z), duration: act.length * dt, slideMax: Math.max(...act.map((r) => r.slide)), nan: rows.some((r) => r.nan), DODGE };
 }
 
 if (process.argv[1]?.endsWith("stage5-dodge-trace.ts")) {
   const back = process.argv[3] === "back";
-  const r = traceDodge({ back, grab: [0.55, 0.62, 0.68, 0.74, 0.8, 0.86, 0.92, 0.98, 1.04, 1.12, 1.25] });
+  const r = process.argv[3] === "flinch" ? traceDodge({ noDodge: true, flinchAt: 0.6, grab: [0.55, 0.64, 0.7, 0.76, 0.84, 0.92, 1.0, 1.1] }) : traceDodge({ back, grab: [0.55, 0.62, 0.68, 0.74, 0.8, 0.86, 0.92, 0.98, 1.04, 1.12, 1.25] });
   writeFileSync(process.argv[2] ?? "/tmp/dodge.json", JSON.stringify(r.shots));
   console.log(back ? "back" : "dash", "distance", r.distance.toFixed(2), "duration", r.duration.toFixed(2), "slideMax", r.slideMax.toFixed(3), "nan", r.nan);
 }

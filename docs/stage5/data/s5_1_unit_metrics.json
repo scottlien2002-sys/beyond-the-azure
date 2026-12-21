@@ -30,16 +30,21 @@
  },
  "bot": {
   "noDodge": {
-   "clearedS": 9,
-   "hitsTaken": 3,
-   "pounces": 4
+   "clearedS": 28.18,
+   "hitsTaken": 11,
+   "pounces": 14
   },
   "dodgeButton": {
-   "clearedS": 24.78,
-   "hitsTaken": 3,
-   "pounces": 10,
-   "dodges": 11,
-   "perfect": 11
+   "clearedS": 24.67,
+   "hitsTaken": 5,
+   "pounces": 11,
+   "dodges": 10,
+   "perfect": 10
   }
+ },
+ "react": {
+  "dodgePelvisDropM": 0.17,
+  "dodgeHeadForwardM": 0.09,
+  "hitHeadBackM": -0.14
  }
 }

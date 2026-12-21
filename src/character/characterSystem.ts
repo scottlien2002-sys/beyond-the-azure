@@ -155,6 +155,12 @@ export class CharacterSystem {
   readonly dodge = new DodgeMachine();
   dodgeOut: DodgeOut = { active: false, started: false, back: false, speed: 0, k: 0, invulnerable: false };
   private dodgePressed = false;
+  /** Stage 5.3: body reaction (dodge crouch / lean, flinch when hit), smoothed; see Animator.reactLayer */
+  private react = { crouch: 0, lean: 0, side: 0 };
+  private flinchT = 0;
+  private flinchSide = 0;
+  /** the character has just been hit: a short recoil (`side` −1…1: which way the blow pushes the body) */
+  flinch(side = 0): void { this.flinchT = 0.36; this.flinchSide = Math.max(-1, Math.min(1, side)); }
   pressDodge(): void { this.dodgePressed = true; }
   /** Stage 5: called at the end of every character frame with the frame's (scaled) dt, the blade in world space and the combat state */
   afterFrame: ((dt: number, blade: { base: V3; tip: V3 }, co: CombatOut) => void) | null = null;
@@ -735,7 +741,20 @@ export class CharacterSystem {
       return { h: h - baseY, n: nm };
     };
     const ta = performance.now();
-    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed, kind: cs.jumpKind, v0: cs.jumpV0, tti: cs.tti, style: ctl.style }, combat: co });
+    // ---------------- body reaction targets (Stage 5.3): dodge = low and leaning into the dash; hit = recoil
+    {
+      const dgo = this.dodgeOut;
+      let crouch = 0, lean = 0, side = 0;
+      if (dgo.active) { const b = Math.sin(Math.PI * Math.min(1, dgo.k * 1.15)); crouch = 0.17 * b; lean = (dgo.back ? -0.16 : 0.34) * b; }
+      if (this.flinchT > 0) {
+        this.flinchT = Math.max(0, this.flinchT - dt);
+        const f = Math.sin(Math.PI * Math.pow(1 - this.flinchT / 0.36, 0.6));
+        lean -= 0.3 * f; crouch += 0.06 * f; side += 0.2 * f * this.flinchSide;
+      }
+      const k = 1 - Math.exp(-28 * dt), r = this.react;
+      r.crouch += (crouch - r.crouch) * k; r.lean += (lean - r.lean) * k; r.side += (side - r.side) * k;
+    }
+    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, react: this.react, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed, kind: cs.jumpKind, v0: cs.jumpV0, tti: cs.tti, style: ctl.style }, combat: co });
     const pose = an.pose;
     if (!pose.finite()) {
       this.nonFinite++;

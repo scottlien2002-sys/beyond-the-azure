@@ -16,8 +16,8 @@
   "hitsTaken": 0
  },
  "duel": {
-  "timeToKillS": 9.12,
-  "swings": 10,
+  "timeToKillS": 9.7,
+  "swings": 11,
   "hits": 4,
   "hitsTaken": 2,
   "damageTaken": 28
@@ -74,12 +74,12 @@
  },
  "botSession": {
   "minutes": 10,
-  "kills": 49,
-  "deaths": 1,
-  "hitsTaken": 47,
-  "hitsDealt": 192,
-  "swings": 305,
-  "hitRate": 0.63,
+  "kills": 41,
+  "deaths": 2,
+  "hitsTaken": 50,
+  "hitsDealt": 164,
+  "swings": 274,
+  "hitRate": 0.6,
   "levels": [
    4,
    4,
