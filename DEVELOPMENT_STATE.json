@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-22",
  "mode": "autonomous",
- "stage": "Stage 5.1",
- "branch": "feature/stage5-2（B-008 已實作，分支 CI ci/s52-a run 50760068990 驗證中）；main 7c274d0 的部署關卡 run 50756863972 仍在跑",
+ "stage": "Stage 5.2",
+ "branch": "feature/stage5-2（已合併 main f3e2fed）",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "Stage 5.1 部署關卡 run 50756863972（main 7c274d0）",
+ "inProgress": "Stage 5.2 部署關卡 run 50788499719（main f3e2fed）",
  "lastDeployed": "Stage 4-R3 958193a（Stage 5.0 96a1146 未通過部署關卡，未上線）",
  "next": [
-  "查 deploy run 50756863972（Stage 5.1）：成功 → 填 STAGE5_1_REPORT 第 6 節、RELEASE_HISTORY、TASK_QUEUE、lastDeployed；失敗 → 讀 log 修正",
-  "查 ci/s52-a：看 reports/stage5 截圖是否看得清楚敵人、D01 的遮蔽度數字；通過且 5.1 已部署後才合併 feature/stage5-2 → main（版本字串已是 Stage 5.2）",
-  "之後：S5.1-hurt、S5.1-lock、B-009-dodge-anim"
+  "查 deploy run 50788499719：成功 → 填 RELEASE_HISTORY（Stage 5.2 commit、run）、STAGE5_1_REPORT 第 7 節補部署結果、TASK_QUEUE（S5.1-dodge、B-008 → done）、lastDeployed，回報使用者並請試玩",
+  "若 R23 再失敗（B-010）：在 e2e-r1 R23 加診斷紀錄（每格 combat 狀態與時間，不改標準），用 ci suites=r1 的 R1_ONLY 重現",
+  "下一項：S5.1-hurt（玩家受擊反應）、S5.1-lock（鎖定）、B-009-dodge-anim、魔狼毛色在遊戲光照下仍偏灰"
  ],
  "pendingUser": [
   "iPhone 效能量測（60 秒、A/B、10 分鐘）",
