@@ -1,15 +1,16 @@
 {
  "updated": "2026-12-22",
  "mode": "autonomous",
- "stage": "Stage 5.2",
- "branch": "feature/stage5-2（已合併 main f3e2fed）",
+ "stage": "Stage 5.4（開發分支）",
+ "branch": "feature/stage5-4（含 5.3 身體反應層與 5.4 翡翠樹靈；基於 feature/stage5-3）",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "Stage 5.2 部署關卡 run 50788499719（main f3e2fed）",
+ "inProgress": "main f3e2fed（Stage 5.2）部署關卡 run 50788499719；分支 CI ci/s53-a run 50791331748、ci/s54-a（s5、entry）",
  "lastDeployed": "Stage 4-R3 958193a（Stage 5.0 96a1146 未通過部署關卡，未上線）",
  "next": [
-  "查 deploy run 50788499719：成功 → 填 RELEASE_HISTORY（Stage 5.2 commit、run）、STAGE5_1_REPORT 第 7 節補部署結果、TASK_QUEUE（S5.1-dodge、B-008 → done）、lastDeployed，回報使用者並請試玩",
-  "若 R23 再失敗（B-010）：在 e2e-r1 R23 加診斷紀錄（每格 combat 狀態與時間，不改標準），用 ci suites=r1 的 R1_ONLY 重現",
-  "下一項：S5.1-hurt（玩家受擊反應）、S5.1-lock（鎖定）、B-009-dodge-anim、魔狼毛色在遊戲光照下仍偏灰"
+  "查 deploy run 50788499719（5.2）結果並記錄",
+  "查 ci/s53-a、ci/s54-a：e2e-s5 應為 10 項（D10 樹靈）；看 reports/stage5 的 d10_treant_*.png",
+  "5.2 部署成功後：合併 feature/stage5-4 → main（一次帶入 5.3、5.4，版本字串 Stage 5.4），等部署關卡；寫 docs/stage5/STAGE5_4_REPORT.md（含 5.3）",
+  "之後：精英狼王據點、掉落物實體化、Stage 6 技能"
  ],
  "pendingUser": [
   "iPhone 效能量測（60 秒、A/B、10 分鐘）",
