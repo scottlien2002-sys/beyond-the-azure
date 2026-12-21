@@ -4,10 +4,10 @@
  "stage": "Stage 5.4（開發分支）",
  "branch": "feature/stage5-4（含 5.3 身體反應層與 5.4 翡翠樹靈；基於 feature/stage5-3）",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "feature/stage5-4：B-010、B-011 測試腳本修正後的分支驗證 ci/s54-d run 50839214924（R23、r2 全套）",
+ "inProgress": "feature/stage5-4：B-010、B-011 測試腳本修正後的分支驗證 ci/s54-e run 50856669199（r2 全套 12 項、s5 10 項）。R23 已在 ci/s54-d 通過。",
  "lastDeployed": "Stage 4-R3 958193a（Stage 5.0／5.1／5.2 都未通過部署關卡，未上線）",
  "next": [
-  "查 ci/s54-d：R23 與 r2 12 項",
+  "查 ci/s54-e（run 50856669199）：r2 需 12/12（B03、B04 用新跑道 -14.5,-31 朝東）、s5 10/10；看 reports/stage5/d10_treant_*.png 樹靈是否離溪岸",
   "通過 → 合併 feature/stage5-4 → main（版本 Stage 5.4，含 5.0–5.4），等部署關卡（r1 約 4 小時）",
   "寫 docs/stage5/STAGE5_4_REPORT.md（含 5.3）；更新 QUALITY_GATE 自評",
   "樹靈落點離溪邊太近（D10 截圖玩家站進水裡）：落點加上離水距離",
