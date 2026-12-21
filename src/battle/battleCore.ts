@@ -1,0 +1,549 @@
+/**
+ * Stage 5 — battle core (pure: no Babylon, runs in node tests and in the game).
+ * Enemies with their own state machines, the player's health / experience / loot, hit resolution between the
+ * player's blade and the enemies and between enemy attacks and the player, hit stop, events for the view / HUD / audio.
+ * World space: metres, +Y up; a yaw of 0 faces +Z, forward = (sin yaw, cos yaw).
+ */
+import { ATTACKS, bladeSweepHits, type AttackId, type CombatOut } from "../character/combat.ts";
+import type { V3 } from "../character/mathx.ts";
+
+export type EnemyKind = "thornWolf";
+export type EnemyPhase = "Idle" | "Wander" | "Alert" | "Chase" | "Circle" | "Telegraph" | "Pounce" | "Recover" | "Stagger" | "Down" | "Dead" | "Return";
+
+export interface EnemyDef {
+  kind: EnemyKind;
+  name: string;
+  hp: number;
+  /** body capsule: radius, height of its axis ends above the ground */
+  radius: number;
+  bodyLow: number;
+  bodyHigh: number;
+  walk: number;
+  run: number;
+  turn: number;
+  sight: number;
+  /** gives up this far from its home */
+  leash: number;
+  /** starts its attack when the player is within this distance */
+  attackFrom: number;
+  telegraph: number;
+  pounceTime: number;
+  pounceSpeed: number;
+  recover: number;
+  damage: number;
+  hitRadius: number;
+  xp: number;
+  gold: [number, number];
+  drops: { id: string; name: string; chance: number }[];
+  /** seconds before it comes back (only while the player is far away) */
+  respawn: number;
+}
+
+export const ENEMIES: Record<EnemyKind, EnemyDef> = {
+  thornWolf: {
+    kind: "thornWolf", name: "荊棘魔狼", hp: 64, radius: 0.42, bodyLow: 0.45, bodyHigh: 0.85,
+    walk: 1.3, run: 5.6, turn: 5.5, sight: 13, leash: 26, attackFrom: 3.4,
+    telegraph: 0.62, pounceTime: 0.42, pounceSpeed: 9.5, recover: 0.85, damage: 14, hitRadius: 0.75,
+    xp: 22, gold: [3, 8], drops: [{ id: "thorn_fang", name: "荊棘狼牙", chance: 0.4 }, { id: "wolf_pelt", name: "魔狼毛皮", chance: 0.25 }],
+    respawn: 50,
+  },
+};
+
+export interface Enemy {
+  id: number;
+  def: EnemyDef;
+  home: [number, number];
+  x: number; y: number; z: number; yaw: number;
+  hp: number;
+  phase: EnemyPhase;
+  /** time in the current phase (s) */
+  t: number;
+  /** total distance walked (drives the gait) and current planar speed */
+  travel: number;
+  speed: number;
+  /** direction the pounce was locked to, side it circles to */
+  aimYaw: number;
+  side: 1 | -1;
+  hitPlayer: boolean;
+  /** knock-back velocity (decays) */
+  kx: number; kz: number;
+  /** last swing that hit it (one hit per swing) */
+  lastSwing: number;
+  /** red flash after a hit (s left) */
+  flash: number;
+  deadFor: number;
+  wanderTo: [number, number] | null;
+  attacksDone: number;
+}
+
+export interface PlayerStats {
+  level: number; xp: number; gold: number;
+  hp: number; maxHp: number;
+  dead: boolean;
+  deadFor: number;
+  invuln: number;
+  /** time since last dealt or received damage */
+  calm: number;
+  combo: number;
+  comboT: number;
+  kills: number;
+  deaths: number;
+  items: Record<string, number>;
+}
+
+export interface BattleWorld {
+  height(x: number, z: number): number;
+  waterDepth(x: number, z: number): number;
+  circles(x: number, z: number, radius: number): { x: number; z: number; r: number }[];
+  bound: number;
+}
+
+export type BattleEvent =
+  | { type: "hit"; enemy: number; attack: AttackId; damage: number; crit: boolean; pos: V3; killed: boolean }
+  | { type: "playerHit"; enemy: number; damage: number; pos: V3 }
+  | { type: "telegraph"; enemy: number }
+  | { type: "pounce"; enemy: number }
+  | { type: "aggro"; enemy: number }
+  | { type: "death"; enemy: number; xp: number; gold: number; drops: string[]; pos: V3 }
+  | { type: "levelUp"; level: number }
+  | { type: "playerDeath" }
+  | { type: "playerRespawn" }
+  | { type: "enemyRespawn"; enemy: number };
+
+export const BATTLE = {
+  attackDamage: { A1: 12, A2: 14, A3: 26 } as Record<AttackId, number>,
+  levelDamage: 0.08,
+  crit: 0.12,
+  critMul: 1.6,
+  hitStop: { A1: 0.05, A2: 0.055, A3: 0.1 } as Record<AttackId, number>,
+  knock: { A1: 2.2, A2: 2.6, A3: 5.5 } as Record<AttackId, number>,
+  stagger: 0.38,
+  down: 1.0,
+  playerInvuln: 0.7,
+  baseHp: 100,
+  hpPerLevel: 14,
+  regenAfter: 6,
+  regenPerSec: 0.03,
+  respawnAfter: 2.6,
+  comboWindow: 3,
+  maxLevel: 30,
+  maxAttackers: 2,
+} as const;
+
+export const xpToNext = (level: number): number => Math.round(40 + 28 * Math.pow(level - 1, 1.45));
+export const maxHpAt = (level: number): number => BATTLE.baseHp + BATTLE.hpPerLevel * (level - 1);
+
+export interface SaveData { v: 1; level: number; xp: number; gold: number; hp: number; kills: number; deaths: number; items: Record<string, number> }
+
+const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
+const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+
+export interface BattleInput {
+  dt: number;
+  px: number; py: number; pz: number; pyaw: number;
+  /** player's planar velocity (for leading the pounce a little) */
+  pvx: number; pvz: number;
+  combat: CombatOut;
+  blade: { base: V3; tip: V3 };
+  /** false while the player cannot be hit / fight (menus, loading) */
+  active: boolean;
+}
+
+export class BattleSim {
+  readonly enemies: Enemy[] = [];
+  readonly player: PlayerStats;
+  events: BattleEvent[] = [];
+  /** seconds of hit stop still to play (the game scales its clock down while > 0) */
+  hitStop = 0;
+  /** camera shake amount 0…1 (decays) */
+  shake = 0;
+  private seed: number;
+  private swing = 0;
+  private lastAttack: AttackId | null = null;
+  private lastU = 0;
+  private prevBlade: { base: V3; tip: V3 } | null = null;
+  private nextId = 1;
+  spawnPoint: [number, number] = [0, 0];
+
+  constructor(private readonly world: BattleWorld, seed = 12345) {
+    this.seed = seed >>> 0;
+    this.player = { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {} };
+  }
+
+  rnd(): number {
+    this.seed = (this.seed * 1664525 + 1013904223) >>> 0;
+    return this.seed / 4294967296;
+  }
+
+  /** is a spot walkable for an enemy (dry, inside the map, not inside a trunk or rock) */
+  free(x: number, z: number, r: number): boolean {
+    const w = this.world;
+    if (Math.abs(x) > w.bound - 2 || Math.abs(z) > w.bound - 2) return false;
+    if (w.waterDepth(x, z) > 0.15) return false;
+    for (const c of w.circles(x, z, r + 1)) if (Math.hypot(c.x - x, c.z - z) < c.r + r) return false;
+    return true;
+  }
+
+  /** nearest free spot to (x, z), searched on rings */
+  nearestFree(x: number, z: number, r: number): [number, number] | null {
+    if (this.free(x, z, r)) return [x, z];
+    for (let ring = 1; ring <= 10; ring++) for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * Math.PI * 2, px = x + Math.cos(a) * ring * 0.8, pz = z + Math.sin(a) * ring * 0.8;
+      if (this.free(px, pz, r)) return [px, pz];
+    }
+    return null;
+  }
+
+  spawn(kind: EnemyKind, x: number, z: number): Enemy | null {
+    const def = ENEMIES[kind];
+    const p = this.nearestFree(x, z, def.radius + 0.3);
+    if (!p) return null;
+    const e: Enemy = {
+      id: this.nextId++, def, home: p, x: p[0], y: this.world.height(p[0], p[1]), z: p[1], yaw: this.rnd() * Math.PI * 2, hp: def.hp, phase: "Idle", t: this.rnd() * 2,
+      travel: 0, speed: 0, aimYaw: 0, side: this.rnd() < 0.5 ? 1 : -1, hitPlayer: false, kx: 0, kz: 0, lastSwing: -1, flash: 0, deadFor: 0, wanderTo: null, attacksDone: 0,
+    };
+    this.enemies.push(e);
+    return e;
+  }
+
+  load(s: SaveData | null): void {
+    if (!s || s.v !== 1) return;
+    const p = this.player;
+    p.level = clamp(Math.floor(s.level) || 1, 1, BATTLE.maxLevel);
+    p.xp = Math.max(0, s.xp || 0);
+    p.gold = Math.max(0, s.gold || 0);
+    p.maxHp = maxHpAt(p.level);
+    p.hp = clamp(s.hp > 0 ? s.hp : p.maxHp, 1, p.maxHp);
+    p.kills = s.kills || 0;
+    p.deaths = s.deaths || 0;
+    p.items = { ...(s.items ?? {}) };
+  }
+  save(): SaveData {
+    const p = this.player;
+    return { v: 1, level: p.level, xp: p.xp, gold: p.gold, hp: Math.round(p.dead ? p.maxHp : p.hp), kills: p.kills, deaths: p.deaths, items: { ...p.items } };
+  }
+
+  private setPhase(e: Enemy, ph: EnemyPhase): void { e.phase = ph; e.t = 0; }
+
+  /** move an enemy by (dx, dz), sliding around obstacles, staying dry */
+  private move(e: Enemy, dx: number, dz: number): boolean {
+    const r = e.def.radius;
+    let nx = e.x + dx, nz = e.z + dz;
+    for (const c of this.world.circles(nx, nz, r + 1.5)) {
+      const ox = nx - c.x, oz = nz - c.z, d = Math.hypot(ox, oz), min = c.r + r;
+      if (d < min && d > 1e-4) { nx = c.x + (ox / d) * min; nz = c.z + (oz / d) * min; }
+    }
+    const b = this.world.bound - 2;
+    nx = clamp(nx, -b, b); nz = clamp(nz, -b, b);
+    if (this.world.waterDepth(nx, nz) > 0.25) return false;
+    e.x = nx; e.z = nz;
+    return true;
+  }
+
+  private face(e: Enemy, yaw: number, dt: number, rate = e.def.turn): void {
+    const d = wrap(yaw - e.yaw);
+    e.yaw = wrap(e.yaw + clamp(d, -rate * dt, rate * dt));
+  }
+
+  private walk(e: Enemy, speed: number, dt: number): boolean {
+    const ok = this.move(e, Math.sin(e.yaw) * speed * dt, Math.cos(e.yaw) * speed * dt);
+    e.speed = ok ? speed : 0;
+    if (ok) e.travel += speed * dt;
+    return ok;
+  }
+
+  private addXp(n: number): void {
+    const p = this.player;
+    if (p.level >= BATTLE.maxLevel) return;
+    p.xp += n;
+    while (p.level < BATTLE.maxLevel && p.xp >= xpToNext(p.level)) {
+      p.xp -= xpToNext(p.level);
+      p.level++;
+      p.maxHp = maxHpAt(p.level);
+      p.hp = p.maxHp;
+      this.events.push({ type: "levelUp", level: p.level });
+    }
+  }
+
+  damageOf(attack: AttackId, crit: boolean): number {
+    return Math.round(BATTLE.attackDamage[attack] * (1 + BATTLE.levelDamage * (this.player.level - 1)) * (crit ? BATTLE.critMul : 1));
+  }
+
+  private hurtEnemy(e: Enemy, attack: AttackId, inp: BattleInput): void {
+    const p = this.player;
+    const crit = this.rnd() < BATTLE.crit;
+    const dmg = this.damageOf(attack, crit);
+    e.hp = Math.max(0, e.hp - dmg);
+    e.flash = 0.18;
+    const dx = e.x - inp.px, dz = e.z - inp.pz, d = Math.hypot(dx, dz) || 1;
+    e.kx = (dx / d) * BATTLE.knock[attack];
+    e.kz = (dz / d) * BATTLE.knock[attack];
+    p.calm = 0;
+    p.combo++;
+    p.comboT = BATTLE.comboWindow;
+    this.hitStop = Math.max(this.hitStop, BATTLE.hitStop[attack] * (crit ? 1.4 : 1));
+    this.shake = Math.max(this.shake, attack === "A3" ? 0.9 : crit ? 0.6 : 0.35);
+    const killed = e.hp <= 0;
+    const pos: V3 = [e.x, e.y + (e.def.bodyLow + e.def.bodyHigh) / 2, e.z];
+    this.events.push({ type: "hit", enemy: e.id, attack, damage: dmg, crit, pos, killed });
+    if (killed) {
+      this.setPhase(e, "Dead");
+      e.deadFor = 0;
+      const gold = e.def.gold[0] + Math.floor(this.rnd() * (e.def.gold[1] - e.def.gold[0] + 1));
+      const drops: string[] = [];
+      for (const dr of e.def.drops) if (this.rnd() < dr.chance) { drops.push(dr.name); p.items[dr.id] = (p.items[dr.id] ?? 0) + 1; }
+      p.gold += gold;
+      p.kills++;
+      this.events.push({ type: "death", enemy: e.id, xp: e.def.xp, gold, drops, pos });
+      this.addXp(e.def.xp);
+    } else if (attack === "A3") this.setPhase(e, "Down");
+    // light hits stagger it unless it is already flying at the player (commitment: trade or dodge)
+    else if (e.phase !== "Pounce") this.setPhase(e, "Stagger");
+  }
+
+  private updateEnemy(e: Enemy, inp: BattleInput, dt: number): void {
+    const d = e.def, p = this.player;
+    e.t += dt;
+    e.flash = Math.max(0, e.flash - dt);
+    e.speed = 0;
+    // knock-back
+    if (Math.abs(e.kx) + Math.abs(e.kz) > 0.05) {
+      this.move(e, e.kx * dt, e.kz * dt);
+      const k = Math.exp(-9 * dt);
+      e.kx *= k; e.kz *= k;
+    }
+    const dx = inp.px - e.x, dz = inp.pz - e.z, dist = Math.hypot(dx, dz);
+    const toPlayer = Math.atan2(dx, dz);
+    const homeD = Math.hypot(e.x - e.home[0], e.z - e.home[1]);
+    const canSee = inp.active && !p.dead && dist < d.sight && Math.abs(inp.py - e.y) < 3;
+    switch (e.phase) {
+      case "Idle":
+        if (canSee) { this.setPhase(e, "Alert"); this.events.push({ type: "aggro", enemy: e.id }); }
+        else if (e.t > 2.5) {
+          const a = this.rnd() * Math.PI * 2, r = 1.5 + this.rnd() * 3.5;
+          const w = this.nearestFree(e.home[0] + Math.cos(a) * r, e.home[1] + Math.sin(a) * r, d.radius);
+          e.wanderTo = w;
+          this.setPhase(e, w ? "Wander" : "Idle");
+        }
+        break;
+      case "Wander": {
+        if (canSee) { this.setPhase(e, "Alert"); this.events.push({ type: "aggro", enemy: e.id }); break; }
+        const w = e.wanderTo!;
+        const wd = Math.hypot(w[0] - e.x, w[1] - e.z);
+        this.face(e, Math.atan2(w[0] - e.x, w[1] - e.z), dt, 3);
+        if (wd < 0.4 || e.t > 6 || !this.walk(e, d.walk, dt)) this.setPhase(e, "Idle");
+        break;
+      }
+      case "Alert":
+        // noticed: turns to the player, a short growl before it comes
+        this.face(e, toPlayer, dt);
+        if (e.t > 0.45) this.setPhase(e, "Chase");
+        break;
+      case "Chase":
+        if (!inp.active || p.dead || homeD > d.leash || dist > d.sight * 1.8) { this.setPhase(e, "Return"); break; }
+        this.face(e, toPlayer, dt);
+        // at most two enemies wind up at the same time; the others keep pacing (a pack takes turns, readable for the player)
+        if (dist <= d.attackFrom && Math.abs(wrap(toPlayer - e.yaw)) < 0.5 && this.enemies.filter((o) => o.phase === "Telegraph" || o.phase === "Pounce").length >= BATTLE.maxAttackers) { e.side = this.rnd() < 0.5 ? 1 : -1; this.setPhase(e, "Circle"); }
+        else if (dist <= d.attackFrom && Math.abs(wrap(toPlayer - e.yaw)) < 0.5) {
+          this.setPhase(e, "Telegraph");
+          this.events.push({ type: "telegraph", enemy: e.id });
+        } else if (dist > d.attackFrom * 0.8) { if (!this.walk(e, d.run, dt) && e.t > 4) this.setPhase(e, "Return"); }
+        break;
+      case "Telegraph": {
+        // crouches and locks on; the direction freezes shortly before the jump (readable, dodgeable by stepping aside)
+        if (e.t < d.telegraph - 0.18) {
+          const lead = 0.12;
+          this.face(e, Math.atan2(dx + inp.pvx * lead, dz + inp.pvz * lead), dt, d.turn * 0.8);
+        }
+        if (e.t >= d.telegraph) {
+          e.aimYaw = e.yaw;
+          e.hitPlayer = false;
+          this.setPhase(e, "Pounce");
+          this.events.push({ type: "pounce", enemy: e.id });
+        }
+        break;
+      }
+      case "Pounce": {
+        const k = Math.sin(Math.PI * clamp(e.t / d.pounceTime, 0, 1));
+        const sp = d.pounceSpeed * (0.45 + 0.55 * k);
+        e.yaw = e.aimYaw;
+        const x0 = e.x, z0 = e.z;
+        if (!this.move(e, Math.sin(e.yaw) * sp * dt, Math.cos(e.yaw) * sp * dt)) e.t = d.pounceTime;
+        e.speed = sp;
+        // swept: the nearest point of this frame's flight path to the player (a wolf covers ~1 m per frame at 10 FPS)
+        const mx = e.x - x0, mz = e.z - z0, ml = mx * mx + mz * mz;
+        const tt = ml > 1e-9 ? clamp(((inp.px - x0) * mx + (inp.pz - z0) * mz) / ml, 0, 1) : 0;
+        const near = Math.hypot(inp.px - (x0 + mx * tt), inp.pz - (z0 + mz * tt));
+        if (!e.hitPlayer && inp.active && !p.dead && p.invuln <= 0 && near < d.hitRadius + 0.3 && Math.abs(inp.py - e.y) < 1.4) {
+          e.hitPlayer = true;
+          p.hp = Math.max(0, p.hp - d.damage);
+          p.invuln = BATTLE.playerInvuln;
+          p.calm = 0;
+          p.combo = 0;
+          this.shake = Math.max(this.shake, 0.7);
+          this.events.push({ type: "playerHit", enemy: e.id, damage: d.damage, pos: [inp.px, inp.py + 1.1, inp.pz] });
+          if (p.hp <= 0) {
+            p.dead = true;
+            p.deadFor = 0;
+            p.deaths++;
+            this.events.push({ type: "playerDeath" });
+          }
+        }
+        if (e.t >= d.pounceTime) { e.attacksDone++; this.setPhase(e, "Recover"); }
+        break;
+      }
+      case "Recover":
+        // lands and catches itself: the opening for the player
+        if (e.t >= d.recover) { e.side = this.rnd() < 0.5 ? 1 : -1; this.setPhase(e, "Circle"); }
+        break;
+      case "Circle": {
+        // paces around the player at a distance before coming in again (flanking, not a straight line)
+        if (!inp.active || p.dead || homeD > d.leash) { this.setPhase(e, "Return"); break; }
+        const ring = d.attackFrom + 1.1;
+        const tang = toPlayer + e.side * (Math.PI / 2) * (dist < ring ? 1.15 : 0.75);
+        this.face(e, tang, dt, d.turn);
+        if (!this.walk(e, d.run * 0.55, dt)) e.side = -e.side as 1 | -1;
+        if (e.t > 0.9 + (e.id % 3) * 0.35) this.setPhase(e, "Chase");
+        break;
+      }
+      case "Stagger":
+        if (e.t >= BATTLE.stagger) this.setPhase(e, "Chase");
+        break;
+      case "Down":
+        if (e.t >= BATTLE.down) this.setPhase(e, "Chase");
+        break;
+      case "Return": {
+        if (canSee && homeD < d.leash * 0.6) { this.setPhase(e, "Chase"); break; }
+        this.face(e, Math.atan2(e.home[0] - e.x, e.home[1] - e.z), dt, 4);
+        e.hp = Math.min(d.hp, e.hp + d.hp * 0.25 * dt);
+        if (homeD < 0.6 || !this.walk(e, d.run * 0.7, dt) || e.t > 12) this.setPhase(e, "Idle");
+        break;
+      }
+      case "Dead":
+        e.deadFor += dt;
+        if (e.deadFor > d.respawn && Math.hypot(inp.px - e.home[0], inp.pz - e.home[1]) > 22) {
+          e.x = e.home[0]; e.z = e.home[1]; e.hp = d.hp; e.kx = e.kz = 0;
+          this.setPhase(e, "Idle");
+          this.events.push({ type: "enemyRespawn", enemy: e.id });
+        }
+        break;
+    }
+    // bodies do not overlap the player (the enemy gives way; the player's controller is left alone)
+    if (e.phase !== "Dead" && e.phase !== "Pounce" && dist < d.radius + 0.32 && dist > 1e-4) {
+      const push = d.radius + 0.32 - dist;
+      this.move(e, (-dx / dist) * push, (-dz / dist) * push);
+    }
+    e.y = this.world.height(e.x, e.z);
+  }
+
+  /** enemies keep apart from each other */
+  private separate(): void {
+    const es = this.enemies;
+    for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) {
+      const a = es[i]!, b = es[j]!;
+      if (a.phase === "Dead" || b.phase === "Dead") continue;
+      const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = a.def.radius + b.def.radius + 0.15;
+      if (d < min && d > 1e-4) {
+        const k = (min - d) / 2;
+        this.move(a, (-dx / d) * k, (-dz / d) * k);
+        this.move(b, (dx / d) * k, (dz / d) * k);
+      }
+    }
+  }
+
+  /** real-time clock (not slowed by the hit stop itself): hit stop and camera shake run out */
+  tickReal(realDt: number): void {
+    this.hitStop = Math.max(0, this.hitStop - realDt);
+    this.shake *= Math.exp(-7 * realDt);
+    if (this.shake < 0.01) this.shake = 0;
+  }
+
+  update(inp: BattleInput): void {
+    const p = this.player, dt = inp.dt;
+    if (dt <= 0) return;
+    // ---- player timers
+    p.invuln = Math.max(0, p.invuln - dt);
+    p.calm += dt;
+    if (p.comboT > 0) { p.comboT -= dt; if (p.comboT <= 0) p.combo = 0; }
+    if (p.dead) {
+      p.deadFor += dt;
+      if (p.deadFor >= BATTLE.respawnAfter) {
+        p.dead = false;
+        p.hp = p.maxHp;
+        p.invuln = 2;
+        this.events.push({ type: "playerRespawn" });
+      }
+    } else if (p.calm > BATTLE.regenAfter && p.hp < p.maxHp) p.hp = Math.min(p.maxHp, p.hp + p.maxHp * BATTLE.regenPerSec * dt);
+    // ---- the player's blade against the enemies (one hit per enemy per swing)
+    const co = inp.combat;
+    if (co.attack) {
+      if (co.attack !== this.lastAttack || co.u < this.lastU - 0.2) { this.swing++; this.prevBlade = null; }
+      const def = ATTACKS[co.attack];
+      const live = co.active || (this.prevBlade !== null && this.lastU < def.activeEnd && co.u >= def.windupEnd);
+      if (live && inp.active && !p.dead) {
+        const pivot: V3 = [inp.px, inp.py + 1.4, inp.pz];
+        for (const e of this.enemies) {
+          if (e.phase === "Dead" || e.lastSwing === this.swing) continue;
+          if (Math.hypot(e.x - inp.px, e.z - inp.pz) > 3.2) continue;
+          const cap = { a: [e.x, e.y + e.def.bodyLow, e.z] as V3, b: [e.x, e.y + e.def.bodyHigh, e.z] as V3, r: e.def.radius };
+          if (bladeSweepHits(this.prevBlade, inp.blade, cap, 0.05, pivot)) {
+            e.lastSwing = this.swing;
+            this.hurtEnemy(e, co.attack, inp);
+          }
+        }
+      }
+      this.prevBlade = inp.blade;
+      this.lastU = co.u;
+    } else this.prevBlade = null;
+    this.lastAttack = co.attack;
+    // ---- enemies
+    for (const e of this.enemies) this.updateEnemy(e, inp, dt);
+    this.separate();
+  }
+
+  private assistTarget: Enemy | null = null;
+  private assistAttack: AttackId | null = null;
+  /**
+   * Aim assist (touch play): when a swing starts, pick the nearest enemy roughly in front (≤ 4.2 m, ±100°) and turn
+   * the character towards it during the wind-up. Returns the yaw to use.
+   */
+  assistYaw(yaw: number, px: number, pz: number, co: CombatOut, dt: number): number {
+    if (!co.attack) { this.assistTarget = null; this.assistAttack = null; return yaw; }
+    if (co.attack !== this.assistAttack) {
+      this.assistAttack = co.attack;
+      let best: Enemy | null = null, bs = 1e9;
+      for (const e of this.enemies) {
+        if (e.phase === "Dead") continue;
+        const dx = e.x - px, dz = e.z - pz, d = Math.hypot(dx, dz);
+        if (d > 4.2) continue;
+        const off = Math.abs(wrap(Math.atan2(dx, dz) - yaw));
+        if (off > 1.75) continue;
+        const score = d + off * 1.5;
+        if (score < bs) { bs = score; best = e; }
+      }
+      this.assistTarget = best;
+    }
+    const t = this.assistTarget;
+    if (!t || t.phase === "Dead" || co.phase !== "Windup") return yaw;
+    const d = wrap(Math.atan2(t.x - px, t.z - pz) - yaw);
+    return yaw + clamp(d, -9 * dt, 9 * dt);
+  }
+
+  /** events since the last call (the view, HUD and audio consume them) */
+  drain(): BattleEvent[] {
+    const e = this.events;
+    this.events = [];
+    return e;
+  }
+
+  /** nearest living enemy in front of the player within a range (soft target for the HUD) */
+  nearest(px: number, pz: number, range: number): Enemy | null {
+    let best: Enemy | null = null, bd = range;
+    for (const e of this.enemies) {
+      if (e.phase === "Dead") continue;
+      const d = Math.hypot(e.x - px, e.z - pz);
+      if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  }
+}

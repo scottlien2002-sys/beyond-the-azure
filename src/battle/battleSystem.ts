@@ -1,0 +1,306 @@
+/**
+ * Stage 5 — battle system in the game (Babylon side): owns the battle simulation, draws the enemies (one CPU-skinned
+ * mesh each), attack warnings and hit flashes, drives hit stop / camera shake / sound / HUD, saves progress.
+ * Runs from the character's end-of-frame hook, on the character's clock (so hit stop and test slow motion apply).
+ */
+import type { Scene } from "@babylonjs/core/scene";
+import { Mesh } from "@babylonjs/core/Meshes/mesh";
+import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
+import { VertexBuffer } from "@babylonjs/core/Buffers/buffer";
+import { PBRMaterial } from "@babylonjs/core/Materials/PBR/pbrMaterial";
+import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
+import { Color3 } from "@babylonjs/core/Maths/math.color";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
+import type { CharacterSystem } from "../character/characterSystem.ts";
+import type { WorldQuery } from "../character/controller.ts";
+import type { CombatOut } from "../character/combat.ts";
+import type { V3 } from "../character/mathx.ts";
+import { BattleSim, BATTLE, ENEMIES, type BattleEvent, type Enemy, type EnemyKind, type SaveData } from "./battleCore.ts";
+import { buildWolfGeometry, wolfPose, blendWolfPose, skinWolf, type WolfGeometry, type WolfPose } from "./wolfModel.ts";
+import { BattleHud } from "./battleHud.ts";
+import { sfx, sfxUnlock, sfxState } from "./sfx.ts";
+
+const SAVE_KEY = "bta.save.v1";
+/** wolf packs in the Emerald Forest (world x, z); each point is moved to the nearest dry, free spot when spawned */
+export const WOLF_SPAWNS: [number, number][] = [[4, -20], [7.5, -18], [9, -44], [12.5, -46.5], [-30, -17], [-32.5, -13.5], [-27, -12]];
+
+interface View {
+  e: Enemy;
+  mesh: Mesh; mat: PBRMaterial;
+  ring: Mesh; ringMat: StandardMaterial;
+  pose: WolfPose | null;
+  P: Float32Array; N: Float32Array;
+  seed: number; skip: number;
+}
+
+export class BattleSystem {
+  sim: BattleSim | null = null;
+  private views: View[] = [];
+  private geo: WolfGeometry | null = null;
+  private sparks: { mesh: Mesh; mat: StandardMaterial; t: number; dur: number; size: number }[] = [];
+  private hud: BattleHud | null = null;
+  private time = 0;
+  private lastAttack: string | null = null;
+  private saveT = 0;
+  private lastReal = 0;
+  private px = 0; private pz = 0; private pvx = 0; private pvz = 0; private hasPrev = false;
+  enabled = true;
+  /** test switch: enemies do not notice the player */
+  passive = false;
+  stats = { frames: 0, skinned: 0, ms: 0, events: 0, hitStops: 0, saves: 0, shownEnemies: 0 };
+
+  constructor(
+    private readonly scene: Scene,
+    private readonly character: CharacterSystem,
+    private readonly camera: ArcRotateCamera,
+    private readonly register: (m: Mesh, cast: boolean) => void,
+    private readonly unregister: (m: Mesh) => void,
+  ) {}
+
+  /** called once the forest and the character are ready */
+  attach(world: WorldQuery): void {
+    if (this.sim) return;
+    const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), bound: world.bound }, (Date.now() & 0xffffff) | 1));
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) sim.load(JSON.parse(raw) as SaveData);
+    } catch { /* a broken save starts fresh */ }
+    this.geo = buildWolfGeometry();
+    for (const [x, z] of WOLF_SPAWNS) this.addEnemy("thornWolf", x, z);
+    this.character.afterFrame = (dt, blade, co) => this.frame(dt, blade, co);
+    // outside the game (lab views, Character Lab, menus before entry) the enemies are not shown at all
+    this.scene.onBeforeRenderObservable.add(() => {
+      const ch = this.character;
+      if (this.enabled && ch.playing && !ch.labStage) return;
+      for (const v of this.views) { if (v.mesh.isEnabled()) v.mesh.setEnabled(false); if (v.ring.isEnabled()) v.ring.setEnabled(false); }
+      for (const sp of this.sparks) if (sp.mesh.isEnabled()) sp.mesh.setEnabled(false);
+    });
+    if (typeof window !== "undefined") window.addEventListener("pointerdown", () => sfxUnlock(), { passive: true });
+  }
+
+  addEnemy(kind: EnemyKind, x: number, z: number): Enemy | null {
+    const sim = this.sim, g = this.geo;
+    if (!sim || !g) return null;
+    const e = sim.spawn(kind, x, z);
+    if (!e) return null;
+    const mesh = new Mesh(`enemy:${kind}:${e.id}`, this.scene);
+    const P = new Float32Array(g.vertexCount * 3), N = new Float32Array(g.vertexCount * 3);
+    const pose = wolfPose({ phase: "Idle", t: 0, dur: 0, travel: 0, speed: 0, time: 0, seed: 0, deadFor: 0 });
+    skinWolf(g, pose, P, N);
+    const vd = new VertexData();
+    vd.positions = P; vd.normals = N; vd.colors = g.colors; vd.indices = g.indices;
+    vd.applyToMesh(mesh, true);
+    mesh.buildBoundingInfo(new Vector3(-1.3, -1, -1.6), new Vector3(1.3, 2.2, 1.6));
+    const mat = new PBRMaterial(`enemy:mat:${e.id}`, this.scene);
+    mat.metallic = 0; mat.roughness = 0.82;
+    mat.albedoColor = new Color3(1, 1, 1);
+    mat.emissiveColor = new Color3(0, 0, 0);
+    mesh.material = mat;
+    mesh.useVertexColors = true;
+    mesh.isPickable = false;
+    mesh.receiveShadows = true;
+    this.register(mesh, true);
+    // attack warning: a flat ring on the ground under the wolf, red while it winds up
+    const ring = new Mesh(`enemy:warn:${e.id}`, this.scene);
+    const rp: number[] = [], ri: number[] = [];
+    const SEG = 28;
+    for (let i = 0; i <= SEG; i++) { const a = (i / SEG) * Math.PI * 2; rp.push(Math.cos(a) * 0.72, 0, Math.sin(a) * 0.72, Math.cos(a), 0, Math.sin(a)); }
+    for (let i = 0; i < SEG; i++) ri.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+    const rv = new VertexData();
+    rv.positions = rp; rv.indices = ri;
+    rv.normals = rp.map((_, i) => (i % 3 === 1 ? 1 : 0));
+    rv.applyToMesh(ring, false);
+    const ringMat = new StandardMaterial(`enemy:warnMat:${e.id}`, this.scene);
+    ringMat.disableLighting = true;
+    ringMat.emissiveColor = new Color3(1, 0.18, 0.1);
+    ringMat.diffuseColor = new Color3(0, 0, 0); ringMat.specularColor = new Color3(0, 0, 0);
+    ringMat.backFaceCulling = false; ringMat.disableDepthWrite = true; ringMat.alpha = 0.7;
+    ring.material = ringMat; ring.isPickable = false;
+    this.register(ring, false);
+    ring.setEnabled(false);
+    this.views.push({ e, mesh, mat, ring, ringMat, pose: null, P, N, seed: (e.id * 0.618) % 1, skip: 0 });
+    return e;
+  }
+
+  private spark(pos: V3, size: number, crit: boolean): void {
+    let s = this.sparks.find((k) => k.t >= k.dur);
+    if (!s && this.sparks.length < 6) {
+      // a four-point star: two crossed thin diamonds, always facing the camera
+      const mesh = new Mesh(`fx:spark:${this.sparks.length}`, this.scene);
+      const vd = new VertexData();
+      vd.positions = [-1, 0, 0, 0, 0.09, 0, 1, 0, 0, 0, -0.09, 0, 0, -1, 0, 0.09, 0, 0, 0, 1, 0, -0.09, 0, 0, -0.6, -0.6, 0, 0.06, -0.06, 0, 0.6, 0.6, 0, -0.06, 0.06, 0];
+      vd.indices = [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11];
+      vd.normals = vd.positions.map((_: number, i: number) => (i % 3 === 2 ? 1 : 0));
+      vd.applyToMesh(mesh, false);
+      const mat = new StandardMaterial(`fx:sparkMat:${this.sparks.length}`, this.scene);
+      mat.disableLighting = true; mat.emissiveColor = new Color3(1, 0.95, 0.8);
+      mat.diffuseColor = new Color3(0, 0, 0); mat.specularColor = new Color3(0, 0, 0);
+      mat.backFaceCulling = false; mat.disableDepthWrite = true; mat.alphaMode = 1;
+      mesh.material = mat; mesh.isPickable = false; mesh.billboardMode = 7;
+      mesh.alwaysSelectAsActiveMesh = true;
+      this.register(mesh, false);
+      s = { mesh, mat, t: 1, dur: 1, size: 1 };
+      this.sparks.push(s);
+    }
+    if (!s) s = this.sparks.reduce((a, b) => (a.t / a.dur > b.t / b.dur ? a : b));
+    s.t = 0; s.dur = crit ? 0.22 : 0.15; s.size = size;
+    s.mesh.position.set(pos[0], pos[1], pos[2]);
+    s.mesh.rotation.z = Math.random() * Math.PI;
+    s.mat.emissiveColor.set(1, crit ? 0.8 : 0.95, crit ? 0.3 : 0.8);
+    s.mesh.setEnabled(true);
+  }
+
+  /** world point → screen fractions (0…1) and whether it is in front of the camera */
+  private project = (x: number, y: number, z: number): [number, number, boolean] => {
+    const m = this.scene.getTransformMatrix().m;
+    const w = m[3]! * x + m[7]! * y + m[11]! * z + m[15]!;
+    if (w <= 0.05) return [0, 0, false];
+    const cx = (m[0]! * x + m[4]! * y + m[8]! * z + m[12]!) / w, cy = (m[1]! * x + m[5]! * y + m[9]! * z + m[13]!) / w;
+    return [cx * 0.5 + 0.5, 0.5 - cy * 0.5, Math.abs(cx) < 1.1 && Math.abs(cy) < 1.1];
+  };
+
+  private handle(ev: BattleEvent): void {
+    this.stats.events++;
+    this.hud?.handle(ev);
+    switch (ev.type) {
+      case "hit": sfx.hit(ev.attack === "A3", ev.crit); this.spark(ev.pos, ev.attack === "A3" ? 0.75 : ev.crit ? 0.65 : 0.45, ev.crit); this.stats.hitStops++; break;
+      case "aggro": sfx.growl(); break;
+      case "telegraph": sfx.telegraph(); break;
+      case "pounce": sfx.pounce(); break;
+      case "playerHit": sfx.hurt(); break;
+      case "death": sfx.enemyDeath(); sfx.reward(); this.save(); break;
+      case "levelUp": sfx.levelUp(); this.save(); break;
+      case "playerDeath": sfx.playerDeath(); this.character.frozen = true; this.save(); break;
+      case "playerRespawn": this.character.frozen = false; this.character.respawn(); this.hasPrev = false; break;
+      default: break;
+    }
+  }
+
+  save(): void {
+    if (!this.sim) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.sim.save())); this.stats.saves++; } catch { /* storage may be unavailable (private mode) */ }
+  }
+
+  /** start over: level 1, full health, every enemy back at its home */
+  resetProgress(): void {
+    const sim = this.sim;
+    if (!sim) return;
+    try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
+    const p = sim.player;
+    Object.assign(p, { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {} });
+    for (const e of sim.enemies) { e.x = e.home[0]; e.z = e.home[1]; e.hp = e.def.hp; e.phase = "Idle"; e.t = 0; e.kx = e.kz = 0; }
+    this.character.frozen = false;
+  }
+
+  private frame(dt: number, blade: { base: V3; tip: V3 }, co: CombatOut): void {
+    const sim = this.sim, g = this.geo, ch = this.character;
+    if (!sim || !g) return;
+    const t0 = performance.now();
+    const inGame = this.enabled && ch.playing && !ch.labStage;
+    if (!this.hud && typeof document !== "undefined") {
+      const host = document.getElementById("playHud");
+      if (host) this.hud = new BattleHud(document, host);
+    }
+    this.hud?.setVisible(inGame);
+    if (!inGame) {
+      for (const v of this.views) { if (v.mesh.isEnabled()) v.mesh.setEnabled(false); if (v.ring.isEnabled()) v.ring.setEnabled(false); }
+      ch.fxTimeScale = 1;
+      this.stats.ms = performance.now() - t0;
+      return;
+    }
+    const now = performance.now();
+    const real = this.lastReal ? Math.min(0.1, (now - this.lastReal) / 1000) : 0;
+    this.lastReal = now;
+    const cs = ch.controller!.s;
+    if (this.hasPrev && dt > 1e-5) { this.pvx = (cs.x - this.px) / dt; this.pvz = (cs.z - this.pz) / dt; }
+    this.px = cs.x; this.pz = cs.z; this.hasPrev = true;
+    this.time += dt;
+    // ---- swing sound, aim assist (a new swing turns the character towards the nearest enemy in front)
+    if (co.attack && co.attack !== this.lastAttack) sfx.swing(co.attack === "A3");
+    this.lastAttack = co.attack;
+    cs.yaw = sim.assistYaw(cs.yaw, cs.x, cs.z, co, dt);
+    // ---- simulation
+    sim.tickReal(real);
+    sim.update({ dt, px: cs.x, py: cs.y, pz: cs.z, pyaw: cs.yaw, pvx: this.pvx, pvz: this.pvz, combat: co, blade, active: !this.passive });
+    for (const ev of sim.drain()) this.handle(ev);
+    ch.fxTimeScale = sim.hitStop > 0 ? 0.05 : 1;
+    // ---- camera shake (the follow camera sets the target fresh every frame, so this never drifts)
+    if (sim.shake > 0) {
+      const a = sim.shake * 0.07;
+      this.camera.target.x += (Math.random() - 0.5) * a; this.camera.target.y += (Math.random() - 0.5) * a; this.camera.target.z += (Math.random() - 0.5) * a;
+    }
+    // ---- enemies
+    let shown = 0, skinned = 0;
+    for (const v of this.views) {
+      const e = v.e, d = e.def;
+      const dist = Math.hypot(e.x - cs.x, e.z - cs.z);
+      const gone = e.phase === "Dead" && e.deadFor > 4.8;
+      const vis = !gone && dist < 60;
+      if (v.mesh.isEnabled() !== vis) v.mesh.setEnabled(vis);
+      const warn = vis && e.phase === "Telegraph";
+      if (v.ring.isEnabled() !== warn) v.ring.setEnabled(warn);
+      if (!vis) { v.pose = null; continue; }
+      shown++;
+      v.mesh.position.set(e.x, e.y, e.z);
+      v.mesh.rotation.y = e.yaw;
+      if (warn) {
+        const k = Math.min(1, e.t / d.telegraph);
+        v.ring.position.set(e.x, e.y + 0.06, e.z);
+        const sc = 1.25 - 0.45 * k;
+        v.ring.scaling.set(sc, 1, sc);
+        v.ringMat.alpha = 0.35 + 0.55 * k;
+      }
+      const f = e.flash / 0.18;
+      v.mat.emissiveColor.set(0.9 * f + (e.phase === "Telegraph" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f, 0.15 * f);
+      // far wolves animate at half rate
+      if (dist > 22 && (v.skip = (v.skip + 1) % 2) === 1 && v.pose) continue;
+      const dur = e.phase === "Telegraph" ? d.telegraph : e.phase === "Pounce" ? d.pounceTime : e.phase === "Recover" ? d.recover : e.phase === "Stagger" ? BATTLE.stagger : e.phase === "Down" ? BATTLE.down : 0;
+      const target = wolfPose({ phase: e.phase, t: e.t, dur, travel: e.travel, speed: e.speed, time: this.time, seed: v.seed, deadFor: e.deadFor });
+      if (!v.pose) v.pose = target;
+      else blendWolfPose(v.pose, target, 1 - Math.exp(-(e.phase === "Pounce" || e.phase === "Stagger" ? 30 : 16) * Math.max(dt, 1e-4)));
+      skinWolf(g, v.pose, v.P, v.N);
+      v.mesh.updateVerticesData(VertexBuffer.PositionKind, v.P, false, false);
+      v.mesh.updateVerticesData(VertexBuffer.NormalKind, v.N, false, false);
+      skinned++;
+    }
+    this.stats.shownEnemies = shown; this.stats.skinned = skinned;
+    // ---- hit flashes
+    for (const s of this.sparks) {
+      if (s.t >= s.dur) { if (s.mesh.isEnabled()) s.mesh.setEnabled(false); continue; }
+      s.t += real > 0 ? real : dt;
+      const k = Math.min(1, s.t / s.dur), sc = s.size * (0.5 + 1.1 * Math.sqrt(k));
+      s.mesh.scaling.set(sc, sc, sc);
+      s.mat.alpha = 1 - k * k;
+    }
+    // ---- HUD, periodic save
+    if (this.hud) {
+      const el = this.scene.getEngine().getRenderingCanvas();
+      this.hud.update(real > 0 ? real : dt, sim, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
+    }
+    this.saveT += real;
+    if (this.saveT > 20) { this.saveT = 0; this.save(); }
+    this.stats.frames++;
+    this.stats.ms = performance.now() - t0;
+  }
+
+  /** for tests and diagnostics */
+  info(): Record<string, unknown> {
+    const sim = this.sim;
+    if (!sim) return { ready: false };
+    const cs = this.character.controller?.s;
+    return {
+      ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen,
+      enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
+      stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
+      defs: ENEMIES,
+    };
+  }
+
+  dispose(): void {
+    for (const v of this.views) { this.unregister(v.mesh); this.unregister(v.ring); v.mesh.dispose(); v.ring.dispose(); v.mat.dispose(); v.ringMat.dispose(); }
+    for (const s of this.sparks) { this.unregister(s.mesh); s.mesh.dispose(); s.mat.dispose(); }
+    this.views = []; this.sparks = [];
+    if (this.character.afterFrame) this.character.afterFrame = null;
+  }
+}

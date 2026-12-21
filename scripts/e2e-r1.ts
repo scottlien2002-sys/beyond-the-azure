@@ -116,7 +116,7 @@ try {
     await sleep(500);
   }
   const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  const g = await open(browser, `${BASE}?play=1`);
+  const g = await open(browser, `${BASE}?play=1&peace=1`);
   const { page, cdp } = g;
   await waitEntry(page);
   await settle(page);

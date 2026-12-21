@@ -1,0 +1,89 @@
+{
+ "wolf": {
+  "warningS": 0.63,
+  "freezeBeforeJumpS": 0.18,
+  "openingS": 0.85,
+  "pounceReachM": 3.19
+ },
+ "defeat": {
+  "hitsToDefeat": 8,
+  "firstHitAtS": 2.23,
+  "defeatedAtS": 26.12,
+  "respawnAfterS": 2.62
+ },
+ "dodge": {
+  "pounces": 6,
+  "hitsTaken": 0
+ },
+ "duel": {
+  "timeToKillS": 9.12,
+  "swings": 10,
+  "hits": 4,
+  "hitsTaken": 2,
+  "damageTaken": 28
+ },
+ "growth": {
+  "xpToNext": [
+   [
+    1,
+    40
+   ],
+   [
+    2,
+    68
+   ],
+   [
+    3,
+    116
+   ],
+   [
+    5,
+    249
+   ],
+   [
+    10,
+    717
+   ]
+  ],
+  "wolvesToLevel2": 2,
+  "hpAtLevel": [
+   [
+    1,
+    100
+   ],
+   [
+    2,
+    114
+   ],
+   [
+    5,
+    156
+   ],
+   [
+    10,
+    226
+   ]
+  ]
+ },
+ "wolfModel": {
+  "triangles": 1152,
+  "vertices": 2930,
+  "parts": 16,
+  "pawHeightIdleM": -0.01,
+  "runMaxVertexStepM": 0.11
+ },
+ "botSession": {
+  "minutes": 10,
+  "kills": 49,
+  "deaths": 1,
+  "hitsTaken": 47,
+  "hitsDealt": 192,
+  "swings": 305,
+  "hitRate": 0.63,
+  "levels": [
+   4,
+   4,
+   4
+  ]
+ }
+}
