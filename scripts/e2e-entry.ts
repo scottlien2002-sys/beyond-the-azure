@@ -182,7 +182,7 @@ try {
     await shot(page, `${shotDir}/play_perf_report.png`);
     await page.evaluate(() => { (document.querySelector("#playPerf button:last-child") as HTMLElement | null)?.click(); });
     result.perfInGame = r;
-    const fields = ["Scene Mode：Game", "Map ID：emerald-forest", "Character Loaded：是", "Character Controller Active：是", "Cape Simulation Active：是", "Build Version：Stage 5.3", "Quality Tier：", "效能達標：", "工程穩定性："];
+    const fields = ["Scene Mode：Game", "Map ID：emerald-forest", "Character Loaded：是", "Character Controller Active：是", "Cape Simulation Active：是", "Build Version：Stage 5.4", "Quality Tier：", "效能達標：", "工程穩定性："];
     const missing = fields.filter((f) => !r.text.includes(f));
     // SwiftShader cannot reach 45 FPS: the report must say FAIL for performance and must not call the run passed
     const ok = menuItem && r.measured && r.sceneMode === "Game" && r.mapId === "emerald-forest" && r.characterLoaded && r.controllerActive && r.capeSimulationActive && missing.length === 0 && r.frames >= 2 && r.avgFps < 45 && r.performancePass === false && r.pass === false && /效能達標：FAIL/.test(r.text) && !/全部通過/.test(r.text) && panel.includes("Scene Mode：Game");
@@ -314,7 +314,7 @@ try {
     const retryOnScreen = !!retryBox && retryBox.y >= 0 && retryBox.y + retryBox.height <= VIEW.height && (await hitTest(f.page, "#playLoadRetry")).hit === "playLoadRetry";
     const playing = await play(f.page, "playing()");
     result.failure = { entry: e, ui: { ...ui, diag: undefined }, diagnostics: diag };
-    const ok = !!e.failure && e.failure.stage === "model" && /CHR-001_Adventurer\.glb/.test(e.failure.asset) && e.failure.reason.length > 5 && ui.shown && /載入失敗/.test(ui.text) && /失敗階段：正在載入人物模型/.test(ui.text) && /錯誤原因：/.test(ui.text) && /失敗資產：assets\/characters\/CHR-001_Adventurer\.glb/.test(ui.text) && ui.retry && ui.copy && ui.back && !!diag && /Stage 5\.3/.test(diag.build) && /iPhone/.test(diag.userAgent) && diag.failedStage === "正在載入人物模型" && !playing && retryOnScreen;
+    const ok = !!e.failure && e.failure.stage === "model" && /CHR-001_Adventurer\.glb/.test(e.failure.asset) && e.failure.reason.length > 5 && ui.shown && /載入失敗/.test(ui.text) && /失敗階段：正在載入人物模型/.test(ui.text) && /錯誤原因：/.test(ui.text) && /失敗資產：assets\/characters\/CHR-001_Adventurer\.glb/.test(ui.text) && ui.retry && ui.copy && ui.back && !!diag && /Stage 5\.4/.test(diag.build) && /iPhone/.test(diag.userAgent) && diag.failedStage === "正在載入人物模型" && !playing && retryOnScreen;
     S.check("E12", "資產載入失敗時顯示錯誤：失敗階段、原因、資產路徑、可複製的診斷資料、重新嘗試按鈕", ok, `（測試攔截了人物 GLB）失敗階段「${e.failure?.label}」；原因「${String(e.failure?.reason).slice(0, 110)}」；資產 ${e.failure?.asset}；診斷 JSON 可解析=${!!diag}（build ${diag?.build}）；重新嘗試／複製／返回按鈕 ${ui.retry}/${ui.copy}/${ui.back}；重新嘗試按鈕在 640×296 畫面內不必捲動=${retryOnScreen}；未進入遊戲=${!playing}`);
   });
 

@@ -12,7 +12,7 @@ import { Suite, startServer, ev, settle, frames, shot, snap, sleep, BASE } from 
 const out = process.argv[2] ?? "reports/stage5-e2e.json";
 const shotDir = process.argv[3] ?? "reports/stage5";
 const S = new Suite();
-const TOTAL = 9;
+const TOTAL = 10;
 const server = startServer();
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const VIEW = { width: 640, height: 296 };
@@ -108,7 +108,7 @@ try {
 
 
   const B = async (): Promise<any> => play(page, "battle()");
-  const nearestTo = (b: any, x: number, z: number) => [...b.enemies].filter((e: any) => e.phase !== "Dead").sort((p: any, q: any) => Math.hypot(p.x - x, p.z - z) - Math.hypot(q.x - x, q.z - z))[0];
+  const nearestTo = (b: any, x: number, z: number, kind?: string) => [...b.enemies].filter((e: any) => e.phase !== "Dead" && (!kind || e.kind === kind)).sort((p: any, q: any) => Math.hypot(p.x - x, p.z - z) - Math.hypot(q.x - x, q.z - z))[0];
   /** put the player `dist` metres from an enemy, on the side of the forest spawn, facing it */
   const approach = async (e: any, dist: number) => {
     const dx = -13 - e.x, dz = -34 - e.z, d = Math.hypot(dx, dz) || 1;
@@ -119,20 +119,20 @@ try {
   };
   await play(page, "battleReset()");
 
-  await G("D01", "森林裡有敵人：7 隻荊棘魔狼已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在", async () => {
+  await G("D01", "森林裡有敵人：7 隻荊棘魔狼＋2 棵翡翠樹靈已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在", async () => {
     const b = await B();
     const es = b.enemies as any[];
     const farEnough = es.every((e) => Math.hypot(e.x + 13, e.z + 34) > 19);
     const hud = await ev(page, "!!document.getElementById('btaStats') && getComputedStyle(document.getElementById('btaBattle')).display !== 'none' && document.getElementById('btaHpText').textContent");
     result.packs = b.packs;
     result.spawn = { count: es.length, positions: es.map((e) => [e.x, e.y, e.z]), player: b.player, hud };
-    S.check("D01", "森林裡有敵人：7 隻荊棘魔狼已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在", b.ready && es.length === 7 && es.every((e) => e.kind === "thornWolf" && e.hp === e.maxHp && Number.isFinite(e.y)) && farEnough && typeof hud === "string" && /100\/100/.test(hud),
+    S.check("D01", "森林裡有敵人：7 隻荊棘魔狼＋2 棵翡翠樹靈已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在", b.ready && es.filter((e) => e.kind === "thornWolf").length === 7 && es.filter((e) => e.kind === "treant").length === 2 && es.every((e) => e.hp === e.maxHp && Number.isFinite(e.y)) && farEnough && typeof hud === "string" && /100\/100/.test(hud),
       `敵人 ${es.length} 隻｜離出生點最近 ${Math.min(...es.map((e) => Math.hypot(e.x + 13, e.z + 34))).toFixed(1)} m｜HUD 生命 ${hud}｜Lv ${b.player.level}｜狼群落點遮蔽度 ${(b.packs as any[]).map((p) => p.cover.toFixed(2)).join("、")}`);
   });
 
   await G("D02", "遭遇：靠近後魔狼發現玩家、追擊、出現攻擊預警再撲擊；站著不動會受傷（扣血、畫面回饋）", async () => {
     await play(page, "battleSet({ hp: 100 })");
-    const e0 = nearestTo(await B(), -13, -34);
+    const e0 = nearestTo(await B(), -13, -34, "thornWolf");
     await approach(e0, 8);
     const seen = new Set<string>();
     let hp = 100, hurtAt = -1, drawn = 0, teleShot = false;
@@ -204,7 +204,7 @@ try {
   await G("D05", "和平模式（測試與觀光用）：開啟後敵人不會發現玩家", async () => {
     await play(page, "battlePassive(true)");
     await frames(page, 30);
-    const e0 = nearestTo(await B(), -13, -34);
+    const e0 = nearestTo(await B(), -13, -34, "thornWolf");
     await approach(e0, 4);
     const seen = new Set<string>();
     for (let i = 0; i < 40; i++) { const b = await B(); for (const e of b.enemies) seen.add(e.phase); await frames(page, 1); }
@@ -256,6 +256,32 @@ try {
     S.check("D09", "閃避鍵（Stage 5.1）：按鈕存在且可觸控；按下後朝搖桿方向位移約 2.6 m、耗體力 30；體力不足時拒絕；HUD 體力條存在",
       !!btn && btn.hit === "playDodge" && btn.w >= 48 && b1.dodge.count === 1 && moved > 2.2 && moved < 4.5 && b2.dodge.count >= 3 && b2.dodge.refused >= 1 && bar === true,
       `按鈕 ${btn ? `${btn.w}×${btn.h}，手指位置命中 ${btn.hit}` : "不存在"}｜閃避 ${b1.dodge.count} 次，位移 ${moved.toFixed(2)} m（含閃避前後的走動）｜連按後共 ${b2.dodge.count} 次、拒絕 ${b2.dodge.refused} 次、體力 ${b2.dodge.stamina.toFixed(0)}｜體力條 ${bar}`);
+  });
+
+  await G("D10", "翡翠樹靈（Stage 5.4）：遠距離發現玩家、蓄力後投出種子彈（飛行物）；站著不動會被打中；靠近時腳下出現樹根預警", async () => {
+    await play(page, "battleSet({ hp: 100000 })");
+    const t0 = nearestTo(await B(), -13, -34, "treant");
+    await approach(t0, 11);
+    const seen = new Set<string>();
+    let maxBolts = 0, hp0 = (await B()).player.hp, hp = hp0, castShot = false;
+    for (let i = 0; i < 140; i++) {
+      const b = await B();
+      const t = b.enemies.find((e: any) => e.id === t0.id);
+      seen.add(t.phase);
+      maxBolts = Math.max(maxBolts, b.bolts);
+      hp = b.player.hp;
+      if (!castShot && t.phase === "Cast" && t.t > 0.5) { castShot = true; await shot(page, `${shotDir}/d10_treant_cast.png`); }
+      if (hp < hp0 && maxBolts > 0) break;
+      await frames(page, 1);
+    }
+    // walk in close: the root snare
+    await approach((await B()).enemies.find((e: any) => e.id === t0.id), 2.6);
+    let snare = false;
+    for (let i = 0; i < 80 && !snare; i++) { const t = (await B()).enemies.find((e: any) => e.id === t0.id); seen.add(t.phase); if (t.phase === "Snare") { snare = true; await shot(page, `${shotDir}/d10_treant_snare.png`); } await frames(page, 1); }
+    const b1 = await B();
+    result.treant = { phases: [...seen], maxBolts, hpLost: hp0 - hp, snare, slow: b1.slow };
+    S.check("D10", "翡翠樹靈（Stage 5.4）：遠距離發現玩家、蓄力後投出種子彈（飛行物）；站著不動會被打中；靠近時腳下出現樹根預警", seen.has("Cast") && maxBolts >= 1 && hp < hp0 && snare,
+      `狀態 ${[...seen].join("、")}｜同時飛行的種子彈最多 ${maxBolts}｜被種子彈扣血 ${Math.round(hp0 - hp)}｜樹根預警 ${snare}`);
   });
 
   await G("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", async () => {

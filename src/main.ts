@@ -1048,7 +1048,7 @@ if (!report.pass) {
           battlePassive: (on: boolean) => { b.lab.battle.passive = on; },
           battleReset: () => b.lab.battle.resetProgress(),
           battleSave: () => b.lab.battle.save(),
-          battleSpawn: (x: number, z: number) => b.lab.battle.addEnemy("thornWolf", x, z)?.id ?? null,
+          battleSpawn: (x: number, z: number, kind: "thornWolf" | "treant" = "thornWolf") => b.lab.battle.addEnemy(kind, x, z)?.id ?? null,
           battleSet: (o: { hp?: number; enemyHp?: number }) => { const sim = b.lab.battle.sim; if (!sim) return; if (o.hp !== undefined) sim.player.hp = o.hp; if (o.enemyHp !== undefined) for (const e of sim.enemies) if (e.phase !== "Dead") e.hp = Math.min(e.hp, o.enemyHp); },
           cam: (dy: number, dp: number) => b.lab.character.rotateCamera(dy, dp),
           camState: () => ({ ...(b.lab.character.follow?.s ?? {}) }),

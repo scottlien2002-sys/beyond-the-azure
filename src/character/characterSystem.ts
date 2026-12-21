@@ -151,6 +151,8 @@ export class CharacterSystem {
   fxTimeScale = 1;
   /** Stage 5: no movement / jump / attack input while true (defeated, cut-scenes); animation and physics go on */
   frozen = false;
+  /** Stage 5.4: movement speed multiplier from the battle (snared by roots); 1 = normal */
+  moveScale = 1;
   /** Stage 5.1: dodge step (root motion through the controller's lunge input; see battle/dodge.ts) */
   readonly dodge = new DodgeMachine();
   dodgeOut: DodgeOut = { active: false, started: false, back: false, speed: 0, k: 0, invulnerable: false };
@@ -683,7 +685,7 @@ export class CharacterSystem {
     const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen && !this.dodge.active, weapon: this.weapon.state, grounded: onGround });
     if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
     this.combatOut = co;
-    let act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge };
+    let act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale * this.moveScale, turnScale: co.turnScale, lunge: co.lunge };
     // ---------------- dodge step (Stage 5.1): only in the game, on the ground, outside an attack
     if (this.dodgePressed && this.playing && !this.labStage) this.dodge.press();
     const stickMag = Math.hypot(this.input.x, this.input.y);

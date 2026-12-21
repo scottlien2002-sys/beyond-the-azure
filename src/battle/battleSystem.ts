@@ -17,7 +17,8 @@ import type { WorldQuery } from "../character/controller.ts";
 import type { CombatOut } from "../character/combat.ts";
 import type { V3 } from "../character/mathx.ts";
 import { BattleSim, BATTLE, ENEMIES, type BattleEvent, type Enemy, type EnemyKind, type SaveData } from "./battleCore.ts";
-import { buildWolfGeometry, wolfPose, blendWolfPose, skinWolf, type WolfGeometry, type WolfPose } from "./wolfModel.ts";
+import { buildWolfGeometry, wolfPose, blendWolfPose, skinWolf, type WolfGeometry, type WolfPose, type WolfAnimInput } from "./wolfModel.ts";
+import { buildTreantGeometry, treantPose } from "./treantModel.ts";
 import { BattleHud } from "./battleHud.ts";
 import { sfx, sfxUnlock, sfxState } from "./sfx.ts";
 import { DODGE } from "./dodge.ts";
@@ -26,6 +27,8 @@ const SAVE_KEY = "bta.save.v1";
 /** wolf packs in the Emerald Forest: wanted centre (world x, z) and size; each pack settles in the most open spot nearby */
 export const WOLF_PACKS: { at: [number, number]; n: number }[] = [{ at: [6, -19], n: 2 }, { at: [11, -45], n: 2 }, { at: [-30, -14], n: 3 }];
 const PLAYER_SPAWN: [number, number] = [-13, -34];
+/** Stage 5.4: 翡翠樹靈 stand alone, deeper in the forest than the first wolf pack */
+export const TREANT_SPOTS: [number, number][] = [[-14, -2], [30, -30]];
 
 /** foliage over / around a spot: soft occluders (tree crowns, roofs) within 7 m, nearer ones count more */
 function coverAt(world: WorldQuery, x: number, z: number): number {
@@ -44,6 +47,7 @@ interface View {
   pose: WolfPose | null;
   P: Float32Array; N: Float32Array;
   seed: number; skip: number;
+  geo: WolfGeometry; poseFn: (a: WolfAnimInput) => WolfPose;
 }
 
 export class BattleSystem {
@@ -52,6 +56,9 @@ export class BattleSystem {
   private target: Enemy | null = null;
   packCentres: { wanted: [number, number]; placed: [number, number]; cover: number }[] = [];
   private geo: WolfGeometry | null = null;
+  private geoTreant: WolfGeometry | null = null;
+  private bolts: { mesh: Mesh; id: number }[] = [];
+  private boltMat: StandardMaterial | null = null;
   private sparks: { mesh: Mesh; mat: StandardMaterial; t: number; dur: number; size: number }[] = [];
   private hud: BattleHud | null = null;
   private time = 0;
@@ -75,6 +82,7 @@ export class BattleSystem {
   /** called once the forest and the character are ready */
   attach(world: WorldQuery): void {
     if (this.sim) return;
+    this.worldRef = world;
     const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), ...(world.soft ? { cover: (x: number, z: number) => coverAt(world, x, z) } : {}), bound: world.bound }, (Date.now() & 0xffffff) | 1));
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -86,6 +94,12 @@ export class BattleSystem {
       this.packCentres.push({ wanted: p.at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) : -1 });
       for (let i = 0; i < p.n; i++) { const a = (i / p.n) * Math.PI * 2 + 0.6; this.addEnemy("thornWolf", c[0] + Math.cos(a) * 1.8, c[1] + Math.sin(a) * 1.8); }
     }
+    this.geoTreant = buildTreantGeometry();
+    for (const at of TREANT_SPOTS) {
+      const c = sim.clearing(at[0], at[1], 12, PLAYER_SPAWN, 24);
+      this.packCentres.push({ wanted: at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) : -1 });
+      this.addEnemy("treant", c[0], c[1]);
+    }
     this.character.afterFrame = (dt, blade, co) => this.frame(dt, blade, co);
     // outside the game (lab views, Character Lab, menus before entry) the enemies are not shown at all
     this.scene.onBeforeRenderObservable.add(() => {
@@ -93,23 +107,25 @@ export class BattleSystem {
       if (this.enabled && ch.playing && !ch.labStage) return;
       for (const v of this.views) { if (v.mesh.isEnabled()) v.mesh.setEnabled(false); if (v.ring.isEnabled()) v.ring.setEnabled(false); }
       for (const sp of this.sparks) if (sp.mesh.isEnabled()) sp.mesh.setEnabled(false);
+      for (const bm of this.bolts) if (bm.mesh.isEnabled()) bm.mesh.setEnabled(false);
     });
     if (typeof window !== "undefined") window.addEventListener("pointerdown", () => sfxUnlock(), { passive: true });
   }
 
   addEnemy(kind: EnemyKind, x: number, z: number): Enemy | null {
-    const sim = this.sim, g = this.geo;
+    const sim = this.sim, g = kind === "treant" ? this.geoTreant : this.geo;
     if (!sim || !g) return null;
     const e = sim.spawn(kind, x, z);
     if (!e) return null;
+    const poseFn = kind === "treant" ? treantPose : wolfPose;
     const mesh = new Mesh(`enemy:${kind}:${e.id}`, this.scene);
     const P = new Float32Array(g.vertexCount * 3), N = new Float32Array(g.vertexCount * 3);
-    const pose = wolfPose({ phase: "Idle", t: 0, dur: 0, travel: 0, speed: 0, time: 0, seed: 0, deadFor: 0 });
+    const pose = poseFn({ phase: "Idle", t: 0, dur: 0, travel: 0, speed: 0, time: 0, seed: 0, deadFor: 0 });
     skinWolf(g, pose, P, N);
     const vd = new VertexData();
     vd.positions = P; vd.normals = N; vd.colors = g.colors; vd.indices = g.indices;
     vd.applyToMesh(mesh, true);
-    mesh.buildBoundingInfo(new Vector3(-1.3, -1, -1.6), new Vector3(1.3, 2.2, 1.6));
+    mesh.buildBoundingInfo(new Vector3(-1.8, -1.3, -1.8), new Vector3(1.8, 3.4, 1.8));
     const mat = new PBRMaterial(`enemy:mat:${e.id}`, this.scene);
     mat.metallic = 0; mat.roughness = 0.9;
     // dark fur: less of the bright sky / environment light than the default (it read as pale grey in the game)
@@ -139,7 +155,7 @@ export class BattleSystem {
     ring.material = ringMat; ring.isPickable = false;
     this.register(ring, false);
     ring.setEnabled(false);
-    this.views.push({ e, mesh, mat, ring, ringMat, pose: null, P, N, seed: (e.id * 0.618) % 1, skip: 0 });
+    this.views.push({ e, mesh, mat, ring, ringMat, pose: null, P, N, seed: (e.id * 0.618) % 1, skip: 0, geo: g, poseFn });
     return e;
   }
 
@@ -171,6 +187,9 @@ export class BattleSystem {
     s.mesh.setEnabled(true);
   }
 
+  private groundY(x: number, z: number): number { return this.worldRef ? this.worldRef.height(x, z) : 0; }
+  private worldRef: WorldQuery | null = null;
+
   /** world point → screen fractions (0…1) and whether it is in front of the camera */
   private project = (x: number, y: number, z: number): [number, number, boolean] => {
     const m = this.scene.getTransformMatrix().m;
@@ -200,6 +219,11 @@ export class BattleSystem {
       case "levelUp": sfx.levelUp(); this.save(); break;
       case "playerDeath": sfx.playerDeath(); this.character.frozen = true; this.save(); break;
       case "perfectDodge": sfx.perfect(); break;
+      case "cast": sfx.cast(); break;
+      case "bolt": sfx.bolt(); break;
+      case "boltEnd": this.spark(ev.pos, ev.hit ? 0.55 : 0.3, false); break;
+      case "snareWarn": sfx.cast(); break;
+      case "snare": sfx.snare(); this.spark([ev.pos[0], ev.pos[1] + 0.4, ev.pos[2]], 0.9, false); break;
       case "playerRespawn": this.character.frozen = false; this.character.respawn(); this.hasPrev = false; break;
       default: break;
     }
@@ -216,7 +240,8 @@ export class BattleSystem {
     if (!sim) return;
     try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
     const p = sim.player;
-    Object.assign(p, { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0 });
+    Object.assign(p, { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0, slow: 0 });
+    sim.bolts.length = 0;
     for (const e of sim.enemies) { e.x = e.home[0]; e.z = e.home[1]; e.hp = e.def.hp; e.phase = "Idle"; e.t = 0; e.kx = e.kz = 0; }
     this.character.frozen = false;
   }
@@ -269,33 +294,67 @@ export class BattleSystem {
       const gone = e.phase === "Dead" && e.deadFor > 4.8;
       const vis = !gone && dist < 60;
       if (v.mesh.isEnabled() !== vis) v.mesh.setEnabled(vis);
-      const warn = vis && e.phase === "Telegraph";
+      const cst = d.caster;
+      const warn = vis && (e.phase === "Telegraph" || e.phase === "Snare");
       if (v.ring.isEnabled() !== warn) v.ring.setEnabled(warn);
       if (!vis) { v.pose = null; continue; }
       shown++;
       v.mesh.position.set(e.x, e.y, e.z);
       v.mesh.rotation.y = e.yaw;
       if (warn) {
-        const k = Math.min(1, e.t / d.telegraph);
-        v.ring.position.set(e.x, e.y + 0.06, e.z);
-        const sc = 1.25 - 0.45 * k;
+        const snare = e.phase === "Snare" && cst;
+        const k = Math.min(1, e.t / (snare ? cst.snareDelay : d.telegraph));
+        // a wolf's ring is under the wolf; a treant's is where its roots will come up (step out of it)
+        if (snare) v.ring.position.set(e.tx, sim.enemies.length ? this.groundY(e.tx, e.tz) + 0.07 : e.y, e.tz);
+        else v.ring.position.set(e.x, e.y + 0.06, e.z);
+        const sc = snare ? cst.snareRadius * (1.15 - 0.15 * k) : 1.25 - 0.45 * k;
         v.ring.scaling.set(sc, 1, sc);
         v.ringMat.alpha = 0.35 + 0.55 * k;
       }
       const f = e.flash / 0.18;
-      v.mat.emissiveColor.set(0.9 * f + (e.phase === "Telegraph" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f, 0.15 * f);
+      const glow = cst && (e.phase === "Cast" || e.phase === "Snare") ? 0.16 * Math.min(1, e.t / cst.castTime) * (0.8 + 0.2 * Math.sin(this.time * 30)) : 0;
+      v.mat.emissiveColor.set(0.9 * f + (e.phase === "Telegraph" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f + glow, 0.15 * f + glow * 0.3);
       // far wolves animate at half rate
       if (dist > 22 && (v.skip = (v.skip + 1) % 2) === 1 && v.pose) continue;
-      const dur = e.phase === "Telegraph" ? d.telegraph : e.phase === "Pounce" ? d.pounceTime : e.phase === "Recover" ? d.recover : e.phase === "Stagger" ? BATTLE.stagger : e.phase === "Down" ? BATTLE.down : 0;
-      const target = wolfPose({ phase: e.phase, t: e.t, dur, travel: e.travel, speed: e.speed, time: this.time, seed: v.seed, deadFor: e.deadFor });
+      const dur = e.phase === "Telegraph" ? d.telegraph : e.phase === "Pounce" ? d.pounceTime : e.phase === "Recover" ? d.recover : e.phase === "Stagger" ? BATTLE.stagger * (cst ? 2.2 : 1) : e.phase === "Down" ? BATTLE.down : e.phase === "Cast" && cst ? cst.castTime : e.phase === "Snare" && cst ? cst.snareDelay : 0;
+      const target = v.poseFn({ phase: e.phase, t: e.t, dur, travel: e.travel, speed: e.speed, time: this.time, seed: v.seed, deadFor: e.deadFor });
       if (!v.pose) v.pose = target;
       else blendWolfPose(v.pose, target, 1 - Math.exp(-(e.phase === "Pounce" || e.phase === "Stagger" ? 30 : 16) * Math.max(dt, 1e-4)));
-      skinWolf(g, v.pose, v.P, v.N);
+      skinWolf(v.geo, v.pose, v.P, v.N);
       v.mesh.updateVerticesData(VertexBuffer.PositionKind, v.P, false, false);
       v.mesh.updateVerticesData(VertexBuffer.NormalKind, v.N, false, false);
       skinned++;
     }
     this.stats.shownEnemies = shown; this.stats.skinned = skinned;
+    // ---- seed bolts (pooled glowing darts), slowed movement while snared
+    for (let i = 0; i < Math.max(this.bolts.length, sim.bolts.length); i++) {
+      const b = sim.bolts[i];
+      let m = this.bolts[i];
+      if (b && !m && this.bolts.length < 8) {
+        const mesh = new Mesh(`fx:bolt:${i}`, this.scene);
+        const vd = new VertexData();
+        vd.positions = [0, 0, 0.42, 0.13, 0, 0, 0, 0.13, 0, -0.13, 0, 0, 0, -0.13, 0, 0, 0, -0.3];
+        vd.indices = [0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1, 5, 2, 1, 5, 3, 2, 5, 4, 3, 5, 1, 4];
+        vd.normals = [0, 0, 1, 1, 0, 0, 0, 1, 0, -1, 0, 0, 0, -1, 0, 0, 0, -1];
+        vd.applyToMesh(mesh, false);
+        if (!this.boltMat) {
+          const bm = (this.boltMat = new StandardMaterial("fx:boltMat", this.scene));
+          bm.disableLighting = true; bm.emissiveColor = new Color3(0.55, 1, 0.5); bm.diffuseColor = new Color3(0, 0, 0); bm.specularColor = new Color3(0, 0, 0); bm.backFaceCulling = false;
+        }
+        mesh.material = this.boltMat; mesh.isPickable = false; mesh.alwaysSelectAsActiveMesh = true;
+        this.register(mesh, false);
+        m = { mesh, id: 0 };
+        this.bolts.push(m);
+      }
+      if (!m) continue;
+      if (b) {
+        if (!m.mesh.isEnabled()) m.mesh.setEnabled(true);
+        m.mesh.position.set(b.x, b.y, b.z);
+        m.mesh.rotation.y = Math.atan2(b.vx, b.vz);
+        m.mesh.rotation.z = this.time * 14;
+      } else if (m.mesh.isEnabled()) m.mesh.setEnabled(false);
+    }
+    ch.moveScale = sim.player.slow > 0 ? 0.45 : 1;
     // ---- hit flashes
     for (const s of this.sparks) {
       if (s.t >= s.dur) { if (s.mesh.isEnabled()) s.mesh.setEnabled(false); continue; }
@@ -323,6 +382,7 @@ export class BattleSystem {
     const cs = this.character.controller?.s;
     return {
       ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen, dodge: { stamina: this.character.dodge.stamina, count: this.character.dodge.count, refused: this.character.dodge.refused, active: this.character.dodge.active }, slowMo: sim.slowMo,
+      bolts: sim.bolts.length, slow: sim.player.slow,
       enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
       target: this.target?.id ?? null, packs: this.packCentres, stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
       defs: ENEMIES,
