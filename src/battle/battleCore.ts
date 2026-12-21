@@ -98,6 +98,8 @@ export interface BattleWorld {
   height(x: number, z: number): number;
   waterDepth(x: number, z: number): number;
   circles(x: number, z: number, radius: number): { x: number; z: number; r: number }[];
+  /** Stage 5.2: how much foliage hangs over / around a spot (tree crowns within 7 m, nearer ones count more); 0 = open */
+  cover?(x: number, z: number): number;
   bound: number;
 }
 
@@ -198,6 +200,30 @@ export class BattleSim {
       if (this.free(px, pz, r)) return [px, pz];
     }
     return null;
+  }
+
+  /**
+   * Stage 5.2 (B-008): the most open free spot near (x, z) — fights under low crowns cannot be seen. Searches rings up
+   * to `reach` metres, never closer than `keepAway` to the given point (the player's spawn); prefers less cover, then
+   * less distance from the wanted point.
+   */
+  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8): [number, number] {
+    const cover = this.world.cover;
+    let best: [number, number] | null = null, bs = Infinity;
+    for (let ring = 0; ring <= reach; ring += 2) {
+      const n = ring === 0 ? 1 : Math.max(6, Math.round((2 * Math.PI * ring) / 2.5));
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2, px = x + Math.cos(a) * ring, pz = z + Math.sin(a) * ring;
+        if (Math.hypot(px - avoid[0], pz - avoid[1]) < keepAway || !this.free(px, pz, r)) continue;
+        // room to fight: the spots 2.5 m around it are walkable too
+        let room = 0;
+        for (let j = 0; j < 6; j++) if (this.free(px + Math.cos(j * 1.047) * 2.5, pz + Math.sin(j * 1.047) * 2.5, 0.4)) room++;
+        if (room < 4) continue;
+        const sc = (cover ? cover(px, pz) : 0) * 10 + ring * 0.35 + (6 - room);
+        if (sc < bs) { bs = sc; best = [px, pz]; }
+      }
+    }
+    return best ?? this.nearestFree(x, z, r) ?? [x, z];
   }
 
   spawn(kind: EnemyKind, x: number, z: number): Enemy | null {

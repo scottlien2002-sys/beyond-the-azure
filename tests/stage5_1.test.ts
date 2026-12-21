@@ -116,3 +116,19 @@ test("S51-05 simulated player using the dodge button against a pack: takes fewer
   assert.ok(b.hitsTaken / Math.max(1, b.pounces) < a.hitsTaken / Math.max(1, a.pounces), `hit by ${b.hitsTaken}/${b.pounces} pounces with the button, ${a.hitsTaken}/${a.pounces} without`);
   MET.bot = { noDodge: { clearedS: a.clearedAt && r2(a.clearedAt), hitsTaken: a.hitsTaken, pounces: a.pounces }, dodgeButton: { clearedS: b.clearedAt && r2(b.clearedAt), hitsTaken: b.hitsTaken, pounces: b.pounces, dodges: b.dodges, perfect: b.perfect } };
 });
+
+test("S52-01 packs settle in clearings (B-008): the most open free spot nearby, never close to the player's spawn, with room to fight", () => {
+  // crowns everywhere except an open patch around (8, 2); a pond at x < −4; a rock at the wanted point
+  const cover = (x: number, z: number): number => Math.min(3, Math.hypot(x - 8, z - 2) * 0.6);
+  const sim = new BattleSim({ height: () => 0, waterDepth: (x: number) => (x < -4 ? 1 : 0), circles: () => [{ x: 0, z: 0, r: 1 }], cover, bound: 200 }, 1);
+  const c = sim.clearing(0, 0, 14, [20, 2], 9);
+  assert.ok(Math.hypot(c[0] - 8, c[1] - 2) < 3.5, `settled at ${c} (open patch at 8, 2)`);
+  assert.ok(cover(c[0], c[1]) < cover(0, 4) && sim.free(c[0], c[1], 0.8));
+  assert.ok(Math.hypot(c[0] - 20, c[1] - 2) >= 9, "keeps away from the player's spawn");
+  // with the spawn right next to the open patch, it settles elsewhere but still dry and free
+  const d = sim.clearing(0, 0, 14, [8, 2], 9);
+  assert.ok(Math.hypot(d[0] - 8, d[1] - 2) >= 9 && sim.free(d[0], d[1], 0.8) && d[0] >= -4);
+  // no cover information: the wanted point itself (moved off the rock)
+  const plain = new BattleSim({ height: () => 0, waterDepth: () => 0, circles: () => [], bound: 200 }, 1);
+  assert.deepEqual(plain.clearing(5, 5, 14, [100, 100], 9), [5, 5]);
+});
