@@ -5,9 +5,11 @@
 import type { BattleSim, BattleEvent, Enemy } from "./battleCore.ts";
 import { xpToNext } from "./battleCore.ts";
 
+/* the stats block stays in the left 30 % of a 640 px wide screen: the R1 camera test counts red (cape) pixels in the
+   middle of the picture, and a red health bar reaching into it was counted as cape (deploy gate R14, Stage 5.0) */
 const css = `
 #btaBattle { position: absolute; inset: 0; pointer-events: none; overflow: hidden; font: 12px -apple-system, system-ui, "PingFang TC", sans-serif; color: #f2f5f8; }
-#btaStats { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 30px); width: 168px; text-shadow: 0 1px 2px #000; }
+#btaStats { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 30px); width: 128px; text-shadow: 0 1px 2px #000; }
 #btaStats .lv { font-weight: 700; font-size: 12px; } #btaStats .gold { float: right; color: #ffd978; }
 .btaBar { position: relative; height: 9px; margin-top: 3px; border-radius: 5px; background: rgba(6,10,16,.62); border: 1px solid rgba(255,255,255,.28); overflow: hidden; }
 .btaBar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 50%; }
