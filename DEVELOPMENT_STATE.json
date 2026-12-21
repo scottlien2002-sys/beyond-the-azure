@@ -4,13 +4,14 @@
  "stage": "Stage 5.4（開發分支）",
  "branch": "feature/stage5-4（含 5.3 身體反應層與 5.4 翡翠樹靈；基於 feature/stage5-3）",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "main f3e2fed（Stage 5.2）部署關卡 run 50788499719；分支 CI ci/s53-a run 50791331748、ci/s54-a（s5、entry）",
- "lastDeployed": "Stage 4-R3 958193a（Stage 5.0 96a1146 未通過部署關卡，未上線）",
+ "inProgress": "feature/stage5-4：B-010、B-011 測試腳本修正後的分支驗證 ci/s54-d run 50839214924（R23、r2 全套）",
+ "lastDeployed": "Stage 4-R3 958193a（Stage 5.0／5.1／5.2 都未通過部署關卡，未上線）",
  "next": [
-  "查 deploy run 50788499719（5.2）結果並記錄",
-  "查 ci/s53-a、ci/s54-a：e2e-s5 應為 10 項（D10 樹靈）；看 reports/stage5 的 d10_treant_*.png",
-  "5.2 部署成功後：合併 feature/stage5-4 → main（一次帶入 5.3、5.4，版本字串 Stage 5.4），等部署關卡；寫 docs/stage5/STAGE5_4_REPORT.md（含 5.3）",
-  "之後：精英狼王據點、掉落物實體化、Stage 6 技能"
+  "查 ci/s54-d：R23 與 r2 12 項",
+  "通過 → 合併 feature/stage5-4 → main（版本 Stage 5.4，含 5.0–5.4），等部署關卡（r1 約 4 小時）",
+  "寫 docs/stage5/STAGE5_4_REPORT.md（含 5.3）；更新 QUALITY_GATE 自評",
+  "樹靈落點離溪邊太近（D10 截圖玩家站進水裡）：落點加上離水距離",
+  "之後：精英狼王據點、掉落物實體化、灌木遮擋鏡頭（B-008）、Stage 6 技能"
  ],
  "pendingUser": [
   "iPhone 效能量測（60 秒、A/B、10 分鐘）",
