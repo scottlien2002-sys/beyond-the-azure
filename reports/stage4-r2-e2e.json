@@ -1,0 +1,18 @@
+{
+ "generatedAt": "2026-12-21T15:40:55.781Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間。",
+ "total": 1,
+ "checks": [
+  {
+   "id": "B03",
+   "name": "行走／奔跑跳躍保持水平速度，落地後不突然停下或加速",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "walk：起跳前 0.94、空中最低 0.94、落地後 0.85～0.94 m/s｜run：起跳前 4.00、空中最低 4.00、落地後 3.42～4.00 m/s"
+  }
+ ],
+ "passed": 1,
+ "partialRun": [
+  "B03"
+ ]
+}
