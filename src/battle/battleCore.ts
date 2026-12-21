@@ -7,8 +7,8 @@
 import { ATTACKS, bladeSweepHits, type AttackId, type CombatOut } from "../character/combat.ts";
 import type { V3 } from "../character/mathx.ts";
 
-export type EnemyKind = "thornWolf";
-export type EnemyPhase = "Idle" | "Wander" | "Alert" | "Chase" | "Circle" | "Telegraph" | "Pounce" | "Recover" | "Stagger" | "Down" | "Dead" | "Return";
+export type EnemyKind = "thornWolf" | "treant";
+export type EnemyPhase = "Idle" | "Wander" | "Alert" | "Chase" | "Circle" | "Telegraph" | "Pounce" | "Recover" | "Stagger" | "Down" | "Dead" | "Return" | "Cast" | "Snare";
 
 export interface EnemyDef {
   kind: EnemyKind;
@@ -37,6 +37,16 @@ export interface EnemyDef {
   drops: { id: string; name: string; chance: number }[];
   /** seconds before it comes back (only while the player is far away) */
   respawn: number;
+  /** Stage 5.4: how far hits push it (1 = normal), whether light hits interrupt it */
+  knockMul?: number;
+  poise?: boolean;
+  /** ranged caster (翡翠樹靈): seed bolt and root snare */
+  caster?: {
+    keepRange: number; castTime: number; castCooldown: number; boltSpeed: number; boltDamage: number; boltLife: number;
+    snareRange: number; snareDelay: number; snareRadius: number; snareDamage: number; snareCooldown: number; slowTime: number; slowScale: number;
+    /** damage multiplier while it is casting (its core is open) */
+    weakMul: number;
+  };
 }
 
 export const ENEMIES: Record<EnemyKind, EnemyDef> = {
@@ -47,7 +57,18 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     xp: 22, gold: [3, 8], drops: [{ id: "thorn_fang", name: "荊棘狼牙", chance: 0.4 }, { id: "wolf_pelt", name: "魔狼毛皮", chance: 0.25 }],
     respawn: 50,
   },
+  treant: {
+    kind: "treant", name: "翡翠樹靈", hp: 120, radius: 0.55, bodyLow: 0.5, bodyHigh: 1.9,
+    walk: 0.9, run: 0.9, turn: 2.4, sight: 16, leash: 22, attackFrom: 15,
+    telegraph: 0, pounceTime: 0, pounceSpeed: 0, recover: 0.9, damage: 12, hitRadius: 0.5,
+    xp: 40, gold: [6, 14], drops: [{ id: "emerald_sap", name: "翡翠樹脂", chance: 0.5 }, { id: "spirit_seed", name: "靈木種子", chance: 0.2 }],
+    respawn: 70, knockMul: 0.12, poise: true,
+    caster: { keepRange: 8, castTime: 0.95, castCooldown: 2.7, boltSpeed: 9, boltDamage: 12, boltLife: 2.4, snareRange: 3.4, snareDelay: 0.95, snareRadius: 1.6, snareDamage: 10, snareCooldown: 4.5, slowTime: 1.8, slowScale: 0.45, weakMul: 1.5 },
+  },
 };
+
+/** a seed bolt in flight */
+export interface Bolt { id: number; x: number; y: number; z: number; vx: number; vz: number; life: number; damage: number; owner: number }
 
 export interface Enemy {
   id: number;
@@ -74,6 +95,8 @@ export interface Enemy {
   deadFor: number;
   wanderTo: [number, number] | null;
   attacksDone: number;
+  /** Stage 5.4 caster: cooldowns (s) and where its roots will come up */
+  cd: number; cd2: number; tx: number; tz: number;
 }
 
 export interface PlayerStats {
@@ -92,6 +115,8 @@ export interface PlayerStats {
   /** Stage 5.1: seconds the perfect-dodge bonus (next hit: critical, stronger) stays ready */
   perfect: number;
   perfectDodges: number;
+  /** Stage 5.4: seconds of slowed movement left (root snare) */
+  slow: number;
 }
 
 export interface BattleWorld {
@@ -104,7 +129,7 @@ export interface BattleWorld {
 }
 
 export type BattleEvent =
-  | { type: "hit"; enemy: number; attack: AttackId; damage: number; crit: boolean; pos: V3; killed: boolean }
+  | { type: "hit"; enemy: number; attack: AttackId; damage: number; crit: boolean; weak: boolean; pos: V3; killed: boolean }
   | { type: "playerHit"; enemy: number; damage: number; pos: V3 }
   | { type: "telegraph"; enemy: number }
   | { type: "pounce"; enemy: number }
@@ -114,6 +139,11 @@ export type BattleEvent =
   | { type: "playerDeath" }
   | { type: "playerRespawn" }
   | { type: "perfectDodge" }
+  | { type: "cast"; enemy: number }
+  | { type: "bolt"; enemy: number; pos: V3 }
+  | { type: "boltEnd"; pos: V3; hit: boolean }
+  | { type: "snareWarn"; enemy: number; pos: V3 }
+  | { type: "snare"; enemy: number; pos: V3; hit: boolean }
   | { type: "enemyRespawn"; enemy: number };
 
 export const BATTLE = {
@@ -134,6 +164,8 @@ export const BATTLE = {
   comboWindow: 3,
   maxLevel: 30,
   maxAttackers: 2,
+  /** Stage 5.3: hit stop when the player is hit (s) */
+  hurtStop: 0.07,
   /** Stage 5.1 perfect dodge: damage bonus on the next hit, how long it stays ready (s), slow motion (real s) and its clock scale */
   perfectBonus: 1.6, perfectReady: 2.5, perfectSlow: 0.45, perfectScale: 0.35, perfectWindow: 0.22,
 } as const;
@@ -175,7 +207,7 @@ export class BattleSim {
 
   constructor(private readonly world: BattleWorld, seed = 12345) {
     this.seed = seed >>> 0;
-    this.player = { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0 };
+    this.player = { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0, slow: 0 };
   }
 
   rnd(): number {
@@ -207,7 +239,7 @@ export class BattleSim {
    * to `reach` metres, never closer than `keepAway` to the given point (the player's spawn); prefers less cover, then
    * less distance from the wanted point.
    */
-  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8): [number, number] {
+  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8, others: [number, number][] = [], apart = 0, wide = 0): [number, number] {
     const cover = this.world.cover;
     let best: [number, number] | null = null, bs = Infinity;
     for (let ring = 0; ring <= reach; ring += 2) {
@@ -215,11 +247,15 @@ export class BattleSim {
       for (let k = 0; k < n; k++) {
         const a = (k / n) * Math.PI * 2, px = x + Math.cos(a) * ring, pz = z + Math.sin(a) * ring;
         if (Math.hypot(px - avoid[0], pz - avoid[1]) < keepAway || !this.free(px, pz, r)) continue;
+        if (others.some((o) => Math.hypot(px - o[0], pz - o[1]) < apart)) continue;
         // room to fight: the spots 2.5 m around it are walkable too
         let room = 0;
         for (let j = 0; j < 6; j++) if (this.free(px + Math.cos(j * 1.047) * 2.5, pz + Math.sin(j * 1.047) * 2.5, 0.4)) room++;
         if (room < 4) continue;
-        const sc = (cover ? cover(px, pz) : 0) * 10 + ring * 0.35 + (6 - room);
+        // `wide`: dry, open ground this far out as well (a caster on a stream bank puts the player in the water)
+        let far = 0;
+        if (wide > 0) for (let j = 0; j < 8; j++) if (!this.free(px + Math.cos(j * 0.785) * wide, pz + Math.sin(j * 0.785) * wide, 0.4)) far++;
+        const sc = (cover ? cover(px, pz) : 0) * 10 + ring * 0.35 + (6 - room) + far * 3;
         if (sc < bs) { bs = sc; best = [px, pz]; }
       }
     }
@@ -232,7 +268,7 @@ export class BattleSim {
     if (!p) return null;
     const e: Enemy = {
       id: this.nextId++, def, home: p, x: p[0], y: this.world.height(p[0], p[1]), z: p[1], yaw: this.rnd() * Math.PI * 2, hp: def.hp, phase: "Idle", t: this.rnd() * 2,
-      travel: 0, speed: 0, aimYaw: 0, side: this.rnd() < 0.5 ? 1 : -1, hitPlayer: false, kx: 0, kz: 0, lastSwing: -1, flash: 0, deadFor: 0, wanderTo: null, attacksDone: 0,
+      travel: 0, speed: 0, aimYaw: 0, side: this.rnd() < 0.5 ? 1 : -1, hitPlayer: false, kx: 0, kz: 0, lastSwing: -1, flash: 0, deadFor: 0, wanderTo: null, attacksDone: 0, cd: 0.6, cd2: 0, tx: 0, tz: 0,
     };
     this.enemies.push(e);
     return e;
@@ -305,13 +341,14 @@ export class BattleSim {
     const p = this.player;
     const bonus = p.perfect > 0;
     const crit = bonus || this.rnd() < BATTLE.crit;
-    const dmg = Math.round(this.damageOf(attack, crit) * (bonus ? BATTLE.perfectBonus : 1));
+    const weak = !!e.def.caster && (e.phase === "Cast" || e.phase === "Snare");
+    const dmg = Math.round(this.damageOf(attack, crit) * (bonus ? BATTLE.perfectBonus : 1) * (weak ? e.def.caster!.weakMul : 1));
     p.perfect = 0;
     e.hp = Math.max(0, e.hp - dmg);
     e.flash = 0.18;
     const dx = e.x - inp.px, dz = e.z - inp.pz, d = Math.hypot(dx, dz) || 1;
-    e.kx = (dx / d) * BATTLE.knock[attack];
-    e.kz = (dz / d) * BATTLE.knock[attack];
+    e.kx = (dx / d) * BATTLE.knock[attack] * (e.def.knockMul ?? 1);
+    e.kz = (dz / d) * BATTLE.knock[attack] * (e.def.knockMul ?? 1);
     p.calm = 0;
     p.combo++;
     p.comboT = BATTLE.comboWindow;
@@ -319,7 +356,7 @@ export class BattleSim {
     this.shake = Math.max(this.shake, attack === "A3" ? 0.9 : crit ? 0.6 : 0.35);
     const killed = e.hp <= 0;
     const pos: V3 = [e.x, e.y + (e.def.bodyLow + e.def.bodyHigh) / 2, e.z];
-    this.events.push({ type: "hit", enemy: e.id, attack, damage: dmg, crit, pos, killed });
+    this.events.push({ type: "hit", enemy: e.id, attack, damage: dmg, crit, weak, pos, killed });
     if (killed) {
       this.setPhase(e, "Dead");
       e.deadFor = 0;
@@ -330,6 +367,9 @@ export class BattleSim {
       p.kills++;
       this.events.push({ type: "death", enemy: e.id, xp: e.def.xp, gold, drops, pos });
       this.addXp(e.def.xp);
+    } else if (e.def.poise) {
+      // heavy bodies shrug off light cuts; only the third, heavy cut breaks their stance (and whatever they were casting)
+      if (attack === "A3") this.setPhase(e, "Stagger");
     } else if (attack === "A3") this.setPhase(e, "Down");
     // light hits stagger it unless it is already flying at the player (commitment: trade or dodge)
     else if (e.phase !== "Pounce") this.setPhase(e, "Stagger");
@@ -350,7 +390,8 @@ export class BattleSim {
     const toPlayer = Math.atan2(dx, dz);
     const homeD = Math.hypot(e.x - e.home[0], e.z - e.home[1]);
     const canSee = inp.active && !p.dead && dist < d.sight && Math.abs(inp.py - e.y) < 3;
-    switch (e.phase) {
+    if (d.caster) this.casterStep(e, inp, dt, dx, dz, dist, toPlayer, homeD, canSee);
+    else switch (e.phase) {
       case "Idle":
         if (canSee) { this.setPhase(e, "Alert"); this.events.push({ type: "aggro", enemy: e.id }); }
         else if (e.t > 2.5) {
@@ -410,18 +451,7 @@ export class BattleSim {
         const near = Math.hypot(inp.px - (x0 + mx * tt), inp.pz - (z0 + mz * tt));
         if (!e.hitPlayer && inp.active && !p.dead && p.invuln <= 0 && near < d.hitRadius + 0.3 && Math.abs(inp.py - e.y) < 1.4) {
           e.hitPlayer = true;
-          p.hp = Math.max(0, p.hp - d.damage);
-          p.invuln = BATTLE.playerInvuln;
-          p.calm = 0;
-          p.combo = 0;
-          this.shake = Math.max(this.shake, 0.7);
-          this.events.push({ type: "playerHit", enemy: e.id, damage: d.damage, pos: [inp.px, inp.py + 1.1, inp.pz] });
-          if (p.hp <= 0) {
-            p.dead = true;
-            p.deadFor = 0;
-            p.deaths++;
-            this.events.push({ type: "playerDeath" });
-          }
+          this.hurtPlayer(e, d.damage, inp);
         }
         if (e.t >= d.pounceTime) { e.attacksDone++; this.setPhase(e, "Recover"); }
         break;
@@ -470,6 +500,112 @@ export class BattleSim {
     e.y = this.world.height(e.x, e.z);
   }
 
+  /** Stage 5.4 — 翡翠樹靈: slow, keeps its distance, throws seed bolts, raises roots under a player who comes close */
+  private casterStep(e: Enemy, inp: BattleInput, dt: number, dx: number, dz: number, dist: number, toPlayer: number, homeD: number, canSee: boolean): void {
+    const d = e.def, c = d.caster!, p = this.player;
+    e.cd = Math.max(0, e.cd - dt); e.cd2 = Math.max(0, e.cd2 - dt);
+    const lost = !inp.active || p.dead || homeD > d.leash || dist > d.sight * 1.5;
+    switch (e.phase) {
+      case "Idle": case "Wander":
+        if (canSee) { this.setPhase(e, "Alert"); this.events.push({ type: "aggro", enemy: e.id }); }
+        break;
+      case "Alert":
+        this.face(e, toPlayer, dt);
+        if (e.t > 0.7) this.setPhase(e, "Chase");
+        break;
+      case "Chase":
+        if (lost) { this.setPhase(e, "Return"); break; }
+        this.face(e, toPlayer, dt);
+        if (dist <= c.snareRange && e.cd2 <= 0) {
+          e.tx = inp.px; e.tz = inp.pz;
+          this.setPhase(e, "Snare");
+          this.events.push({ type: "snareWarn", enemy: e.id, pos: [e.tx, inp.py, e.tz] });
+        } else if (e.cd <= 0 && dist <= d.attackFrom && Math.abs(wrap(toPlayer - e.yaw)) < 0.6) {
+          this.setPhase(e, "Cast");
+          this.events.push({ type: "cast", enemy: e.id });
+        } else if (dist > c.keepRange) this.walk(e, d.walk, dt);
+        break;
+      case "Cast":
+        // gathers a seed between its hands (core open: takes more damage); tracks the player until the throw
+        this.face(e, toPlayer, dt, d.turn * 1.5);
+        if (e.t >= c.castTime) {
+          const sx = e.x + Math.sin(e.yaw) * 0.7, sz = e.z + Math.cos(e.yaw) * 0.7;
+          const bx = inp.px - sx, bz = inp.pz - sz, bl = Math.hypot(bx, bz) || 1;
+          this.bolts.push({ id: this.nextBolt++, x: sx, y: e.y + 1.5, z: sz, vx: (bx / bl) * c.boltSpeed, vz: (bz / bl) * c.boltSpeed, life: c.boltLife, damage: c.boltDamage, owner: e.id });
+          this.events.push({ type: "bolt", enemy: e.id, pos: [sx, e.y + 1.5, sz] });
+          e.cd = c.castCooldown; e.attacksDone++;
+          this.setPhase(e, "Recover");
+        }
+        break;
+      case "Snare":
+        if (e.t >= c.snareDelay) {
+          const hit = inp.active && !p.dead && p.invuln <= 0 && Math.hypot(inp.px - e.tx, inp.pz - e.tz) < c.snareRadius;
+          if (hit) { p.slow = c.slowTime; this.hurtPlayer(e, c.snareDamage, inp); }
+          this.events.push({ type: "snare", enemy: e.id, pos: [e.tx, inp.py, e.tz], hit });
+          e.cd2 = c.snareCooldown; e.cd = Math.max(e.cd, 1.2); e.attacksDone++;
+          this.setPhase(e, "Recover");
+        }
+        break;
+      case "Recover":
+        if (e.t >= d.recover) this.setPhase(e, "Chase");
+        break;
+      case "Stagger":
+        if (e.t >= BATTLE.stagger * 2.2) { e.cd = Math.max(e.cd, 0.8); this.setPhase(e, "Chase"); }
+        break;
+      case "Return":
+        if (canSee && homeD < d.leash * 0.6) { this.setPhase(e, "Chase"); break; }
+        this.face(e, Math.atan2(e.home[0] - e.x, e.home[1] - e.z), dt, d.turn);
+        e.hp = Math.min(d.hp, e.hp + d.hp * 0.2 * dt);
+        if (homeD < 0.6 || !this.walk(e, d.walk, dt) || e.t > 30) this.setPhase(e, "Idle");
+        break;
+      case "Dead":
+        e.deadFor += dt;
+        if (e.deadFor > d.respawn && Math.hypot(inp.px - e.home[0], inp.pz - e.home[1]) > 22) {
+          e.x = e.home[0]; e.z = e.home[1]; e.hp = d.hp; e.kx = e.kz = 0; e.cd = 0.6; e.cd2 = 0;
+          this.setPhase(e, "Idle");
+          this.events.push({ type: "enemyRespawn", enemy: e.id });
+        }
+        break;
+      default: this.setPhase(e, "Chase");
+    }
+  }
+
+  readonly bolts: Bolt[] = [];
+  private nextBolt = 1;
+
+  /** damage to the player from an enemy attack (health, brief invulnerability, defeat) */
+  private hurtPlayer(e: Enemy, damage: number, inp: BattleInput): void {
+    const p = this.player;
+    p.hp = Math.max(0, p.hp - damage);
+    p.invuln = BATTLE.playerInvuln;
+    p.calm = 0; p.combo = 0;
+    this.shake = Math.max(this.shake, 0.7);
+    this.hitStop = Math.max(this.hitStop, BATTLE.hurtStop);
+    this.events.push({ type: "playerHit", enemy: e.id, damage, pos: [inp.px, inp.py + 1.1, inp.pz] });
+    if (p.hp <= 0) { p.dead = true; p.deadFor = 0; p.deaths++; this.events.push({ type: "playerDeath" }); }
+  }
+
+  /** seed bolts fly straight; trunks and rocks stop them; a dodge or a side-step lets them pass */
+  private updateBolts(inp: BattleInput, dt: number): void {
+    const p = this.player;
+    for (let i = this.bolts.length - 1; i >= 0; i--) {
+      const b = this.bolts[i]!;
+      const x0 = b.x, z0 = b.z;
+      b.x += b.vx * dt; b.z += b.vz * dt; b.life -= dt;
+      const mx = b.x - x0, mz = b.z - z0, ml = mx * mx + mz * mz;
+      const tt = ml > 1e-9 ? clamp(((inp.px - x0) * mx + (inp.pz - z0) * mz) / ml, 0, 1) : 0;
+      const near = Math.hypot(inp.px - (x0 + mx * tt), inp.pz - (z0 + mz * tt));
+      let end = b.life <= 0, hit = false;
+      if (!end && inp.active && !p.dead && near < 0.5 && Math.abs(inp.py + 1.1 - b.y) < 1.3) {
+        // during a dodge (or right after another hit) it passes through
+        if (p.invuln <= 0) { end = true; hit = true; const owner = this.enemies.find((e) => e.id === b.owner); if (owner) this.hurtPlayer(owner, b.damage, inp); }
+      }
+      if (!end) for (const c of this.world.circles(b.x, b.z, 1.5)) if (Math.hypot(c.x - b.x, c.z - b.z) < c.r) { end = true; break; }
+      if (!end && this.world.height(b.x, b.z) > b.y - 0.1) end = true;
+      if (end) { this.events.push({ type: "boltEnd", pos: [b.x, b.y, b.z], hit }); this.bolts.splice(i, 1); }
+    }
+  }
+
   /** enemies keep apart from each other */
   private separate(): void {
     const es = this.enemies;
@@ -496,7 +632,9 @@ export class BattleSim {
     const p = this.player;
     if (p.dead) return false;
     p.invuln = Math.max(p.invuln, invuln);
-    const threat = this.enemies.some((e) => ((e.phase === "Pounce" && e.t <= BATTLE.perfectWindow) || (e.phase === "Telegraph" && e.t >= e.def.telegraph - 0.15)) && !e.hitPlayer && Math.hypot(e.x - px, e.z - pz) < 4.5);
+    const boltNear = this.bolts.some((b) => { const dx = px - b.x, dz = pz - b.z, d = Math.hypot(dx, dz); return d < 2.2 && dx * b.vx + dz * b.vz > 0; });
+    const snareNow = this.enemies.some((e) => e.phase === "Snare" && e.def.caster && e.t >= e.def.caster.snareDelay - 0.25 && Math.hypot(px - e.tx, pz - e.tz) < e.def.caster.snareRadius);
+    const threat = boltNear || snareNow || this.enemies.some((e) => ((e.phase === "Pounce" && e.t <= BATTLE.perfectWindow) || (e.phase === "Telegraph" && e.t >= e.def.telegraph - 0.15)) && !e.hitPlayer && Math.hypot(e.x - px, e.z - pz) < 4.5);
     if (!threat) return false;
     p.perfect = BATTLE.perfectReady;
     p.perfectDodges++;
@@ -522,6 +660,7 @@ export class BattleSim {
     // ---- player timers
     p.invuln = Math.max(0, p.invuln - dt);
     p.perfect = Math.max(0, p.perfect - dt);
+    p.slow = Math.max(0, p.slow - dt);
     p.calm += dt;
     if (p.comboT > 0) { p.comboT -= dt; if (p.comboT <= 0) p.combo = 0; }
     if (p.dead) {
@@ -557,7 +696,23 @@ export class BattleSim {
     this.lastAttack = co.attack;
     // ---- enemies
     for (const e of this.enemies) this.updateEnemy(e, inp, dt);
+    this.updateBolts(inp, dt);
     this.separate();
+  }
+
+  /** Stage 5.3: the enemy an attack started now would turn to (nearest roughly in front, ≤ `range`); shown on the HUD */
+  softTarget(yaw: number, px: number, pz: number, range = 4.2): Enemy | null {
+    let best: Enemy | null = null, bs = 1e9;
+    for (const e of this.enemies) {
+      if (e.phase === "Dead") continue;
+      const dx = e.x - px, dz = e.z - pz, d = Math.hypot(dx, dz);
+      if (d > range) continue;
+      const off = Math.abs(wrap(Math.atan2(dx, dz) - yaw));
+      if (off > 1.75) continue;
+      const score = d + off * 1.5;
+      if (score < bs) { bs = score; best = e; }
+    }
+    return best;
   }
 
   private assistTarget: Enemy | null = null;
@@ -570,16 +725,7 @@ export class BattleSim {
     if (!co.attack) { this.assistTarget = null; this.assistAttack = null; return yaw; }
     if (co.attack !== this.assistAttack) {
       this.assistAttack = co.attack;
-      let best: Enemy | null = null, bs = 1e9;
-      for (const e of this.enemies) {
-        if (e.phase === "Dead") continue;
-        const dx = e.x - px, dz = e.z - pz, d = Math.hypot(dx, dz);
-        if (d > 4.2) continue;
-        const off = Math.abs(wrap(Math.atan2(dx, dz) - yaw));
-        if (off > 1.75) continue;
-        const score = d + off * 1.5;
-        if (score < bs) { bs = score; best = e; }
-      }
+      const best = this.softTarget(yaw, px, pz);
       this.assistTarget = best;
     }
     const t = this.assistTarget;

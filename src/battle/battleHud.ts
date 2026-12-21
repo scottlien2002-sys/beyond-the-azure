@@ -20,6 +20,7 @@ const css = `
 .btaEnemy { position: absolute; left: 0; top: 0; width: 74px; margin-left: -37px; display: none; text-align: center; text-shadow: 0 1px 2px #000; font-size: 10px; will-change: transform; }
 .btaEnemy .btaBar { height: 6px; margin-top: 1px; } .btaEnemy .btaBar i { background: linear-gradient(#ffb15a, #d9482b); }
 .btaEnemy.warn .nm { color: #ff6a5a; }
+.btaEnemy .tg { display: none; color: #ffe27a; font-size: 11px; line-height: 9px; } .btaEnemy.target .tg { display: block; } .btaEnemy.target .btaBar { border-color: #ffe27a; }
 .btaDmg { position: absolute; left: 0; top: 0; display: none; font-weight: 800; font-size: 17px; color: #fff; text-shadow: 0 0 3px #000, 0 2px 0 rgba(0,0,0,.7); will-change: transform, opacity; white-space: nowrap; }
 .btaDmg.crit { font-size: 23px; color: #ffd24a; } .btaDmg.hurt { color: #ff5a4a; } .btaDmg.gain { font-size: 13px; color: #9fe8a8; font-weight: 700; }
 #btaVignette { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, rgba(160,0,0,0) 45%, rgba(190,10,10,.6) 100%); }
@@ -62,7 +63,7 @@ export class BattleHud {
     for (let i = 0; i < 6; i++) {
       const el = doc.createElement("div");
       el.className = "btaEnemy";
-      el.innerHTML = `<span class="nm"></span><div class="btaBar"><i></i></div>`;
+      el.innerHTML = `<span class="tg">▼</span><span class="nm"></span><div class="btaBar"><i></i></div>`;
       r.appendChild(el);
       this.bars.push({ el, fill: el.querySelector("i")!, name: el.querySelector(".nm")! });
     }
@@ -100,7 +101,7 @@ export class BattleHud {
     }
   }
 
-  update(dt: number, sim: BattleSim, stamina: number, project: Projector, w: number, h: number): void {
+  update(dt: number, sim: BattleSim, stamina: number, target: Enemy | null, project: Projector, w: number, h: number): void {
     const p = sim.player;
     this.stFill.style.transform = `scaleX(${Math.max(0, Math.min(1, stamina)).toFixed(3)})`;
     this.stBar.classList.toggle("low", stamina < 0.3);
@@ -130,7 +131,8 @@ export class BattleHud {
     }
     // enemy bars: living enemies that are aware of the player or hurt, nearest first
     const shown: Enemy[] = [];
-    for (const e of sim.enemies) if (e.phase !== "Dead" && (e.hp < e.def.hp || (e.phase !== "Idle" && e.phase !== "Wander"))) shown.push(e);
+    for (const e of sim.enemies) if (e.phase !== "Dead" && (e === target || e.hp < e.def.hp || (e.phase !== "Idle" && e.phase !== "Wander"))) shown.push(e);
+    if (target) { const i = shown.indexOf(target); if (i > 0) { shown.splice(i, 1); shown.unshift(target); } }
     let used = 0;
     for (const e of shown) {
       if (used >= this.bars.length) break;
@@ -142,6 +144,7 @@ export class BattleHud {
       b.fill.style.transform = `scaleX(${Math.max(0, e.hp / e.def.hp).toFixed(3)})`;
       if (b.name.textContent !== e.def.name) b.name.textContent = e.def.name;
       b.el.classList.toggle("warn", e.phase === "Telegraph" || e.phase === "Pounce");
+      b.el.classList.toggle("target", e === target);
     }
     this.stats.barsShown = used;
     for (let i = used; i < this.bars.length; i++) this.bars[i]!.el.style.display = "none";

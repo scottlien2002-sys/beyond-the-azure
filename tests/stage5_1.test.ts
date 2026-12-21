@@ -132,3 +132,40 @@ test("S52-01 packs settle in clearings (B-008): the most open free spot nearby, 
   const plain = new BattleSim({ height: () => 0, waterDepth: () => 0, circles: () => [], bound: 200 }, 1);
   assert.deepEqual(plain.clearing(5, 5, 14, [100, 100], 9), [5, 5]);
 });
+
+test("S53-01 reaction layer: no input = identical pose; dodge sinks and leans with the feet kept; hit recoil returns to rest", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { Skeleton } = await import("../src/character/skeleton.ts");
+  const { Animator } = await import("../src/character/animator.ts");
+  const { WeaponMachine } = await import("../src/character/weapon.ts");
+  const { planarFrame } = await import("../src/character/controller.ts");
+  const rig = JSON.parse(readFileSync("public/assets/characters/CHR-001_rig.json", "utf8")), fit = JSON.parse(readFileSync("public/assets/characters/CHR-001_fit.json", "utf8"));
+  const mk = (react?: { crouch: number; lean: number; side: number }) => {
+    const an = new Animator(new Skeleton(rig), fit), wm = new WeaponMachine(); wm.reset(true);
+    for (let i = 0; i < 40; i++) an.update({ dt: 1 / 60, speed: 0, moveLocal: [0, 0, 1], turnRate: 0, accel: 0, weapon: wm.update(1 / 60), frame: planarFrame(0, 0, 0), ground: () => ({ h: 0, n: [0, 1, 0] }), ...(react ? { react } : {}) } as never);
+    return an;
+  };
+  const a = mk(), z = mk({ crouch: 0, lean: 0, side: 0 }), d = mk({ crouch: 0.17, lean: 0.34, side: 0 }), h = mk({ crouch: 0.06, lean: -0.3, side: 0.2 });
+  for (let j = 0; j < a.pose.world.length; j++) for (let k = 0; k < 16; k++) assert.equal(z.pose.world[j]![k], a.pose.world[j]![k], "zero reaction changes nothing");
+  const hipDrop = a.pose.pos(a.body.hip)[1] - d.pose.pos(d.body.hip)[1];
+  assert.ok(Math.abs(hipDrop - 0.17) < 0.03, `pelvis drops ${hipDrop}`);
+  for (let i = 0; i < 2; i++) { const p = a.pose.pos(a.body.legs[i]!.foot), q = d.pose.pos(d.body.legs[i]!.foot); assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 0.03, "feet stay planted"); }
+  const headFwd = d.pose.pos(d.body.head)[2] - a.pose.pos(a.body.head)[2], headBack = h.pose.pos(h.body.head)[2] - a.pose.pos(a.body.head)[2];
+  assert.ok(headFwd > 0.07 && headBack < -0.08, `head ${headFwd} forward in the dodge, ${headBack} back when hit`);
+  assert.ok(d.pose.finite() && h.pose.finite());
+  MET.react = { dodgePelvisDropM: r2(hipDrop), dodgeHeadForwardM: r2(headFwd), hitHeadBackM: r2(headBack) };
+});
+
+test("S53-02 soft target: nearest enemy in front within range, none behind; being hit gives a short hit stop", () => {
+  const sim = new BattleSim(world, 2);
+  const a = sim.spawn("thornWolf", 0, 3)!, b = sim.spawn("thornWolf", 1, 6)!, c = sim.spawn("thornWolf", 0, -3)!;
+  assert.equal(sim.softTarget(0, 0, 0, 5), a);
+  assert.equal(sim.softTarget(Math.PI, 0, 0, 5), c);
+  a.phase = "Dead";
+  assert.equal(sim.softTarget(0, 0, 0, 5), null, "the far one is out of range");
+  assert.equal(sim.softTarget(0, 0, 0, 7), b);
+  const s2 = new BattleSim(world, 9); s2.spawn("thornWolf", 0, 8);
+  let stop = 0;
+  for (let f = 0; f < 60 * 12 && stop === 0; f++) { s2.update(inp()); if (s2.drain().some((e) => e.type === "playerHit")) stop = s2.hitStop; }
+  assert.ok(Math.abs(stop - BATTLE.hurtStop) < 1e-9, `hit stop ${stop}`);
+});

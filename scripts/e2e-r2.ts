@@ -98,8 +98,25 @@ try {
   // ------------------------------------------------------------------ the three kinds in the game
   const kinds: Record<string, any> = {};
   /** a jump of the given kind from the HUD jump button, recorded frame by frame */
+  // A run-up, the jump and the frames measured after the landing cover about 16 m at the 0.1 s frames of the
+  // software renderer. The lane north of the spawn point has a tree 12.5 m out: the character slid round it in the
+  // frames after the landing and B03 measured that collision (3.17…3.44 m/s from run to run), not the landing.
+  // The run-up uses a lane the world reports free of colliders for 20 m whose ground does not rise where the
+  // character lands (B04 measures the look-at point against the ground: on rising ground it measures the camera
+  // following a slope, not a landing). Both properties are checked here on every run; thresholds are unchanged.
+  const RUN_LANE = { x: -14.5, z: -31, yaw: 90 };
+  let laneChecked = false;
+  const checkLane = async (): Promise<void> => {
+    if (laneChecked) return;
+    const { x, z, yaw } = RUN_LANE;
+    if (!(await play(page, `laneClear(${x}, ${z}, ${yaw}, 20)`))) throw new Error("run lane is not clear of colliders");
+    const hs: number[] = await page.evaluate(([x, z, yaw]) => { const a = (yaw * Math.PI) / 180; const o: number[] = []; for (let d = 0; d <= 17; d++) { const g = (window as any).__BTA__.play.ground(x + Math.sin(a) * d, z + Math.cos(a) * d); o.push(Math.max(g.h, g.deck ?? -1e9)); } return o; }, [x, z, yaw] as [number, number, number]);
+    for (let d = 8; d < 17; d++) if (hs[d + 1]! - hs[d]! > 0.012) throw new Error(`run lane rises at ${d} m: ${hs.map((h) => h.toFixed(2)).join(" ")}`);
+    if (Math.max(...hs) - Math.min(...hs) > 0.25) throw new Error(`run lane is not level: ${hs.map((h) => h.toFixed(2)).join(" ")}`);
+    laneChecked = true;
+  };
   const jumpOnce = async (kind: "idle" | "walk" | "run") => {
-    await home();
+    if (kind === "run") { await checkLane(); await home(RUN_LANE.x, RUN_LANE.z, RUN_LANE.yaw); } else await home();
     if (kind !== "idle") { await play(page, `input(0, ${kind === "run" ? 1 : 0.5}, ${kind === "run"})`); await frames(page, 14); }
     const y0 = (await play(page, "info()")).pos[1];
     const sp0 = (await play(page, "info()")).speed;
@@ -160,7 +177,7 @@ try {
       const minAir = Math.min(...inAir.map((r) => r.speed)), minPost = Math.min(...post.map((r) => r.speed)), maxPost = Math.max(...post.map((r) => r.speed));
       const good = minAir > sp0 * 0.95 && minPost > sp0 * 0.8 && maxPost < sp0 + 0.1;
       ok &&= good;
-      det.push(`${kind}：起跳前 ${sp0.toFixed(2)}、空中最低 ${minAir.toFixed(2)}、落地後 ${minPost.toFixed(2)}～${maxPost.toFixed(2)} m/s`);
+      det.push(`${kind}：起跳前 ${sp0.toFixed(2)}、空中最低 ${minAir.toFixed(2)}、落地後 ${minPost.toFixed(2)}～${maxPost.toFixed(2)} m/s${kind === "run" ? `（跑道 ${RUN_LANE.x}, ${RUN_LANE.z} 朝東）` : ""}`);
     }
     S.check("B03", "行走／奔跑跳躍保持水平速度，落地後不突然停下或加速", ok, det.join("｜"));
   });

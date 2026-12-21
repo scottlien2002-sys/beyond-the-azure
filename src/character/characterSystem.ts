@@ -151,10 +151,18 @@ export class CharacterSystem {
   fxTimeScale = 1;
   /** Stage 5: no movement / jump / attack input while true (defeated, cut-scenes); animation and physics go on */
   frozen = false;
+  /** Stage 5.4: movement speed multiplier from the battle (snared by roots); 1 = normal */
+  moveScale = 1;
   /** Stage 5.1: dodge step (root motion through the controller's lunge input; see battle/dodge.ts) */
   readonly dodge = new DodgeMachine();
   dodgeOut: DodgeOut = { active: false, started: false, back: false, speed: 0, k: 0, invulnerable: false };
   private dodgePressed = false;
+  /** Stage 5.3: body reaction (dodge crouch / lean, flinch when hit), smoothed; see Animator.reactLayer */
+  private react = { crouch: 0, lean: 0, side: 0 };
+  private flinchT = 0;
+  private flinchSide = 0;
+  /** the character has just been hit: a short recoil (`side` −1…1: which way the blow pushes the body) */
+  flinch(side = 0): void { this.flinchT = 0.36; this.flinchSide = Math.max(-1, Math.min(1, side)); }
   pressDodge(): void { this.dodgePressed = true; }
   /** Stage 5: called at the end of every character frame with the frame's (scaled) dt, the blade in world space and the combat state */
   afterFrame: ((dt: number, blade: { base: V3; tip: V3 }, co: CombatOut) => void) | null = null;
@@ -677,7 +685,7 @@ export class CharacterSystem {
     const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen && !this.dodge.active, weapon: this.weapon.state, grounded: onGround });
     if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
     this.combatOut = co;
-    let act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge };
+    let act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale * this.moveScale, turnScale: co.turnScale, lunge: co.lunge };
     // ---------------- dodge step (Stage 5.1): only in the game, on the ground, outside an attack
     if (this.dodgePressed && this.playing && !this.labStage) this.dodge.press();
     const stickMag = Math.hypot(this.input.x, this.input.y);
@@ -735,7 +743,20 @@ export class CharacterSystem {
       return { h: h - baseY, n: nm };
     };
     const ta = performance.now();
-    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed, kind: cs.jumpKind, v0: cs.jumpV0, tti: cs.tti, style: ctl.style }, combat: co });
+    // ---------------- body reaction targets (Stage 5.3): dodge = low and leaning into the dash; hit = recoil
+    {
+      const dgo = this.dodgeOut;
+      let crouch = 0, lean = 0, side = 0;
+      if (dgo.active) { const b = Math.sin(Math.PI * Math.min(1, dgo.k * 1.15)); crouch = 0.17 * b; lean = (dgo.back ? -0.16 : 0.34) * b; }
+      if (this.flinchT > 0) {
+        this.flinchT = Math.max(0, this.flinchT - dt);
+        const f = Math.sin(Math.PI * Math.pow(1 - this.flinchT / 0.36, 0.6));
+        lean -= 0.3 * f; crouch += 0.06 * f; side += 0.2 * f * this.flinchSide;
+      }
+      const k = 1 - Math.exp(-28 * dt), r = this.react;
+      r.crouch += (crouch - r.crouch) * k; r.lean += (lean - r.lean) * k; r.side += (side - r.side) * k;
+    }
+    an.update({ dt: dt * this.animSpeed, speed, moveLocal, turnRate: turn, accel, weapon: this.wpose, react: this.react, ground, frame, jump: { phase: cs.jump, t: cs.jumpT, vy: cs.vy, air: cs.air, landSpeed: cs.landSpeed, kind: cs.jumpKind, v0: cs.jumpV0, tti: cs.tti, style: ctl.style }, combat: co });
     const pose = an.pose;
     if (!pose.finite()) {
       this.nonFinite++;

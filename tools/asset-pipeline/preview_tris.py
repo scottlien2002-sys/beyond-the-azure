@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 d = json.load(open(sys.argv[1])); out = sys.argv[2]; yaws = [float(a) for a in sys.argv[3:]] or [60.0]
 idx = np.array(d['indices']).reshape(-1, 3); col = np.array(d['colors']).reshape(-1, 4)[:, :3]
-S = 260; Z = 1.25
+import os
+S = 260; Z = float(os.environ.get('PZ', '1.25'))
 try: F = ImageFont.truetype(subprocess.check_output(['fc-match', '-f', '%{file}', 'Noto Sans CJK TC']).decode(), 16)
 except Exception: F = None
 img = Image.new('RGB', (S * len(d['shots']), S * len(yaws)), (38, 44, 52)); dr = ImageDraw.Draw(img)

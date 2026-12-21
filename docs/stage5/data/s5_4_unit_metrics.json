@@ -1,0 +1,37 @@
+{
+ "bolt": {
+  "warningS": 0.95,
+  "flightS": 1.18,
+  "speedMs": 9,
+  "damage": 12,
+  "everyS": 3.67
+ },
+ "snare": {
+  "warningS": 0.95,
+  "radiusM": 1.6,
+  "damage": 10,
+  "slowS": 1.8,
+  "slowScale": 0.45
+ },
+ "model": {
+  "triangles": 866,
+  "vertices": 1970,
+  "heightM": 3.13,
+  "parts": 7
+ },
+ "bot": {
+  "solo": {
+   "clearedS": 7.22,
+   "hitsTaken": 2,
+   "swings": 6,
+   "hits": 6
+  },
+  "mixed": {
+   "clearedS": 23.58,
+   "kills": 3,
+   "deaths": 0,
+   "hitsTaken": 7,
+   "dodges": 6
+  }
+ }
+}

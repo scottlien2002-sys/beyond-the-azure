@@ -1043,12 +1043,27 @@ if (!report.pass) {
           weapon: () => b.lab.character.toggleWeapon(),
           teleport: (x: number, z: number, yawDeg: number) => b.lab.character.teleport(x, z, yawDeg),
           respawn: () => b.lab.character.respawn(),
+          /** test support: is a straight lane free of colliders and water? (yaw 0 = +Z; samples every 0.25 m) */
+          laneClear: (x: number, z: number, yawDeg: number, len: number, half = 0.75) => {
+            const w = b.lab.forest.worldQuery(), a = (yawDeg * Math.PI) / 180, dx = Math.sin(a), dz = Math.cos(a);
+            for (let d = 0; d <= len; d += 0.25) {
+              const px = x + dx * d, pz = z + dz * d;
+              if ((w.waterDepth?.(px, pz) ?? 0) > 0) return false;
+              if ((w.circles?.(px, pz, half) ?? []).length) return false;
+              for (const bx of w.boxes?.() ?? []) {
+                const c = Math.cos(bx.yaw), sn = Math.sin(bx.yaw), rx = px - bx.c[0], rz = pz - bx.c[2];
+                const lx = rx * c - rz * sn, lz = rx * sn + rz * c;
+                if (Math.abs(lx) < bx.h[0] + half && Math.abs(lz) < bx.h[2] + half) return false;
+              }
+            }
+            return true;
+          },
           battle: () => b.lab.battle.info(),
           dodge: () => b.lab.character.pressDodge(),
           battlePassive: (on: boolean) => { b.lab.battle.passive = on; },
           battleReset: () => b.lab.battle.resetProgress(),
           battleSave: () => b.lab.battle.save(),
-          battleSpawn: (x: number, z: number) => b.lab.battle.addEnemy("thornWolf", x, z)?.id ?? null,
+          battleSpawn: (x: number, z: number, kind: "thornWolf" | "treant" = "thornWolf") => b.lab.battle.addEnemy(kind, x, z)?.id ?? null,
           battleSet: (o: { hp?: number; enemyHp?: number }) => { const sim = b.lab.battle.sim; if (!sim) return; if (o.hp !== undefined) sim.player.hp = o.hp; if (o.enemyHp !== undefined) for (const e of sim.enemies) if (e.phase !== "Dead") e.hp = Math.min(e.hp, o.enemyHp); },
           cam: (dy: number, dp: number) => b.lab.character.rotateCamera(dy, dp),
           camState: () => ({ ...(b.lab.character.follow?.s ?? {}) }),
