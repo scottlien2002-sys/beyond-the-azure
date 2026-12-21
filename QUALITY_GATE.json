@@ -1,0 +1,36 @@
+{
+ "engineering": {
+  "typecheck": "app/core/node 全部通過",
+  "unitTests": "全部通過，不得刪除或放寬",
+  "browserSuites": "deploy.yml 驗證矩陣全部通過才部署",
+  "jsErrors": 0,
+  "nan": 0,
+  "contextLost": 0
+ },
+ "performance": {
+  "device": "iPhone Safari 橫向",
+  "avgFps": "45-60",
+  "low1Fps": ">=30",
+  "drawCalls": "<=250",
+  "triangles": "<=300000",
+  "textureMB": "<=128",
+  "note": "CI 軟體渲染數據不得當作 iPhone 數據；無實機數據時標 PENDING"
+ },
+ "acceptedAnimation": "docs/stage4/ACCEPTED_ANIMATION_BASELINE.md",
+ "scoring": {
+  "total": 100,
+  "target": 90,
+  "weights": {
+   "核心玩法與趣味性": 20,
+   "戰鬥操作及打擊感": 20,
+   "角色、怪物及動畫品質": 15,
+   "世界場景與美術品質": 15,
+   "音效及戰鬥特效": 10,
+   "角色養成及內容完整度": 10,
+   "手機操作與介面": 5,
+   "效能及穩定性": 5
+  },
+  "rule": "以可玩成果、測試紀錄、畫面證據評分；AI 自評不等於商業品質達標，趣味性與實機體驗需人工確認"
+ },
+ "scores": []
+}

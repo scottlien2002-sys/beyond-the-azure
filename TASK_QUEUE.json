@@ -1,0 +1,136 @@
+{
+ "updated": "2026-12-21",
+ "note": "priority P0 > P1 > P2；status: todo / in_progress / done / blocked_user / deferred",
+ "tasks": [
+  {
+   "id": "S5.0-verify",
+   "title": "Stage 5.0 分支 CI（s5、r3、entry）通過後合併部署，寫 Stage 5.0 報告與截圖",
+   "priority": "P0",
+   "status": "in_progress",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.1-dodge",
+   "title": "翻滾閃避：按鈕、0.45 s 動作、無敵幀、耐力條；完美閃避（預警末段閃過 → 短暫慢動作與反擊加成）",
+   "priority": "P0",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.1-hurt",
+   "title": "玩家受擊反應（上身後仰疊加層、擊退），不改動已驗收的跳躍／攻擊關鍵格",
+   "priority": "P0",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.1-lock",
+   "title": "自動鎖定與目標切換（鏡頭輔助、鎖定標記）",
+   "priority": "P1",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.2-treant",
+   "title": "翡翠樹靈：獨立模型／動畫、藤蔓束縛、遠距離法術彈、預警與反制",
+   "priority": "P1",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.2-elite",
+   "title": "精英：荊棘狼王據點（召喚、連續撲擊、狂暴）與寶箱獎勵",
+   "priority": "P1",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.x-drops",
+   "title": "掉落物實體化（光點拾取）與戰利品音效",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S6-skills",
+   "title": "四個主動技能＋冷卻 UI＋能量；格擋／精準格擋；蓄力重擊；空中斬擊",
+   "priority": "P1",
+   "status": "todo",
+   "blockedBy": [
+    "S5.1-dodge"
+   ]
+  },
+  {
+   "id": "S7-gear",
+   "title": "裝備、稀有度、詞條、背包、強化、商店、技能樹",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S8-quests",
+   "title": "主線、NPC、任務、寶箱、傳送點",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "S9-boss",
+   "title": "遠古森之巨像三階段首領戰；遺跡地下城",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "AUDIO-bgm",
+   "title": "背景音樂（程式合成的環境音樂或已授權免費素材）與音量設定 UI",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "QA-soak",
+   "title": "瀏覽器 30／60 分鐘模擬玩家長時間測試（需加速或分段，CI 軟體渲染）",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "BUG-ci-boot",
+   "title": "既有偶發 CI 啟動測試失敗原因追蹤",
+   "priority": "P2",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "USER-perf",
+   "title": "【需使用者】iPhone 60 秒效能、約 80 秒 A/B、10 分鐘穩定性量測",
+   "priority": "P0",
+   "status": "blocked_user",
+   "blockedBy": []
+  },
+  {
+   "id": "USER-s410",
+   "title": "【需使用者】Stage 4.10 尚未完成的美術及裝備驗收",
+   "priority": "P1",
+   "status": "blocked_user",
+   "blockedBy": []
+  },
+  {
+   "id": "USER-s5-visual",
+   "title": "【需使用者】Stage 5.0 iPhone 試玩與目視驗收（魔狼外觀、打擊感、難度）",
+   "priority": "P1",
+   "status": "blocked_user",
+   "blockedBy": [
+    "S5.0-verify"
+   ]
+  },
+  {
+   "id": "USER-cost-1",
+   "title": "【需使用者】COST_APPROVAL.md 申請 #1（排程自動續跑）與 #2（Tripo 怪物模型）的決定",
+   "priority": "P1",
+   "status": "blocked_user",
+   "blockedBy": []
+  }
+ ]
+}

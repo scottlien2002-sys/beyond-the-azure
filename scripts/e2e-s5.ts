@@ -134,10 +134,11 @@ try {
     const e0 = nearestTo(await B(), -13, -34);
     await approach(e0, 8);
     const seen = new Set<string>();
-    let hp = 100, hurtAt = -1, drawn = 0;
+    let hp = 100, hurtAt = -1, drawn = 0, teleShot = false;
     for (let i = 0; i < 160; i++) {
       const b = await B();
       for (const e of b.enemies) seen.add(e.phase);
+      if (!teleShot && b.enemies.some((e: any) => e.phase === "Telegraph" && e.t > 0.25)) { teleShot = true; await shot(page, `${shotDir}/d02_warning.png`); }
       drawn = Math.max(drawn, b.stats.shownEnemies);
       hp = b.player.hp;
       if (hp < 100) { hurtAt = i; break; }
@@ -230,15 +231,26 @@ try {
     S.check("D06", "預算：敵人在畫面中時 Draw Calls ≤ 250、三角形 ≤ 300,000；戰鬥系統每格耗時記錄", dc <= 250 && tri <= 300000 && shown >= 2, `Draw Calls 最大 ${dc}｜三角形最大 ${tri}｜同時顯示敵人 ${shown} 隻｜戰鬥系統 ${ms.toFixed(2)} ms／格（CI 軟體渲染機器，非 iPhone）`);
   });
 
+  await G("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", async () => {
+    const s: any = await snap(page);
+    const i = await play(page, "info()");
+    const t = s.totals;
+    result.stability = { lifecycle: s.lifecycle, loops: s.status.activeRenderLoops, totals: t, pageErrors: g.pageErrors, nonFinite: i.nonFinite };
+    const ok = t.jsErrors === 0 && t.nonFinite === 0 && g.pageErrors.length === 0 && i.nonFinite === 0 && s.lifecycle.engineInits === 1 && s.lifecycle.sceneInits === 1 && s.status.activeRenderLoops === 1;
+    S.check("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", ok, `JS Error ${t.jsErrors}｜頁面錯誤 ${g.pageErrors.length}｜NaN ${t.nonFinite}／${i.nonFinite}｜Engine/Scene/Loop ${s.lifecycle.engineInits}/${s.lifecycle.sceneInits}/${s.status.activeRenderLoops}`);
+  });
+
+  await play(page, "battleSave()");
+  const keep = { player: (await B()).player, save: await ev<string>(page, "localStorage.getItem('bta.save.v1')") };
+  await g.context.close();
+
   await G("D07", "存檔：重新載入頁面後等級、經驗、金幣、擊殺數保留", async () => {
-    await play(page, "battleSave()");
-    const a = (await B()).player;
-    await page.evaluate("window.__keepSave = true");
-    const save = await ev<string>(page, "localStorage.getItem('bta.save.v1')");
+    // (the first page was closed before this check: two software-rendered pages at once starve each other)
+    const a = keep.player, save = keep.save;
     const ctx2 = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: IPHONE_UA });
     await ctx2.addInitScript({ content: `window.__name = (f) => f; try { localStorage.setItem('bta.save.v1', ${JSON.stringify(save)}); } catch (e) {}` });
     const p2 = await ctx2.newPage();
-    await p2.goto(`${BASE}?play=1&peace=1`, { waitUntil: "load" });
+    await p2.goto(`${BASE}?play=1&peace=1`, { waitUntil: "load", timeout: 180000 });
     await p2.waitForFunction(() => (window as any).__BTA__?.play !== undefined, null, { timeout: 120000 });
     await waitEntry(p2);
     await settle(p2);
@@ -250,16 +262,6 @@ try {
     S.check("D07", "存檔：重新載入頁面後等級、經驗、金幣、擊殺數保留", q.level === a.level && q.xp === a.xp && q.gold === a.gold && q.kills === a.kills && a.kills >= 1, `重新載入後 Lv ${q.level}、EXP ${q.xp}、${q.gold} G、擊殺 ${q.kills}（HUD：${hud}）`);
   });
 
-  await G("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", async () => {
-    const s: any = await snap(page);
-    const i = await play(page, "info()");
-    const t = s.totals;
-    result.stability = { lifecycle: s.lifecycle, loops: s.status.activeRenderLoops, totals: t, pageErrors: g.pageErrors, nonFinite: i.nonFinite };
-    const ok = t.jsErrors === 0 && t.nonFinite === 0 && g.pageErrors.length === 0 && i.nonFinite === 0 && s.lifecycle.engineInits === 1 && s.lifecycle.sceneInits === 1 && s.status.activeRenderLoops === 1;
-    S.check("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", ok, `JS Error ${t.jsErrors}｜頁面錯誤 ${g.pageErrors.length}｜NaN ${t.nonFinite}／${i.nonFinite}｜Engine/Scene/Loop ${s.lifecycle.engineInits}/${s.lifecycle.sceneInits}/${s.status.activeRenderLoops}`);
-  });
-
-  await g.context.close();
   await browser.close();
   const passed = S.checks.filter((x) => x.pass).length;
   result.checks = S.checks;
