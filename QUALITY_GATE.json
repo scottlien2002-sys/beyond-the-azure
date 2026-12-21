@@ -49,6 +49,23 @@
    },
    "evidence": "docs/stage5/STAGE5_0_REPORT.md",
    "note": "AI 自評；iPhone 與人工目視 PENDING"
+  },
+  {
+   "version": "Stage 5.1",
+   "date": "2026-12-22",
+   "total": 47,
+   "breakdown": {
+    "核心玩法與趣味性": 8,
+    "戰鬥操作及打擊感": 11,
+    "角色、怪物及動畫品質": 7,
+    "世界場景與美術品質": 11,
+    "音效及戰鬥特效": 3,
+    "角色養成及內容完整度": 2,
+    "手機操作與介面": 3,
+    "效能及穩定性": 2
+   },
+   "evidence": "docs/stage5/STAGE5_1_REPORT.md",
+   "note": "AI 自評；戰鬥 +2（閃避、完美閃避）；B-008 遮擋問題未解；iPhone PENDING"
   }
  ]
 }

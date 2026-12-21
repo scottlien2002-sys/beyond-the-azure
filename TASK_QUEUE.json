@@ -4,15 +4,29 @@
  "tasks": [
   {
    "id": "S5.0-verify",
-   "title": "Stage 5.0 分支 CI（s5、r3、entry）通過後合併部署，寫 Stage 5.0 報告與截圖",
+   "title": "Stage 5.0 分支 CI（s5、r3、entry）通過後合併部署，寫 Stage 5.0 報告與截圖（5.0 未上線：R14 擋下，併入 5.1）",
+   "priority": "P0",
+   "status": "done",
+   "blockedBy": []
+  },
+  {
+   "id": "S5.1-dodge",
+   "title": "翻滾閃避：按鈕、0.45 s 動作、無敵幀、耐力條；完美閃避（預警末段閃過 → 短暫慢動作與反擊加成）（已實作並合併 7c274d0，等部署關卡）",
    "priority": "P0",
    "status": "in_progress",
    "blockedBy": []
   },
   {
-   "id": "S5.1-dodge",
-   "title": "翻滾閃避：按鈕、0.45 s 動作、無敵幀、耐力條；完美閃避（預警末段閃過 → 短暫慢動作與反擊加成）",
+   "id": "B-008-visibility",
+   "title": "戰鬥可視性：敵人生成點移到空地；鏡頭淡出涵蓋鏡頭與鎖定敵人之間的樹冠；必要時戰鬥中拉高鏡頭",
    "priority": "P0",
+   "status": "todo",
+   "blockedBy": []
+  },
+  {
+   "id": "B-009-dodge-anim",
+   "title": "閃避專用動作層（壓低、側傾、腳不滑），不改已驗收關鍵格",
+   "priority": "P1",
    "status": "todo",
    "blockedBy": []
   },
