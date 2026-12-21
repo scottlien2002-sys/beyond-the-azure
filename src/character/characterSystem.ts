@@ -146,6 +146,12 @@ export class CharacterSystem {
   /** soft occluders the follow camera wants faded this frame (tree crowns, banners, roof) */
   /** slow motion for screenshots of short moments (tests only; 1 in the game) */
   debugTimeScale = 1;
+  /** Stage 5: game-feel clock (hit stop); 1 outside a hit. Scales the same clock as everything else in the frame. */
+  fxTimeScale = 1;
+  /** Stage 5: no movement / jump / attack input while true (defeated, cut-scenes); animation and physics go on */
+  frozen = false;
+  /** Stage 5: called at the end of every character frame with the frame's (scaled) dt, the blade in world space and the combat state */
+  afterFrame: ((dt: number, blade: { base: V3; tip: V3 }, co: CombatOut) => void) | null = null;
   /** camera-occlusion fading (R1.3); off only for before/after comparison */
   fadeEnabled = true;
   fadeIds(): string[] { return this.fadeEnabled && this.playing && this.follow ? this.follow.s.fade : []; }
@@ -653,7 +659,7 @@ export class CharacterSystem {
     if (!this.loaded || !this.active) return;
     const t0 = performance.now();
     const engine = this.scene.getEngine();
-    let dt = Math.min(0.1, engine.getDeltaTime() / 1000) * this.debugTimeScale;
+    let dt = Math.min(0.1, engine.getDeltaTime() / 1000) * this.debugTimeScale * this.fxTimeScale;
     if (this.paused) { dt = this.stepOnce ? 1 / 60 : 0; this.stepOnce = false; if (dt === 0) { this.t.total = performance.now() - t0; return; } }
     const ctl = this.controller!, an = this.anim!, cs = ctl.s;
     // ---------------- controller
@@ -661,14 +667,14 @@ export class CharacterSystem {
     // ---------------- combat: buffered presses, combo, auto-draw (no attacks in the air)
     // an attack can follow a landing at once (the landing gives way to it); never in the air or while pushing off
     const onGround = cs.jump === "Grounded" || cs.jump === "Landing" || cs.jump === "Recovery";
-    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed, weapon: this.weapon.state, grounded: onGround });
+    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen, weapon: this.weapon.state, grounded: onGround });
     if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
     this.combatOut = co;
     const act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge };
     this.jumpPressed = this.attackPressed = false;
     if (this.playing && !this.labStage) {
       this.input.camYaw = this.follow!.s.yaw;
-      ctl.update(dt, { ...this.input, ...act });
+      ctl.update(dt, this.frozen ? { x: 0, y: 0, run: false, camYaw: this.input.camYaw, ...act, jump: false } : { ...this.input, ...act });
       speed = cs.speed; moveLocal = ctl.moveLocal(); turn = -cs.turnRate; accel = cs.accel;
     } else if (this.labStage) {
       // Character Lab: on the spot — jumps and attacks work, the stick does not
@@ -785,6 +791,7 @@ export class CharacterSystem {
     }
     this.updateTrail(dt, co, bladeW);
     this.updateHits(dt, co, bladeW);
+    this.afterFrame?.(dt, bladeW, co);
     this.updateDebug(M, caps);
     this.t.total = performance.now() - t0;
   }

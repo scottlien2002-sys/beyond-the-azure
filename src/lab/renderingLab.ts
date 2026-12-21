@@ -10,6 +10,7 @@
 import type { Scene } from "@babylonjs/core/scene";
 import type { ArcRotateCamera } from "@babylonjs/core/Cameras/arcRotateCamera";
 import { CharacterSystem } from "../character/characterSystem.ts";
+import { BattleSystem } from "../battle/battleSystem.ts";
 import { WIND } from "../world/windMaterial.ts";
 import type { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import type { ShadowSystem } from "./shadowSystem.ts";
@@ -144,6 +145,7 @@ export class RenderingLab {
   /** Stage 2: the formal Emerald Forest map */
   readonly forest: EmeraldForest;
   readonly character: CharacterSystem;
+  readonly battle: BattleSystem;
   /** last load error per resident area */
   readonly areaErrors: Partial<Record<ResidentAreaId, string>> = {};
   groundBuilding = false;
@@ -188,6 +190,8 @@ export class RenderingLab {
     // Stage 4: the player character lives in the forest area (same residency, shadows and shader prewarm)
     this.character = new CharacterSystem(scene, this.cache, baseUrl, ...areaHooks("forest"), camera, () => [WIND.dirX * 1.2 * WIND.strength, 0, WIND.dirZ * 1.2 * WIND.strength]);
     this.cache.onReplaced((o, n) => this.character.replaceTexture(o, n));
+    // Stage 5: enemies, hit resolution, battle HUD (lives with the character in the forest area)
+    this.battle = new BattleSystem(scene, this.character, camera, ...areaHooks("forest"));
     // Stage 2.6: keep the orbit camera above the forest terrain (touch rotate / pinch / minimap)
     scene.onBeforeCameraRenderObservable.add(() => {
       if (this.activeArea !== "forest" || !this.forest.query || this.character.playing) return;
@@ -277,6 +281,7 @@ export class RenderingLab {
         // (the failure stays on character.loadError and is shown by the game entry screen — never silent)
         try {
           await this.character.load(this.forest.worldQuery());
+          this.battle.attach(this.forest.worldQuery());
           this.character.setTier(this.quality.tier);
         } catch (e) {
           console.error(`character load failed: ${String(e)}`);
@@ -784,6 +789,7 @@ export class RenderingLab {
     if (this.residency.state("forest") !== "resident" || !this.forest.query) throw new Error("翡翠森林尚未載入");
     this.character.release();
     await this.character.load(this.forest.worldQuery());
+          this.battle.attach(this.forest.worldQuery());
     this.character.setTier(this.quality.tier);
     this.character.setActive(this.activeArea === "forest");
   }

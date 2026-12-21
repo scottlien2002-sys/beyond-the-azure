@@ -994,6 +994,8 @@ if (!report.pass) {
       // lab to finish booting (before HF1 the request was issued here, too early, and was then lost).
       const qs = new URLSearchParams(location.search);
       const flag = (k: string) => { const v = qs.get(k); return v !== null && v !== "0" && v.toLowerCase() !== "false"; };
+      // Stage 5: ?peace=1 keeps the enemies unaware of the player (movement / animation test suites, sightseeing)
+      if (flag("peace")) b.lab.battle.passive = true;
       if (flag("play")) play.enter();
       else if (flag("charlab")) play.openCharLab(true);
       if (w.__BTA__) {
@@ -1041,6 +1043,12 @@ if (!report.pass) {
           weapon: () => b.lab.character.toggleWeapon(),
           teleport: (x: number, z: number, yawDeg: number) => b.lab.character.teleport(x, z, yawDeg),
           respawn: () => b.lab.character.respawn(),
+          battle: () => b.lab.battle.info(),
+          battlePassive: (on: boolean) => { b.lab.battle.passive = on; },
+          battleReset: () => b.lab.battle.resetProgress(),
+          battleSave: () => b.lab.battle.save(),
+          battleSpawn: (x: number, z: number) => b.lab.battle.addEnemy("thornWolf", x, z)?.id ?? null,
+          battleSet: (o: { hp?: number; enemyHp?: number }) => { const sim = b.lab.battle.sim; if (!sim) return; if (o.hp !== undefined) sim.player.hp = o.hp; if (o.enemyHp !== undefined) for (const e of sim.enemies) if (e.phase !== "Dead") e.hp = Math.min(e.hp, o.enemyHp); },
           cam: (dy: number, dp: number) => b.lab.character.rotateCamera(dy, dp),
           camState: () => ({ ...(b.lab.character.follow?.s ?? {}) }),
           joint: (n: string) => b.lab.character.jointWorld(n),

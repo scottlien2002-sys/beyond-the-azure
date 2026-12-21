@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## [Stage 5.0 — 森林裡的敵人與戰鬥核心] — 2026-12-21（自主開發模式）
+- 森林新增 7 隻荊棘魔狼（原創程式模型＋程序動畫）：發現、追擊、預警、撲擊、破綻、繞行、返回、重生；同時最多 2 隻出手。
+- 三段攻擊可命中敵人：傷害、暴擊、硬直、擊退、擊倒、Hit Stop、鏡頭震動、火花、傷害數字、合成音效、出刀自動轉向。
+- 玩家生命、受傷無敵時間、戰敗與復活、脫戰回血；經驗／等級／金幣／材料掉落；本機存檔。
+- 戰鬥 HUD（生命、等級、經驗、金幣、敵人血條、連擊、戰敗畫面）。`?peace=1` 和平模式。
+- 自主開發管理文件：`AUTONOMOUS_DEVELOPMENT.md`、`MASTER_ROADMAP.md`、`TASK_QUEUE.json`、`DEVELOPMENT_STATE.json`、`QUALITY_GATE.json`、`BUG_TRACKER.md`、`AI_INTEGRATION.md`、`COST_APPROVAL.md`、`RELEASE_HISTORY.md`。
+- 已驗收的跳躍與三段攻擊程式未修改；`characterSystem.ts` 只加三個掛點。
+- 測試：單元 194（新增 S5-01～S5-11，含模擬玩家）；瀏覽器 `e2e-s5` 8／8。自評 45／100。iPhone 驗收 PENDING。
+
 ## [Stage 4-R2／R3 使用者目視驗收通過] — 2026-12-17（僅文件與備份，遊戲程式未修改）
 - 使用者 iPhone Safari 實機目視驗收 Stage 4-R3 `958193a`：R2 自然跳躍 10／10、R3 三段普通攻擊 14／14、鏡頭／HUD／整體操作 4／4，合計 **28／28 PASS**，FAIL 0、PARTIAL 0、無補充問題。
 - 備份分支 `backup/stage4-r3-visual-accepted`（`958193a`）。
