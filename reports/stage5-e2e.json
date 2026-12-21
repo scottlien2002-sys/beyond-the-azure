@@ -1,0 +1,365 @@
+{
+ "generatedAt": "2026-12-21T11:53:26.022Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間（慢動作時較短）。",
+ "total": 10,
+ "packs": [
+  {
+   "wanted": [
+    6,
+    -19
+   ],
+   "placed": [
+    12,
+    -19
+   ],
+   "cover": 0.08779283082301959
+  },
+  {
+   "wanted": [
+    11,
+    -45
+   ],
+   "placed": [
+    15.32623792124926,
+    -58.31479122813215
+   ],
+   "cover": 0.28374922893180754
+  },
+  {
+   "wanted": [
+    -30,
+    -14
+   ],
+   "placed": [
+    -41.32623792124926,
+    -5.771006467905375
+   ],
+   "cover": 1.3221332027257686
+  },
+  {
+   "wanted": [
+    -14,
+    -2
+   ],
+   "placed": [
+    -15.25434155921184,
+    9.93426274441928
+   ],
+   "cover": 0.384816743069915
+  },
+  {
+   "wanted": [
+    30,
+    -30
+   ],
+   "placed": [
+    33.236067977499786,
+    -27.648858990830107
+   ],
+   "cover": 0.05669172807408018
+  }
+ ],
+ "spawn": {
+  "count": 9,
+  "positions": [
+   [
+    13.485604106837421,
+    4.5272382984697055,
+    -17.983643547888935
+   ],
+   [
+    10.514395893162579,
+    4.8253773155537845,
+    -20.016356452111065
+   ],
+   [
+    16.81184202808668,
+    3.739439934928302,
+    -57.29843477602109
+   ],
+   [
+    13.84063381441184,
+    4.3860779792964735,
+    -59.33114768024321
+   ],
+   [
+    -39.84063381441184,
+    6.14067648676369,
+    -4.7546500157943115
+   ],
+   [
+    -42.94923048149637,
+    6.404126465760993,
+    -4.992613797473209
+   ],
+   [
+    -41.18884946783957,
+    6.683528032946818,
+    -7.565755590448605
+   ],
+   [
+    -15.25434155921184,
+    5.683568811734086,
+    9.93426274441928
+   ],
+   [
+    33.236067977499786,
+    2.7278556804785956,
+    -27.648858990830107
+   ]
+  ],
+  "player": {
+   "level": 1,
+   "xp": 0,
+   "gold": 0,
+   "hp": 100,
+   "maxHp": 100,
+   "dead": false,
+   "deadFor": 0,
+   "invuln": 0,
+   "calm": 99,
+   "combo": 0,
+   "comboT": 0,
+   "kills": 0,
+   "deaths": 0,
+   "items": {},
+   "perfect": 0,
+   "perfectDodges": 0,
+   "slow": 0
+  },
+  "hud": "100/100"
+ },
+ "encounter": {
+  "phases": [
+   "Alert",
+   "Idle",
+   "Chase",
+   "Telegraph",
+   "Pounce",
+   "Recover",
+   "Wander"
+  ],
+  "hp": 72,
+  "framesToFirstHit": 16,
+  "drawn": 9,
+  "hudNumbers": 2
+ },
+ "kill": {
+  "kills": 1,
+  "gold": 3,
+  "level": 1,
+  "xp": 22,
+  "presses": 15,
+  "maxHitStop": 0.1,
+  "minTimeScale": 0.05,
+  "hitStops": 6,
+  "save": {
+   "v": 1,
+   "level": 1,
+   "xp": 22,
+   "gold": 3,
+   "hp": 99944,
+   "kills": 1,
+   "deaths": 0,
+   "items": {
+    "thorn_fang": 1
+   }
+  }
+ },
+ "defeat": {
+  "died": true,
+  "frozen": true,
+  "overlay": "0",
+  "back": true,
+  "hp": 100,
+  "maxHp": 100,
+  "pos": [
+   -13,
+   4.897735769907634,
+   -34
+  ],
+  "deaths": 1
+ },
+ "peace": {
+  "phases": [
+   "Dead",
+   "Idle",
+   "Wander"
+  ],
+  "hp": 100
+ },
+ "budget": {
+  "drawCallsMax": 158,
+  "trianglesMax": 237489,
+  "battleMsMax": 1.2999999998137355,
+  "enemiesShown": 8
+ },
+ "dodge": {
+  "button": {
+   "w": 54,
+   "h": 54,
+   "x": 419,
+   "y": 251,
+   "hit": "playDodge",
+   "right": 194,
+   "bottom": 18
+  },
+  "moved": 3.3668750000000074,
+  "walkedBefore": 0.15027128999984285,
+  "active": true,
+  "afterFirst": {
+   "stamina": 75.19999999999999,
+   "count": 1,
+   "refused": 0,
+   "active": false
+  },
+  "afterSpam": {
+   "stamina": 41.2,
+   "count": 3,
+   "refused": 2,
+   "active": false
+  },
+  "bar": true
+ },
+ "treant": {
+  "phases": [
+   "Alert",
+   "Chase",
+   "Cast",
+   "Recover",
+   "Snare"
+  ],
+  "maxBolts": 1,
+  "hpLost": 12,
+  "snare": true,
+  "slow": 0.8949999999999996
+ },
+ "stability": {
+  "lifecycle": {
+   "engineInits": 1,
+   "engineDisposals": 0,
+   "duplicateBootAttempts": 0,
+   "sceneInits": 1,
+   "sceneDisposals": 0,
+   "renderLoopStarts": 1,
+   "renderLoopStops": 0,
+   "backgroundPauses": 0,
+   "foregroundResumes": 0,
+   "redundantVisibilityEvents": 0,
+   "pageHides": 0,
+   "pageShows": 0,
+   "pageShowsFromCache": 0,
+   "resizes": 0,
+   "rotations": 0
+  },
+  "loops": 1,
+  "totals": {
+   "jsErrors": 0,
+   "rejections": 0,
+   "nonFinite": 0,
+   "naturalLost": 0,
+   "testLost": 0,
+   "naturalRestored": 0,
+   "testRestored": 0,
+   "naturalRecovered": 0,
+   "testRecovered": 0,
+   "unrecovered": 0,
+   "lastRecoveryMs": null,
+   "maxRecoveryMs": null,
+   "duplicateLostCallbacks": 0,
+   "orphanRestoreCallbacks": 0,
+   "engineLostWithoutDom": 0,
+   "expiredTestRequests": 0
+  },
+  "pageErrors": [],
+  "nonFinite": 0
+ },
+ "persist": {
+  "before": {
+   "level": 1,
+   "xp": 22,
+   "gold": 3,
+   "kills": 1
+  },
+  "after": {
+   "level": 1,
+   "xp": 22,
+   "gold": 3,
+   "kills": 1
+  },
+  "hud": "Lv 1 3 G"
+ },
+ "checks": [
+  {
+   "id": "D01",
+   "name": "森林裡有敵人：7 隻荊棘魔狼＋2 棵翡翠樹靈已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "敵人 9 隻｜離出生點最近 27.4 m｜HUD 生命 100/100｜Lv 1｜狼群落點遮蔽度 0.09、0.28、1.32、0.38、0.06"
+  },
+  {
+   "id": "D02",
+   "name": "遭遇：靠近後魔狼發現玩家、追擊、出現攻擊預警再撲擊；站著不動會受傷（扣血、畫面回饋）",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "觀察到的狀態 Alert、Idle、Chase、Telegraph、Pounce、Recover、Wander｜第 16 格首次受傷，生命 72/100｜畫面中敵人 9 隻｜浮動數字 2"
+  },
+  {
+   "id": "D03",
+   "name": "擊敗：用三段攻擊砍倒一隻魔狼，取得經驗與金幣；命中有停頓（Hit Stop）與數字；存檔已寫入",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "擊殺 +1｜金幣 +3｜Lv 1、EXP 22｜命中 6 次，最長停頓 0.100 s，最低時間倍率 0.05｜存檔 kills=1"
+  },
+  {
+   "id": "D04",
+   "name": "戰敗與復活：生命歸零 → 無法操作、顯示戰敗 → 約 2.6 s 後回到出生點且生命全滿",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "戰敗 true｜操作鎖定 true｜復活 true，生命 100/100｜位置 (-13.0, -34.0)｜累計戰敗 1"
+  },
+  {
+   "id": "D05",
+   "name": "和平模式（測試與觀光用）：開啟後敵人不會發現玩家",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "狀態 Dead、Idle、Wander"
+  },
+  {
+   "id": "D06",
+   "name": "預算：敵人在畫面中時 Draw Calls ≤ 250、三角形 ≤ 300,000；戰鬥系統每格耗時記錄",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "Draw Calls 最大 158｜三角形最大 237489｜同時顯示敵人 8 隻｜戰鬥系統 1.30 ms／格（CI 軟體渲染機器，非 iPhone）"
+  },
+  {
+   "id": "D09",
+   "name": "閃避鍵（Stage 5.1）：按鈕存在且可觸控；按下後朝搖桿方向位移約 2.6 m、耗體力 30；體力不足時拒絕；HUD 體力條存在",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "按鈕 54×54，手指位置命中 playDodge｜閃避 1 次，位移 3.37 m（含閃避前後的走動）｜連按後共 3 次、拒絕 2 次、體力 41｜體力條 true"
+  },
+  {
+   "id": "D10",
+   "name": "翡翠樹靈（Stage 5.4）：遠距離發現玩家、蓄力後投出種子彈（飛行物）；站著不動會被打中；靠近時腳下出現樹根預警",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "狀態 Alert、Chase、Cast、Recover、Snare｜同時飛行的種子彈最多 1｜被種子彈扣血 12｜樹根預警 true"
+  },
+  {
+   "id": "D08",
+   "name": "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "JS Error 0｜頁面錯誤 0｜NaN 0／0｜Engine/Scene/Loop 1/1/1"
+  },
+  {
+   "id": "D07",
+   "name": "存檔：重新載入頁面後等級、經驗、金幣、擊殺數保留",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "重新載入後 Lv 1、EXP 22、3 G、擊殺 1（HUD：Lv 1 3 G）"
+  }
+ ],
+ "passed": 10
+}
