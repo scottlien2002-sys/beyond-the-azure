@@ -1,0 +1,8 @@
+PASS  C01 [browser-sim] 遊戲中三段攻擊（0.25× 慢動作逐格記錄）：上身實際轉到關鍵格要求、手肘不鎖死、手腕在可動範圍內、劍身沿著設定軌跡、著地的腳不滑  — 順序 A1→A2→A3，記錄 84 格（全權重 75）｜上身轉動誤差最大 0.2%｜手肘最小彎曲 31°｜手腕彎曲最大 74°｜劍身偏離最大 5.1°｜腳與設定落點最大差 12.0 cm｜NaN 0
+PASS  C02 [browser-sim] 遊戲中三段攻擊（軟體渲染實際幀率，每格約 0.1 s）：連段完成、每段各一次、無 NaN  — 順序 A1→A2→A3，22 格｜A1 +1、A2 +1、A3 +1｜NaN 0
+PASS  C03 [browser-sim] 奔跑中出刀：身體在 0.35 s 內停穩（R1 仍滑行約 0.5 s），A1 完成後可再跑  — 出刀前 4.00 m/s｜A1 開始後 0.26 s 速度低於 0.4 m/s｜之後再跑 4.00 m/s
+PASS  C04 [browser-sim] Character Lab 木樁（實際幀率）：連續 3 次三段攻擊，每一刀各命中一次（9/9）  — A1 3/3、A2 3/3、A3 3/3
+PASS  C05 [render-evidence] 截圖：Character Lab 三段攻擊各 3 個時間點 × 3 個方向（慢動作定格，僅供目視）  — 取得 27/27 張
+PASS  C06 [browser-sim] 穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1  — JS Error 0｜頁面錯誤 0｜NaN 0／0｜Engine/Scene/Loop 1/1/1
+
+6/6 passed

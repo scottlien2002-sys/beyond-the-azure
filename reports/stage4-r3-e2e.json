@@ -1,0 +1,158 @@
+{
+ "generatedAt": "2026-12-21T11:53:04.029Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間（慢動作時較短）。",
+ "total": 6,
+ "comboSlow": {
+  "sequence": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "frames": 84,
+  "fullFrames": 75,
+  "trunkTurnErrMax": 0.0017215716047914293,
+  "elbowMinDeg": 31.002196571941145,
+  "wristSwingMaxDeg": 74.48451336700703,
+  "bladeErrMaxDeg": 5.08545322104445,
+  "footLagMaxM": 0.11983699716010637,
+  "nonFinite": 0
+ },
+ "comboRealtime": {
+  "sequence": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "frames": 22,
+  "counts": {
+   "A1": 1,
+   "A2": 1,
+   "A3": 1
+  }
+ },
+ "runAttack": {
+  "speedBefore": 3.9999999997594307,
+  "stopAfterS": 0.2573500000000349,
+  "speedAfterCombo": 3.9999999904567094
+ },
+ "labHits": {
+  "A1": 3,
+  "A2": 3,
+  "A3": 3
+ },
+ "pictures": [
+  "A1_1_load_view0",
+  "A1_1_load_view90",
+  "A1_1_load_view180",
+  "A1_2_hit_view0",
+  "A1_2_hit_view90",
+  "A1_2_hit_view180",
+  "A1_3_follow_view0",
+  "A1_3_follow_view90",
+  "A1_3_follow_view180",
+  "A2_1_load_view0",
+  "A2_1_load_view90",
+  "A2_1_load_view180",
+  "A2_2_hit_view0",
+  "A2_2_hit_view90",
+  "A2_2_hit_view180",
+  "A2_3_follow_view0",
+  "A2_3_follow_view90",
+  "A2_3_follow_view180",
+  "A3_1_load_view0",
+  "A3_1_load_view90",
+  "A3_1_load_view180",
+  "A3_2_hit_view0",
+  "A3_2_hit_view90",
+  "A3_2_hit_view180",
+  "A3_3_follow_view0",
+  "A3_3_follow_view90",
+  "A3_3_follow_view180"
+ ],
+ "stability": {
+  "lifecycle": {
+   "engineInits": 1,
+   "engineDisposals": 0,
+   "duplicateBootAttempts": 0,
+   "sceneInits": 1,
+   "sceneDisposals": 0,
+   "renderLoopStarts": 1,
+   "renderLoopStops": 0,
+   "backgroundPauses": 0,
+   "foregroundResumes": 0,
+   "redundantVisibilityEvents": 0,
+   "pageHides": 0,
+   "pageShows": 0,
+   "pageShowsFromCache": 0,
+   "resizes": 0,
+   "rotations": 0
+  },
+  "loops": 1,
+  "totals": {
+   "jsErrors": 0,
+   "rejections": 0,
+   "nonFinite": 0,
+   "naturalLost": 0,
+   "testLost": 0,
+   "naturalRestored": 0,
+   "testRestored": 0,
+   "naturalRecovered": 0,
+   "testRecovered": 0,
+   "unrecovered": 0,
+   "lastRecoveryMs": null,
+   "maxRecoveryMs": null,
+   "duplicateLostCallbacks": 0,
+   "orphanRestoreCallbacks": 0,
+   "engineLostWithoutDom": 0,
+   "expiredTestRequests": 0
+  },
+  "pageErrors": [],
+  "gamePageErrors": [],
+  "nonFinite": 0
+ },
+ "checks": [
+  {
+   "id": "C01",
+   "name": "遊戲中三段攻擊（0.25× 慢動作逐格記錄）：上身實際轉到關鍵格要求、手肘不鎖死、手腕在可動範圍內、劍身沿著設定軌跡、著地的腳不滑",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "順序 A1→A2→A3，記錄 84 格（全權重 75）｜上身轉動誤差最大 0.2%｜手肘最小彎曲 31°｜手腕彎曲最大 74°｜劍身偏離最大 5.1°｜腳與設定落點最大差 12.0 cm｜NaN 0"
+  },
+  {
+   "id": "C02",
+   "name": "遊戲中三段攻擊（軟體渲染實際幀率，每格約 0.1 s）：連段完成、每段各一次、無 NaN",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "順序 A1→A2→A3，22 格｜A1 +1、A2 +1、A3 +1｜NaN 0"
+  },
+  {
+   "id": "C03",
+   "name": "奔跑中出刀：身體在 0.35 s 內停穩（R1 仍滑行約 0.5 s），A1 完成後可再跑",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "出刀前 4.00 m/s｜A1 開始後 0.26 s 速度低於 0.4 m/s｜之後再跑 4.00 m/s"
+  },
+  {
+   "id": "C04",
+   "name": "Character Lab 木樁（實際幀率）：連續 3 次三段攻擊，每一刀各命中一次（9/9）",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "A1 3/3、A2 3/3、A3 3/3"
+  },
+  {
+   "id": "C05",
+   "name": "截圖：Character Lab 三段攻擊各 3 個時間點 × 3 個方向（慢動作定格，僅供目視）",
+   "kind": "render-evidence",
+   "pass": true,
+   "detail": "取得 27/27 張"
+  },
+  {
+   "id": "C06",
+   "name": "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "JS Error 0｜頁面錯誤 0｜NaN 0／0｜Engine/Scene/Loop 1/1/1"
+  }
+ ],
+ "passed": 6
+}
