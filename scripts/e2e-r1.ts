@@ -796,11 +796,13 @@ try {
       const inf = await play(P, "info()");
       const cb = inf.combat;
       diag.push(`${cb.attack}:${cb.u.toFixed(2)}:${cb.phase}:q${cb.queued ? 1 : 0}:c${cb.count.combos}:h${cb.hits.A1}${cb.hits.A2}${cb.hits.A3}:${inf.weapon}:f${(await snap(P)).perf.totalFrames}`);
-      if (cb.count.combos > n && !cb.busy) { console.log("DIAG R23 " + diag.join(" | ")); break; }
+      if (i === 399) console.log("DIAG R23 never " + diag.slice(-60).join(" | "));
+      if (cb.count.combos > n && !cb.busy) { console.log("DIAG R23 end"); console.log("DIAG R23 " + diag.join(" | ")); break; }
       if (cb.count.combos === n) await ev(P, "document.getElementById('labAttack').click()");
-      await frames(P, 1);
+      await frames(P, Number(process.env.R23_SKIP ?? 1));
     }
     const i1 = await play(P, "info()");
+    console.log("DIAG R23 starts " + JSON.stringify(i1.combat.count));
     await play(P, "orbitFrom(0.9, 1.3, 3.2)");
     await frames(P, 3);
     await shot(P, `${shotDir}/charlab_dummy.png`).catch(() => undefined);

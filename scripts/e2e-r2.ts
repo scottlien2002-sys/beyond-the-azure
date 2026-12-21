@@ -60,7 +60,7 @@ const REC = `(() => {
     if (w.__rec.on) {
       const i = w.__BTA__.play.info(), c = w.__BTA__.play.camState();
       const gq = w.__BTA__.play.ground(i.pos[0], i.pos[2]);
-      w.__rec.rows.push({ g: Math.max(gq.h, gq.deck ?? -1e9), prep: i.jump.prep, ph: i.jump.phase, kind: i.jump.kind, y: i.pos[1], vy: i.jump.vy, layer: i.jump.layer, ik: i.jump.footIK, pelvisDy: i.jump.pelvisDy, pelvisY: i.jump.pelvisY, lean: i.jump.lean, locked: i.jump.locked, speed: i.speed, camTy: c.ty, weapon: i.weapon, atk: i.combat.attack, stretch: i.cape.stretch, pen: i.cape.penetration, nan: i.nonFinite });
+      w.__rec.rows.push({ g: Math.max(gq.h, gq.deck ?? -1e9), prep: i.jump.prep, ph: i.jump.phase, kind: i.jump.kind, y: i.pos[1], vy: i.jump.vy, layer: i.jump.layer, ik: i.jump.footIK, pelvisDy: i.jump.pelvisDy, pelvisY: i.jump.pelvisY, lean: i.jump.lean, locked: i.jump.locked, speed: i.speed, px: i.pos[0], pz: i.pos[2], blk: i.blocked, camTy: c.ty, weapon: i.weapon, atk: i.combat.attack, stretch: i.cape.stretch, pen: i.cape.penetration, nan: i.nonFinite });
     }
     requestAnimationFrame(f);
   };
@@ -160,7 +160,7 @@ try {
       const minAir = Math.min(...inAir.map((r) => r.speed)), minPost = Math.min(...post.map((r) => r.speed)), maxPost = Math.max(...post.map((r) => r.speed));
       const good = minAir > sp0 * 0.95 && minPost > sp0 * 0.8 && maxPost < sp0 + 0.1;
       ok &&= good;
-      console.log(`DIAG B03 ${kind} iL=${iL} ` + rows.map((r: any) => `${r.ph}:${r.speed.toFixed(2)}`).join(" "));
+      console.log(`DIAG B03 ${kind} iL=${iL} ` + rows.map((r: any) => `${r.ph}:${r.speed.toFixed(2)}@${r.px.toFixed(1)},${r.pz.toFixed(1)},g${r.g.toFixed(2)}${r.blk ? "!" + r.blk : ""}`).join(" "));
       det.push(`${kind}：起跳前 ${sp0.toFixed(2)}、空中最低 ${minAir.toFixed(2)}、落地後 ${minPost.toFixed(2)}～${maxPost.toFixed(2)} m/s`);
     }
     S.check("B03", "行走／奔跑跳躍保持水平速度，落地後不突然停下或加速", ok, det.join("｜"));
