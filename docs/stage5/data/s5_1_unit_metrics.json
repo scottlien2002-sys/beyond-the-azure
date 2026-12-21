@@ -1,0 +1,45 @@
+{
+ "dodge": {
+  "distanceM": 2.68,
+  "backStepM": 2.06,
+  "durationS": 0.42,
+  "invulnerableS": 0.32,
+  "staminaCost": 30,
+  "inARow": 3,
+  "regenPerS": 26
+ },
+ "controller": {
+  "dash": {
+   "distanceM": 2.52,
+   "footSlideMaxMPerFrame": 0.22
+  },
+  "back": {
+   "distanceM": 1.94,
+   "footSlideMaxMPerFrame": 0.2
+  }
+ },
+ "perfect": {
+  "windowS": {
+   "warningEnd": 0.15,
+   "afterLaunch": 0.22
+  },
+  "slowMotionS": 0.47,
+  "scale": 0.35,
+  "nextHit": 30,
+  "normalHit": 12
+ },
+ "bot": {
+  "noDodge": {
+   "clearedS": 9,
+   "hitsTaken": 3,
+   "pounces": 4
+  },
+  "dodgeButton": {
+   "clearedS": 24.78,
+   "hitsTaken": 3,
+   "pounces": 10,
+   "dodges": 11,
+   "perfect": 11
+  }
+ }
+}

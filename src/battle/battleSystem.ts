@@ -20,6 +20,7 @@ import { BattleSim, BATTLE, ENEMIES, type BattleEvent, type Enemy, type EnemyKin
 import { buildWolfGeometry, wolfPose, blendWolfPose, skinWolf, type WolfGeometry, type WolfPose } from "./wolfModel.ts";
 import { BattleHud } from "./battleHud.ts";
 import { sfx, sfxUnlock, sfxState } from "./sfx.ts";
+import { DODGE } from "./dodge.ts";
 
 const SAVE_KEY = "bta.save.v1";
 /** wolf packs in the Emerald Forest (world x, z); each point is moved to the nearest dry, free spot when spawned */
@@ -172,6 +173,7 @@ export class BattleSystem {
       case "death": sfx.enemyDeath(); sfx.reward(); this.save(); break;
       case "levelUp": sfx.levelUp(); this.save(); break;
       case "playerDeath": sfx.playerDeath(); this.character.frozen = true; this.save(); break;
+      case "perfectDodge": sfx.perfect(); break;
       case "playerRespawn": this.character.frozen = false; this.character.respawn(); this.hasPrev = false; break;
       default: break;
     }
@@ -188,7 +190,7 @@ export class BattleSystem {
     if (!sim) return;
     try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
     const p = sim.player;
-    Object.assign(p, { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {} });
+    Object.assign(p, { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0 });
     for (const e of sim.enemies) { e.x = e.home[0]; e.z = e.home[1]; e.hp = e.def.hp; e.phase = "Idle"; e.t = 0; e.kx = e.kz = 0; }
     this.character.frozen = false;
   }
@@ -220,11 +222,14 @@ export class BattleSystem {
     if (co.attack && co.attack !== this.lastAttack) sfx.swing(co.attack === "A3");
     this.lastAttack = co.attack;
     cs.yaw = sim.assistYaw(cs.yaw, cs.x, cs.z, co, dt);
+    // ---- dodge step: attacks pass through; a dodge at the last moment is a perfect dodge
+    const dg = ch.dodgeOut;
+    if (dg.started) { sfx.dodge(); sim.dodgeStarted(cs.x, cs.z, DODGE.invuln); }
     // ---- simulation
     sim.tickReal(real);
     sim.update({ dt, px: cs.x, py: cs.y, pz: cs.z, pyaw: cs.yaw, pvx: this.pvx, pvz: this.pvz, combat: co, blade, active: !this.passive });
     for (const ev of sim.drain()) this.handle(ev);
-    ch.fxTimeScale = sim.hitStop > 0 ? 0.05 : 1;
+    ch.fxTimeScale = sim.timeScale();
     // ---- camera shake (the follow camera sets the target fresh every frame, so this never drifts)
     if (sim.shake > 0) {
       const a = sim.shake * 0.07;
@@ -276,7 +281,7 @@ export class BattleSystem {
     // ---- HUD, periodic save
     if (this.hud) {
       const el = this.scene.getEngine().getRenderingCanvas();
-      this.hud.update(real > 0 ? real : dt, sim, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
+      this.hud.update(real > 0 ? real : dt, sim, ch.dodge.stamina / DODGE.stamina, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
     }
     this.saveT += real;
     if (this.saveT > 20) { this.saveT = 0; this.save(); }
@@ -290,7 +295,7 @@ export class BattleSystem {
     if (!sim) return { ready: false };
     const cs = this.character.controller?.s;
     return {
-      ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen,
+      ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen, dodge: { stamina: this.character.dodge.stamina, count: this.character.dodge.count, refused: this.character.dodge.refused, active: this.character.dodge.active }, slowMo: sim.slowMo,
       enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
       stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
       defs: ENEMIES,

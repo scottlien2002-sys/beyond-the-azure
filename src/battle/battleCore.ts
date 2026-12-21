@@ -89,6 +89,9 @@ export interface PlayerStats {
   kills: number;
   deaths: number;
   items: Record<string, number>;
+  /** Stage 5.1: seconds the perfect-dodge bonus (next hit: critical, stronger) stays ready */
+  perfect: number;
+  perfectDodges: number;
 }
 
 export interface BattleWorld {
@@ -108,6 +111,7 @@ export type BattleEvent =
   | { type: "levelUp"; level: number }
   | { type: "playerDeath" }
   | { type: "playerRespawn" }
+  | { type: "perfectDodge" }
   | { type: "enemyRespawn"; enemy: number };
 
 export const BATTLE = {
@@ -128,6 +132,8 @@ export const BATTLE = {
   comboWindow: 3,
   maxLevel: 30,
   maxAttackers: 2,
+  /** Stage 5.1 perfect dodge: damage bonus on the next hit, how long it stays ready (s), slow motion (real s) and its clock scale */
+  perfectBonus: 1.6, perfectReady: 2.5, perfectSlow: 0.45, perfectScale: 0.35, perfectWindow: 0.22,
 } as const;
 
 export const xpToNext = (level: number): number => Math.round(40 + 28 * Math.pow(level - 1, 1.45));
@@ -167,7 +173,7 @@ export class BattleSim {
 
   constructor(private readonly world: BattleWorld, seed = 12345) {
     this.seed = seed >>> 0;
-    this.player = { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {} };
+    this.player = { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0 };
   }
 
   rnd(): number {
@@ -271,8 +277,10 @@ export class BattleSim {
 
   private hurtEnemy(e: Enemy, attack: AttackId, inp: BattleInput): void {
     const p = this.player;
-    const crit = this.rnd() < BATTLE.crit;
-    const dmg = this.damageOf(attack, crit);
+    const bonus = p.perfect > 0;
+    const crit = bonus || this.rnd() < BATTLE.crit;
+    const dmg = Math.round(this.damageOf(attack, crit) * (bonus ? BATTLE.perfectBonus : 1));
+    p.perfect = 0;
     e.hp = Math.max(0, e.hp - dmg);
     e.flash = 0.18;
     const dx = e.x - inp.px, dz = e.z - inp.pz, d = Math.hypot(dx, dz) || 1;
@@ -451,8 +459,32 @@ export class BattleSim {
     }
   }
 
+  /** real seconds of perfect-dodge slow motion left */
+  slowMo = 0;
+  /**
+   * Stage 5.1: the player has just started a dodge. Attacks pass through for `invuln` seconds; if an enemy was about to
+   * land a hit (just launched at the player, or in the last 0.15 s of its warning, within 4.5 m) it is a perfect dodge:
+   * brief slow motion and a stronger, critical next hit.
+   */
+  dodgeStarted(px: number, pz: number, invuln: number): boolean {
+    const p = this.player;
+    if (p.dead) return false;
+    p.invuln = Math.max(p.invuln, invuln);
+    const threat = this.enemies.some((e) => ((e.phase === "Pounce" && e.t <= BATTLE.perfectWindow) || (e.phase === "Telegraph" && e.t >= e.def.telegraph - 0.15)) && !e.hitPlayer && Math.hypot(e.x - px, e.z - pz) < 4.5);
+    if (!threat) return false;
+    p.perfect = BATTLE.perfectReady;
+    p.perfectDodges++;
+    this.slowMo = BATTLE.perfectSlow;
+    this.events.push({ type: "perfectDodge" });
+    return true;
+  }
+
+  /** the clock scale the game should run at right now (hit stop first, then perfect-dodge slow motion) */
+  timeScale(): number { return this.hitStop > 0 ? 0.05 : this.slowMo > 0 ? BATTLE.perfectScale : 1; }
+
   /** real-time clock (not slowed by the hit stop itself): hit stop and camera shake run out */
   tickReal(realDt: number): void {
+    this.slowMo = Math.max(0, this.slowMo - realDt);
     this.hitStop = Math.max(0, this.hitStop - realDt);
     this.shake *= Math.exp(-7 * realDt);
     if (this.shake < 0.01) this.shake = 0;
@@ -463,6 +495,7 @@ export class BattleSim {
     if (dt <= 0) return;
     // ---- player timers
     p.invuln = Math.max(0, p.invuln - dt);
+    p.perfect = Math.max(0, p.perfect - dt);
     p.calm += dt;
     if (p.comboT > 0) { p.comboT -= dt; if (p.comboT <= 0) p.combo = 0; }
     if (p.dead) {

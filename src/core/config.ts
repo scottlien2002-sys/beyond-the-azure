@@ -3,7 +3,7 @@ export const PROJECT = {
   nameZh: "蒼穹之境",
   nameEn: "Beyond the Azure",
   repository: "beyond-the-azure",
-  stage: "Stage 5.0",
+  stage: "Stage 5.1",
   version: "0.4.10-hf1",
 } as const;
 

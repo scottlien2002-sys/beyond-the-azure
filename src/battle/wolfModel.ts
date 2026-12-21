@@ -13,8 +13,9 @@ export const WOLF_PARTS = ["hind", "chest", "neck", "head", "jaw", "flU", "flL",
 export type WolfPart = (typeof WOLF_PARTS)[number];
 const P = Object.fromEntries(WOLF_PARTS.map((n, i) => [n, i])) as Record<WolfPart, number>;
 
-const FUR: RGB = [0.16, 0.19, 0.17], FUR_DARK: RGB = [0.09, 0.11, 0.1], BELLY: RGB = [0.3, 0.31, 0.27], THORN: RGB = [0.36, 0.2, 0.12], THORN_TIP: RGB = [0.75, 0.18, 0.12];
-const EYE: RGB = [1, 0.35, 0.1], TOOTH: RGB = [0.85, 0.82, 0.7], NOSE: RGB = [0.04, 0.04, 0.04], MOSS: RGB = [0.2, 0.33, 0.16];
+// (Stage 5.1: fur darkened — in the game's lighting the first values read as pale grey)
+const FUR: RGB = [0.1, 0.125, 0.11], FUR_DARK: RGB = [0.055, 0.07, 0.062], BELLY: RGB = [0.2, 0.2, 0.17], THORN: RGB = [0.3, 0.16, 0.09], THORN_TIP: RGB = [0.75, 0.16, 0.1];
+const EYE: RGB = [1, 0.35, 0.1], TOOTH: RGB = [0.85, 0.82, 0.7], NOSE: RGB = [0.04, 0.04, 0.04], MOSS: RGB = [0.13, 0.24, 0.1];
 
 export const WOLF = {
   /** hip / shoulder joints in the hind / chest frames, leg segment lengths */

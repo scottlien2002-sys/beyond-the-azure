@@ -24,6 +24,7 @@ import { CreateSphere } from "@babylonjs/core/Meshes/Builders/sphereBuilder";
 import type { LinesMesh } from "@babylonjs/core/Meshes/linesMesh";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
 import { CombatMachine, HitTracker, type CombatOut } from "./combat.ts";
+import { DodgeMachine, type DodgeOut } from "../battle/dodge.ts";
 import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
 import { Skeleton, SkinnedPoint, type RigJson } from "./skeleton.ts";
 import { Animator, type FitJson } from "./animator.ts";
@@ -150,6 +151,11 @@ export class CharacterSystem {
   fxTimeScale = 1;
   /** Stage 5: no movement / jump / attack input while true (defeated, cut-scenes); animation and physics go on */
   frozen = false;
+  /** Stage 5.1: dodge step (root motion through the controller's lunge input; see battle/dodge.ts) */
+  readonly dodge = new DodgeMachine();
+  dodgeOut: DodgeOut = { active: false, started: false, back: false, speed: 0, k: 0, invulnerable: false };
+  private dodgePressed = false;
+  pressDodge(): void { this.dodgePressed = true; }
   /** Stage 5: called at the end of every character frame with the frame's (scaled) dt, the blade in world space and the combat state */
   afterFrame: ((dt: number, blade: { base: V3; tip: V3 }, co: CombatOut) => void) | null = null;
   /** camera-occlusion fading (R1.3); off only for before/after comparison */
@@ -566,7 +572,8 @@ export class CharacterSystem {
     this.anim?.reset();
     this.combat.reset();
     this.combatOut = this.combat.out();
-    this.jumpPressed = this.attackPressed = false;
+    this.jumpPressed = this.attackPressed = this.dodgePressed = false;
+    this.dodge.reset();
     this.trailHist.length = 0;
     this.needCapeReset = true;
   }
@@ -667,15 +674,28 @@ export class CharacterSystem {
     // ---------------- combat: buffered presses, combo, auto-draw (no attacks in the air)
     // an attack can follow a landing at once (the landing gives way to it); never in the air or while pushing off
     const onGround = cs.jump === "Grounded" || cs.jump === "Landing" || cs.jump === "Recovery";
-    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen, weapon: this.weapon.state, grounded: onGround });
+    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen && !this.dodge.active, weapon: this.weapon.state, grounded: onGround });
     if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
     this.combatOut = co;
-    const act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge };
-    this.jumpPressed = this.attackPressed = false;
+    let act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale, turnScale: co.turnScale, lunge: co.lunge };
+    // ---------------- dodge step (Stage 5.1): only in the game, on the ground, outside an attack
+    if (this.dodgePressed && this.playing && !this.labStage) this.dodge.press();
+    const stickMag = Math.hypot(this.input.x, this.input.y);
+    const dg = this.dodge.update(dt, this.playing && !this.labStage && !this.frozen && cs.jump === "Grounded" && !this.combat.busy, stickMag > 0.3);
+    this.dodgeOut = dg;
+    if (dg.started && !dg.back) {
+      // face the stick's direction at once (camera-relative, same mapping as the controller)
+      const cy = this.follow!.s.yaw, c = Math.cos(cy), sn = Math.sin(cy);
+      cs.yaw = Math.atan2(this.input.x * c + this.input.y * sn, -this.input.x * sn + this.input.y * c);
+    }
+    if (dg.active) act = { jump: false, noJump: true, speedScale: 0, turnScale: 0, lunge: dg.back ? -dg.speed : dg.speed };
+    this.jumpPressed = this.attackPressed = this.dodgePressed = false;
     if (this.playing && !this.labStage) {
       this.input.camYaw = this.follow!.s.yaw;
-      ctl.update(dt, this.frozen ? { x: 0, y: 0, run: false, camYaw: this.input.camYaw, ...act, jump: false } : { ...this.input, ...act });
+      ctl.update(dt, this.frozen || dg.active ? { x: 0, y: 0, run: false, camYaw: this.input.camYaw, ...act, jump: false } : { ...this.input, ...act });
       speed = cs.speed; moveLocal = ctl.moveLocal(); turn = -cs.turnRate; accel = cs.accel;
+      // the dash plays as a burst of the (accepted) run / back-step gait at the speed the body really moves
+      if (dg.active) { speed = Math.max(speed, dg.speed); moveLocal = dg.back ? [0, 0, -1] : [0, 0, 1]; accel = dg.back ? -8 : 10 * (1 - dg.k); turn = 0; }
     } else if (this.labStage) {
       // Character Lab: on the spot — jumps and attacks work, the stick does not
       const yaw0 = cs.yaw;
