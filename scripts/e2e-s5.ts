@@ -124,9 +124,10 @@ try {
     const es = b.enemies as any[];
     const farEnough = es.every((e) => Math.hypot(e.x + 13, e.z + 34) > 19);
     const hud = await ev(page, "!!document.getElementById('btaStats') && getComputedStyle(document.getElementById('btaBattle')).display !== 'none' && document.getElementById('btaHpText').textContent");
+    result.packs = b.packs;
     result.spawn = { count: es.length, positions: es.map((e) => [e.x, e.y, e.z]), player: b.player, hud };
     S.check("D01", "森林裡有敵人：7 隻荊棘魔狼已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在", b.ready && es.length === 7 && es.every((e) => e.kind === "thornWolf" && e.hp === e.maxHp && Number.isFinite(e.y)) && farEnough && typeof hud === "string" && /100\/100/.test(hud),
-      `敵人 ${es.length} 隻｜離出生點最近 ${Math.min(...es.map((e) => Math.hypot(e.x + 13, e.z + 34))).toFixed(1)} m｜HUD 生命 ${hud}｜Lv ${b.player.level}`);
+      `敵人 ${es.length} 隻｜離出生點最近 ${Math.min(...es.map((e) => Math.hypot(e.x + 13, e.z + 34))).toFixed(1)} m｜HUD 生命 ${hud}｜Lv ${b.player.level}｜狼群落點遮蔽度 ${(b.packs as any[]).map((p) => p.cover.toFixed(2)).join("、")}`);
   });
 
   await G("D02", "遭遇：靠近後魔狼發現玩家、追擊、出現攻擊預警再撲擊；站著不動會受傷（扣血、畫面回饋）", async () => {

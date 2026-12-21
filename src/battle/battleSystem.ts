@@ -23,8 +23,19 @@ import { sfx, sfxUnlock, sfxState } from "./sfx.ts";
 import { DODGE } from "./dodge.ts";
 
 const SAVE_KEY = "bta.save.v1";
-/** wolf packs in the Emerald Forest (world x, z); each point is moved to the nearest dry, free spot when spawned */
-export const WOLF_SPAWNS: [number, number][] = [[4, -20], [7.5, -18], [9, -44], [12.5, -46.5], [-30, -17], [-32.5, -13.5], [-27, -12]];
+/** wolf packs in the Emerald Forest: wanted centre (world x, z) and size; each pack settles in the most open spot nearby */
+export const WOLF_PACKS: { at: [number, number]; n: number }[] = [{ at: [6, -19], n: 2 }, { at: [11, -45], n: 2 }, { at: [-30, -14], n: 3 }];
+const PLAYER_SPAWN: [number, number] = [-13, -34];
+
+/** foliage over / around a spot: soft occluders (tree crowns, roofs) within 7 m, nearer ones count more */
+function coverAt(world: WorldQuery, x: number, z: number): number {
+  let c = 0;
+  for (const o of world.soft?.(x, z, 7) ?? []) {
+    const d = Math.hypot(o.c[0] - x, o.c[2] - z);
+    c += Math.max(0, 1 - d / 9);
+  }
+  return c;
+}
 
 interface View {
   e: Enemy;
@@ -38,6 +49,7 @@ interface View {
 export class BattleSystem {
   sim: BattleSim | null = null;
   private views: View[] = [];
+  packCentres: { wanted: [number, number]; placed: [number, number]; cover: number }[] = [];
   private geo: WolfGeometry | null = null;
   private sparks: { mesh: Mesh; mat: StandardMaterial; t: number; dur: number; size: number }[] = [];
   private hud: BattleHud | null = null;
@@ -62,13 +74,17 @@ export class BattleSystem {
   /** called once the forest and the character are ready */
   attach(world: WorldQuery): void {
     if (this.sim) return;
-    const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), bound: world.bound }, (Date.now() & 0xffffff) | 1));
+    const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), ...(world.soft ? { cover: (x: number, z: number) => coverAt(world, x, z) } : {}), bound: world.bound }, (Date.now() & 0xffffff) | 1));
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw) sim.load(JSON.parse(raw) as SaveData);
     } catch { /* a broken save starts fresh */ }
     this.geo = buildWolfGeometry();
-    for (const [x, z] of WOLF_SPAWNS) this.addEnemy("thornWolf", x, z);
+    for (const p of WOLF_PACKS) {
+      const c = sim.clearing(p.at[0], p.at[1], 14, PLAYER_SPAWN, 21);
+      this.packCentres.push({ wanted: p.at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) : -1 });
+      for (let i = 0; i < p.n; i++) { const a = (i / p.n) * Math.PI * 2 + 0.6; this.addEnemy("thornWolf", c[0] + Math.cos(a) * 1.8, c[1] + Math.sin(a) * 1.8); }
+    }
     this.character.afterFrame = (dt, blade, co) => this.frame(dt, blade, co);
     // outside the game (lab views, Character Lab, menus before entry) the enemies are not shown at all
     this.scene.onBeforeRenderObservable.add(() => {
@@ -297,7 +313,7 @@ export class BattleSystem {
     return {
       ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen, dodge: { stamina: this.character.dodge.stamina, count: this.character.dodge.count, refused: this.character.dodge.refused, active: this.character.dodge.active }, slowMo: sim.slowMo,
       enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
-      stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
+      packs: this.packCentres, stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
       defs: ENEMIES,
     };
   }
