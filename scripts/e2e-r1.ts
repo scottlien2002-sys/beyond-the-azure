@@ -794,7 +794,10 @@ try {
     for (let i = 0; i < 400; i++) {
       const cb = (await play(P, "info()")).combat;
       if (cb.count.combos > n && !cb.busy) break;
-      if (cb.count.combos === n) await ev(P, "document.getElementById('labAttack').click()");
+      // One press per swing. Pressing on every frame left a press in the buffer when the third swing ended, and a
+      // buffered press starts a new combo (by design): whenever the loop stepped over the single "Ready" frame, a
+      // fourth swing hit the dummy and the count read A1 2. No press while one is queued or during the last swing.
+      if (cb.count.combos === n && !cb.queued && cb.attack !== "A3") await ev(P, "document.getElementById('labAttack').click()");
       await frames(P, 1);
     }
     const i1 = await play(P, "info()");
@@ -805,7 +808,7 @@ try {
     result.charLab = { hud: h0, jumped, hits: i1.combat.hits, count: i1.combat.count, weapon: i1.weapon, jsErrors: s.totals.jsErrors, pageErrors: c.pageErrors };
     S.check("R23", "Character Lab（?charlab=1）：跳躍／攻擊按鈕可用，測試木樁每一刀各判定一次命中；正式場景沒有木樁",
       h0.charLab && !inGameDummy && jumped && i1.combat.dummy && i1.combat.hits.A1 === 1 && i1.combat.hits.A2 === 1 && i1.combat.hits.A3 === 1 && i1.combat.hits.total === 3 && s.totals.jsErrors === 0 && c.pageErrors.length === 0,
-      `跳躍=${jumped}｜命中 A1 ${i1.combat.hits.A1}／A2 ${i1.combat.hits.A2}／A3 ${i1.combat.hits.A3}（共 ${i1.combat.hits.total}）｜正式場景木樁=${inGameDummy}｜JS Error ${s.totals.jsErrors}`);
+      `跳躍=${jumped}｜命中 A1 ${i1.combat.hits.A1}／A2 ${i1.combat.hits.A2}／A3 ${i1.combat.hits.A3}（共 ${i1.combat.hits.total}）｜出刀 A1 ${i1.combat.count.A1}／A2 ${i1.combat.count.A2}／A3 ${i1.combat.count.A3}｜正式場景木樁=${inGameDummy}｜JS Error ${s.totals.jsErrors}`);
     await c.context.close();
   });
 

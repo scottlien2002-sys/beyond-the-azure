@@ -98,8 +98,20 @@ try {
   // ------------------------------------------------------------------ the three kinds in the game
   const kinds: Record<string, any> = {};
   /** a jump of the given kind from the HUD jump button, recorded frame by frame */
+  // A run-up, the jump and the 12 frames measured after the landing cover about 16 m at the 0.1 s frames of the
+  // software renderer. The lane north of the spawn point has a tree 12.5 m out: the character slid round it in the
+  // frames after the landing and B03 measured that collision (3.17…3.44 m/s from run to run), not the landing.
+  // The run-up therefore starts on the nearest lane the world reports as free of colliders for 20 m.
+  let runLane: [number, number] | null = null;
+  const laneFor = async (): Promise<[number, number]> => {
+    if (runLane) return runLane;
+    for (const dx of [0, -1.5, 1.5, -3, 3, -4.5, 4.5, -6, 6, -8, 8, -10, 10]) for (const z of [-34, -37, -31, -40]) {
+      if (await play(page, `laneClear(${-13 + dx}, ${z}, 0, 20)`)) { runLane = [-13 + dx, z]; return runLane; }
+    }
+    throw new Error("no clear 20 m lane near the spawn point");
+  };
   const jumpOnce = async (kind: "idle" | "walk" | "run") => {
-    await home();
+    if (kind === "run") { const l = await laneFor(); await home(l[0], l[1]); } else await home();
     if (kind !== "idle") { await play(page, `input(0, ${kind === "run" ? 1 : 0.5}, ${kind === "run"})`); await frames(page, 14); }
     const y0 = (await play(page, "info()")).pos[1];
     const sp0 = (await play(page, "info()")).speed;
@@ -160,7 +172,7 @@ try {
       const minAir = Math.min(...inAir.map((r) => r.speed)), minPost = Math.min(...post.map((r) => r.speed)), maxPost = Math.max(...post.map((r) => r.speed));
       const good = minAir > sp0 * 0.95 && minPost > sp0 * 0.8 && maxPost < sp0 + 0.1;
       ok &&= good;
-      det.push(`${kind}：起跳前 ${sp0.toFixed(2)}、空中最低 ${minAir.toFixed(2)}、落地後 ${minPost.toFixed(2)}～${maxPost.toFixed(2)} m/s`);
+      det.push(`${kind}：起跳前 ${sp0.toFixed(2)}、空中最低 ${minAir.toFixed(2)}、落地後 ${minPost.toFixed(2)}～${maxPost.toFixed(2)} m/s${kind === "run" && runLane ? `（助跑起點 ${runLane[0]}, ${runLane[1]}）` : ""}`);
     }
     S.check("B03", "行走／奔跑跳躍保持水平速度，落地後不突然停下或加速", ok, det.join("｜"));
   });
