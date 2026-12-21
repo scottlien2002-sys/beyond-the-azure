@@ -12,7 +12,7 @@ import { Suite, startServer, ev, settle, frames, shot, snap, sleep, BASE } from 
 const out = process.argv[2] ?? "reports/stage5-e2e.json";
 const shotDir = process.argv[3] ?? "reports/stage5";
 const S = new Suite();
-const TOTAL = 8;
+const TOTAL = 9;
 const server = startServer();
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const VIEW = { width: 640, height: 296 };
@@ -229,6 +229,32 @@ try {
     await play(page, "battlePassive(false)");
     result.budget = { drawCallsMax: dc, trianglesMax: tri, battleMsMax: ms, enemiesShown: shown };
     S.check("D06", "預算：敵人在畫面中時 Draw Calls ≤ 250、三角形 ≤ 300,000；戰鬥系統每格耗時記錄", dc <= 250 && tri <= 300000 && shown >= 2, `Draw Calls 最大 ${dc}｜三角形最大 ${tri}｜同時顯示敵人 ${shown} 隻｜戰鬥系統 ${ms.toFixed(2)} ms／格（CI 軟體渲染機器，非 iPhone）`);
+  });
+
+  await G("D09", "閃避鍵（Stage 5.1）：按鈕存在且可觸控；按下後朝搖桿方向位移約 2.6 m、耗體力 30；體力不足時拒絕；HUD 體力條存在", async () => {
+    await play(page, "battlePassive(true)");
+    await home();
+    const btn = await ev<any>(page, "(() => { const b = document.getElementById('playDodge'); if (!b) return null; const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { w: r.width, h: r.height, x: r.left + r.width / 2, y: r.top + r.height / 2, hit: hit && hit.id, right: innerWidth - r.right, bottom: innerHeight - r.bottom }; })()");
+    const p0 = (await play(page, "info()")).pos as number[];
+    await play(page, "input(0, 1, false)");
+    await frames(page, 2);
+    const p1 = (await play(page, "info()")).pos as number[];
+    if (btn) await page.touchscreen.tap(btn.x, btn.y);
+    let active = false;
+    for (let i = 0; i < 3; i++) { await frames(page, 1); active = active || (await B()).dodge.active; }
+    await play(page, "input(0, 0, false)");
+    await frames(page, 8);
+    const p2 = (await play(page, "info()")).pos as number[], b1 = await B();
+    const moved = Math.hypot(p2[0]! - p1[0]!, p2[2]! - p1[2]!);
+    // empty the stamina: three more presses start (or fewer, as it regenerates slowly), then a refusal
+    for (let k = 0; k < 4; k++) { await play(page, "dodge()"); await frames(page, 6); }
+    const b2 = await B();
+    const bar = await ev(page, "!!document.getElementById('btaStFill')");
+    await play(page, "battlePassive(false)");
+    result.dodge = { button: btn, moved, walkedBefore: Math.hypot(p1[0]! - p0[0]!, p1[2]! - p0[2]!), active, afterFirst: b1.dodge, afterSpam: b2.dodge, bar };
+    S.check("D09", "閃避鍵（Stage 5.1）：按鈕存在且可觸控；按下後朝搖桿方向位移約 2.6 m、耗體力 30；體力不足時拒絕；HUD 體力條存在",
+      !!btn && btn.hit === "playDodge" && btn.w >= 48 && b1.dodge.count === 1 && moved > 2.2 && moved < 4.5 && b2.dodge.count >= 3 && b2.dodge.refused >= 1 && bar === true,
+      `按鈕 ${btn ? `${btn.w}×${btn.h}，手指位置命中 ${btn.hit}` : "不存在"}｜閃避 ${b1.dodge.count} 次，位移 ${moved.toFixed(2)} m（含閃避前後的走動）｜連按後共 ${b2.dodge.count} 次、拒絕 ${b2.dodge.refused} 次、體力 ${b2.dodge.stamina.toFixed(0)}｜體力條 ${bar}`);
   });
 
   await G("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", async () => {

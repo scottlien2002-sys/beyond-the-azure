@@ -82,6 +82,8 @@ export const sfx = {
   /** the warning before a pounce: rising snarl */
   telegraph(): void { if (ok()) { tone("sawtooth", 70, 150, 0.55, 0.34); noise(0.55, 0.16, "bandpass", 300, 900, 3); } },
   pounce(): void { if (ok()) { noise(0.3, 0.4, "bandpass", 1400, 400, 1.2); tone("sawtooth", 190, 90, 0.25, 0.25); } },
+  dodge(): void { if (ok()) noise(0.22, 0.3, "bandpass", 600, 2400, 0.9); },
+  perfect(): void { if (ok()) { tone("sine", 1568, 1568, 0.3, 0.25); tone("sine", 2349, 2349, 0.4, 0.2, 0.05); noise(0.5, 0.12, "highpass", 5000, 2500, 0.5); } },
   hurt(): void { if (ok()) { tone("square", 170, 70, 0.22, 0.5); noise(0.12, 0.5, "lowpass", 900, 200, 0.8); } },
   enemyDeath(): void { if (ok()) { tone("sawtooth", 210, 48, 0.6, 0.3); noise(0.35, 0.2, "lowpass", 700, 120, 1); } },
   reward(): void { if (ok()) { tone("sine", 880, 880, 0.09, 0.22); tone("sine", 1320, 1320, 0.14, 0.2, 0.07); } },

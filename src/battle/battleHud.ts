@@ -13,6 +13,7 @@ const css = `
 .btaBar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 50%; }
 #btaHpLag { background: #e8d7a0; transition: transform .5s ease-out .15s; } #btaHpFill { background: linear-gradient(#ff7a6a, #c22f2f); }
 #btaXp { height: 4px; } #btaXpFill { background: linear-gradient(#9fe0ff, #4aa3e8); }
+#btaSt { height: 5px; } #btaStFill { background: linear-gradient(#c8f7a0, #5fbf4a); } #btaSt.low #btaStFill { background: #d8a03a; }
 #btaHpText { position: absolute; right: 4px; top: -2px; font-size: 9px; opacity: .9; }
 .btaEnemy { position: absolute; left: 0; top: 0; width: 74px; margin-left: -37px; display: none; text-align: center; text-shadow: 0 1px 2px #000; font-size: 10px; will-change: transform; }
 .btaEnemy .btaBar { height: 6px; margin-top: 1px; } .btaEnemy .btaBar i { background: linear-gradient(#ffb15a, #d9482b); }
@@ -34,6 +35,7 @@ interface Num { el: HTMLDivElement; x: number; y: number; z: number; t: number; 
 export class BattleHud {
   private root: HTMLDivElement;
   private hpFill: HTMLElement; private hpLag: HTMLElement; private hpText: HTMLElement; private xpFill: HTMLElement; private lv: HTMLElement; private gold: HTMLElement;
+  private stFill: HTMLElement; private stBar: HTMLElement;
   private vignette: HTMLElement; private combo: HTMLElement; private toastEl: HTMLElement; private dead: HTMLElement;
   private bars: { el: HTMLDivElement; fill: HTMLElement; name: HTMLElement }[] = [];
   private nums: Num[] = [];
@@ -49,11 +51,11 @@ export class BattleHud {
     r.id = "btaBattle";
     r.innerHTML = `<div id="btaVignette"></div>
 <div id="btaStats"><span class="lv" id="btaLv">Lv 1</span><span class="gold" id="btaGold">0 G</span>
-<div class="btaBar"><i id="btaHpLag"></i><i id="btaHpFill"></i><span id="btaHpText"></span></div><div class="btaBar" id="btaXp"><i id="btaXpFill"></i></div></div>
+<div class="btaBar"><i id="btaHpLag"></i><i id="btaHpFill"></i><span id="btaHpText"></span></div><div class="btaBar" id="btaSt"><i id="btaStFill"></i></div><div class="btaBar" id="btaXp"><i id="btaXpFill"></i></div></div>
 <div id="btaCombo"></div><div id="btaToast"></div><div id="btaDead">戰敗<small>即將回到營地…</small></div>`;
     parent.insertBefore(r, parent.firstChild?.nextSibling ?? null);
     const $ = (id: string): HTMLElement => r.querySelector(`#${id}`)!;
-    this.hpFill = $("btaHpFill"); this.hpLag = $("btaHpLag"); this.hpText = $("btaHpText"); this.xpFill = $("btaXpFill"); this.lv = $("btaLv"); this.gold = $("btaGold");
+    this.hpFill = $("btaHpFill"); this.hpLag = $("btaHpLag"); this.hpText = $("btaHpText"); this.xpFill = $("btaXpFill"); this.stFill = $("btaStFill"); this.stBar = $("btaSt"); this.lv = $("btaLv"); this.gold = $("btaGold");
     this.vignette = $("btaVignette"); this.combo = $("btaCombo"); this.toastEl = $("btaToast"); this.dead = $("btaDead");
     for (let i = 0; i < 6; i++) {
       const el = doc.createElement("div");
@@ -88,6 +90,7 @@ export class BattleHud {
       case "hit": this.number(`${ev.damage}${ev.crit ? "!" : ""}`, ev.crit ? "crit" : "", ev.pos[0], ev.pos[1] + 0.5, ev.pos[2]); this.comboPulse = 1; break;
       case "playerHit": this.number(`-${ev.damage}`, "hurt", ev.pos[0], ev.pos[1] + 0.7, ev.pos[2], 0.9); this.vig = 1; break;
       case "death": this.number(`+${ev.xp} EXP　+${ev.gold} G${ev.drops.length ? "　" + ev.drops.join("、") : ""}`, "gain", ev.pos[0], ev.pos[1] + 0.9, ev.pos[2], 1.6); break;
+      case "perfectDodge": this.toast("完美閃避！下一擊強化"); break;
       case "levelUp": this.toast(`等級提升！Lv ${ev.level}　生命上限提高`); break;
       case "playerDeath": this.dead.style.opacity = "1"; break;
       case "playerRespawn": this.dead.style.opacity = "0"; break;
@@ -95,8 +98,10 @@ export class BattleHud {
     }
   }
 
-  update(dt: number, sim: BattleSim, project: Projector, w: number, h: number): void {
+  update(dt: number, sim: BattleSim, stamina: number, project: Projector, w: number, h: number): void {
     const p = sim.player;
+    this.stFill.style.transform = `scaleX(${Math.max(0, Math.min(1, stamina)).toFixed(3)})`;
+    this.stBar.classList.toggle("low", stamina < 0.3);
     const hp = Math.max(0, p.hp / p.maxHp);
     this.hpFill.style.transform = `scaleX(${hp.toFixed(3)})`;
     this.hpLag.style.transform = `scaleX(${hp.toFixed(3)})`;

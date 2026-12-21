@@ -127,6 +127,8 @@ body.bta-play #playHud { display: block; }
 #playAttack { width: 88px; height: 88px; font-size: 17px; right: calc(max(14px, env(safe-area-inset-right)) + 4px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 6px); background: rgba(120,28,28,.6); border-color: rgba(255,210,200,.7); }
 #playAttack.on { background: rgba(214,90,60,.85); }
 #playJump { width: 66px; height: 66px; right: calc(max(14px, env(safe-area-inset-right)) + 102px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 4px); }
+/* Stage 5.1: dodge step, below the sword button and left of the jump button */
+#playDodge { width: 54px; height: 54px; font-size: 15px; right: calc(max(14px, env(safe-area-inset-right)) + 180px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 4px); background: rgba(22,60,84,.6); border-color: rgba(170,225,255,.7); }
 #playRun { width: 56px; height: 56px; right: calc(max(14px, env(safe-area-inset-right)) + 92px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 80px); }
 /* left of the jump button, clear of the minimap above the attack button on short screens */
 #playSword { width: 56px; height: 56px; font-size: 13px; right: calc(max(14px, env(safe-area-inset-right)) + 176px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); }
@@ -202,10 +204,12 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   bAtk.className = "playBtn";
   const bJump = el("button", "playJump", "跳");
   bJump.className = "playBtn";
+  const bDodge = el("button", "playDodge", "閃");
+  bDodge.className = "playBtn";
   const bMenu = el("button", "playMenuBtn", "⚙");
   const status = el("div", "playStatus", "");
   const menu = el("div", "playMenu");
-  hud.append(look, zone, stick, bSword, bRun, bJump, bAtk, bMenu, status, menu);
+  hud.append(look, zone, stick, bSword, bRun, bJump, bDodge, bAtk, bMenu, status, menu);
   doc.body.appendChild(hud);
   const enterBtn = el("button", "playEnter", "▶ 進入遊戲（第三人稱探索）");
   doc.body.appendChild(enterBtn);
@@ -494,7 +498,8 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   // attack / jump: one press = one request (the controllers buffer it); a held finger does not repeat
   bAtk.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressAttack(); });
   bJump.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressJump(); });
-  for (const b of [bSword, bRun, bAtk, bJump]) b.addEventListener("contextmenu", (e) => e.preventDefault());
+  bDodge.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressDodge(); });
+  for (const b of [bSword, bRun, bAtk, bJump, bDodge]) b.addEventListener("contextmenu", (e) => e.preventDefault());
 
   // ---- ⚙ menu
   const item = (label: string, fn: () => void) => { const b = el("button", undefined, label); b.onclick = () => { menu.style.display = "none"; fn(); }; menu.appendChild(b); return b; };

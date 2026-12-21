@@ -1044,6 +1044,7 @@ if (!report.pass) {
           teleport: (x: number, z: number, yawDeg: number) => b.lab.character.teleport(x, z, yawDeg),
           respawn: () => b.lab.character.respawn(),
           battle: () => b.lab.battle.info(),
+          dodge: () => b.lab.character.pressDodge(),
           battlePassive: (on: boolean) => { b.lab.battle.passive = on; },
           battleReset: () => b.lab.battle.resetProgress(),
           battleSave: () => b.lab.battle.save(),
