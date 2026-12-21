@@ -239,7 +239,7 @@ export class BattleSim {
    * to `reach` metres, never closer than `keepAway` to the given point (the player's spawn); prefers less cover, then
    * less distance from the wanted point.
    */
-  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8, others: [number, number][] = [], apart = 0): [number, number] {
+  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8, others: [number, number][] = [], apart = 0, wide = 0): [number, number] {
     const cover = this.world.cover;
     let best: [number, number] | null = null, bs = Infinity;
     for (let ring = 0; ring <= reach; ring += 2) {
@@ -252,7 +252,10 @@ export class BattleSim {
         let room = 0;
         for (let j = 0; j < 6; j++) if (this.free(px + Math.cos(j * 1.047) * 2.5, pz + Math.sin(j * 1.047) * 2.5, 0.4)) room++;
         if (room < 4) continue;
-        const sc = (cover ? cover(px, pz) : 0) * 10 + ring * 0.35 + (6 - room);
+        // `wide`: dry, open ground this far out as well (a caster on a stream bank puts the player in the water)
+        let far = 0;
+        if (wide > 0) for (let j = 0; j < 8; j++) if (!this.free(px + Math.cos(j * 0.785) * wide, pz + Math.sin(j * 0.785) * wide, 0.4)) far++;
+        const sc = (cover ? cover(px, pz) : 0) * 10 + ring * 0.35 + (6 - room) + far * 3;
         if (sc < bs) { bs = sc; best = [px, pz]; }
       }
     }
