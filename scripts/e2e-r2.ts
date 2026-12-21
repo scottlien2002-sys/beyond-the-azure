@@ -160,6 +160,7 @@ try {
       const minAir = Math.min(...inAir.map((r) => r.speed)), minPost = Math.min(...post.map((r) => r.speed)), maxPost = Math.max(...post.map((r) => r.speed));
       const good = minAir > sp0 * 0.95 && minPost > sp0 * 0.8 && maxPost < sp0 + 0.1;
       ok &&= good;
+      console.log(`DIAG B03 ${kind} iL=${iL} ` + rows.map((r: any) => `${r.ph}:${r.speed.toFixed(2)}`).join(" "));
       det.push(`${kind}：起跳前 ${sp0.toFixed(2)}、空中最低 ${minAir.toFixed(2)}、落地後 ${minPost.toFixed(2)}～${maxPost.toFixed(2)} m/s`);
     }
     S.check("B03", "行走／奔跑跳躍保持水平速度，落地後不突然停下或加速", ok, det.join("｜"));

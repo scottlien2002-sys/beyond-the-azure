@@ -791,9 +791,12 @@ try {
     await play(P, "dummy(true)");
     await frames(P, 3);
     const n = (await play(P, "info()")).combat.count.combos;
+    const diag: string[] = [];
     for (let i = 0; i < 400; i++) {
-      const cb = (await play(P, "info()")).combat;
-      if (cb.count.combos > n && !cb.busy) break;
+      const inf = await play(P, "info()");
+      const cb = inf.combat;
+      diag.push(`${cb.attack}:${cb.u.toFixed(2)}:${cb.phase}:q${cb.queued ? 1 : 0}:c${cb.count.combos}:h${cb.hits.A1}${cb.hits.A2}${cb.hits.A3}:${inf.weapon}:f${(await snap(P)).perf.totalFrames}`);
+      if (cb.count.combos > n && !cb.busy) { console.log("DIAG R23 " + diag.join(" | ")); break; }
       if (cb.count.combos === n) await ev(P, "document.getElementById('labAttack').click()");
       await frames(P, 1);
     }
