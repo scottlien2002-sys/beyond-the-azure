@@ -97,7 +97,8 @@ export class BattleSystem {
     }
     this.geoTreant = buildTreantGeometry();
     for (const at of TREANT_SPOTS) {
-      const c = sim.clearing(at[0], at[1], 12, PLAYER_SPAWN, 24);
+      // a wide search: the deep forest is thick with brush, and a caster nobody can see is no fight
+      const c = sim.clearing(at[0], at[1], 26, PLAYER_SPAWN, 24, 0.8, this.packCentres.map((p) => p.placed), 16);
       this.packCentres.push({ wanted: at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : -1 });
       this.addEnemy("treant", c[0], c[1]);
     }

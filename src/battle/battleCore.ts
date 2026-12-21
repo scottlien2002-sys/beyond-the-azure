@@ -239,7 +239,7 @@ export class BattleSim {
    * to `reach` metres, never closer than `keepAway` to the given point (the player's spawn); prefers less cover, then
    * less distance from the wanted point.
    */
-  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8): [number, number] {
+  clearing(x: number, z: number, reach: number, avoid: [number, number], keepAway: number, r = 0.8, others: [number, number][] = [], apart = 0): [number, number] {
     const cover = this.world.cover;
     let best: [number, number] | null = null, bs = Infinity;
     for (let ring = 0; ring <= reach; ring += 2) {
@@ -247,6 +247,7 @@ export class BattleSim {
       for (let k = 0; k < n; k++) {
         const a = (k / n) * Math.PI * 2, px = x + Math.cos(a) * ring, pz = z + Math.sin(a) * ring;
         if (Math.hypot(px - avoid[0], pz - avoid[1]) < keepAway || !this.free(px, pz, r)) continue;
+        if (others.some((o) => Math.hypot(px - o[0], pz - o[1]) < apart)) continue;
         // room to fight: the spots 2.5 m around it are walkable too
         let room = 0;
         for (let j = 0; j < 6; j++) if (this.free(px + Math.cos(j * 1.047) * 2.5, pz + Math.sin(j * 1.047) * 2.5, 0.4)) room++;
