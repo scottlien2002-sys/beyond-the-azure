@@ -108,7 +108,7 @@ try {
     for (const dx of [0, -1.5, 1.5, -3, 3, -4.5, 4.5, -6, 6, -8, 8, -10, 10]) for (const z of [-34, -37, -31, -40]) for (const yaw of [0, 90, 180, 270]) {
       const x = -13 + dx;
       if (!(await play(page, `laneClear(${x}, ${z}, ${yaw}, 20)`))) continue;
-      const hs: string = await page.evaluate(([x, z, yaw]) => { const a = yaw * Math.PI / 180; const o: string[] = []; for (let d = 0; d <= 20; d += 1) { const g = (window as any).__BTA__.play.ground(x + Math.sin(a) * d, z + Math.cos(a) * d); o.push(Math.max(g.h, g.deck ?? -1e9).toFixed(2)); } return o.join(" "); }, [x, z, yaw]);
+      const hs: string = await page.evaluate(([x, z, yaw]) => { const a = yaw * Math.PI / 180; const o: string[] = []; for (let d = 0; d <= 20; d += 1) { const g = (window as any).__BTA__.play.ground(x + Math.sin(a) * d, z + Math.cos(a) * d); o.push(Math.max(g.h, g.deck ?? -1e9).toFixed(2)); } return o.join(" "); }, [x, z, yaw] as [number, number, number]);
       console.log(`DIAG LANE ${x},${z},${yaw}: ${hs}`);
     }
     for (const dx of [0, -1.5, 1.5, -3, 3, -4.5, 4.5, -6, 6, -8, 8, -10, 10]) for (const z of [-34, -37, -31, -40]) {
