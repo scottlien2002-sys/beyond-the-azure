@@ -281,7 +281,7 @@ export class RenderingLab {
         // (the failure stays on character.loadError and is shown by the game entry screen — never silent)
         try {
           await this.character.load(this.forest.worldQuery());
-          this.battle.attach(this.forest.worldQuery());
+          this.battle.attach(this.forest.worldQuery(), (x, z, r) => this.forest.vegetation?.brush(x, z, r) ?? 0);
           this.character.setTier(this.quality.tier);
         } catch (e) {
           console.error(`character load failed: ${String(e)}`);
@@ -789,7 +789,7 @@ export class RenderingLab {
     if (this.residency.state("forest") !== "resident" || !this.forest.query) throw new Error("翡翠森林尚未載入");
     this.character.release();
     await this.character.load(this.forest.worldQuery());
-          this.battle.attach(this.forest.worldQuery());
+          this.battle.attach(this.forest.worldQuery(), (x, z, r) => this.forest.vegetation?.brush(x, z, r) ?? 0);
     this.character.setTier(this.quality.tier);
     this.character.setActive(this.activeArea === "forest");
   }

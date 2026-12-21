@@ -80,10 +80,11 @@ export class BattleSystem {
   ) {}
 
   /** called once the forest and the character are ready */
-  attach(world: WorldQuery): void {
+  attach(world: WorldQuery, brush?: (x: number, z: number, radius: number) => number): void {
+    this.brush = brush ?? null;
     if (this.sim) return;
     this.worldRef = world;
-    const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), ...(world.soft ? { cover: (x: number, z: number) => coverAt(world, x, z) } : {}), bound: world.bound }, (Date.now() & 0xffffff) | 1));
+    const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), ...(world.soft ? { cover: (x: number, z: number) => coverAt(world, x, z) + 0.6 * (brush ? brush(x, z, 7) : 0) } : {}), bound: world.bound }, (Date.now() & 0xffffff) | 1));
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw) sim.load(JSON.parse(raw) as SaveData);
@@ -91,13 +92,13 @@ export class BattleSystem {
     this.geo = buildWolfGeometry();
     for (const p of WOLF_PACKS) {
       const c = sim.clearing(p.at[0], p.at[1], 14, PLAYER_SPAWN, 21);
-      this.packCentres.push({ wanted: p.at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) : -1 });
+      this.packCentres.push({ wanted: p.at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : -1 });
       for (let i = 0; i < p.n; i++) { const a = (i / p.n) * Math.PI * 2 + 0.6; this.addEnemy("thornWolf", c[0] + Math.cos(a) * 1.8, c[1] + Math.sin(a) * 1.8); }
     }
     this.geoTreant = buildTreantGeometry();
     for (const at of TREANT_SPOTS) {
       const c = sim.clearing(at[0], at[1], 12, PLAYER_SPAWN, 24);
-      this.packCentres.push({ wanted: at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) : -1 });
+      this.packCentres.push({ wanted: at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : -1 });
       this.addEnemy("treant", c[0], c[1]);
     }
     this.character.afterFrame = (dt, blade, co) => this.frame(dt, blade, co);
@@ -189,6 +190,7 @@ export class BattleSystem {
 
   private groundY(x: number, z: number): number { return this.worldRef ? this.worldRef.height(x, z) : 0; }
   private worldRef: WorldQuery | null = null;
+  private brush: ((x: number, z: number, radius: number) => number) | null = null;
 
   /** world point → screen fractions (0…1) and whether it is in front of the camera */
   private project = (x: number, y: number, z: number): [number, number, boolean] => {

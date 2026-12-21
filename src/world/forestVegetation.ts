@@ -322,6 +322,17 @@ export class ForestVegetation {
   }
 
   /** force a re-bucket on the next frame (quality change) */
+  /** Stage 5.4: how much brush (shrubs, about head-high) stands within `radius` of a point; nearer plants count more */
+  brush(x: number, z: number, radius: number): number {
+    let c = 0;
+    for (const p of this.groundPlants) {
+      if (p.kind !== "shrub") continue;
+      const d = Math.hypot(p.x - x, p.z - z);
+      if (d < radius) c += 1 - d / radius;
+    }
+    return c;
+  }
+
   /** Stage 4-R1.3 camera: crowns near a point, as spheres (`tree:<index>`) */
   canopies(x: number, z: number, radius: number): { id: string; c: [number, number, number]; r: number }[] {
     const out: { id: string; c: [number, number, number]; r: number }[] = [];
