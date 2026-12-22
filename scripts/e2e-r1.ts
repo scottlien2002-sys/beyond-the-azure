@@ -316,14 +316,19 @@ try {
     // one tap per cut: the first starts A1, the next two are each given while the previous cut is still running
     let presses = 0;
     const need: (string | null)[] = [null, "A1", "A2"];
+    await page.evaluate(() => { (window as any).__pd = []; document.getElementById('playAttack')!.addEventListener('pointerdown', () => (window as any).__pd.push(Math.round(performance.now())), true); });
+    const dg: string[] = [];
     for (let i = 0; i < 160; i++) {
       const c = (await play(page, "info()")).combat;
+      dg.push(`${c.attack}:${c.u.toFixed(2)}:q${c.queued ? 1 : 0}:p${presses}:d${c.count.dropped}`);
       if (presses < 3 && c.attack === need[presses] && !c.queued && (presses === 0 || c.u > 0.15)) { await page.touchscreen.tap(a.x, a.y); presses++; }
       await frames(page, 1);
       const d = (await play(page, "info()")).combat;
       if (d.attack && d.active && !shots[d.attack]) { shots[d.attack] = true; if (d.attack !== "A1") await shot(page, `${shotDir}/attack_${d.attack}.png`).catch(() => undefined); }
       if (d.count.A3 - c0.A3 >= 1 && !d.busy && d.phase === "Ready") break;
     }
+    console.log("DIAG R08 " + dg.join(" | "));
+    console.log("DIAG R08 pd " + JSON.stringify(await page.evaluate(() => ({ pd: (window as any).__pd, zoom: (window as any).__BTA_ZOOM__?.blocked }))));
     comboRows = await recStop(page);
     const c1 = (await play(page, "info()")).combat.count;
     const seq = uniq(comboRows.map((r) => r.atk).filter(Boolean));
