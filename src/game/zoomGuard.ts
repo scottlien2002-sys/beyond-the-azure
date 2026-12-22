@@ -3,8 +3,10 @@
  * magnified, with half of the HUD off screen. This blocks the gestures that start a zoom and, should the page end
  * up zoomed anyway, puts it back to 1×.
  */
-export function installZoomGuard(): { resets: () => number } {
-  const stop = (e: Event): void => { if (e.cancelable) e.preventDefault(); };
+export function installZoomGuard(): { resets: () => number; blocked: Record<string, number> } {
+  /** how often each kind of event was cancelled (diagnostics) */
+  const blocked: Record<string, number> = {};
+  const stop = (e: Event): void => { if (e.cancelable) { e.preventDefault(); blocked[e.type] = (blocked[e.type] ?? 0) + 1; } };
   const opt: AddEventListenerOptions = { passive: false };
   // Safari's own pinch events
   for (const t of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(t, stop, opt);
@@ -47,5 +49,5 @@ export function installZoomGuard(): { resets: () => number } {
   vv?.addEventListener("resize", check);
   vv?.addEventListener("scroll", check);
   window.addEventListener("orientationchange", () => setTimeout(check, 300));
-  return { resets: () => resets };
+  return { resets: () => resets, blocked };
 }
