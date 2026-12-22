@@ -164,7 +164,7 @@ export class BattleSystem {
     mat.metallic = 0; mat.roughness = 0.9;
     // dark fur: less of the bright sky / environment light than the default (it read as pale grey in the game)
     mat.environmentIntensity = 0.4; mat.specularIntensity = 0.25;
-    mat.albedoColor = kind === "thornKing" ? new Color3(1.35, 0.62, 0.66) : new Color3(1, 1, 1);
+    mat.albedoColor = kind === "thornKing" ? new Color3(1.05, 0.66, 0.68) : new Color3(1, 1, 1);
     if (kind === "thornKing") mesh.scaling.set(KING_SCALE, KING_SCALE, KING_SCALE);
     mat.emissiveColor = new Color3(0, 0, 0);
     mesh.material = mat;
@@ -450,10 +450,10 @@ export class BattleSystem {
         v.ring.scaling.set(sc, 1, sc);
         v.ringMat.alpha = 0.35 + 0.55 * k;
       }
-      const f = e.flash / 0.18;
+      const f = (e.flash / 0.18) * (d.elite ? 0.4 : 1); // a big body flashing at full strength turns the screen red
       const glow = cst && (e.phase === "Cast" || e.phase === "Snare") ? 0.16 * Math.min(1, e.t / cst.castTime) * (0.8 + 0.2 * Math.sin(this.time * 30)) : 0;
       const rage = d.elite && e.phase !== "Dead" && sim.enraged(e) ? 0.07 + 0.04 * Math.sin(this.time * 7) : 0;
-      v.mat.emissiveColor.set(0.9 * f + rage + (e.phase === "Telegraph" || e.phase === "Slam" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f + glow, 0.15 * f + glow * 0.3 + rage * 0.35);
+      v.mat.emissiveColor.set(0.9 * f + rage + (e.phase === "Telegraph" || e.phase === "Slam" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f + glow, 0.15 * f + glow * 0.3 + rage * 0.15);
       // far wolves animate at half rate
       if (dist > 22 && (v.skip = (v.skip + 1) % 2) === 1 && v.pose) continue;
       const dur = e.phase === "Telegraph" ? sim.telegraphOf(e) : e.phase === "Howl" ? d.elite?.howlTime ?? 0 : e.phase === "Slam" ? d.elite?.slamDelay ?? 0 : e.phase === "Pounce" ? d.pounceTime : e.phase === "Recover" ? d.recover : e.phase === "Stagger" ? BATTLE.stagger * (cst ? 2.2 : 1) : e.phase === "Down" ? e.downFor : e.phase === "Cast" && cst ? cst.castTime : e.phase === "Snare" && cst ? cst.snareDelay : 0;

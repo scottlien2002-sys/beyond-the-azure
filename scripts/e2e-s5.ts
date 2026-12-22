@@ -311,6 +311,9 @@ try {
       `位置 ${best[0]}, ${best[1]}（灌木密度 ${top.toFixed(2)}）｜關閉：縮小 ${off?.shrunk}｜開啟：範圍內灌木 ${on?.slots}、縮小 ${on?.shrunk}、最小倍率 ${on?.min?.toFixed(2)}｜再關閉：縮小 ${back?.shrunk}`);
   });
 
+  /** a picture takes many frames under software rendering: hold the game clock while it is taken */
+  const still = async (file: string) => { await play(page, "timeScale(0.0005)"); await shot(page, file); await play(page, "timeScale(1)"); };
+  const FULL = { moon: 90, dash: 62, nova: 200, judge: 300 } as const;
   await G("D12", "技能（Stage 6）：四個技能鍵可觸控且不與其他按鍵重疊；四招都會發動、耗星力、進冷卻、打中敵人並畫出特效；施放時不超出繪製預算", async () => {
     await play(page, "battleReset()");
     await play(page, "battlePassive(true)");
@@ -336,7 +339,7 @@ try {
         dc = Math.max(dc, c.drawCalls); tri = Math.max(tri, Math.round(c.activeIndices / 3));
         quads = Math.max(quads, b.stats.fxQuads);
         // keep the picture of the fullest moment
-        if (b.stats.fxQuads > best * 1.12 && b.stats.fxQuads > 60) { best = b.stats.fxQuads; await shot(page, `${shotDir}/d12_${id}.png`); }
+        if (b.stats.fxQuads > best * 1.12 && b.stats.fxQuads > FULL[id]) { best = b.stats.fxQuads; await still(page, `${shotDir}/d12_${id}.png`); }
         if (i > 6 && !b.skills.active && b.waves === 0 && !b.judge && b.stats.fxQuads === 0) break;
       }
       const b1 = await B();
@@ -346,7 +349,7 @@ try {
     await play(page, "battlePassive(false)");
     result.skills = { rects, overlap, inside, rows, drawCallsMax: dc, trianglesMax: tri };
     S.check("D12", "技能（Stage 6）：四個技能鍵可觸控且不與其他按鍵重疊；四招都會發動、耗星力、進冷卻、打中敵人並畫出特效；施放時不超出繪製預算",
-      inside && overlap.length === 0 && rows.every((r) => r.count === 1 && r.hits >= 1 && r.cd > 1 && r.energy < 85 && r.quads > 20) && dc <= 250 && tri <= 300000,
+      inside && overlap.length === 0 && rows.every((r) => r.count === 1 && r.hits >= 1 && r.cd > 1 && r.energy < 85 && r.quads > FULL[r.id as keyof typeof FULL]) && dc <= 250 && tri <= 300000,
       `按鍵可點 ${inside}、重疊 ${overlap.join("、") || "無"}｜${rows.map((r) => `${r.id}：發動 ${r.count}、命中 ${r.hits}、特效 ${r.quads}`).join("｜")}｜Draw Calls 最大 ${dc}、三角形最大 ${tri}`);
   });
 
@@ -362,18 +365,18 @@ try {
     for (let i = 0; i < 110; i++) {
       const k = await king(); seen.add(k.phase);
       bar = bar || (await ev(page, "getComputedStyle(document.getElementById('btaBoss')).display === 'block'"));
-      if (["Telegraph", "Slam"].includes(k.phase) && k.t > 0.3 && !shots.has(k.phase)) { shots.add(k.phase); await shot(page, `${shotDir}/d13_king_${k.phase.toLowerCase()}.png`); }
+      if (["Telegraph", "Slam"].includes(k.phase) && k.t > 0.3 && !shots.has(k.phase)) { shots.add(k.phase); await still(`${shotDir}/d13_king_${k.phase.toLowerCase()}.png`); }
       if (seen.has("Pounce") && seen.has("Slam")) break;
       await frames(page, 1);
     }
     await play(page, "battleSet({ enemyHp: 420 })");
-    for (let i = 0; i < 90 && called < 2; i++) { const b = await B(), k = b.enemies.find((e: any) => e.id === k0.id); seen.add(k.phase); if (k.phase === "Howl" && k.t > 0.4 && !shots.has("Howl")) { shots.add("Howl"); await shot(page, `${shotDir}/d13_king_howl.png`); } called = b.enemies.filter((e: any) => e.called && e.phase !== "Dead").length; await frames(page, 1); }
+    for (let i = 0; i < 90 && called < 2; i++) { const b = await B(), k = b.enemies.find((e: any) => e.id === k0.id); seen.add(k.phase); if (k.phase === "Howl" && k.t > 0.4 && !shots.has("Howl")) { shots.add("Howl"); await still(`${shotDir}/d13_king_howl.png`); } called = b.enemies.filter((e: any) => e.called && e.phase !== "Dead").length; await frames(page, 1); }
     // wear the guard down with the heavy skill
     let broke = false;
     for (let n = 0; n < 8 && !broke; n++) {
       const k = await king(); if (k.phase === "Dead") break;
       await approach(k, 2.6); await play(page, "skillReset()"); await play(page, "energy(100)"); await play(page, 'skill("nova")');
-      for (let i = 0; i < 12; i++) { await frames(page, 1); const q = await king(); if (q.phase === "Down") { broke = true; await shot(page, `${shotDir}/d13_king_break.png`); break; } }
+      for (let i = 0; i < 12; i++) { await frames(page, 1); const q = await king(); if (q.phase === "Down") { broke = true; await still(`${shotDir}/d13_king_break.png`); break; } }
     }
     result.king = { far, phases: [...seen], bar, called, broke, at: [k0.x, k0.z] };
     await play(page, "battleReset()");
