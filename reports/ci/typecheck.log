@@ -2,3 +2,4 @@
 > beyond-the-azure@0.1.1-stage1-1 typecheck
 > tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit
 
+scripts/e2e-s5.ts(342,118): error TS2554: Expected 1 arguments, but got 2.

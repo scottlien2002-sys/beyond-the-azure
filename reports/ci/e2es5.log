@@ -1,0 +1,6 @@
+FATAL page.waitForFunction: Timeout 120000ms exceeded.
+    at open (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-s5.ts:41:14)
+    at async <anonymous> (/home/runner/work/beyond-the-azure/beyond-the-azure/scripts/e2e-s5.ts:85:13) {
+  log: [],
+  name: 'TimeoutError'
+}
