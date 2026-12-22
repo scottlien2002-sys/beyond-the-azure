@@ -186,7 +186,9 @@ try {
       for (let i = 0; i < 400; i++) {
         const cb = (await play(P, "info()")).combat;
         if (cb.count.combos > n && !cb.busy) break;
-        if (cb.count.combos === n) await ev(P, "document.getElementById('labAttack').click()");
+        // one press per swing (see R23 in e2e-r1.ts, BUG B-010): a press left in the buffer when the third swing
+        // ends starts a fourth swing whenever this loop steps over the single "Ready" frame
+        if (cb.count.combos === n && !cb.queued && cb.attack !== "A3") await ev(P, "document.getElementById('labAttack').click()");
         await frames(P, 1);
       }
     }
