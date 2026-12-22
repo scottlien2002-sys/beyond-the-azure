@@ -318,12 +318,17 @@ try {
     const need: (string | null)[] = [null, "A1", "A2"];
     for (let i = 0; i < 160; i++) {
       const c = (await play(page, "info()")).combat;
-      if (presses < 3 && c.attack === need[presses] && !c.queued && (presses === 0 || c.u > 0.15)) { await page.touchscreen.tap(a.x, a.y); presses++; }
+      // BUG B-013: at the 0.1 s frames of the software renderer A2 advances 0.147 per frame, so its second frame read
+      // 0.147 and "u > 0.15" skipped it; when the slow screenshot below then spanned the rest of A2, the third tap was
+      // never sent (A1 +1／A2 +1／A3 +0). The tap now goes out on the first frame after the cut has started, and no
+      // screenshot is taken before all three taps are out.
+      if (presses < 3 && c.attack === need[presses] && !c.queued && (presses === 0 || c.u > 0.1)) { await page.touchscreen.tap(a.x, a.y); presses++; }
       await frames(page, 1);
       const d = (await play(page, "info()")).combat;
-      if (d.attack && d.active && !shots[d.attack]) { shots[d.attack] = true; if (d.attack !== "A1") await shot(page, `${shotDir}/attack_${d.attack}.png`).catch(() => undefined); }
+      if (presses >= 3 && d.attack && d.active && !shots[d.attack]) { shots[d.attack] = true; if (d.attack !== "A1") await shot(page, `${shotDir}/attack_${d.attack}.png`).catch(() => undefined); }
       if (d.count.A3 - c0.A3 >= 1 && !d.busy && d.phase === "Ready") break;
     }
+    const r08Presses = presses;
     comboRows = await recStop(page);
     const c1 = (await play(page, "info()")).combat.count;
     const seq = uniq(comboRows.map((r) => r.atk).filter(Boolean));
@@ -357,7 +362,7 @@ try {
     result.combo = { presses, sequence: seq, perAttackPhases: perAtk, count: c1, dropped: c1.dropped - c0.dropped, mash: { taps: mash, gameSeconds: gameT, maxCutsAllowed: maxCuts, started, sequence: mseq, everyCutLive: mashLive, dropped: m1.dropped - m0.dropped } };
     S.check("R08", "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加",
       seq.join(",") === "A1,A2,A3" && presses === 3 && c1.A1 - c0.A1 === 1 && c1.A2 - c0.A2 === 1 && c1.A3 - c0.A3 === 1 && c1.combos - c0.combos === 1 && noSkip && inOrder && mashLive && started >= 3 && started <= maxCuts && m1.dropped - m0.dropped > 0,
-      `按 3 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（遊戲時間 ${gameT.toFixed(1)} 秒）→ 只出 ${started} 刀（動畫長度允許的上限 ${maxCuts}），每刀都有完整有效段=${mashLive}，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
+      `送出 ${r08Presses} 次點擊 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（遊戲時間 ${gameT.toFixed(1)} 秒）→ 只出 ${started} 刀（動畫長度允許的上限 ${maxCuts}），每刀都有完整有效段=${mashLive}，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
   });
 
   await G("R09", "Attack Recovery：A3 打完完整收招回到待機；收招後可正常移動、再次攻擊", async () => {
