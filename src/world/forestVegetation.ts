@@ -547,7 +547,8 @@ export class ForestVegetation {
       dirty.add(sl.g);
     }
     this.sightInfo = { slots: this.shrubSlots.length, shrunk, min };
-    if (upload) for (const g of dirty) g.mesh.thinInstanceSetBuffer("matrix", g.matrices, 16, false);
+    // thinInstanceSetBuffer takes the instance count from the buffer's capacity: put the real count back
+    if (upload) for (const g of dirty) { g.mesh.thinInstanceSetBuffer("matrix", g.matrices, 16, false); g.mesh.thinInstanceCount = g.count; }
   }
 
   private cellKey(x: number, z: number): number {
