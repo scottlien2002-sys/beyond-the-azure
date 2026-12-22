@@ -23,6 +23,8 @@ import { buildTreantGeometry, treantPose } from "./treantModel.ts";
 import { BattleHud } from "./battleHud.ts";
 import { sfx, sfxUnlock, sfxState } from "./sfx.ts";
 import { DODGE } from "./dodge.ts";
+import { ENERGY, SKILLS } from "./skills.ts";
+import { FxBatch, FX_MAX_QUADS } from "./skillFx.ts";
 
 const SAVE_KEY = "bta.save.v1";
 /** wolf packs in the Emerald Forest: wanted centre (world x, z) and size; each pack settles in the most open spot nearby */
@@ -30,6 +32,10 @@ export const WOLF_PACKS: { at: [number, number]; n: number }[] = [{ at: [6, -19]
 const PLAYER_SPAWN: [number, number] = [-13, -34];
 /** Stage 5.4: 翡翠樹靈 stand alone, deeper in the forest than the first wolf pack */
 export const TREANT_SPOTS: [number, number][] = [[-14, -2], [30, -30]];
+
+/** Stage 6: 荊棘狼王's ground, across the forest from the first packs */
+export const KING_SPOT: [number, number] = [-42, 22];
+const KING_SCALE = 1.72;
 
 /** foliage over / around a spot: soft occluders (tree crowns, roofs) within 7 m, nearer ones count more */
 function coverAt(world: WorldQuery, x: number, z: number): number {
@@ -61,6 +67,10 @@ export class BattleSystem {
   private bolts: { mesh: Mesh; id: number }[] = [];
   private boltMat: StandardMaterial | null = null;
   private sparks: { mesh: Mesh; mat: StandardMaterial; t: number; dur: number; size: number }[] = [];
+  private fx: FxBatch | null = null;
+  private fxMesh: Mesh | null = null;
+  private fxCam: V3 = [0, 0, 0]; private fxRight: V3 = [1, 0, 0]; private fxUp: V3 = [0, 1, 0];
+  private fovT = 0;
   private hud: BattleHud | null = null;
   private time = 0;
   private lastAttack: string | null = null;
@@ -70,7 +80,7 @@ export class BattleSystem {
   enabled = true;
   /** test switch: enemies do not notice the player */
   passive = false;
-  stats = { frames: 0, skinned: 0, ms: 0, events: 0, hitStops: 0, saves: 0, shownEnemies: 0 };
+  stats = { frames: 0, skinned: 0, ms: 0, events: 0, hitStops: 0, saves: 0, shownEnemies: 0, skillHits: 0, fxQuads: 0, fxQuadsMax: 0 };
 
   constructor(
     private readonly scene: Scene,
@@ -104,6 +114,12 @@ export class BattleSystem {
       this.packCentres.push({ wanted: at, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : -1 });
       this.addEnemy("treant", c[0], c[1]);
     }
+    {
+      const c = sim.clearing(KING_SPOT[0], KING_SPOT[1], 24, PLAYER_SPAWN, 30, 1.2, this.packCentres.map((p) => p.placed), 20, 5);
+      this.packCentres.push({ wanted: KING_SPOT, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : -1 });
+      this.addEnemy("thornKing", c[0], c[1]);
+    }
+    this.buildFx();
     this.character.afterFrame = (dt, blade, co) => this.frame(dt, blade, co);
     // outside the game (lab views, Character Lab, menus before entry) the enemies are not shown at all
     this.scene.onBeforeRenderObservable.add(() => {
@@ -112,6 +128,7 @@ export class BattleSystem {
       for (const v of this.views) { if (v.mesh.isEnabled()) v.mesh.setEnabled(false); if (v.ring.isEnabled()) v.ring.setEnabled(false); }
       for (const sp of this.sparks) if (sp.mesh.isEnabled()) sp.mesh.setEnabled(false);
       for (const bm of this.bolts) if (bm.mesh.isEnabled()) bm.mesh.setEnabled(false);
+      if (this.fxMesh?.isEnabled()) this.fxMesh.setEnabled(false);
     });
     if (typeof window !== "undefined") window.addEventListener("pointerdown", () => sfxUnlock(), { passive: true });
   }
@@ -120,7 +137,13 @@ export class BattleSystem {
     const sim = this.sim, g = kind === "treant" ? this.geoTreant : this.geo;
     if (!sim || !g) return null;
     const e = sim.spawn(kind, x, z);
-    if (!e) return null;
+    if (e) this.addView(e);
+    return e;
+  }
+
+  /** draws an enemy the simulation already has (also wolves called by the king) */
+  private addView(e: Enemy): void {
+    const kind = e.def.kind, g = kind === "treant" ? this.geoTreant! : this.geo!;
     const poseFn = kind === "treant" ? treantPose : wolfPose;
     const mesh = new Mesh(`enemy:${kind}:${e.id}`, this.scene);
     const P = new Float32Array(g.vertexCount * 3), N = new Float32Array(g.vertexCount * 3);
@@ -134,7 +157,8 @@ export class BattleSystem {
     mat.metallic = 0; mat.roughness = 0.9;
     // dark fur: less of the bright sky / environment light than the default (it read as pale grey in the game)
     mat.environmentIntensity = 0.4; mat.specularIntensity = 0.25;
-    mat.albedoColor = new Color3(1, 1, 1);
+    mat.albedoColor = kind === "thornKing" ? new Color3(1.35, 0.62, 0.66) : new Color3(1, 1, 1);
+    if (kind === "thornKing") mesh.scaling.set(KING_SCALE, KING_SCALE, KING_SCALE);
     mat.emissiveColor = new Color3(0, 0, 0);
     mesh.material = mat;
     mesh.useVertexColors = true;
@@ -160,7 +184,54 @@ export class BattleSystem {
     this.register(ring, false);
     ring.setEnabled(false);
     this.views.push({ e, mesh, mat, ring, ringMat, pose: null, P, N, seed: (e.id * 0.618) % 1, skip: 0, geo: g, poseFn });
-    return e;
+  }
+
+  /** Stage 6: the one mesh every skill effect is drawn into */
+  private buildFx(): void {
+    const w = this.worldRef;
+    if (!w || this.fxMesh) return;
+    const fx = (this.fx = new FxBatch((x, z) => w.height(x, z)));
+    const mesh = new Mesh("fx:skills", this.scene);
+    const idx = new Uint16Array(FX_MAX_QUADS * 6);
+    for (let i = 0; i < FX_MAX_QUADS; i++) idx.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6);
+    const n = new Float32Array(FX_MAX_QUADS * 12);
+    for (let i = 1; i < n.length; i += 3) n[i] = 1;
+    const vd = new VertexData();
+    vd.positions = fx.pos; vd.normals = n; vd.colors = fx.col; vd.indices = idx;
+    vd.applyToMesh(mesh, true);
+    const mat = new StandardMaterial("fx:skillMat", this.scene);
+    mat.disableLighting = true; mat.emissiveColor = new Color3(1, 1, 1);
+    mat.diffuseColor = new Color3(0, 0, 0); mat.specularColor = new Color3(0, 0, 0);
+    mat.backFaceCulling = false; mat.disableDepthWrite = true; mat.fogEnabled = false;
+    mat.alpha = 0.995; mat.alphaMode = 1; // additive
+    mesh.material = mat; mesh.useVertexColors = true; mesh.hasVertexAlpha = false;
+    mesh.isPickable = false; mesh.alwaysSelectAsActiveMesh = true;
+    this.register(mesh, false);
+    mesh.receiveShadows = false;
+    mesh.setEnabled(false);
+    this.fxMesh = mesh;
+  }
+
+  /** where the character stands right now (effects that stay with it) */
+  private here = (): V3 => { const s = this.character.controller!.s; return [s.x, s.y, s.z]; };
+
+  private drawFx(dt: number): void {
+    const fx = this.fx, m = this.fxMesh, sim = this.sim;
+    if (!fx || !m || !sim) return;
+    let quads = 0;
+    if (fx.busy || sim.waves.length || sim.judgeAt) {
+      const v = this.scene.getViewMatrix().m, p = this.camera.globalPosition;
+      this.fxCam = [p.x, p.y, p.z]; this.fxRight = [v[0]!, v[4]!, v[8]!]; this.fxUp = [v[1]!, v[5]!, v[9]!];
+      quads = fx.build(dt, sim, this.fxCam, this.fxRight, this.fxUp);
+    }
+    if (m.isEnabled() !== quads > 0) m.setEnabled(quads > 0);
+    if (quads > 0) {
+      m.updateVerticesData(VertexBuffer.PositionKind, fx.pos, false, false);
+      m.updateVerticesData(VertexBuffer.ColorKind, fx.col, false, false);
+      const sub = m.subMeshes[0];
+      if (sub) { sub.indexCount = quads * 6; sub.verticesCount = quads * 4; }
+    }
+    this.stats.fxQuads = quads; this.stats.fxQuadsMax = Math.max(this.stats.fxQuadsMax, quads);
   }
 
   private spark(pos: V3, size: number, crit: boolean): void {
@@ -212,7 +283,10 @@ export class BattleSystem {
     this.stats.events++;
     this.hud?.handle(ev);
     switch (ev.type) {
-      case "hit": sfx.hit(ev.attack === "A3", ev.crit); this.spark(ev.pos, ev.attack === "A3" ? 0.75 : ev.crit ? 0.65 : 0.45, ev.crit); this.stats.hitStops++; break;
+      case "hit":
+        if (ev.skill) { this.stats.skillHits++; this.fx?.impact(ev.pos, ev.skill); }
+        else this.character.skills.gain(ENERGY.hit[ev.attack]);
+        sfx.hit(ev.attack === "A3", ev.crit); this.spark(ev.pos, ev.attack === "A3" ? 0.75 : ev.crit ? 0.65 : 0.45, ev.crit); this.stats.hitStops++; break;
       case "aggro": sfx.growl(); break;
       case "telegraph": sfx.telegraph(); break;
       case "pounce": sfx.pounce(); break;
@@ -224,15 +298,30 @@ export class BattleSystem {
         this.character.flinch(-Math.sin(rel));
         break;
       }
-      case "death": sfx.enemyDeath(); sfx.reward(); this.save(); break;
-      case "levelUp": sfx.levelUp(); this.save(); break;
+      case "death": this.character.skills.gain(ENERGY.kill); sfx.enemyDeath(); sfx.reward(); this.save(); break;
+      case "levelUp": this.fx?.levelUp(this.here); sfx.levelUp(); this.save(); break;
       case "playerDeath": sfx.playerDeath(); this.character.frozen = true; this.save(); break;
-      case "perfectDodge": sfx.perfect(); break;
+      case "perfectDodge": this.character.skills.gain(ENERGY.perfect); sfx.perfect(); break;
       case "cast": sfx.cast(); break;
       case "bolt": sfx.bolt(); break;
       case "boltEnd": this.spark(ev.pos, ev.hit ? 0.55 : 0.3, false); break;
       case "snareWarn": sfx.cast(); break;
       case "snare": sfx.snare(); this.spark([ev.pos[0], ev.pos[1] + 0.4, ev.pos[2]], 0.9, false); break;
+      case "skill":
+        this.fx?.skill(ev.skill, ev.pos, ev.yaw);
+        if (ev.skill === "moon") sfx.moon(); else if (ev.skill === "nova") { sfx.nova(); this.fovT = 0.35; }
+        break;
+      case "strike": this.fx?.strike(ev.pos, ev.r, ev.big); sfx.strike(ev.big); break;
+      case "slamWarn": sfx.telegraph(); break;
+      case "slam": this.fx?.slam(ev.pos, ev.r); sfx.slam(); break;
+      case "howl": this.fx?.howl(ev.pos); sfx.howl(); break;
+      case "summon": {
+        const e = this.sim?.enemies.find((x) => x.id === ev.enemy);
+        if (e && !this.views.some((v) => v.e === e)) this.addView(e);
+        this.fx?.summon(ev.pos);
+        break;
+      }
+      case "guardBreak": this.fx?.guardBreak(ev.pos); sfx.guardBreak(); break;
       case "playerRespawn": this.character.frozen = false; this.character.respawn(); this.hasPrev = false; break;
       default: break;
     }
@@ -250,8 +339,13 @@ export class BattleSystem {
     try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
     const p = sim.player;
     Object.assign(p, { level: 1, xp: 0, gold: 0, hp: BATTLE.baseHp, maxHp: BATTLE.baseHp, dead: false, deadFor: 0, invuln: 0, calm: 99, combo: 0, comboT: 0, kills: 0, deaths: 0, items: {}, perfect: 0, perfectDodges: 0, slow: 0 });
-    sim.bolts.length = 0;
-    for (const e of sim.enemies) { e.x = e.home[0]; e.z = e.home[1]; e.hp = e.def.hp; e.phase = "Idle"; e.t = 0; e.kx = e.kz = 0; }
+    sim.bolts.length = 0; sim.waves.length = 0; sim.strikes.length = 0; sim.judgeAt = null;
+    this.character.skills.reset(); this.fx?.clear();
+    for (const e of sim.enemies) {
+      e.x = e.home[0]; e.z = e.home[1]; e.hp = e.def.hp; e.phase = "Idle"; e.t = 0; e.kx = e.kz = 0;
+      e.chain = 0; e.howled = 0; e.guard = e.def.elite?.guard ?? 0;
+      if (e.called) { e.phase = "Dead"; e.hp = 0; e.deadFor = 99; }
+    }
     this.character.frozen = false;
   }
 
@@ -277,7 +371,8 @@ export class BattleSystem {
     }
     if (!inGame) {
       for (const v of this.views) { if (v.mesh.isEnabled()) v.mesh.setEnabled(false); if (v.ring.isEnabled()) v.ring.setEnabled(false); }
-      ch.fxTimeScale = 1;
+      ch.fxTimeScale = 1; ch.fovKick = 0;
+      if (this.fxMesh?.isEnabled()) this.fxMesh.setEnabled(false);
       this.stats.ms = performance.now() - t0;
       return;
     }
@@ -285,6 +380,7 @@ export class BattleSystem {
     const real = this.lastReal ? Math.min(0.1, (now - this.lastReal) / 1000) : 0;
     this.lastReal = now;
     const cs = ch.controller!.s;
+    const x0 = this.hasPrev ? this.px : cs.x, z0 = this.hasPrev ? this.pz : cs.z;
     if (this.hasPrev && dt > 1e-5) { this.pvx = (cs.x - this.px) / dt; this.pvz = (cs.z - this.pz) / dt; }
     this.px = cs.x; this.pz = cs.z; this.hasPrev = true;
     this.time += dt;
@@ -295,9 +391,16 @@ export class BattleSystem {
     // ---- dodge step: attacks pass through; a dodge at the last moment is a perfect dodge
     const dg = ch.dodgeOut;
     if (dg.started) { sfx.dodge(); sim.dodgeStarted(cs.x, cs.z, DODGE.invuln); }
+    // ---- Stage 6 skills: the machine says when, the simulation does the damage, the batch draws it
+    const sk = ch.skillOut;
+    if (sk.started) { sim.skillStarted(sk.started); this.fx?.cast(sk.started, this.here); if (sk.started === "dash") sfx.dash(); else if (sk.started === "judge") sfx.judgeCast(); }
+    if (sk.dash > 0 && !sk.started || sk.cut && sk.active === "dash") { sim.dashSweep(x0, z0, cs.x, cs.z, cs.y); this.fx?.dashTrail(x0, z0, cs.x, cs.z, cs.y); }
+    if (sk.started === "dash") sim.dashSweep(x0, z0, cs.x, cs.z, cs.y);
+    if (sk.released) sim.releaseSkill(sk.released, cs.x, cs.y, cs.z, cs.yaw);
+    if (ch.skills.refused) { sfx.refuse(); this.hud?.refused(ch.skills.refused.id, ch.skills.refused.why); ch.skills.refused = null; }
     // ---- simulation
     sim.tickReal(real);
-    sim.update({ dt, px: cs.x, py: cs.y, pz: cs.z, pyaw: cs.yaw, pvx: this.pvx, pvz: this.pvz, combat: co, blade, active: !this.passive });
+    sim.update({ dt, px: cs.x, py: cs.y, pz: cs.z, pyaw: cs.yaw, pvx: this.pvx, pvz: this.pvz, combat: co, blade, active: !this.passive, noBlade: !!sk.active && co.attack === SKILLS[sk.active].anim });
     for (const ev of sim.drain()) this.handle(ev);
     ch.fxTimeScale = sim.timeScale();
     // ---- camera shake (the follow camera sets the target fresh every frame, so this never drifts)
@@ -305,6 +408,12 @@ export class BattleSystem {
       const a = sim.shake * 0.07;
       this.camera.target.x += (Math.random() - 0.5) * a; this.camera.target.y += (Math.random() - 0.5) * a; this.camera.target.z += (Math.random() - 0.5) * a;
     }
+    // the ultimate pulls the view wide, the dash a little; always eases back to the accepted camera
+    this.fovT = Math.max(0, this.fovT - real);
+    const fov = sim.judgeAt ? 9 : sk.dash > 0 ? 6 : this.fovT > 0 ? 4 : 0;
+    ch.fovKick += (fov - ch.fovKick) * (1 - Math.exp(-(fov > ch.fovKick ? 7 : 4) * real));
+    if (fov === 0 && ch.fovKick < 0.02) ch.fovKick = 0;
+    this.drawFx(dt);
     // ---- enemies
     let shown = 0, skinned = 0;
     for (const v of this.views) {
@@ -314,7 +423,7 @@ export class BattleSystem {
       const vis = !gone && dist < 60;
       if (v.mesh.isEnabled() !== vis) v.mesh.setEnabled(vis);
       const cst = d.caster;
-      const warn = vis && (e.phase === "Telegraph" || e.phase === "Snare");
+      const warn = vis && (e.phase === "Telegraph" || e.phase === "Snare" || e.phase === "Slam");
       if (v.ring.isEnabled() !== warn) v.ring.setEnabled(warn);
       if (!vis) { v.pose = null; continue; }
       shown++;
@@ -322,20 +431,22 @@ export class BattleSystem {
       v.mesh.rotation.y = e.yaw;
       if (warn) {
         const snare = e.phase === "Snare" && cst;
-        const k = Math.min(1, e.t / (snare ? cst.snareDelay : d.telegraph));
+        const slam = e.phase === "Slam" && d.elite;
+        const k = Math.min(1, e.t / (snare ? cst.snareDelay : slam ? slam.slamDelay : sim.telegraphOf(e)));
         // a wolf's ring is under the wolf; a treant's is where its roots will come up (step out of it)
         if (snare) v.ring.position.set(e.tx, sim.enemies.length ? this.groundY(e.tx, e.tz) + 0.07 : e.y, e.tz);
         else v.ring.position.set(e.x, e.y + 0.06, e.z);
-        const sc = snare ? cst.snareRadius * (1.15 - 0.15 * k) : 1.25 - 0.45 * k;
+        const sc = snare ? cst.snareRadius * (1.15 - 0.15 * k) : slam ? slam.slamRadius * (0.55 + 0.45 * k) : (1.25 - 0.45 * k) * (d.elite ? 1.6 : 1);
         v.ring.scaling.set(sc, 1, sc);
         v.ringMat.alpha = 0.35 + 0.55 * k;
       }
       const f = e.flash / 0.18;
       const glow = cst && (e.phase === "Cast" || e.phase === "Snare") ? 0.16 * Math.min(1, e.t / cst.castTime) * (0.8 + 0.2 * Math.sin(this.time * 30)) : 0;
-      v.mat.emissiveColor.set(0.9 * f + (e.phase === "Telegraph" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f + glow, 0.15 * f + glow * 0.3);
+      const rage = d.elite && e.phase !== "Dead" && sim.enraged(e) ? 0.07 + 0.04 * Math.sin(this.time * 7) : 0;
+      v.mat.emissiveColor.set(0.9 * f + rage + (e.phase === "Telegraph" || e.phase === "Slam" ? 0.1 * Math.min(1, e.t / d.telegraph) : 0), 0.25 * f + glow, 0.15 * f + glow * 0.3 + rage * 0.35);
       // far wolves animate at half rate
       if (dist > 22 && (v.skip = (v.skip + 1) % 2) === 1 && v.pose) continue;
-      const dur = e.phase === "Telegraph" ? d.telegraph : e.phase === "Pounce" ? d.pounceTime : e.phase === "Recover" ? d.recover : e.phase === "Stagger" ? BATTLE.stagger * (cst ? 2.2 : 1) : e.phase === "Down" ? BATTLE.down : e.phase === "Cast" && cst ? cst.castTime : e.phase === "Snare" && cst ? cst.snareDelay : 0;
+      const dur = e.phase === "Telegraph" ? sim.telegraphOf(e) : e.phase === "Howl" ? d.elite?.howlTime ?? 0 : e.phase === "Slam" ? d.elite?.slamDelay ?? 0 : e.phase === "Pounce" ? d.pounceTime : e.phase === "Recover" ? d.recover : e.phase === "Stagger" ? BATTLE.stagger * (cst ? 2.2 : 1) : e.phase === "Down" ? e.downFor : e.phase === "Cast" && cst ? cst.castTime : e.phase === "Snare" && cst ? cst.snareDelay : 0;
       const target = v.poseFn({ phase: e.phase, t: e.t, dur, travel: e.travel, speed: e.speed, time: this.time, seed: v.seed, deadFor: e.deadFor });
       if (!v.pose) v.pose = target;
       else blendWolfPose(v.pose, target, 1 - Math.exp(-(e.phase === "Pounce" || e.phase === "Stagger" ? 30 : 16) * Math.max(dt, 1e-4)));
@@ -386,7 +497,7 @@ export class BattleSystem {
     if (this.hud) {
       const el = this.scene.getEngine().getRenderingCanvas();
       this.target = sim.softTarget(cs.yaw, cs.x, cs.z, 5);
-      this.hud.update(real > 0 ? real : dt, sim, ch.dodge.stamina / DODGE.stamina, this.target, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
+      this.hud.update(real > 0 ? real : dt, sim, ch.dodge.stamina / DODGE.stamina, ch.skills, this.target, this.project, el?.clientWidth ?? window.innerWidth, el?.clientHeight ?? window.innerHeight);
     }
     this.saveT += real;
     if (this.saveT > 20) { this.saveT = 0; this.save(); }
@@ -398,11 +509,13 @@ export class BattleSystem {
   info(): Record<string, unknown> {
     const sim = this.sim;
     if (!sim) return { ready: false };
+    const ch0 = this.character.skills;
     const cs = this.character.controller?.s;
     return {
       ready: true, player: { ...sim.player, items: { ...sim.player.items } }, hitStop: sim.hitStop, shake: sim.shake, timeScale: this.character.fxTimeScale, frozen: this.character.frozen, dodge: { stamina: this.character.dodge.stamina, count: this.character.dodge.count, refused: this.character.dodge.refused, active: this.character.dodge.active }, slowMo: sim.slowMo,
+      skills: { energy: ch0.energy, cd: { ...ch0.cd }, count: { ...ch0.count }, active: ch0.active }, waves: sim.waves.length, strikes: sim.strikes.length, judge: sim.judgeAt !== null, fovKick: this.character.fovKick,
       bolts: sim.bolts.length, slow: sim.player.slow,
-      enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
+      enemies: sim.enemies.map((e) => ({ id: e.id, kind: e.def.kind, x: e.x, y: e.y, z: e.z, yaw: e.yaw, hp: e.hp, maxHp: e.def.hp, phase: e.phase, t: e.t, guard: e.guard, called: e.called, dist: cs ? Math.hypot(e.x - cs.x, e.z - cs.z) : -1, home: e.home })),
       target: this.target?.id ?? null, packs: this.packCentres, stats: { ...this.stats }, hud: this.hud ? { ...this.hud.stats } : null, sfx: { ...sfxState }, save: (() => { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } })(),
       defs: ENEMIES,
     };
@@ -411,6 +524,7 @@ export class BattleSystem {
   dispose(): void {
     for (const v of this.views) { this.unregister(v.mesh); this.unregister(v.ring); v.mesh.dispose(); v.ring.dispose(); v.mat.dispose(); v.ringMat.dispose(); }
     for (const s of this.sparks) { this.unregister(s.mesh); s.mesh.dispose(); s.mat.dispose(); }
+    if (this.fxMesh) { this.unregister(this.fxMesh); this.fxMesh.material?.dispose(); this.fxMesh.dispose(); this.fxMesh = null; }
     this.views = []; this.sparks = [];
     if (this.character.afterFrame) this.character.afterFrame = null;
   }

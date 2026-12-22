@@ -136,6 +136,13 @@ export class CombatMachine {
     this.events.push(`start:${id}`);
   }
 
+  /** Stage 6: a skill plays one of the cuts as its cast motion (blends out of a running cut like a chained attack) */
+  play(id: AttackId): void {
+    const from = this.attack;
+    this.afterDraw = false;
+    this.start(id, from, from ? clamp(this.t / ATTACKS[from].duration, 0, 1) : 0);
+  }
+
   update(inp: CombatInput): CombatOut {
     this.events.length = 0;
     const dt = clamp(inp.dt, 0, 0.1);

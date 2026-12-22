@@ -185,6 +185,20 @@ export function wolfPose(a: WolfAnimInput): WolfPose {
       bodyY += Math.sin(tt * 55) * 0.006 * k;
       break;
     }
+    case "Howl": {
+      // Stage 6 (狼王): plants its feet, throws its head back, chest heaving
+      const c = Math.min(1, k * 5) * Math.min(1, (1 - k) * 5);
+      bodyY = -0.05 * c; pitch = 0.12 * c; neckPitch = lerp(-0.2, -0.85, c); headPitch = lerp(0.1, -0.6, c); jaw = 0.1 + 0.6 * c + Math.sin(tt * 38) * 0.03 * c; crest = 1 + 0.55 * c; tailLift = -0.2 * c; headYaw = Math.sin(tt * 2.4) * 0.12;
+      fz[0] = fz[1] = 0.12 * c; fz[2] = fz[3] = -0.08 * c;
+      break;
+    }
+    case "Slam": {
+      // rears up on its hind legs, hangs there, then drops with its whole weight
+      const up = k < 0.55 ? Math.sin((k / 0.55) * Math.PI * 0.5) : k < 0.86 ? 1 : 1 - (k - 0.86) / 0.14;
+      pitch = 0.62 * up; bodyY = 0.1 * up; dropHind = 0.12 * up; neckPitch = 0.35 * up; headPitch = 0.1; jaw = 0.3 + 0.4 * up; crest = 1 + 0.8 * up; headYaw = 0; tailLift = 0.3;
+      fy[0] = fy[1] = 0.62 * up; fz[0] = 0.22 * up; fz[1] = 0.12 * up; fz[2] = fz[3] = 0.08 * up;
+      break;
+    }
     case "Pounce": {
       // launched: body stretched and tipped along the arc, forelegs reaching, jaws open
       const arc = Math.sin(Math.PI * k);

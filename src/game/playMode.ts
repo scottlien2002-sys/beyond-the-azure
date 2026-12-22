@@ -7,6 +7,15 @@
  */
 import { fitPixelCost } from "../rendering/dynamicResolution.ts";
 import type { CharacterSystem, AnimOverride } from "../character/characterSystem.ts";
+import { SKILLS, SKILL_ORDER, type SkillId } from "../battle/skills.ts";
+
+const SKILL_ICON: Record<SkillId, string> = {
+  moon: '<path d="M17 4a11 11 0 1 0 3.5 14.5A9.5 9.5 0 0 1 17 4z" fill="currentColor"/>',
+  dash: '<path d="M3 8h9M2 12h11M5 16h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5l9 7-9 7 3-7z" fill="currentColor"/>',
+  nova: '<path d="M12 1l2.2 7 6.3-3.6-3.6 6.3L23 12l-6.1 1.3 3.6 6.3-6.3-3.6L12 23l-2.2-7-6.3 3.6 3.6-6.3L1 12l6.1-1.3-3.6-6.3L9.8 8z" fill="currentColor"/>',
+  judge: '<path d="M12 1l2 4v9h-4V5z" fill="currentColor"/><path d="M7 14.5h10M12 15v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 21.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+};
+
 
 export interface PlayHost {
   character: CharacterSystem;
@@ -132,6 +141,16 @@ body.bta-play #playHud { display: block; }
 #playRun { width: 56px; height: 56px; right: calc(max(14px, env(safe-area-inset-right)) + 92px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 80px); }
 /* left of the jump button, clear of the minimap above the attack button on short screens */
 #playSword { width: 56px; height: 56px; font-size: 13px; right: calc(max(14px, env(safe-area-inset-right)) + 176px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); }
+/* Stage 6: four skills in a square above the run / sword buttons, left of the minimap */
+.skillBtn { width: 46px; height: 46px; --c: #8fc4ff; border-color: var(--c); background: radial-gradient(circle at 50% 35%, rgba(60,90,140,.75), rgba(10,16,30,.8)); color: var(--c); }
+.skillBtn svg { width: 25px; height: 25px; pointer-events: none; filter: drop-shadow(0 0 3px var(--c)); }
+.skillBtn .cd, .skillBtn .n { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; } .skillBtn .n { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 17px; text-shadow: 0 0 4px #000; }
+.skillBtn.ready { box-shadow: 0 0 9px -1px var(--c); } .skillBtn.poor { filter: grayscale(.75) brightness(.7); } .skillBtn.cast { background: var(--c); color: #0b1420; }
+.skillBtn.pop { animation: skillPop .4s ease-out; } @keyframes skillPop { 0% { transform: scale(1); } 40% { transform: scale(1.18); box-shadow: 0 0 20px 3px var(--c); } 100% { transform: scale(1); } }
+#skill-moon { right: calc(max(14px, env(safe-area-inset-right)) + 190px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 124px); --c: #8fc9ff; }
+#skill-dash { right: calc(max(14px, env(safe-area-inset-right)) + 138px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 142px); --c: #8df0cf; }
+#skill-nova { right: calc(max(14px, env(safe-area-inset-right)) + 190px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 176px); --c: #c3a6ff; }
+#skill-judge { right: calc(max(14px, env(safe-area-inset-right)) + 138px); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 194px); --c: #ffd978; }
 .playBtn { touch-action: none; -webkit-tap-highlight-color: transparent; }
 #playMenuBtn { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); width: 38px; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,.4); background: rgba(12,24,38,.55); color: #fff; font-size: 18px; }
 #playStatus { position: absolute; left: calc(max(10px, env(safe-area-inset-left)) + 46px); top: calc(max(8px, env(safe-area-inset-top)) + 9px); text-shadow: 0 1px 2px #000; opacity: .9; pointer-events: none; }
@@ -206,10 +225,18 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   bJump.className = "playBtn";
   const bDodge = el("button", "playDodge", "閃");
   bDodge.className = "playBtn";
+  const bSkills = SKILL_ORDER.map((id) => {
+    const b = el("button", `skill-${id}`);
+    b.className = "playBtn skillBtn ready";
+    b.setAttribute("aria-label", `${SKILLS[id].name}：${SKILLS[id].hint}`);
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="none">${SKILL_ICON[id]}</svg><span class="cd"></span><span class="n"></span>`;
+    b.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressSkill(id); });
+    return b;
+  });
   const bMenu = el("button", "playMenuBtn", "⚙");
   const status = el("div", "playStatus", "");
   const menu = el("div", "playMenu");
-  hud.append(look, zone, stick, bSword, bRun, bJump, bDodge, bAtk, bMenu, status, menu);
+  hud.append(look, zone, stick, bSword, bRun, bJump, bDodge, bAtk, ...bSkills, bMenu, status, menu);
   doc.body.appendChild(hud);
   const enterBtn = el("button", "playEnter", "▶ 進入遊戲（第三人稱探索）");
   doc.body.appendChild(enterBtn);
@@ -499,7 +526,7 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
   bAtk.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressAttack(); });
   bJump.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressJump(); });
   bDodge.addEventListener("pointerdown", (e) => { e.stopPropagation(); e.preventDefault(); ch.pressDodge(); });
-  for (const b of [bSword, bRun, bAtk, bJump, bDodge]) b.addEventListener("contextmenu", (e) => e.preventDefault());
+  for (const b of [bSword, bRun, bAtk, bJump, bDodge, ...bSkills]) b.addEventListener("contextmenu", (e) => e.preventDefault());
 
   // ---- ⚙ menu
   const item = (label: string, fn: () => void) => { const b = el("button", undefined, label); b.onclick = () => { menu.style.display = "none"; fn(); }; menu.appendChild(b); return b; };
@@ -719,6 +746,8 @@ export function initPlayMode(doc: Document, host: PlayHost): PlayMode {
     // Stage 4-R1.7: Space jump, R (or F, as before) draw / sheathe, J attack (also: left mouse click)
     if (k === " ") { e.preventDefault(); if (!e.repeat) ch.pressJump(); return; }
     if (k === "r" || k === "f") { if (!e.repeat) { ch.toggleWeapon(); sync(); } return; }
+    const sk = SKILL_ORDER["1234".indexOf(k)];
+    if (k.length === 1 && sk) { if (!e.repeat) ch.pressSkill(sk); return; }
     if (k === "j") { if (!e.repeat) ch.pressAttack(); return; }
     keys.add(k);
     kb();

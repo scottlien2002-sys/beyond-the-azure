@@ -25,6 +25,7 @@ import type { LinesMesh } from "@babylonjs/core/Meshes/linesMesh";
 import { CreateCylinder } from "@babylonjs/core/Meshes/Builders/cylinderBuilder";
 import { CombatMachine, HitTracker, type CombatOut } from "./combat.ts";
 import { DodgeMachine, type DodgeOut } from "../battle/dodge.ts";
+import { SkillMachine, type SkillId, type SkillOut } from "../battle/skills.ts";
 import type { TextureCache, TexRequest } from "../lab/textureCache.ts";
 import { Skeleton, SkinnedPoint, type RigJson } from "./skeleton.ts";
 import { Animator, type FitJson } from "./animator.ts";
@@ -86,6 +87,8 @@ const SHADOW_ONLY_LAYER = 0x10000000;
 // Camera.FOVMODE_VERTICAL_FIXED / FOVMODE_HORIZONTAL_FIXED
 const FOV_VERTICAL_FIXED = 0;
 const FOV_HORIZONTAL_FIXED = 1;
+
+const stickHeld = (x: number, y: number): boolean => Math.hypot(x, y) > 0.3;
 
 export class CharacterSystem {
   loaded = false;
@@ -157,6 +160,12 @@ export class CharacterSystem {
   readonly dodge = new DodgeMachine();
   dodgeOut: DodgeOut = { active: false, started: false, back: false, speed: 0, k: 0, invulnerable: false };
   private dodgePressed = false;
+  /** Stage 6: active skills (energy, cooldowns, cast timing; effects are resolved by the battle system) */
+  readonly skills = new SkillMachine();
+  skillOut: SkillOut = { active: null, started: null, cut: null, released: null, dash: 0 };
+  /** Stage 6: extra degrees of field of view while a big skill goes off (0 = the accepted camera) */
+  fovKick = 0;
+  pressSkill(id: SkillId): void { if (this.playing && !this.labStage && !this.frozen) this.skills.press(id); }
   /** Stage 5.3: body reaction (dodge crouch / lean, flinch when hit), smoothed; see Animator.reactLayer */
   private react = { crouch: 0, lean: 0, side: 0 };
   private flinchT = 0;
@@ -455,7 +464,7 @@ export class CharacterSystem {
     const c = this.camera, e = this.scene.getEngine();
     const landscape = e.getRenderWidth() >= e.getRenderHeight();
     c.fovMode = landscape ? FOV_HORIZONTAL_FIXED : FOV_VERTICAL_FIXED;
-    c.fov = (this.playFovDeg * Math.PI) / 180;
+    c.fov = ((this.playFovDeg + this.fovKick) * Math.PI) / 180;
   }
 
   /** Character Lab: put the orbit camera at an angle measured from the character's front (0 = front, π/2 = its left, π = back) */
@@ -582,6 +591,7 @@ export class CharacterSystem {
     this.combatOut = this.combat.out();
     this.jumpPressed = this.attackPressed = this.dodgePressed = false;
     this.dodge.reset();
+    this.skills.cancel();
     this.trailHist.length = 0;
     this.needCapeReset = true;
   }
@@ -682,14 +692,28 @@ export class CharacterSystem {
     // ---------------- combat: buffered presses, combo, auto-draw (no attacks in the air)
     // an attack can follow a landing at once (the landing gives way to it); never in the air or while pushing off
     const onGround = cs.jump === "Grounded" || cs.jump === "Landing" || cs.jump === "Recovery";
-    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen && !this.dodge.active, weapon: this.weapon.state, grounded: onGround });
+    // Stage 6: a skill may break into the recovery of a cut, never into its wind-up or live part
+    const cut = this.combatOut, inGame = this.playing && !this.labStage;
+    if (this.frozen) this.skills.cancel();
+    const wantSkill = this.skills.pending;
+    if (inGame && wantSkill && this.weapon.state === "Sheathed" && onGround && !this.combat.busy) this.weapon.toggle();
+    const sk = this.skills.update(inGame ? dt : 0, inGame && !this.frozen && onGround && !this.dodge.active && (!cut.attack || cut.phase === "Recovery"), this.weapon.state === "Drawn");
+    this.skillOut = sk;
+    if (sk.started && sk.dash > 0) this.combat.reset(); // the dash runs first, its cut comes at the end
+    if (sk.started && stickHeld(this.input.x, this.input.y)) {
+      // aim with the stick, like the dodge
+      const cy = this.follow!.s.yaw, c = Math.cos(cy), sn = Math.sin(cy);
+      cs.yaw = Math.atan2(this.input.x * c + this.input.y * sn, -this.input.x * sn + this.input.y * c);
+    }
+    if (sk.cut) this.combat.play(sk.cut);
+    const co = this.combat.update({ dt: dt * this.animSpeed, attack: this.attackPressed && !this.frozen && !this.dodge.active && !this.skills.locked, weapon: this.weapon.state, grounded: onGround });
     if (co.wantDraw && this.weapon.state === "Sheathed") this.weapon.toggle();
     this.combatOut = co;
     let act = { jump: this.jumpPressed, noJump: this.combat.busy, speedScale: co.speedScale * this.moveScale, turnScale: co.turnScale, lunge: co.lunge };
     // ---------------- dodge step (Stage 5.1): only in the game, on the ground, outside an attack
     if (this.dodgePressed && this.playing && !this.labStage) this.dodge.press();
     const stickMag = Math.hypot(this.input.x, this.input.y);
-    const dg = this.dodge.update(dt, this.playing && !this.labStage && !this.frozen && cs.jump === "Grounded" && !this.combat.busy, stickMag > 0.3);
+    const dg = this.dodge.update(dt, this.playing && !this.labStage && !this.frozen && cs.jump === "Grounded" && !this.combat.busy && !this.skills.locked, stickMag > 0.3);
     this.dodgeOut = dg;
     if (dg.started && !dg.back) {
       // face the stick's direction at once (camera-relative, same mapping as the controller)
@@ -697,13 +721,15 @@ export class CharacterSystem {
       cs.yaw = Math.atan2(this.input.x * c + this.input.y * sn, -this.input.x * sn + this.input.y * c);
     }
     if (dg.active) act = { jump: false, noJump: true, speedScale: 0, turnScale: 0, lunge: dg.back ? -dg.speed : dg.speed };
+    if (sk.dash > 0) act = { jump: false, noJump: true, speedScale: 0, turnScale: 0, lunge: sk.dash };
     this.jumpPressed = this.attackPressed = this.dodgePressed = false;
     if (this.playing && !this.labStage) {
       this.input.camYaw = this.follow!.s.yaw;
-      ctl.update(dt, this.frozen || dg.active ? { x: 0, y: 0, run: false, camYaw: this.input.camYaw, ...act, jump: false } : { ...this.input, ...act });
+      ctl.update(dt, this.frozen || dg.active || sk.dash > 0 ? { x: 0, y: 0, run: false, camYaw: this.input.camYaw, ...act, jump: false } : { ...this.input, ...act });
       speed = cs.speed; moveLocal = ctl.moveLocal(); turn = -cs.turnRate; accel = cs.accel;
       // the dash plays as a burst of the (accepted) run / back-step gait at the speed the body really moves
       if (dg.active) { speed = Math.max(speed, dg.speed); moveLocal = dg.back ? [0, 0, -1] : [0, 0, 1]; accel = dg.back ? -8 : 10 * (1 - dg.k); turn = 0; }
+      if (sk.dash > 0) { speed = Math.max(speed, Math.min(9, sk.dash)); moveLocal = [0, 0, 1]; accel = 8; turn = 0; }
     } else if (this.labStage) {
       // Character Lab: on the spot — jumps and attacks work, the stick does not
       const yaw0 = cs.yaw;
@@ -748,6 +774,7 @@ export class CharacterSystem {
       const dgo = this.dodgeOut;
       let crouch = 0, lean = 0, side = 0;
       if (dgo.active) { const b = Math.sin(Math.PI * Math.min(1, dgo.k * 1.15)); crouch = 0.17 * b; lean = (dgo.back ? -0.16 : 0.34) * b; }
+      if (this.skillOut.dash > 0) { crouch = 0.16; lean = 0.4; }
       if (this.flinchT > 0) {
         this.flinchT = Math.max(0, this.flinchT - dt);
         const f = Math.sin(Math.PI * Math.pow(1 - this.flinchT / 0.36, 0.6));

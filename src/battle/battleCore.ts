@@ -6,9 +6,10 @@
  */
 import { ATTACKS, bladeSweepHits, type AttackId, type CombatOut } from "../character/combat.ts";
 import type { V3 } from "../character/mathx.ts";
+import { SKILLS, type SkillId } from "./skills.ts";
 
-export type EnemyKind = "thornWolf" | "treant";
-export type EnemyPhase = "Idle" | "Wander" | "Alert" | "Chase" | "Circle" | "Telegraph" | "Pounce" | "Recover" | "Stagger" | "Down" | "Dead" | "Return" | "Cast" | "Snare";
+export type EnemyKind = "thornWolf" | "treant" | "thornKing";
+export type EnemyPhase = "Idle" | "Wander" | "Alert" | "Chase" | "Circle" | "Telegraph" | "Pounce" | "Recover" | "Stagger" | "Down" | "Dead" | "Return" | "Cast" | "Snare" | "Slam" | "Howl";
 
 export interface EnemyDef {
   kind: EnemyKind;
@@ -47,6 +48,15 @@ export interface EnemyDef {
     /** damage multiplier while it is casting (its core is open) */
     weakMul: number;
   };
+  /** Stage 6 elite (荊棘狼王): chained pounces, a ground slam, howls that call wolves, a guard that has to be broken */
+  elite?: {
+    chain: number; chainEnraged: number; chainTelegraph: number;
+    slamDelay: number; slamRadius: number; slamDamage: number;
+    /** health fractions at which it howls; below the last one it is enraged */
+    howls: number[]; howlTime: number; summons: number;
+    /** guard points; broken = down for `breakTime` seconds and taking `breakMul` damage */
+    guard: number; guardRegen: number; breakTime: number; breakMul: number;
+  };
 }
 
 export const ENEMIES: Record<EnemyKind, EnemyDef> = {
@@ -64,6 +74,14 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
     xp: 40, gold: [6, 14], drops: [{ id: "emerald_sap", name: "翡翠樹脂", chance: 0.5 }, { id: "spirit_seed", name: "靈木種子", chance: 0.2 }],
     respawn: 70, knockMul: 0.12, poise: true,
     caster: { keepRange: 8, castTime: 0.95, castCooldown: 2.7, boltSpeed: 9, boltDamage: 12, boltLife: 2.4, snareRange: 3.4, snareDelay: 0.95, snareRadius: 1.6, snareDamage: 10, snareCooldown: 4.5, slowTime: 1.8, slowScale: 0.45, weakMul: 1.5 },
+  },
+  thornKing: {
+    kind: "thornKing", name: "荊棘狼王", hp: 620, radius: 0.72, bodyLow: 0.7, bodyHigh: 1.45,
+    walk: 1.4, run: 6.2, turn: 5, sight: 16, leash: 30, attackFrom: 4.6,
+    telegraph: 0.78, pounceTime: 0.5, pounceSpeed: 11.5, recover: 1.15, damage: 20, hitRadius: 1.05,
+    xp: 190, gold: [70, 110], drops: [{ id: "king_fang", name: "狼王之牙", chance: 1 }, { id: "azure_shard", name: "蒼穹碎片", chance: 0.5 }],
+    respawn: 240, knockMul: 0.08, poise: true,
+    elite: { chain: 1, chainEnraged: 2, chainTelegraph: 0.42, slamDelay: 1.0, slamRadius: 4.2, slamDamage: 28, howls: [0.7, 0.4], howlTime: 1.5, summons: 2, guard: 100, guardRegen: 2.5, breakTime: 3.2, breakMul: 1.35 },
   },
 };
 
@@ -97,7 +115,17 @@ export interface Enemy {
   attacksDone: number;
   /** Stage 5.4 caster: cooldowns (s) and where its roots will come up */
   cd: number; cd2: number; tx: number; tz: number;
+  /** Stage 6: seconds it stays down; guard left, pounces chained, howls used (elite); a called wolf does not come back by itself */
+  downFor: number; guard: number; chain: number; howled: number; called: boolean;
 }
+
+/** 蒼月斬 in flight */
+export interface Wave { id: number; x: number; y: number; z: number; yaw: number; dist: number; hit: number[] }
+export const WAVE = { speed: 17, range: 13, half: 1.55 } as const;
+/** a falling blade of light (天穹裁決) */
+export interface Strike { x: number; z: number; r: number; damage: number; t: number; big: boolean }
+export const NOVA_RADIUS = 4.6;
+export const JUDGE = { count: 7, every: 0.13, first: 0.3, spread: 3.4, r: 1.9, damage: 20, bigAt: 1.55, bigR: 5.4, reach: 12 } as const;
 
 export interface PlayerStats {
   level: number; xp: number; gold: number;
@@ -129,7 +157,7 @@ export interface BattleWorld {
 }
 
 export type BattleEvent =
-  | { type: "hit"; enemy: number; attack: AttackId; damage: number; crit: boolean; weak: boolean; pos: V3; killed: boolean }
+  | { type: "hit"; enemy: number; attack: AttackId; damage: number; crit: boolean; weak: boolean; pos: V3; killed: boolean; skill?: SkillId }
   | { type: "playerHit"; enemy: number; damage: number; pos: V3 }
   | { type: "telegraph"; enemy: number }
   | { type: "pounce"; enemy: number }
@@ -144,6 +172,13 @@ export type BattleEvent =
   | { type: "boltEnd"; pos: V3; hit: boolean }
   | { type: "snareWarn"; enemy: number; pos: V3 }
   | { type: "snare"; enemy: number; pos: V3; hit: boolean }
+  | { type: "skill"; skill: SkillId; pos: V3; yaw: number }
+  | { type: "strike"; pos: V3; r: number; big: boolean }
+  | { type: "slamWarn"; enemy: number; pos: V3 }
+  | { type: "slam"; enemy: number; pos: V3; r: number }
+  | { type: "howl"; enemy: number; pos: V3 }
+  | { type: "summon"; enemy: number; pos: V3 }
+  | { type: "guardBreak"; enemy: number; pos: V3 }
   | { type: "enemyRespawn"; enemy: number };
 
 export const BATTLE = {
@@ -164,6 +199,9 @@ export const BATTLE = {
   comboWindow: 3,
   maxLevel: 30,
   maxAttackers: 2,
+  /** Stage 6: guard damage of the normal cuts (elite enemies) */
+  guardDamage: { A1: 5, A2: 6, A3: 13 } as Record<AttackId, number>,
+  skillGuard: { moon: 14, dash: 16, nova: 26, judge: 12 } as Record<SkillId, number>,
   /** Stage 5.3: hit stop when the player is hit (s) */
   hurtStop: 0.07,
   /** Stage 5.1 perfect dodge: damage bonus on the next hit, how long it stays ready (s), slow motion (real s) and its clock scale */
@@ -187,6 +225,8 @@ export interface BattleInput {
   blade: { base: V3; tip: V3 };
   /** false while the player cannot be hit / fight (menus, loading) */
   active: boolean;
+  /** Stage 6: the cut being played belongs to a skill — the blade itself does no damage */
+  noBlade?: boolean;
 }
 
 export class BattleSim {
@@ -269,6 +309,7 @@ export class BattleSim {
     const e: Enemy = {
       id: this.nextId++, def, home: p, x: p[0], y: this.world.height(p[0], p[1]), z: p[1], yaw: this.rnd() * Math.PI * 2, hp: def.hp, phase: "Idle", t: this.rnd() * 2,
       travel: 0, speed: 0, aimYaw: 0, side: this.rnd() < 0.5 ? 1 : -1, hitPlayer: false, kx: 0, kz: 0, lastSwing: -1, flash: 0, deadFor: 0, wanderTo: null, attacksDone: 0, cd: 0.6, cd2: 0, tx: 0, tz: 0,
+      downFor: BATTLE.down, guard: def.elite?.guard ?? 0, chain: 0, howled: 0, called: false,
     };
     this.enemies.push(e);
     return e;
@@ -341,22 +382,35 @@ export class BattleSim {
     const p = this.player;
     const bonus = p.perfect > 0;
     const crit = bonus || this.rnd() < BATTLE.crit;
-    const weak = !!e.def.caster && (e.phase === "Cast" || e.phase === "Snare");
-    const dmg = Math.round(this.damageOf(attack, crit) * (bonus ? BATTLE.perfectBonus : 1) * (weak ? e.def.caster!.weakMul : 1));
     p.perfect = 0;
+    this.strikeEnemy(e, { attack, crit, base: this.damageOf(attack, crit) * (bonus ? BATTLE.perfectBonus : 1), knock: BATTLE.knock[attack], from: [inp.px, inp.pz], guard: BATTLE.guardDamage[attack],
+      stop: BATTLE.hitStop[attack] * (crit ? 1.4 : 1), shake: attack === "A3" ? 0.9 : crit ? 0.6 : 0.35 });
+  }
+
+  /** one skill hit: damage grows with the level like the sword's; `heavy` knocks light enemies down */
+  private skillHit(e: Enemy, skill: SkillId, base: number, heavy: boolean, from: [number, number], knock: number, stop: number, shake: number): void {
+    const crit = this.rnd() < BATTLE.crit;
+    this.strikeEnemy(e, { attack: heavy ? "A3" : "A1", skill, crit, base: base * (1 + BATTLE.levelDamage * (this.player.level - 1)) * (crit ? BATTLE.critMul : 1), knock, from, guard: BATTLE.skillGuard[skill], stop, shake });
+  }
+
+  private strikeEnemy(e: Enemy, h: { attack: AttackId; skill?: SkillId; crit: boolean; base: number; knock: number; from: [number, number]; guard: number; stop: number; shake: number }): void {
+    const p = this.player, el = e.def.elite, attack = h.attack;
+    const broken = !!el && e.phase === "Down";
+    const weak = broken || (!!e.def.caster && (e.phase === "Cast" || e.phase === "Snare"));
+    const dmg = Math.round(h.base * (broken ? el!.breakMul : weak ? e.def.caster!.weakMul : 1));
     e.hp = Math.max(0, e.hp - dmg);
     e.flash = 0.18;
-    const dx = e.x - inp.px, dz = e.z - inp.pz, d = Math.hypot(dx, dz) || 1;
-    e.kx = (dx / d) * BATTLE.knock[attack] * (e.def.knockMul ?? 1);
-    e.kz = (dz / d) * BATTLE.knock[attack] * (e.def.knockMul ?? 1);
+    const dx = e.x - h.from[0], dz = e.z - h.from[1], d = Math.hypot(dx, dz) || 1;
+    e.kx = (dx / d) * h.knock * (e.def.knockMul ?? 1);
+    e.kz = (dz / d) * h.knock * (e.def.knockMul ?? 1);
     p.calm = 0;
     p.combo++;
     p.comboT = BATTLE.comboWindow;
-    this.hitStop = Math.max(this.hitStop, BATTLE.hitStop[attack] * (crit ? 1.4 : 1));
-    this.shake = Math.max(this.shake, attack === "A3" ? 0.9 : crit ? 0.6 : 0.35);
+    this.hitStop = Math.max(this.hitStop, h.stop);
+    this.shake = Math.max(this.shake, h.shake);
     const killed = e.hp <= 0;
     const pos: V3 = [e.x, e.y + (e.def.bodyLow + e.def.bodyHigh) / 2, e.z];
-    this.events.push({ type: "hit", enemy: e.id, attack, damage: dmg, crit, weak, pos, killed });
+    this.events.push({ type: "hit", enemy: e.id, attack, damage: dmg, crit: h.crit, weak, pos, killed, ...(h.skill ? { skill: h.skill } : {}) });
     if (killed) {
       this.setPhase(e, "Dead");
       e.deadFor = 0;
@@ -367,12 +421,165 @@ export class BattleSim {
       p.kills++;
       this.events.push({ type: "death", enemy: e.id, xp: e.def.xp, gold, drops, pos });
       this.addXp(e.def.xp);
+    } else if (el) {
+      // the king is never interrupted by single hits: its guard has to be worn down, then it lies open
+      if (broken || e.phase === "Howl") return;
+      e.guard -= h.guard * (h.crit ? 1.3 : 1);
+      if (e.guard <= 0) {
+        e.guard = el.guard; e.chain = 0; e.downFor = el.breakTime;
+        this.setPhase(e, "Down");
+        this.hitStop = Math.max(this.hitStop, 0.16); this.shake = Math.max(this.shake, 1);
+        this.events.push({ type: "guardBreak", enemy: e.id, pos });
+      }
     } else if (e.def.poise) {
       // heavy bodies shrug off light cuts; only the third, heavy cut breaks their stance (and whatever they were casting)
       if (attack === "A3") this.setPhase(e, "Stagger");
-    } else if (attack === "A3") this.setPhase(e, "Down");
+    } else if (attack === "A3") { e.downFor = BATTLE.down; this.setPhase(e, "Down"); }
     // light hits stagger it unless it is already flying at the player (commitment: trade or dodge)
-    else if (e.phase !== "Pounce") this.setPhase(e, "Stagger");
+    else if (e.phase !== "Pounce" && e.phase !== "Down") this.setPhase(e, "Stagger");
+  }
+
+  // ------------------------------------------------------------------------------------------ Stage 6: skills
+  readonly waves: Wave[] = [];
+  readonly strikes: Strike[] = [];
+  /** where the running 天穹裁決 comes down (the view draws its circle) */
+  judgeAt: { x: number; z: number; t: number } | null = null;
+  private nextWave = 1;
+  private dashHit: number[] = [];
+
+  private inReach(x: number, y: number, z: number, r: number): Enemy[] {
+    return this.enemies.filter((e) => e.phase !== "Dead" && Math.hypot(e.x - x, e.z - z) < r + e.def.radius && Math.abs(e.y - y) < 3);
+  }
+
+  /** a skill's motion has begun: protection while casting; a dash forgets whom the last one hit */
+  skillStarted(id: SkillId): void {
+    this.player.invuln = Math.max(this.player.invuln, SKILLS[id].invuln);
+    if (id === "dash") this.dashHit = [];
+  }
+
+  /** the effect goes off */
+  releaseSkill(id: SkillId, x: number, y: number, z: number, yaw: number): void {
+    if (this.player.dead) return;
+    const def = SKILLS[id];
+    this.events.push({ type: "skill", skill: id, pos: [x, y, z], yaw });
+    if (id === "moon") this.waves.push({ id: this.nextWave++, x: x + Math.sin(yaw) * 0.6, y, z: z + Math.cos(yaw) * 0.6, yaw, dist: 0, hit: [] });
+    else if (id === "nova") {
+      this.shake = 1;
+      for (const e of this.inReach(x, y, z, NOVA_RADIUS)) this.skillHit(e, "nova", def.damage, true, [x, z], 8, 0.12, 1);
+    } else if (id === "judge") {
+      const t = this.softTarget(yaw, x, z, JUDGE.reach);
+      const cx = t ? t.x : x + Math.sin(yaw) * 5, cz = t ? t.z : z + Math.cos(yaw) * 5;
+      this.judgeAt = { x: cx, z: cz, t: 0 };
+      for (let i = 0; i < JUDGE.count; i++) {
+        // golden-angle spiral: covers the circle evenly, never the same spot twice
+        const a = i * 2.39996 + yaw, r = JUDGE.spread * Math.sqrt((i + 0.5) / JUDGE.count);
+        this.strikes.push({ x: cx + Math.sin(a) * r, z: cz + Math.cos(a) * r, r: JUDGE.r, damage: JUDGE.damage, t: JUDGE.first + i * JUDGE.every, big: false });
+      }
+      this.strikes.push({ x: cx, z: cz, r: JUDGE.bigR, damage: def.damage, t: JUDGE.bigAt, big: true });
+    }
+  }
+
+  /** 疾風突襲: everything within reach of this frame's path is cut once */
+  dashSweep(x0: number, z0: number, x1: number, z1: number, y: number): void {
+    const mx = x1 - x0, mz = z1 - z0, ml = mx * mx + mz * mz;
+    for (const e of this.enemies) {
+      if (e.phase === "Dead" || this.dashHit.includes(e.id) || Math.abs(e.y - y) > 3) continue;
+      const tt = ml > 1e-9 ? clamp(((e.x - x0) * mx + (e.z - z0) * mz) / ml, 0, 1) : 0;
+      if (Math.hypot(e.x - (x0 + mx * tt), e.z - (z0 + mz * tt)) > e.def.radius + 1.25) continue;
+      this.dashHit.push(e.id);
+      this.skillHit(e, "dash", SKILLS.dash.damage, true, [x0, z0], 4, 0.06, 0.7);
+    }
+  }
+
+  private updateSkills(inp: BattleInput, dt: number): void {
+    for (let i = this.waves.length - 1; i >= 0; i--) {
+      const w = this.waves[i]!, step = WAVE.speed * dt, fx = Math.sin(w.yaw), fz = Math.cos(w.yaw), x0 = w.x, z0 = w.z;
+      w.x += fx * step; w.z += fz * step; w.dist += step;
+      w.y = this.world.height(w.x, w.z);
+      for (const e of this.enemies) {
+        if (e.phase === "Dead" || w.hit.includes(e.id) || Math.abs(e.y - w.y) > 3) continue;
+        const dx = e.x - x0, dz = e.z - z0, along = dx * fx + dz * fz, side = Math.abs(dx * fz - dz * fx);
+        if (along > -0.5 - e.def.radius && along < step + 0.5 + e.def.radius && side < WAVE.half + e.def.radius) { w.hit.push(e.id); this.skillHit(e, "moon", SKILLS.moon.damage, false, [x0, z0], 3.5, 0.06, 0.55); }
+      }
+      if (w.dist >= WAVE.range) this.waves.splice(i, 1);
+    }
+    if (this.judgeAt) { this.judgeAt.t += dt; if (this.judgeAt.t > JUDGE.bigAt + 0.7) this.judgeAt = null; }
+    for (let i = this.strikes.length - 1; i >= 0; i--) {
+      const s = this.strikes[i]!;
+      s.t -= dt;
+      if (s.t > 0) continue;
+      this.strikes.splice(i, 1);
+      const y = this.world.height(s.x, s.z);
+      this.events.push({ type: "strike", pos: [s.x, y, s.z], r: s.r, big: s.big });
+      this.shake = Math.max(this.shake, s.big ? 1 : 0.35);
+      if (s.big) this.slowMo = Math.max(this.slowMo, 0.4);
+      for (const e of this.inReach(s.x, y, s.z, s.r)) this.skillHit(e, "judge", s.damage, s.big, [inp.px, inp.pz], s.big ? 7 : 0.6, s.big ? 0.16 : 0.03, s.big ? 1 : 0.4);
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------ Stage 6: elite
+  enraged(e: Enemy): boolean { const el = e.def.elite; return !!el && e.hp <= e.def.hp * el.howls[el.howls.length - 1]!; }
+  /** warning time of the attack it is winding up (chained pounces are quicker) */
+  telegraphOf(e: Enemy): number { return e.def.elite && e.chain > 0 ? e.def.elite.chainTelegraph : e.def.telegraph; }
+
+  /** wolves that answer the king's howl: dead called ones come back first, then new ones are spawned */
+  private summon(king: Enemy): void {
+    const n = king.def.elite!.summons;
+    for (let i = 0; i < n; i++) {
+      const a = king.yaw + (i % 2 ? 1 : -1) * 1.9, r = 3.2;
+      const at = this.nearestFree(king.x + Math.sin(a) * r, king.z + Math.cos(a) * r, 0.7);
+      if (!at) continue;
+      if (this.enemies.filter((o) => o.called && o.phase !== "Dead").length >= n) break;
+      let e = this.enemies.find((o) => o.called && o.phase === "Dead") ?? null;
+      if (!e) { e = this.spawn("thornWolf", at[0], at[1]); if (!e) continue; e.called = true; }
+      e.x = at[0]; e.z = at[1]; e.y = this.world.height(at[0], at[1]); e.home = [king.home[0], king.home[1]];
+      e.hp = e.def.hp; e.kx = e.kz = 0; e.deadFor = 0; e.yaw = king.yaw;
+      this.setPhase(e, "Alert");
+      this.events.push({ type: "summon", enemy: e.id, pos: [e.x, e.y, e.z] });
+    }
+  }
+
+  /** decisions only the king makes; true when it handled this frame */
+  private eliteStep(e: Enemy, inp: BattleInput, dt: number, dist: number, toPlayer: number): boolean {
+    const el = e.def.elite!, p = this.player;
+    if (e.phase !== "Down") e.guard = Math.min(el.guard, e.guard + el.guardRegen * dt);
+    if (e.phase === "Idle" && e.hp >= e.def.hp) { e.howled = 0; e.chain = 0; }
+    if (e.phase === "Chase" && inp.active && !p.dead) {
+      if (e.howled < el.howls.length && e.hp <= e.def.hp * el.howls[e.howled]!) {
+        e.howled++;
+        this.setPhase(e, "Howl");
+        this.events.push({ type: "howl", enemy: e.id, pos: [e.x, e.y, e.z] });
+        return true;
+      }
+      // a slam is due after two pounces: it closes in first (the player can keep running or meet it)
+      if (e.attacksDone - e.cd2 >= 2 && dist > el.slamRadius * 0.7 && e.t < 2.5) { this.face(e, toPlayer, dt); this.walk(e, e.def.run * 0.8, dt); return true; }
+      if (e.attacksDone - e.cd2 >= 2 && dist < el.slamRadius) {
+        this.setPhase(e, "Slam");
+        this.events.push({ type: "slamWarn", enemy: e.id, pos: [e.x, e.y, e.z] });
+        return true;
+      }
+    }
+    if (e.phase === "Howl") {
+      this.face(e, toPlayer, dt, 2);
+      if (e.t >= el.howlTime) { this.summon(e); e.chain = 0; this.setPhase(e, "Chase"); }
+      return true;
+    }
+    if (e.phase === "Slam") {
+      if (e.t >= el.slamDelay) {
+        this.events.push({ type: "slam", enemy: e.id, pos: [e.x, e.y, e.z], r: el.slamRadius });
+        this.shake = Math.max(this.shake, 0.8);
+        if (inp.active && !p.dead && p.invuln <= 0 && dist < el.slamRadius && inp.py - e.y < 0.45) this.hurtPlayer(e, el.slamDamage, inp);
+        e.attacksDone++; e.cd2 = e.attacksDone; // two or more pounces between slams
+        this.setPhase(e, "Recover");
+      }
+      return true;
+    }
+    // landed: goes straight into the next pounce while the chain lasts
+    if (e.phase === "Recover" && e.t < dt * 1.5 && e.chain > 0) {
+      if (e.chain <= (this.enraged(e) ? el.chainEnraged : el.chain)) { this.setPhase(e, "Telegraph"); this.events.push({ type: "telegraph", enemy: e.id }); return true; }
+      e.chain = 0;
+    }
+    return false;
   }
 
   private updateEnemy(e: Enemy, inp: BattleInput, dt: number): void {
@@ -391,6 +598,7 @@ export class BattleSim {
     const homeD = Math.hypot(e.x - e.home[0], e.z - e.home[1]);
     const canSee = inp.active && !p.dead && dist < d.sight && Math.abs(inp.py - e.y) < 3;
     if (d.caster) this.casterStep(e, inp, dt, dx, dz, dist, toPlayer, homeD, canSee);
+    else if (d.elite && this.eliteStep(e, inp, dt, dist, toPlayer)) { /* handled */ }
     else switch (e.phase) {
       case "Idle":
         if (canSee) { this.setPhase(e, "Alert"); this.events.push({ type: "aggro", enemy: e.id }); }
@@ -426,11 +634,12 @@ export class BattleSim {
         break;
       case "Telegraph": {
         // crouches and locks on; the direction freezes shortly before the jump (readable, dodgeable by stepping aside)
-        if (e.t < d.telegraph - 0.18) {
+        const tele = this.telegraphOf(e);
+        if (e.t < tele - 0.18) {
           const lead = 0.12;
-          this.face(e, Math.atan2(dx + inp.pvx * lead, dz + inp.pvz * lead), dt, d.turn * 0.8);
+          this.face(e, Math.atan2(dx + inp.pvx * lead, dz + inp.pvz * lead), dt, d.turn * (e.chain > 0 ? 1.6 : 0.8));
         }
-        if (e.t >= d.telegraph) {
+        if (e.t >= tele) {
           e.aimYaw = e.yaw;
           e.hitPlayer = false;
           this.setPhase(e, "Pounce");
@@ -453,12 +662,12 @@ export class BattleSim {
           e.hitPlayer = true;
           this.hurtPlayer(e, d.damage, inp);
         }
-        if (e.t >= d.pounceTime) { e.attacksDone++; this.setPhase(e, "Recover"); }
+        if (e.t >= d.pounceTime) { e.attacksDone++; if (d.elite) e.chain++; this.setPhase(e, "Recover"); }
         break;
       }
       case "Recover":
         // lands and catches itself: the opening for the player
-        if (e.t >= d.recover) { e.side = this.rnd() < 0.5 ? 1 : -1; this.setPhase(e, "Circle"); }
+        if (e.t >= d.recover) { e.chain = 0; e.side = this.rnd() < 0.5 ? 1 : -1; this.setPhase(e, "Circle"); }
         break;
       case "Circle": {
         // paces around the player at a distance before coming in again (flanking, not a straight line)
@@ -474,7 +683,7 @@ export class BattleSim {
         if (e.t >= BATTLE.stagger) this.setPhase(e, "Chase");
         break;
       case "Down":
-        if (e.t >= BATTLE.down) this.setPhase(e, "Chase");
+        if (e.t >= e.downFor) this.setPhase(e, "Chase");
         break;
       case "Return": {
         if (canSee && homeD < d.leash * 0.6) { this.setPhase(e, "Chase"); break; }
@@ -485,8 +694,8 @@ export class BattleSim {
       }
       case "Dead":
         e.deadFor += dt;
-        if (e.deadFor > d.respawn && Math.hypot(inp.px - e.home[0], inp.pz - e.home[1]) > 22) {
-          e.x = e.home[0]; e.z = e.home[1]; e.hp = d.hp; e.kx = e.kz = 0;
+        if (!e.called && e.deadFor > d.respawn && Math.hypot(inp.px - e.home[0], inp.pz - e.home[1]) > 22) {
+          e.x = e.home[0]; e.z = e.home[1]; e.hp = d.hp; e.kx = e.kz = 0; e.howled = 0; e.chain = 0; e.guard = d.elite?.guard ?? 0;
           this.setPhase(e, "Idle");
           this.events.push({ type: "enemyRespawn", enemy: e.id });
         }
@@ -582,7 +791,7 @@ export class BattleSim {
     this.shake = Math.max(this.shake, 0.7);
     this.hitStop = Math.max(this.hitStop, BATTLE.hurtStop);
     this.events.push({ type: "playerHit", enemy: e.id, damage, pos: [inp.px, inp.py + 1.1, inp.pz] });
-    if (p.hp <= 0) { p.dead = true; p.deadFor = 0; p.deaths++; this.events.push({ type: "playerDeath" }); }
+    if (p.hp <= 0) { p.dead = true; p.deadFor = 0; p.deaths++; this.strikes.length = 0; this.waves.length = 0; this.judgeAt = null; this.events.push({ type: "playerDeath" }); }
   }
 
   /** seed bolts fly straight; trunks and rocks stop them; a dodge or a side-step lets them pass */
@@ -634,7 +843,7 @@ export class BattleSim {
     p.invuln = Math.max(p.invuln, invuln);
     const boltNear = this.bolts.some((b) => { const dx = px - b.x, dz = pz - b.z, d = Math.hypot(dx, dz); return d < 2.2 && dx * b.vx + dz * b.vz > 0; });
     const snareNow = this.enemies.some((e) => e.phase === "Snare" && e.def.caster && e.t >= e.def.caster.snareDelay - 0.25 && Math.hypot(px - e.tx, pz - e.tz) < e.def.caster.snareRadius);
-    const threat = boltNear || snareNow || this.enemies.some((e) => ((e.phase === "Pounce" && e.t <= BATTLE.perfectWindow) || (e.phase === "Telegraph" && e.t >= e.def.telegraph - 0.15)) && !e.hitPlayer && Math.hypot(e.x - px, e.z - pz) < 4.5);
+    const threat = boltNear || snareNow || this.enemies.some((e) => ((e.phase === "Pounce" && e.t <= BATTLE.perfectWindow) || (e.phase === "Telegraph" && e.t >= this.telegraphOf(e) - 0.15) || (e.phase === "Slam" && e.t >= e.def.elite!.slamDelay - 0.25)) && !e.hitPlayer && Math.hypot(e.x - px, e.z - pz) < 4.5);
     if (!threat) return false;
     p.perfect = BATTLE.perfectReady;
     p.perfectDodges++;
@@ -678,7 +887,7 @@ export class BattleSim {
       if (co.attack !== this.lastAttack || co.u < this.lastU - 0.2) { this.swing++; this.prevBlade = null; }
       const def = ATTACKS[co.attack];
       const live = co.active || (this.prevBlade !== null && this.lastU < def.activeEnd && co.u >= def.windupEnd);
-      if (live && inp.active && !p.dead) {
+      if (live && inp.active && !p.dead && !inp.noBlade) {
         const pivot: V3 = [inp.px, inp.py + 1.4, inp.pz];
         for (const e of this.enemies) {
           if (e.phase === "Dead" || e.lastSwing === this.swing) continue;
@@ -697,6 +906,7 @@ export class BattleSim {
     // ---- enemies
     for (const e of this.enemies) this.updateEnemy(e, inp, dt);
     this.updateBolts(inp, dt);
+    this.updateSkills(inp, dt);
     this.separate();
   }
 
