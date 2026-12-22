@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "mode": "autonomous",
- "stage": "Stage 6.0（四個主動技能＋荊棘狼王，在分支上，未併入 main）",
+ "stage": "Stage 6.0（四個主動技能＋荊棘狼王）",
  "branch": "feature/stage6-skills",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "Stage 6.0 完成於分支，等使用者同意併入 main 並部署",
+ "inProgress": "使用者 2026-12-23 同意併入 main；等部署關卡（全部套件通過才會上線）。Stage 5.5 的部署因 B-013 失敗，內容隨 6.0 一起上線",
  "lastDeployed": "Stage 5.4.1 12d930e（B-012 縮放防護，使用者 iPhone 確認有效）",
  "next": [
-  "使用者同意後：備份 main → 併入 feature/stage6-skills → 部署關卡（r1、r2、r3、entry 未以最終版本在分支上跑過）",
+  "看 main 部署關卡結果；失敗就依紀錄修正",
   "使用者 iPhone 試玩：技能鍵位置、特效亮度、狼王難度、施放大招時的 FPS",
   "B-009 閃避專用動作層",
   "Stage 6.1：格擋／精準格擋、狼王寶箱獎勵、背景音樂",
@@ -18,7 +18,6 @@
   "Stage 4.10 美術及裝備驗收",
   "Stage 5.0 試玩與目視",
   "COST_APPROVAL #1（排程續跑）、#2（Tripo 模型）",
-  "同意 Stage 6.0 併入 main",
   "Stage 6.0 試玩與目視"
  ],
  "limits": "見 AUTONOMOUS_DEVELOPMENT.md 第 4 節"

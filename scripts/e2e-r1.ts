@@ -321,7 +321,9 @@ try {
       if (presses < 3 && c.attack === need[presses] && !c.queued && (presses === 0 || c.u > 0.15)) { await page.touchscreen.tap(a.x, a.y); presses++; }
       await frames(page, 1);
       const d = (await play(page, "info()")).combat;
-      if (d.attack && d.active && !shots[d.attack]) { shots[d.attack] = true; if (d.attack !== "A1") await shot(page, `${shotDir}/attack_${d.attack}.png`).catch(() => undefined); }
+      // the A2 picture waits until the third press is given: under software rendering a picture outlasts the cut, and the
+      // press that belongs into A2 was then never made (BUG B-013)
+      if (d.attack && d.active && !shots[d.attack] && (d.attack !== "A2" || presses === 3)) { shots[d.attack] = true; if (d.attack !== "A1") await shot(page, `${shotDir}/attack_${d.attack}.png`).catch(() => undefined); }
       if (d.count.A3 - c0.A3 >= 1 && !d.busy && d.phase === "Ready") break;
     }
     comboRows = await recStop(page);
@@ -357,7 +359,7 @@ try {
     result.combo = { presses, sequence: seq, perAttackPhases: perAtk, count: c1, dropped: c1.dropped - c0.dropped, mash: { taps: mash, gameSeconds: gameT, maxCutsAllowed: maxCuts, started, sequence: mseq, everyCutLive: mashLive, dropped: m1.dropped - m0.dropped } };
     S.check("R08", "Attack A2／A3 與 Combo Buffer：連點攻擊 → A1 → A2 → A3 依序各一次；亂按不會跳過收招或無限疊加",
       seq.join(",") === "A1,A2,A3" && presses === 3 && c1.A1 - c0.A1 === 1 && c1.A2 - c0.A2 === 1 && c1.A3 - c0.A3 === 1 && c1.combos - c0.combos === 1 && noSkip && inOrder && mashLive && started >= 3 && started <= maxCuts && m1.dropped - m0.dropped > 0,
-      `按 3 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（遊戲時間 ${gameT.toFixed(1)} 秒）→ 只出 ${started} 刀（動畫長度允許的上限 ${maxCuts}），每刀都有完整有效段=${mashLive}，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
+      `按 ${presses} 次 → ${seq.join("→")}（A1 +${c1.A1 - c0.A1}／A2 +${c1.A2 - c0.A2}／A3 +${c1.A3 - c0.A3}，完整連段 +${c1.combos - c0.combos}）｜狂按 ${mash} 次（遊戲時間 ${gameT.toFixed(1)} 秒）→ 只出 ${started} 刀（動畫長度允許的上限 ${maxCuts}），每刀都有完整有效段=${mashLive}，順序 ${mseq.join("→")}，丟棄 ${m1.dropped - m0.dropped} 次輸入`);
   });
 
   await G("R09", "Attack Recovery：A3 打完完整收招回到待機；收招後可正常移動、再次攻擊", async () => {
