@@ -10,3 +10,4 @@
 | Stage 5.1 | `7c274d0` | 2026-12-21 | 閃避、體力、完美閃避 + B-007 修正 | **未部署**：部署關卡 run 50756863972 中 R1-R23 失敗（BUG B-010，後證實為測試腳本競態）；R14 與其餘 8 個群組通過 | — |
 | Stage 5.2 | `f3e2fed` | 2026-12-21 | 狼群落腳空地（B-008）；含 5.0、5.1 全部內容 | **未部署**：部署關卡 run 50788499719 中 R1-R23（B-010）與 R2-B03（B-011）失敗；build、boot-lab、ground-quality-stress、forest、character、entry、r3、s5 通過 | — |
 | Stage 5.4 | `a4e5279` | 2026-12-22 | 身體反應層、翡翠樹靈、開闊落點；測試腳本修正 B-010、B-011；含 5.0–5.3 | 部署關卡 run 50877680293 **全部通過並已部署**（build、boot-lab、ground-quality-stress、forest、character、entry、r1、r2、r3、s5）。分支：R23 通過（ci/s54-d）、r2 12/12 與 s5 10/10（ci/s54-e） | — |
+| Stage 5.4.1 | `12d930e` | 2026-12-22 | iPhone Safari 縮放防護（B-012） | 部署關卡 run 50937524551 **進行中**。分支 ci/s541-a：entry 14/14、s5 10/10。防護本身在 iPhone 上未驗證 | — |
