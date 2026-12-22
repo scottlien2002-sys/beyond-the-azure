@@ -3,6 +3,7 @@
  * mesh each), attack warnings and hit flashes, drives hit stop / camera shake / sound / HUD, saves progress.
  * Runs from the character's end-of-frame hook, on the character's clock (so hit stop and test slow motion apply).
  */
+import type { Sight } from "../world/sightClear.ts";
 import type { Scene } from "@babylonjs/core/scene";
 import { Mesh } from "@babylonjs/core/Meshes/mesh";
 import { VertexData } from "@babylonjs/core/Meshes/mesh.vertexData";
@@ -80,8 +81,9 @@ export class BattleSystem {
   ) {}
 
   /** called once the forest and the character are ready */
-  attach(world: WorldQuery, brush?: (x: number, z: number, radius: number) => number): void {
+  attach(world: WorldQuery, brush?: (x: number, z: number, radius: number) => number, sight?: (s: Sight | null) => void): void {
     this.brush = brush ?? null;
+    this.sightFn = sight ?? null;
     if (this.sim) return;
     this.worldRef = world;
     const sim = (this.sim = new BattleSim({ height: (x, z) => world.height(x, z), waterDepth: (x, z) => world.waterDepth(x, z), circles: (x, z, r) => world.circles(x, z, r), ...(world.soft ? { cover: (x: number, z: number) => coverAt(world, x, z) + 0.6 * (brush ? brush(x, z, 7) : 0) } : {}), bound: world.bound }, (Date.now() & 0xffffff) | 1));
@@ -192,6 +194,10 @@ export class BattleSystem {
   private groundY(x: number, z: number): number { return this.worldRef ? this.worldRef.height(x, z) : 0; }
   private worldRef: WorldQuery | null = null;
   private brush: ((x: number, z: number, radius: number) => number) | null = null;
+  private sightFn: ((s: Sight | null) => void) | null = null;
+  private sightOn = false;
+  /** B-008 view clearing (a test switch for before/after pictures) */
+  sightClear = true;
 
   /** world point → screen fractions (0…1) and whether it is in front of the camera */
   private project = (x: number, y: number, z: number): [number, number, boolean] => {
@@ -259,6 +265,16 @@ export class BattleSystem {
       if (host) this.hud = new BattleHud(document, host);
     }
     this.hud?.setVisible(inGame);
+    // B-008: bushes between the lens and the player / the enemies shrink out of the way
+    if (this.sightFn) {
+      const cs = ch.controller?.s, cam = this.scene.activeCamera;
+      if (inGame && cs && cam && this.sightClear) {
+        const en: [number, number][] = [];
+        for (const e of sim.enemies) if (e.phase !== "Dead" && Math.hypot(e.x - cs.x, e.z - cs.z) < 22) en.push([e.x, e.z]);
+        this.sightFn({ cam: [cam.globalPosition.x, cam.globalPosition.z], player: [cs.x, cs.z], enemies: en });
+        this.sightOn = true;
+      } else if (this.sightOn) { this.sightFn(null); this.sightOn = false; }
+    }
     if (!inGame) {
       for (const v of this.views) { if (v.mesh.isEnabled()) v.mesh.setEnabled(false); if (v.ring.isEnabled()) v.ring.setEnabled(false); }
       ch.fxTimeScale = 1;
