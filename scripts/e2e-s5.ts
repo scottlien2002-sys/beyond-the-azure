@@ -339,7 +339,7 @@ try {
         dc = Math.max(dc, c.drawCalls); tri = Math.max(tri, Math.round(c.activeIndices / 3));
         quads = Math.max(quads, b.stats.fxQuads);
         // keep the picture of the fullest moment
-        if (b.stats.fxQuads > best * 1.12 && b.stats.fxQuads > FULL[id]) { best = b.stats.fxQuads; await still(page, `${shotDir}/d12_${id}.png`); }
+        if (b.stats.fxQuads > best * 1.12 && b.stats.fxQuads > FULL[id]) { best = b.stats.fxQuads; await still(`${shotDir}/d12_${id}.png`); }
         if (i > 6 && !b.skills.active && b.waves === 0 && !b.judge && b.stats.fxQuads === 0) break;
       }
       const b1 = await B();
