@@ -12,7 +12,7 @@ import { Suite, startServer, ev, settle, frames, shot, snap, sleep, BASE } from 
 const out = process.argv[2] ?? "reports/stage5-e2e.json";
 const shotDir = process.argv[3] ?? "reports/stage5";
 const S = new Suite();
-const TOTAL = 10;
+const TOTAL = 11;
 const server = startServer();
 const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const VIEW = { width: 640, height: 296 };
