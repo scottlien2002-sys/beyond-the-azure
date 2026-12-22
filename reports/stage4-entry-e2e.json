@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T14:28:11.431Z",
+ "generatedAt": "2026-12-22T13:23:39.960Z",
  "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari，不是 iPhone 效能。",
  "total": 14,
  "play1": {
@@ -16,7 +16,7 @@
    "last": {
     "target": "play",
     "ok": true,
-    "ms": 7214,
+    "ms": 8916,
     "log": [
      {
       "stage": "init",
@@ -24,23 +24,23 @@
      },
      {
       "stage": "forest",
-      "atMs": 358
+      "atMs": 396
      },
      {
       "stage": "model",
-      "atMs": 3326
+      "atMs": 4080
      },
      {
       "stage": "equipment",
-      "atMs": 4674
+      "atMs": 5103
      },
      {
       "stage": "controller",
-      "atMs": 7213
+      "atMs": 8916
      },
      {
       "stage": "done",
-      "atMs": 7214
+      "atMs": 8916
      }
     ],
     "failure": null
@@ -51,7 +51,7 @@
     "equipment",
     "done"
    ],
-   "waitedMs": 6591
+   "waitedMs": 8243
   },
   "world": {
    "playing": true,
@@ -87,7 +87,7 @@
    ],
    "weapon": "Sheathed",
    "capePhysics": true,
-   "capeSteps": 46,
+   "capeSteps": 40,
    "hud": {
     "play": true,
     "charLab": false,
@@ -95,7 +95,9 @@
     "stickVisible": true,
     "buttons": [
      "拔劍",
-     "跑"
+     "跑",
+     "跳",
+     "攻擊"
     ],
     "run": false,
     "status": "收劍・待機"
@@ -103,23 +105,23 @@
   }
  },
  "perfInGame": {
-  "seconds": 4.9,
+  "seconds": 4.6,
   "frames": 3,
-  "avgFps": 0.6,
-  "medianFps": 0.6,
-  "low1Fps": 0.6,
-  "frameMsAvg": 1627.73,
-  "frameMsMax": 1633.3,
-  "cpuUpdateMsAvg": 2.3,
-  "animMsAvg": 0.9,
-  "capeMsAvg": 1.23,
+  "avgFps": 0.7,
+  "medianFps": 0.4,
+  "low1Fps": 0.4,
+  "frameMsAvg": 1527.73,
+  "frameMsMax": 2283.3,
+  "cpuUpdateMsAvg": 3.82,
+  "animMsAvg": 0.65,
+  "capeMsAvg": 1.33,
   "gpuTime": "Unsupported",
-  "drawCallsMax": 179,
-  "trianglesMax": 226705,
-  "activeMeshesMax": 129,
+  "drawCallsMax": 183,
+  "trianglesMax": 234091,
+  "activeMeshesMax": 131,
   "activeBones": 78,
-  "textureMB": 127.4,
-  "jsHeapMB": 104,
+  "textureMB": 118.4,
+  "jsHeapMB": 117.3,
   "contextLost": 0,
   "jsErrors": 0,
   "nonFinite": 0,
@@ -127,9 +129,15 @@
   "scenes": 1,
   "loops": 1,
   "tier": "medium",
-  "build": "Stage 4.10-HF1 8e13f08",
+  "build": "Stage 5.5 3d5f0c8",
   "renderSize": "640×296",
   "distanceM": 0,
+  "renderScale": 1,
+  "renderScaleMin": 1,
+  "dynamicResolution": true,
+  "resolutionAdjustments": 0,
+  "jumpCount": 0,
+  "attackCount": 0,
   "sceneMode": "Game",
   "mapId": "emerald-forest",
   "characterLoaded": true,
@@ -139,7 +147,7 @@
   "stabilityPass": true,
   "performancePass": false,
   "pass": false,
-  "text": "正式遊戲效能量測（Stage 4.10）\n效能達標：FAIL｜工程穩定性：PASS\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 4.10-HF1 8e13f08｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\n640×296｜4.9 秒、3 幀、移動 0 m\n— 效能 —\n✗ 平均 FPS：0.6（目標 ≥ 45）\n　 Median FPS：0.6\n✗ 1% Low：0.6（目標 ≥ 30）\n　 Frame Time：平均 1627.73 ms／最長 1633.3 ms\n　 CPU Update（角色）：2.3 ms（動畫 0.9／披風 1.23）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：179（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：226705（目標 ≤ 300000）\n　 Active Meshes（最大）：129\n　 Active Bones：78\n✓ GPU 貼圖估算：127.4 MB（目標 ≤ 128）\n　 JavaScript Heap：104 MB\n— 工程穩定性 —\n✓ Context Lost：0（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）"
+  "text": "正式遊戲效能量測（Stage 4-R1）\n效能達標：FAIL｜工程穩定性：PASS\nScene Mode：Game｜Map ID：emerald-forest｜Build Version：Stage 5.5 3d5f0c8｜Quality Tier：medium\nCharacter Loaded：是｜Character Controller Active：是｜Cape Simulation Active：是\nRender Scale：100%｜Render Size：640×296｜Dynamic Resolution Active：是｜Resolution Adjustment Count：0\n4.6 秒、3 幀、移動 0 m｜Jump Count：0｜Attack Count：0\nAnimation CPU Time：0.65 ms｜Cape CPU Time：1.33 ms\n— 效能 —\n✗ 平均 FPS：0.7（目標 ≥ 45）\n　 Median FPS：0.4\n✗ 1% Low：0.4（目標 ≥ 30）\n　 Frame Time：平均 1527.73 ms／最長 2283.3 ms\n　 CPU Update（角色）：3.82 ms（動畫 0.65／披風 1.33）\n　 GPU Time：Unsupported（Safari 不提供）\n✓ Draw Calls（最大）：183（目標 ≤ 250）\n✓ 可見三角形（最大，含陰影 Pass）：234091（目標 ≤ 300000）\n　 Active Meshes（最大）：131\n　 Active Bones：78\n✓ GPU 貼圖估算：118.4 MB（目標 ≤ 128）\n　 JavaScript Heap：117.3 MB\n— 工程穩定性 —\n✓ Context Lost：0（目標 0）\n✓ JavaScript Error：0（目標 0）\n✓ NaN：0（目標 0）\n✓ Engine／Scene／Render Loop：1／1／1（目標 1／1／1）"
  },
  "perfInLab": {
   "seconds": 0,
@@ -166,9 +174,15 @@
   "scenes": 1,
   "loops": 1,
   "tier": "medium",
-  "build": "Stage 4.10-HF1 8e13f08",
+  "build": "Stage 5.5 3d5f0c8",
   "renderSize": "640×296",
   "distanceM": 0,
+  "renderScale": 1,
+  "renderScaleMin": 1,
+  "dynamicResolution": true,
+  "resolutionAdjustments": 0,
+  "jumpCount": 0,
+  "attackCount": 0,
   "sceneMode": "Rendering Lab",
   "mapId": "emerald-forest",
   "characterLoaded": true,
@@ -178,7 +192,7 @@
   "stabilityPass": false,
   "performancePass": false,
   "pass": false,
-  "text": "正式遊戲效能量測 — 未執行\n目前不是正式遊戲模式（Scene Mode：Rendering Lab）。\n請先進入遊戲（▶ 進入遊戲），再從 ⚙ 選單執行效能量測。\nBuild Version：Stage 4.10-HF1 8e13f08｜Quality Tier：medium"
+  "text": "正式遊戲效能量測 — 未執行\n目前不是正式遊戲模式（Scene Mode：Rendering Lab）。\n請先進入遊戲（▶ 進入遊戲），再從 ⚙ 選單執行效能量測。\nBuild Version：Stage 5.5 3d5f0c8｜Quality Tier：medium"
  },
  "homeEarlyTap": {
   "labReadyAtTap": false,
@@ -197,7 +211,7 @@
    "last": {
     "target": "play",
     "ok": true,
-    "ms": 12102,
+    "ms": 12663,
     "log": [
      {
       "stage": "init",
@@ -205,23 +219,23 @@
      },
      {
       "stage": "forest",
-      "atMs": 6204
+      "atMs": 6208
      },
      {
       "stage": "model",
-      "atMs": 9453
+      "atMs": 8928
      },
      {
       "stage": "equipment",
-      "atMs": 10548
+      "atMs": 10668
      },
      {
       "stage": "controller",
-      "atMs": 12101
+      "atMs": 12663
      },
      {
       "stage": "done",
-      "atMs": 12102
+      "atMs": 12663
      }
     ],
     "failure": null
@@ -233,7 +247,7 @@
     "equipment",
     "done"
    ],
-   "waitedMs": 12330
+   "waitedMs": 12841
   },
   "world": {
    "playing": true,
@@ -258,7 +272,7 @@
     "pitchDeg": 11.459155902616464,
     "yawDeg": 66.99999999999999,
     "hit": "",
-    "fovYDeg": 35.88867591619562,
+    "fovYDeg": 35.838237067580636,
     "fovXDeg": 70,
     "fovDefinition": "horizontal"
    },
@@ -269,7 +283,7 @@
    ],
    "weapon": "Sheathed",
    "capePhysics": true,
-   "capeSteps": 54,
+   "capeSteps": 57,
    "hud": {
     "play": true,
     "charLab": false,
@@ -277,7 +291,9 @@
     "stickVisible": true,
     "buttons": [
      "拔劍",
-     "跑"
+     "跑",
+     "跳",
+     "攻擊"
     ],
     "run": false,
     "status": "收劍・待機"
@@ -293,7 +309,7 @@
    "last": {
     "target": "charlab",
     "ok": true,
-    "ms": 6117,
+    "ms": 7034,
     "log": [
      {
       "stage": "init",
@@ -301,19 +317,23 @@
      },
      {
       "stage": "forest",
-      "atMs": 355
+      "atMs": 357
      },
      {
       "stage": "model",
-      "atMs": 3998
+      "atMs": 3836
+     },
+     {
+      "stage": "equipment",
+      "atMs": 5052
      },
      {
       "stage": "controller",
-      "atMs": 6116
+      "atMs": 7034
      },
      {
       "stage": "done",
-      "atMs": 6117
+      "atMs": 7034
      }
     ],
     "failure": null
@@ -324,7 +344,7 @@
     "model",
     "done"
    ],
-   "waitedMs": 6697
+   "waitedMs": 7573
   },
   "world": {
    "playing": false,
@@ -360,7 +380,7 @@
    ],
    "weapon": "Sheathed",
    "capePhysics": true,
-   "capeSteps": 53,
+   "capeSteps": 51,
    "hud": {
     "play": false,
     "charLab": true,
@@ -368,7 +388,9 @@
     "stickVisible": false,
     "buttons": [
      "拔劍",
-     "跑"
+     "跑",
+     "跳",
+     "攻擊"
     ],
     "run": false,
     "status": ""
@@ -385,12 +407,12 @@
     "label": "正在載入人物模型",
     "reason": "無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）",
     "asset": "assets/characters/CHR-001_Adventurer.glb",
-    "diagnostics": "{\n \"failedStage\": \"正在載入人物模型\",\n \"reason\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n \"asset\": \"assets/characters/CHR-001_Adventurer.glb\",\n \"target\": \"play\",\n \"waitedMs\": 9038,\n \"stages\": [\n  {\n   \"stage\": \"init\",\n   \"atMs\": 0\n  },\n  {\n   \"stage\": \"forest\",\n   \"atMs\": 311\n  },\n  {\n   \"stage\": \"model\",\n   \"atMs\": 3285\n  }\n ],\n \"character\": {\n  \"loadStage\": \"failed\",\n  \"loadError\": {\n   \"stage\": \"model\",\n   \"message\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n   \"asset\": \"assets/characters/CHR-001_Adventurer.glb\"\n  },\n  \"status\": \"載入失敗：無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n  \"loaded\": false\n },\n \"world\": {\n  \"labReady\": true,\n  \"labError\": null,\n  \"forestState\": \"resident\",\n  \"forestError\": null,\n  \"forestActive\": true,\n  \"zoneIsForest\": true,\n  \"busy\": false\n },\n \"build\": \"Stage 4.10-HF1 8e13f08\",\n \"url\": \"http://127.0.0.1:4173/beyond-the-azure/?play=1\",\n \"baseUrl\": \"/beyond-the-azure/\",\n \"userAgent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1\",\n \"viewport\": \"640x296 @1\",\n \"renderSize\": \"640x296\",\n \"qualityTier\": \"medium\",\n \"zone\": \"fRoad\",\n \"activeArea\": \"forest\",\n \"areas\": [\n  {\n   \"id\": \"ground\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"showcase\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"forest\",\n   \"state\": \"resident\",\n   \"loads\": 1,\n   \"error\": null,\n   \"lastLoadMs\": 7779\n  }\n ],\n \"areaErrors\": {},\n \"totals\": {\n  \"contextLost\": 0,\n  \"jsErrors\": 0,\n  \"rejections\": 0,\n  \"nonFinite\": 0\n },\n \"recentErrors\": [],\n \"online\": true,\n \"time\": \"2026-12-13T14:37:43.522Z\"\n}"
+    "diagnostics": "{\n \"failedStage\": \"正在載入人物模型\",\n \"reason\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n \"asset\": \"assets/characters/CHR-001_Adventurer.glb\",\n \"target\": \"play\",\n \"waitedMs\": 10524,\n \"stages\": [\n  {\n   \"stage\": \"init\",\n   \"atMs\": 0\n  },\n  {\n   \"stage\": \"forest\",\n   \"atMs\": 323\n  },\n  {\n   \"stage\": \"model\",\n   \"atMs\": 3934\n  }\n ],\n \"character\": {\n  \"loadStage\": \"failed\",\n  \"loadError\": {\n   \"stage\": \"model\",\n   \"message\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n   \"asset\": \"assets/characters/CHR-001_Adventurer.glb\"\n  },\n  \"status\": \"載入失敗：無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n  \"loaded\": false\n },\n \"world\": {\n  \"labReady\": true,\n  \"labError\": null,\n  \"forestState\": \"resident\",\n  \"forestError\": null,\n  \"forestActive\": true,\n  \"zoneIsForest\": true,\n  \"busy\": false\n },\n \"build\": \"Stage 5.5 3d5f0c8\",\n \"url\": \"http://127.0.0.1:4173/beyond-the-azure/?play=1\",\n \"baseUrl\": \"/beyond-the-azure/\",\n \"userAgent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1\",\n \"viewport\": \"640x296 @1\",\n \"renderSize\": \"640x296\",\n \"qualityTier\": \"medium\",\n \"zone\": \"fRoad\",\n \"activeArea\": \"forest\",\n \"areas\": [\n  {\n   \"id\": \"ground\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"showcase\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"forest\",\n   \"state\": \"resident\",\n   \"loads\": 1,\n   \"error\": null,\n   \"lastLoadMs\": 9185\n  }\n ],\n \"areaErrors\": {},\n \"totals\": {\n  \"contextLost\": 0,\n  \"jsErrors\": 0,\n  \"rejections\": 0,\n  \"nonFinite\": 0\n },\n \"recentErrors\": [],\n \"online\": true,\n \"time\": \"2026-12-22T13:35:49.775Z\"\n}"
    },
    "last": {
     "target": "play",
     "ok": false,
-    "ms": 9038,
+    "ms": 10525,
     "log": [
      {
       "stage": "init",
@@ -398,11 +420,11 @@
      },
      {
       "stage": "forest",
-      "atMs": 311
+      "atMs": 323
      },
      {
       "stage": "model",
-      "atMs": 3285
+      "atMs": 3934
      }
     ],
     "failure": {
@@ -410,7 +432,7 @@
      "label": "正在載入人物模型",
      "reason": "無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）",
      "asset": "assets/characters/CHR-001_Adventurer.glb",
-     "diagnostics": "{\n \"failedStage\": \"正在載入人物模型\",\n \"reason\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n \"asset\": \"assets/characters/CHR-001_Adventurer.glb\",\n \"target\": \"play\",\n \"waitedMs\": 9038,\n \"stages\": [\n  {\n   \"stage\": \"init\",\n   \"atMs\": 0\n  },\n  {\n   \"stage\": \"forest\",\n   \"atMs\": 311\n  },\n  {\n   \"stage\": \"model\",\n   \"atMs\": 3285\n  }\n ],\n \"character\": {\n  \"loadStage\": \"failed\",\n  \"loadError\": {\n   \"stage\": \"model\",\n   \"message\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n   \"asset\": \"assets/characters/CHR-001_Adventurer.glb\"\n  },\n  \"status\": \"載入失敗：無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n  \"loaded\": false\n },\n \"world\": {\n  \"labReady\": true,\n  \"labError\": null,\n  \"forestState\": \"resident\",\n  \"forestError\": null,\n  \"forestActive\": true,\n  \"zoneIsForest\": true,\n  \"busy\": false\n },\n \"build\": \"Stage 4.10-HF1 8e13f08\",\n \"url\": \"http://127.0.0.1:4173/beyond-the-azure/?play=1\",\n \"baseUrl\": \"/beyond-the-azure/\",\n \"userAgent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1\",\n \"viewport\": \"640x296 @1\",\n \"renderSize\": \"640x296\",\n \"qualityTier\": \"medium\",\n \"zone\": \"fRoad\",\n \"activeArea\": \"forest\",\n \"areas\": [\n  {\n   \"id\": \"ground\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"showcase\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"forest\",\n   \"state\": \"resident\",\n   \"loads\": 1,\n   \"error\": null,\n   \"lastLoadMs\": 7779\n  }\n ],\n \"areaErrors\": {},\n \"totals\": {\n  \"contextLost\": 0,\n  \"jsErrors\": 0,\n  \"rejections\": 0,\n  \"nonFinite\": 0\n },\n \"recentErrors\": [],\n \"online\": true,\n \"time\": \"2026-12-13T14:37:43.522Z\"\n}"
+     "diagnostics": "{\n \"failedStage\": \"正在載入人物模型\",\n \"reason\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n \"asset\": \"assets/characters/CHR-001_Adventurer.glb\",\n \"target\": \"play\",\n \"waitedMs\": 10524,\n \"stages\": [\n  {\n   \"stage\": \"init\",\n   \"atMs\": 0\n  },\n  {\n   \"stage\": \"forest\",\n   \"atMs\": 323\n  },\n  {\n   \"stage\": \"model\",\n   \"atMs\": 3934\n  }\n ],\n \"character\": {\n  \"loadStage\": \"failed\",\n  \"loadError\": {\n   \"stage\": \"model\",\n   \"message\": \"無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n   \"asset\": \"assets/characters/CHR-001_Adventurer.glb\"\n  },\n  \"status\": \"載入失敗：無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）\",\n  \"loaded\": false\n },\n \"world\": {\n  \"labReady\": true,\n  \"labError\": null,\n  \"forestState\": \"resident\",\n  \"forestError\": null,\n  \"forestActive\": true,\n  \"zoneIsForest\": true,\n  \"busy\": false\n },\n \"build\": \"Stage 5.5 3d5f0c8\",\n \"url\": \"http://127.0.0.1:4173/beyond-the-azure/?play=1\",\n \"baseUrl\": \"/beyond-the-azure/\",\n \"userAgent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1\",\n \"viewport\": \"640x296 @1\",\n \"renderSize\": \"640x296\",\n \"qualityTier\": \"medium\",\n \"zone\": \"fRoad\",\n \"activeArea\": \"forest\",\n \"areas\": [\n  {\n   \"id\": \"ground\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"showcase\",\n   \"state\": \"unloaded\",\n   \"loads\": 0,\n   \"error\": null,\n   \"lastLoadMs\": null\n  },\n  {\n   \"id\": \"forest\",\n   \"state\": \"resident\",\n   \"loads\": 1,\n   \"error\": null,\n   \"lastLoadMs\": 9185\n  }\n ],\n \"areaErrors\": {},\n \"totals\": {\n  \"contextLost\": 0,\n  \"jsErrors\": 0,\n  \"rejections\": 0,\n  \"nonFinite\": 0\n },\n \"recentErrors\": [],\n \"online\": true,\n \"time\": \"2026-12-22T13:35:49.775Z\"\n}"
     }
    },
    "seen": [
@@ -418,7 +440,7 @@
     "forest",
     "model"
    ],
-   "waitedMs": 9093
+   "waitedMs": 10582
   },
   "ui": {
    "shown": true,
@@ -432,7 +454,7 @@
    "reason": "無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb: LoadFileError: Error status: 0  - Unable to load /beyond-the-azure/assets/characters/CHR-001_Adventurer.glb）",
    "asset": "assets/characters/CHR-001_Adventurer.glb",
    "target": "play",
-   "waitedMs": 9038,
+   "waitedMs": 10524,
    "stages": [
     {
      "stage": "init",
@@ -440,11 +462,11 @@
     },
     {
      "stage": "forest",
-     "atMs": 311
+     "atMs": 323
     },
     {
      "stage": "model",
-     "atMs": 3285
+     "atMs": 3934
     }
    ],
    "character": {
@@ -466,7 +488,7 @@
     "zoneIsForest": true,
     "busy": false
    },
-   "build": "Stage 4.10-HF1 8e13f08",
+   "build": "Stage 5.5 3d5f0c8",
    "url": "http://127.0.0.1:4173/beyond-the-azure/?play=1",
    "baseUrl": "/beyond-the-azure/",
    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
@@ -495,7 +517,7 @@
      "state": "resident",
      "loads": 1,
      "error": null,
-     "lastLoadMs": 7779
+     "lastLoadMs": 9185
     }
    ],
    "areaErrors": {},
@@ -507,7 +529,7 @@
    },
    "recentErrors": [],
    "online": true,
-   "time": "2026-12-13T14:37:43.522Z"
+   "time": "2026-12-22T13:35:49.775Z"
   }
  },
  "lifecycle": [
@@ -568,14 +590,14 @@
    "name": "直接開啟 ?play=1：進入正式遊戲（森林、人物、骨架、裝備實際載入），不停留在 Rendering Lab",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "開啟時 Lab 就緒=false、載入畫面已顯示=true；playing=true 森林 active=true/built=true/resident 人物 loaded=true 骨骼 78 三角形 人物 16000／披風 3696／劍 3000／鞘 2000 HUD play=true；Lab 面板與入口按鈕已隱藏=true；耗時 7 s（SwiftShader）"
+   "detail": "開啟時 Lab 就緒=false、載入畫面已顯示=true；playing=true 森林 active=true/built=true/resident 人物 loaded=true 骨骼 78 三角形 人物 16000／披風 3696／劍 3000／鞘 2000 HUD play=true；Lab 面板與入口按鈕已隱藏=true；耗時 8 s（SwiftShader）"
   },
   {
    "id": "E02",
    "name": "載入進度對應實際初始化階段（不是假進度）",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "階段紀錄（由 Lab／森林常駐狀態／人物載入器回報，輪詢 150 ms）：init@0.0s → forest@0.4s → model@3.3s → equipment@4.7s → controller@7.2s → done@7.2s"
+   "detail": "階段紀錄（由 Lab／森林常駐狀態／人物載入器回報，輪詢 150 ms）：init@0.0s → forest@0.4s → model@4.1s → equipment@5.1s → controller@8.9s → done@8.9s"
   },
   {
    "id": "E03",
@@ -589,7 +611,7 @@
    "name": "虛擬搖桿（觸控拖曳）可移動人物",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "觸控拖曳 56 px：移動 5.67 m、拖曳中速度 1.60 m/s、放開後 0.00 m/s；HUD 狀態「收劍・行走」"
+   "detail": "觸控拖曳 56 px：移動 5.39 m、拖曳中速度 1.60 m/s、放開後 0.00 m/s；HUD 狀態「收劍・行走」"
   },
   {
    "id": "E05",
@@ -602,15 +624,15 @@
    "id": "E06",
    "name": "正式遊戲效能量測可執行，報告標示 Scene Mode 等欄位，效能與工程穩定性分開",
    "kind": "browser-sim",
-   "pass": true,
-   "detail": "Scene Mode Game／Map emerald-forest／人物 true／控制器 true／披風模擬 true／Stage 4.10-HF1 8e13f08／畫質 medium；此處 0.6 FPS（SwiftShader，非 iPhone）→ 效能達標 FAIL、工程穩定性 PASS；缺少欄位 0"
+   "pass": false,
+   "detail": "Scene Mode Game／Map emerald-forest／人物 true／控制器 true／披風模擬 true／Stage 5.5 3d5f0c8／畫質 medium；此處 0.7 FPS（SwiftShader，非 iPhone）→ 效能達標 FAIL、工程穩定性 PASS；缺少欄位 1"
   },
   {
    "id": "E07",
    "name": "重複切換（遊戲 ↔ Rendering Lab ↔ Character Lab）不造成資源洩漏，Engine／Scene／Render Loop 維持 1",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "3 輪 1: 離開=true Lab=true 遊戲=true；2: 離開=true Lab=true 遊戲=true；3: 離開=true Lab=true 遊戲=true；網格 323→323、材質 101→101、貼圖快取 78→78；Engine 1／Scene 1／Loop 1"
+   "detail": "3 輪 1: 離開=true Lab=true 遊戲=true；2: 離開=true Lab=true 遊戲=true；3: 離開=true Lab=true 遊戲=true；網格 384→384、材質 125→125、貼圖快取 78→78；Engine 1／Scene 1／Loop 1"
   },
   {
    "id": "E08",
@@ -624,7 +646,7 @@
    "name": "首頁：按鈕一出現就用觸控點擊（Lab 尚未就緒）也能進入遊戲 — HF1 之前會卡在 Rendering Lab",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "點擊當下 Lab 就緒=false；手指位置命中 playEnter（z-index 45、pointer-events auto）；載入畫面立即顯示=true；playing=true 森林 active=true/built=true/resident 人物 loaded=true 骨骼 78 三角形 人物 16000／披風 3696／劍 3000／鞘 2000 HUD play=true；階段 init@0.0s → forest@6.2s → model@9.5s → equipment@10.5s → controller@12.1s → done@12.1s"
+   "detail": "點擊當下 Lab 就緒=false；手指位置命中 playEnter（z-index 45、pointer-events auto）；載入畫面立即顯示=true；playing=true 森林 active=true/built=true/resident 人物 loaded=true 骨骼 78 三角形 人物 16000／披風 3696／劍 3000／鞘 2000 HUD play=true；階段 init@0.0s → forest@6.2s → model@8.9s → equipment@10.7s → controller@12.7s → done@12.7s"
   },
   {
    "id": "E10",
@@ -638,21 +660,21 @@
    "name": "直接開啟 ?charlab=1：進入 Character Lab（人物實際載入並站上檢視台）",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "Character Lab 面板顯示=true、不在遊戲模式=true；森林 active=true；人物 loaded=true、骨骼 78、裝備三角形 劍 3000／鞘 2000／披風 3696；階段 init@0.0s → forest@0.4s → model@4.0s → controller@6.1s → done@6.1s"
+   "detail": "Character Lab 面板顯示=true、不在遊戲模式=true；森林 active=true；人物 loaded=true、骨骼 78、裝備三角形 劍 3000／鞘 2000／披風 3696；階段 init@0.0s → forest@0.4s → model@3.8s → equipment@5.1s → controller@7.0s → done@7.0s"
   },
   {
    "id": "E12",
    "name": "資產載入失敗時顯示錯誤：失敗階段、原因、資產路徑、可複製的診斷資料、重新嘗試按鈕",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "（測試攔截了人物 GLB）失敗階段「正在載入人物模型」；原因「無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-00」；資產 assets/characters/CHR-001_Adventurer.glb；診斷 JSON 可解析=true（build Stage 4.10-HF1 8e13f08）；重新嘗試／複製／返回按鈕 true/true/true；重新嘗試按鈕在 640×296 畫面內不必捲動=true；未進入遊戲=true"
+   "detail": "（測試攔截了人物 GLB）失敗階段「正在載入人物模型」；原因「無法載入模型 assets/characters/CHR-001_Adventurer.glb（Unable to load from /beyond-the-azure/assets/characters/CHR-00」；資產 assets/characters/CHR-001_Adventurer.glb；診斷 JSON 可解析=true（build Stage 5.5 3d5f0c8）；重新嘗試／複製／返回按鈕 true/true/true；重新嘗試按鈕在 640×296 畫面內不必捲動=true；未進入遊戲=true"
   },
   {
    "id": "E13",
    "name": "資產恢復後按「重新嘗試」可進入遊戲（不必重新整理）",
    "kind": "browser-sim",
    "pass": true,
-   "detail": "按下後重新開始=true；playing=true 森林 active=true/built=true/resident 人物 loaded=true 骨骼 78 三角形 人物 16000／披風 3696／劍 3000／鞘 2000 HUD play=true；階段 init@0.0s → model@0.0s → equipment@0.2s → controller@0.5s → done@0.5s"
+   "detail": "按下後重新開始=true；playing=true 森林 active=true/built=true/resident 人物 loaded=true 骨骼 78 三角形 人物 16000／披風 3696／劍 3000／鞘 2000 HUD play=true；階段 init@0.0s → model@0.0s → equipment@0.2s → controller@0.9s → done@0.9s"
   },
   {
    "id": "E14",
@@ -662,5 +684,5 @@
    "detail": "?play=1 頁面: 1/1/1、JS 0、Rej 0、NaN 0；首頁提早點擊: 1/1/1、JS 0、Rej 0、NaN 0；首頁就緒後點擊: 1/1/1、JS 0、Rej 0、NaN 0；?charlab=1 頁面: 1/1/1、JS 0、Rej 0、NaN 0；失敗後重試頁面: 1/1/1、JS 0、Rej 0、NaN 0"
   }
  ],
- "passed": 14
+ "passed": 13
 }
