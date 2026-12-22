@@ -1,0 +1,7 @@
+{
+ "generatedAt": "2026-12-22T14:26:22.389Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間（慢動作時較短）。",
+ "total": 13,
+ "fatal": "TimeoutError: page.waitForFunction: Timeout 120000ms exceeded.",
+ "checks": []
+}
