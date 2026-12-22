@@ -33,8 +33,8 @@ const PLAYER_SPAWN: [number, number] = [-13, -34];
 /** Stage 5.4: 翡翠樹靈 stand alone, deeper in the forest than the first wolf pack */
 export const TREANT_SPOTS: [number, number][] = [[-14, -2], [30, -30]];
 
-/** Stage 6: 荊棘狼王's ground, across the forest from the first packs */
-export const KING_SPOT: [number, number] = [-42, 22];
+/** Stage 6: grounds 荊棘狼王 may claim, away from the first packs; the most open one wins (a big fight needs a clear view) */
+export const KING_SPOTS: [number, number][] = [[-42, 22], [-6, 40], [44, 18], [46, 48], [18, 26], [-48, -48]];
 const KING_SCALE = 1.72;
 
 /** foliage over / around a spot: soft occluders (tree crowns, roofs) within 7 m, nearer ones count more */
@@ -115,8 +115,15 @@ export class BattleSystem {
       this.addEnemy("treant", c[0], c[1]);
     }
     {
-      const c = sim.clearing(KING_SPOT[0], KING_SPOT[1], 24, PLAYER_SPAWN, 30, 1.2, this.packCentres.map((p) => p.placed), 20, 5);
-      this.packCentres.push({ wanted: KING_SPOT, placed: c, cover: world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : -1 });
+      const taken = this.packCentres.map((p) => p.placed);
+      let best: { wanted: [number, number]; placed: [number, number]; cover: number } | null = null;
+      for (const at of KING_SPOTS) {
+        const c = sim.clearing(at[0], at[1], 14, PLAYER_SPAWN, 30, 1.2, taken, 20, 5);
+        const cover = world.soft ? coverAt(world, c[0], c[1]) + 0.6 * (brush ? brush(c[0], c[1], 7) : 0) : 0;
+        if (!best || cover < best.cover) best = { wanted: at, placed: c, cover };
+      }
+      const c = best!.placed;
+      this.packCentres.push(best!);
       this.addEnemy("thornKing", c[0], c[1]);
     }
     this.buildFx();
@@ -206,6 +213,9 @@ export class BattleSystem {
     mat.alpha = 0.995; mat.alphaMode = 1; // additive
     mesh.material = mat; mesh.useVertexColors = true; mesh.hasVertexAlpha = false;
     mesh.isPickable = false; mesh.alwaysSelectAsActiveMesh = true;
+    // drawing only part of the index buffer makes the sub-mesh "not global": it then needs bounds of its own (the
+    // renderer sorts blended meshes by them; without this the frame throws)
+    mesh.subMeshes[0]?.setBoundingInfo(mesh.getBoundingInfo());
     this.register(mesh, false);
     mesh.receiveShadows = false;
     mesh.setEnabled(false);

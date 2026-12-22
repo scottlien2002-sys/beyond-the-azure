@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "note": "priority P0 > P1 > P2；status: todo / in_progress / done / blocked_user / deferred",
  "tasks": [
   {
@@ -53,9 +53,9 @@
   },
   {
    "id": "S5.2-elite",
-   "title": "精英：荊棘狼王據點（召喚、連續撲擊、狂暴）與寶箱獎勵",
+   "title": "精英：荊棘狼王據點（召喚、連續撲擊、狂暴）與寶箱獎勵（Stage 6.0 已實作技能四招與狼王戰；格擋、蓄力、空中斬擊、寶箱未做）",
    "priority": "P1",
-   "status": "todo",
+   "status": "in_progress",
    "blockedBy": []
   },
   {
@@ -67,9 +67,9 @@
   },
   {
    "id": "S6-skills",
-   "title": "四個主動技能＋冷卻 UI＋能量；格擋／精準格擋；蓄力重擊；空中斬擊",
+   "title": "四個主動技能＋冷卻 UI＋能量；格擋／精準格擋；蓄力重擊；空中斬擊（Stage 6.0 已實作技能四招與狼王戰；格擋、蓄力、空中斬擊、寶箱未做）",
    "priority": "P1",
-   "status": "todo",
+   "status": "in_progress",
    "blockedBy": [
     "S5.1-dodge"
    ]
