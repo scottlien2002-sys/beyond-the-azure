@@ -190,7 +190,12 @@ try {
     `testLost=${s.totals.testLost}, naturalLost=${s.totals.naturalLost}`);
   check("T02", "DOM 與 Babylon 事件不重複計數", ev1.babylonLostSeen === true && s.totals.testRestored === 1 && s.totals.duplicateLostCallbacks === 0,
     `babylonLostSeen=${ev1.babylonLostSeen}, restored=${s.totals.testRestored}, rebuildMs=${ev1.babylonRebuildMs}`);
-  const hAfter = await health(page);
+  // materials are recompiled after the context comes back; at under one frame per second ten frames can be too few
+  // (BUG B-001). Wait for them, at most a minute: a scene that never becomes ready still fails below
+  let hAfter = await health(page);
+  const readyT0 = Date.now();
+  while (!(hAfter.sceneReady && hAfter.materialsReady) && Date.now() - readyT0 < 60000) { await waitFrames(page, 2); hAfter = await health(page); }
+  const readyWait = Date.now() - readyT0;
   await page.evaluate(() => document.getElementById("hudToggle")?.click()); // collapse for screenshots
   const shotAfter = await sceneShot(page);
   const img = await imageStats(page, shotBefore, shotAfter);
@@ -206,7 +211,7 @@ try {
   const hDrag = await health(page);
   check("T16", "恢復後材質、陰影、畫面與鏡頭操作正常",
     hAfter.sceneReady && hAfter.materialsReady && hAfter.shadowMapReady && hAfter.shadowCasters >= 1 && img.lumB > 30 && img.diff < 8 && Math.abs(hDrag.cameraAlpha - a0) > 0.01,
-    `ready=${hAfter.sceneReady}/${hAfter.materialsReady}/${hAfter.shadowMapReady} casters=${hAfter.shadowCasters} lum ${img.lumA.toFixed(1)}→${img.lumB.toFixed(1)} diff=${img.diff.toFixed(2)} cameraΔ=${(hDrag.cameraAlpha - a0).toFixed(3)} (before: ${JSON.stringify(hBefore)})`);
+    `waited=${readyWait}ms ready=${hAfter.sceneReady}/${hAfter.materialsReady}/${hAfter.shadowMapReady} casters=${hAfter.shadowCasters} lum ${img.lumA.toFixed(1)}→${img.lumB.toFixed(1)} diff=${img.diff.toFixed(2)} cameraΔ=${(hDrag.cameraAlpha - a0).toFixed(3)} (before: ${JSON.stringify(hBefore)})`);
   result.imageCompare = img;
 
   // ---- T10 ten consecutive manual losses ----
