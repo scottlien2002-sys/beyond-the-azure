@@ -1,22 +1,25 @@
 {
  "updated": "2026-12-22",
  "mode": "autonomous",
- "stage": "Stage 5.4.1（main 12d930e，已部署）",
- "branch": "feature/stage5-4（含 5.3 身體反應層與 5.4 翡翠樹靈；基於 feature/stage5-3）",
+ "stage": "Stage 6.0（四個主動技能＋荊棘狼王，在分支上，未併入 main）",
+ "branch": "feature/stage6-skills",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "main 27df1a3（Stage 5.5 視線清理）部署關卡 run 51002946247",
+ "inProgress": "Stage 6.0 完成於分支，等使用者同意併入 main 並部署",
  "lastDeployed": "Stage 5.4.1 12d930e（B-012 縮放防護，使用者 iPhone 確認有效）",
  "next": [
-  "查 deploy run 51002946247：成功 → 請使用者 iPhone 看草叢是否還擋視線（B-008）；失敗 → 讀 log 照實回報",
-  "D10 截圖的樹靈仍在溪邊：確認是測試自行擺放還是落點規則問題",
-  "精英狼王據點、掉落物實體化、灌木遮擋鏡頭（B-008）、B-009、Stage 6 技能",
+  "使用者同意後：備份 main → 併入 feature/stage6-skills → 部署關卡（r1、r2、r3、entry 未以最終版本在分支上跑過）",
+  "使用者 iPhone 試玩：技能鍵位置、特效亮度、狼王難度、施放大招時的 FPS",
+  "B-009 閃避專用動作層",
+  "Stage 6.1：格擋／精準格擋、狼王寶箱獎勵、背景音樂",
   "iPhone 實機／目視／效能：全部 PENDING，等使用者回報"
  ],
  "pendingUser": [
   "iPhone 效能量測（60 秒、A/B、10 分鐘）",
   "Stage 4.10 美術及裝備驗收",
   "Stage 5.0 試玩與目視",
-  "COST_APPROVAL #1（排程續跑）、#2（Tripo 模型）"
+  "COST_APPROVAL #1（排程續跑）、#2（Tripo 模型）",
+  "同意 Stage 6.0 併入 main",
+  "Stage 6.0 試玩與目視"
  ],
  "limits": "見 AUTONOMOUS_DEVELOPMENT.md 第 4 節"
 }

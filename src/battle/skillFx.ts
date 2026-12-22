@@ -156,14 +156,14 @@ export class FxBatch {
     else if (id === "nova") {
       this.add(0.75, (k) => {
         const e = easeOut(k), v = 1 - k;
-        this.ring(x, z, NOVA_RADIUS * e, 1.1, 0.25, FX_COL.star, 1.7 * v, 44);
-        this.ring(x, z, NOVA_RADIUS * 0.72 * easeOut(k * 0.9), 0.5, 0.2, FX_COL.ice, 1.0 * v, 32);
+        this.ring(x, z, NOVA_RADIUS * e, 0.7, 0.25, FX_COL.star, 1.15 * v, 44);
+        this.ring(x, z, NOVA_RADIUS * 0.72 * easeOut(k * 0.9), 0.35, 0.2, FX_COL.ice, 0.6 * v, 32);
         this.wall(x, z, NOVA_RADIUS * e, 1.5 * v, FX_COL.star, 0.8 * v);
       });
       this.add(1.1, (k) => {
         // eight-pointed star burnt into the ground
         const v = 1 - smooth(k), n = 8, R = NOVA_RADIUS * 0.8 * easeOut(k * 3);
-        for (let i = 0; i < n; i++) { const a = yaw + (i / n) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; this.line(x, z, x + Math.sin(a) * r, z + Math.cos(a) * r, 0.2, FX_COL.star, 1.6 * v, 0, 0.1, 3); }
+        for (let i = 0; i < n; i++) { const a = yaw + (i / n) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; this.line(x, z, x + Math.sin(a) * r, z + Math.cos(a) * r, 0.16, FX_COL.star, 1.0 * v, 0, 0.1, 3); }
       });
       this.add(0.3, (k) => this.glow(x, y + 0.9, z, 2.6 * easeOut(k), FX_COL.star, 1.5 * (1 - k)));
       this.burst(x, y + 0.5, z, 34, 9, 4, FX_COL.star, 0.13, 0.8);
