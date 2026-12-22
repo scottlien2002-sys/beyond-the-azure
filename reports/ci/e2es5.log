@@ -1,0 +1,6 @@
+PASS  D01 [browser-sim] 森林裡有敵人：7 隻荊棘魔狼＋2 棵翡翠樹靈已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在  — 敵人 10 隻｜離出生點最近 21.1 m｜HUD 生命 100/100｜Lv 1｜狼群落點遮蔽度 1.03、0.86、2.42、0.00、0.51、0.01
+PASS  D12 [browser-sim] 技能（Stage 6）：四個技能鍵可觸控且不與其他按鍵重疊；四招都會發動、耗星力、進冷卻、打中敵人並畫出特效；施放時不超出繪製預算  — 按鍵可點 true、重疊 無｜moon：發動 1、命中 2、特效 74｜dash：發動 1、命中 2、特效 75｜nova：發動 1、命中 1、特效 74｜judge：發動 1、命中 1、特效 474｜Draw Calls 最大 167、三角形最大 210530
+PASS  D13 [browser-sim] 荊棘狼王（Stage 6）：存在且離出生點夠遠；專屬血條出現；會撲擊與長嚎召喚兩隻狼；防禦歸零時破防倒地  — 位置 (-49.2, -51.8)，離出生點 40.4 m｜血條 true｜狀態 Alert、Chase、Telegraph、Pounce、Recover、Circle、Slam、Howl｜召喚 2 隻｜破防 true
+PASS  D08 [browser-sim] 穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1  — JS Error 0｜頁面錯誤 0｜NaN 0／0｜Engine/Scene/Loop 1/1/1
+
+4/4 passed

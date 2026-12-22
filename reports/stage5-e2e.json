@@ -1,0 +1,375 @@
+{
+ "generatedAt": "2026-12-22T14:09:51.455Z",
+ "evidence": "瀏覽器模擬測試 + 實際渲染證據（headless Chromium + SwiftShader；行動裝置模擬：觸控輸入、iPhone User-Agent、640×296）。不是 iPhone Safari；軟體渲染每格約 0.1 s 遊戲時間（慢動作時較短）。",
+ "total": 4,
+ "packs": [
+  {
+   "wanted": [
+    6,
+    -19
+   ],
+   "placed": [
+    7.854101966249683,
+    -24.706339097770922
+   ],
+   "cover": 1.034787158229853
+  },
+  {
+   "wanted": [
+    11,
+    -45
+   ],
+   "placed": [
+    19,
+    -45
+   ],
+   "cover": 0.8630167232409471
+  },
+  {
+   "wanted": [
+    -30,
+    -14
+   ],
+   "placed": [
+    -42.61356415063386,
+    -7.925627652354184
+   ],
+   "cover": 2.4175881674787947
+  },
+  {
+   "wanted": [
+    -14,
+    -2
+   ],
+   "placed": [
+    -25.999999999999993,
+    18.784609690826528
+   ],
+   "cover": 0
+  },
+  {
+   "wanted": [
+    30,
+    -30
+   ],
+   "placed": [
+    31.854101966249686,
+    -24.293660902229078
+   ],
+   "cover": 0.5050223758840332
+  },
+  {
+   "wanted": [
+    -48,
+    -48
+   ],
+   "placed": [
+    -49.23606797749979,
+    -51.804226065180615
+   ],
+   "cover": 0.012482073870293098
+  }
+ ],
+ "spawn": {
+  "count": 10,
+  "positions": [
+   [
+    9.339706073087104,
+    4.849111147196093,
+    -23.689982645659857
+   ],
+   [
+    6.368497859412262,
+    4.861368996370111,
+    -25.722695549881987
+   ],
+   [
+    20.48560410683742,
+    1.1155045574666136,
+    -43.98364354788894
+   ],
+   [
+    17.51439589316258,
+    3.583615627752527,
+    -46.01635645211106
+   ],
+   [
+    -41.12796004379644,
+    6.687548627762294,
+    -6.90927120024312
+   ],
+   [
+    -44.236556710880976,
+    6.716442571726687,
+    -7.1472349819220184
+   ],
+   [
+    -42.47617569722417,
+    6.768426273323622,
+    -9.720376774897414
+   ],
+   [
+    -25.999999999999993,
+    7.128956622859642,
+    18.784609690826528
+   ],
+   [
+    31.854101966249686,
+    3.0519471421709996,
+    -24.293660902229078
+   ],
+   [
+    -49.23606797749979,
+    6.790170858387319,
+    -51.804226065180615
+   ]
+  ],
+  "player": {
+   "level": 1,
+   "xp": 0,
+   "gold": 0,
+   "hp": 100,
+   "maxHp": 100,
+   "dead": false,
+   "deadFor": 0,
+   "invuln": 0,
+   "calm": 99,
+   "combo": 0,
+   "comboT": 0,
+   "kills": 0,
+   "deaths": 0,
+   "items": {},
+   "perfect": 0,
+   "perfectDodges": 0,
+   "slow": 0
+  },
+  "hud": "100/100"
+ },
+ "skills": {
+  "rects": [
+   {
+    "id": "skill-moon",
+    "x": 390,
+    "y": 112,
+    "w": 46,
+    "h": 46,
+    "hit": "skill-moon"
+   },
+   {
+    "id": "skill-dash",
+    "x": 442,
+    "y": 94,
+    "w": 46,
+    "h": 46,
+    "hit": "skill-dash"
+   },
+   {
+    "id": "skill-nova",
+    "x": 390,
+    "y": 60,
+    "w": 46,
+    "h": 46,
+    "hit": "skill-nova"
+   },
+   {
+    "id": "skill-judge",
+    "x": 442,
+    "y": 42,
+    "w": 46,
+    "h": 46,
+    "hit": "skill-judge"
+   },
+   {
+    "id": "playAttack",
+    "x": 534,
+    "y": 188,
+    "w": 88,
+    "h": 88,
+    "hit": "playAttack"
+   },
+   {
+    "id": "playJump",
+    "x": 458,
+    "y": 212,
+    "w": 66,
+    "h": 66,
+    "hit": "playJump"
+   },
+   {
+    "id": "playRun",
+    "x": 478,
+    "y": 146,
+    "w": 56,
+    "h": 56,
+    "hit": "playRun"
+   },
+   {
+    "id": "playSword",
+    "x": 394,
+    "y": 164,
+    "w": 56,
+    "h": 56,
+    "hit": "playSword"
+   },
+   {
+    "id": "playDodge",
+    "x": 392,
+    "y": 224,
+    "w": 54,
+    "h": 54,
+    "hit": "playDodge"
+   },
+   {
+    "id": "playStickZone",
+    "x": 0,
+    "y": 88.8125,
+    "w": 268.796875,
+    "h": 207.1875,
+    "hit": "playStickZone"
+   },
+   {
+    "id": "forestMinimap",
+    "x": 498,
+    "y": 8,
+    "w": 134,
+    "h": 134,
+    "hit": ""
+   }
+  ],
+  "overlap": [],
+  "inside": true,
+  "rows": [
+   {
+    "id": "moon",
+    "count": 1,
+    "hits": 2,
+    "cd": 4,
+    "energy": 80,
+    "quads": 74
+   },
+   {
+    "id": "dash",
+    "count": 1,
+    "hits": 2,
+    "cd": 7,
+    "energy": 75,
+    "quads": 75
+   },
+   {
+    "id": "nova",
+    "count": 1,
+    "hits": 1,
+    "cd": 11,
+    "energy": 65,
+    "quads": 74
+   },
+   {
+    "id": "judge",
+    "count": 1,
+    "hits": 1,
+    "cd": 23.9735,
+    "energy": 0.0424,
+    "quads": 474
+   }
+  ],
+  "drawCallsMax": 167,
+  "trianglesMax": 210530
+ },
+ "king": {
+  "far": 40.373792096483115,
+  "phases": [
+   "Alert",
+   "Chase",
+   "Telegraph",
+   "Pounce",
+   "Recover",
+   "Circle",
+   "Slam",
+   "Howl"
+  ],
+  "bar": true,
+  "called": 2,
+  "broke": true,
+  "at": [
+   -49.23606797749979,
+   -51.804226065180615
+  ]
+ },
+ "stability": {
+  "lifecycle": {
+   "engineInits": 1,
+   "engineDisposals": 0,
+   "duplicateBootAttempts": 0,
+   "sceneInits": 1,
+   "sceneDisposals": 0,
+   "renderLoopStarts": 1,
+   "renderLoopStops": 0,
+   "backgroundPauses": 0,
+   "foregroundResumes": 0,
+   "redundantVisibilityEvents": 0,
+   "pageHides": 0,
+   "pageShows": 0,
+   "pageShowsFromCache": 0,
+   "resizes": 0,
+   "rotations": 0
+  },
+  "loops": 1,
+  "totals": {
+   "jsErrors": 0,
+   "rejections": 0,
+   "nonFinite": 0,
+   "naturalLost": 0,
+   "testLost": 0,
+   "naturalRestored": 0,
+   "testRestored": 0,
+   "naturalRecovered": 0,
+   "testRecovered": 0,
+   "unrecovered": 0,
+   "lastRecoveryMs": null,
+   "maxRecoveryMs": null,
+   "duplicateLostCallbacks": 0,
+   "orphanRestoreCallbacks": 0,
+   "engineLostWithoutDom": 0,
+   "expiredTestRequests": 0
+  },
+  "pageErrors": [],
+  "nonFinite": 0
+ },
+ "checks": [
+  {
+   "id": "D01",
+   "name": "森林裡有敵人：7 隻荊棘魔狼＋2 棵翡翠樹靈已生成（位置乾燥、在地面上）、離出生點夠遠、戰鬥 HUD 存在",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "敵人 10 隻｜離出生點最近 21.1 m｜HUD 生命 100/100｜Lv 1｜狼群落點遮蔽度 1.03、0.86、2.42、0.00、0.51、0.01"
+  },
+  {
+   "id": "D12",
+   "name": "技能（Stage 6）：四個技能鍵可觸控且不與其他按鍵重疊；四招都會發動、耗星力、進冷卻、打中敵人並畫出特效；施放時不超出繪製預算",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "按鍵可點 true、重疊 無｜moon：發動 1、命中 2、特效 74｜dash：發動 1、命中 2、特效 75｜nova：發動 1、命中 1、特效 74｜judge：發動 1、命中 1、特效 474｜Draw Calls 最大 167、三角形最大 210530"
+  },
+  {
+   "id": "D13",
+   "name": "荊棘狼王（Stage 6）：存在且離出生點夠遠；專屬血條出現；會撲擊與長嚎召喚兩隻狼；防禦歸零時破防倒地",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "位置 (-49.2, -51.8)，離出生點 40.4 m｜血條 true｜狀態 Alert、Chase、Telegraph、Pounce、Recover、Circle、Slam、Howl｜召喚 2 隻｜破防 true"
+  },
+  {
+   "id": "D08",
+   "name": "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1",
+   "kind": "browser-sim",
+   "pass": true,
+   "detail": "JS Error 0｜頁面錯誤 0｜NaN 0／0｜Engine/Scene/Loop 1/1/1"
+  }
+ ],
+ "passed": 4,
+ "partialRun": [
+  "D01",
+  "D12",
+  "D13",
+  "D08"
+ ]
+}
