@@ -182,7 +182,7 @@ try {
     await shot(page, `${shotDir}/play_perf_report.png`);
     await page.evaluate(() => { (document.querySelector("#playPerf button:last-child") as HTMLElement | null)?.click(); });
     result.perfInGame = r;
-    const fields = ["Scene Mode：Game", "Map ID：emerald-forest", "Character Loaded：是", "Character Controller Active：是", "Cape Simulation Active：是", "Build Version：Stage 5.4", "Quality Tier：", "效能達標：", "工程穩定性："];
+    const fields = ["Scene Mode：Game", "Map ID：emerald-forest", "Character Loaded：是", "Character Controller Active：是", "Cape Simulation Active：是", "Build Version：Stage 5.5", "Quality Tier：", "效能達標：", "工程穩定性："];
     const missing = fields.filter((f) => !r.text.includes(f));
     // SwiftShader cannot reach 45 FPS: the report must say FAIL for performance and must not call the run passed
     const ok = menuItem && r.measured && r.sceneMode === "Game" && r.mapId === "emerald-forest" && r.characterLoaded && r.controllerActive && r.capeSimulationActive && missing.length === 0 && r.frames >= 2 && r.avgFps < 45 && r.performancePass === false && r.pass === false && /效能達標：FAIL/.test(r.text) && !/全部通過/.test(r.text) && panel.includes("Scene Mode：Game");

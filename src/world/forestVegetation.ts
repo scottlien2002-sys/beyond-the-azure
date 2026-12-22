@@ -30,6 +30,7 @@ export { WindPlugin };
 export const LOD_DIST = { lod0: 24, lod1: 70 } as const; // Stage 2-R1 budget (was 30 / 85)
 /** Stage 2 art pass: the scanned leaves read lime / cartoon-bright on cards without crown AO →
  * darker, less saturated albedo multipliers (semi-realistic target, ART_DIRECTION) */
+import { sightScale, type Sight } from "./sightClear.ts";
 export const LEAF_TINT: Record<string, [number, number, number]> = { broadleaf: [0.7, 0.74, 0.6], oak: [0.66, 0.7, 0.56], conifer: [0.82, 0.86, 0.8], grass: [0.74, 0.76, 0.58], fern: [0.62, 0.74, 0.52] };
 export const GROUND_RADIUS = { grassTuft: 38, shrub: 34, fern: 24, flowers: 28 } as const;
 /** ground-cover spatial grid cell (m): the per-update loop only visits cells inside the radius */
@@ -37,6 +38,8 @@ export const GROUND_CELL = 10;
 type GroundKey = "grassTuft" | "shrub" | "shrubFar" | "fern" | "flowers0" | "flowers1" | "flowers2";
 /** shrubs switch to a sparser card set beyond this distance (m) */
 export const SHRUB_NEAR = 14;
+/** bushes within this distance of the camera can shrink out of the view */
+export const SIGHT_RANGE = 30;
 
 interface ForestAssets {
   cards: { name: string; cutoff: number; files: Record<"albedo" | "normal", { ktx2: string; png: string; ktx2Bytes: number; levels: number }> }[];
@@ -471,6 +474,7 @@ export class ForestVegetation {
     // ground cover around the camera (radius per kind, scale fade over the last 6 m)
     let gVis = 0, gTris = 0;
     for (const g of this.ground) g.count = 0;
+    this.shrubSlots.length = 0;
     const maxR = Math.max(...Object.values(GROUND_RADIUS)) * this.detail.groundRadiusScale;
     const cx0 = Math.floor((p.x - maxR) / GROUND_CELL), cx1 = Math.floor((p.x + maxR) / GROUND_CELL);
     const cz0 = Math.floor((p.z - maxR) / GROUND_CELL), cz1 = Math.floor((p.z + maxR) / GROUND_CELL);
@@ -505,16 +509,45 @@ export class ForestVegetation {
       t.set(gp.x, gp.y, gp.z);
       Matrix.ComposeToRef(s, q, t, m);
       m.copyToArray(g.matrices, g.count * 16);
+      if (gp.kind === "shrub" && dist < SIGHT_RANGE) this.shrubSlots.push({ g, i: g.count, x: gp.x, z: gp.z, f: 1 });
       g.count++;
       gVis++;
       gTris += g.tris;
     }
+    this.applySight(false);
     for (const g of this.ground) {
       g.mesh.thinInstanceSetBuffer("matrix", g.matrices, 16, false);
       g.mesh.thinInstanceCount = g.count;
       g.mesh.isVisible = g.count > 0;
     }
     this.info = { ...this.info, visibleTrees: lodCount[0] + lodCount[1] + lodCount[2], lod: lodCount, culled, visibleGround: gVis, treeTriangles: tris, groundTriangles: gTris, groundVisited: gVisited, groundByKind: Object.fromEntries(this.ground.map((g) => [g.far ? "shrubFar" : g.kind, g.count])), updates: this.info.updates + 1, lastUpdateMs: performance.now() - t0 };
+  }
+
+  // ---- Stage 5.5 (B-008): bushes in the way of the view shrink (see sightClear.ts)
+  private readonly shrubSlots: { g: { mesh: Mesh; matrices: Float32Array; count: number }; i: number; x: number; z: number; f: number }[] = [];
+  private sight: Sight | null = null;
+  sightInfo = { slots: 0, shrunk: 0, min: 1 };
+  /** called every frame in the game; `null` restores every bush */
+  setSight(s: Sight | null): void {
+    this.sight = s;
+    this.applySight(true);
+  }
+  private applySight(upload: boolean): void {
+    const s = this.sight, dirty = new Set<{ mesh: Mesh; matrices: Float32Array; count: number }>();
+    let shrunk = 0, min = 1;
+    for (const sl of this.shrubSlots) {
+      const f = s ? sightScale(sl.x, sl.z, s) : 1;
+      if (f < 0.999) shrunk++;
+      if (f < min) min = f;
+      if (Math.abs(f - sl.f) < 0.004) continue;
+      const k = f / sl.f, a = sl.g.matrices, o = sl.i * 16;
+      // uniform scale: the 3×3 part of the instance matrix
+      for (const j of [0, 1, 2, 4, 5, 6, 8, 9, 10]) a[o + j] = a[o + j]! * k;
+      sl.f = f;
+      dirty.add(sl.g);
+    }
+    this.sightInfo = { slots: this.shrubSlots.length, shrunk, min };
+    if (upload) for (const g of dirty) g.mesh.thinInstanceSetBuffer("matrix", g.matrices, 16, false);
   }
 
   private cellKey(x: number, z: number): number {

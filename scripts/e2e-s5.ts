@@ -284,6 +284,33 @@ try {
       `狀態 ${[...seen].join("、")}｜同時飛行的種子彈最多 ${maxBolts}｜被種子彈扣血 ${Math.round(hp0 - hp)}｜樹根預警 ${snare}`);
   });
 
+  await G("D11", "視線清理（Stage 5.5，B-008）：站進灌木最密的地方時，鏡頭與角色之間的灌木縮小；關閉後恢復原大小", async () => {
+    await play(page, "battlePassive(true)");
+    // the brushiest dry, collider-free spot around the first forest area
+    let best: [number, number] = [-13, -34], top = -1;
+    for (let x = -40; x <= 30; x += 4) for (let z = -50; z <= 10; z += 4) {
+      if (!(await play(page, `laneClear(${x}, ${z}, 0, 0.5, 1.2)`))) continue;
+      const v = (await play(page, `brushAt(${x}, ${z}, 4)`)) as number;
+      if (v > top) { top = v; best = [x, z]; }
+    }
+    await play(page, "sightClear(false)");
+    await home(best[0], best[1], 0);
+    await frames(page, 4);
+    const off = (await play(page, "sight()")) as any;
+    await shot(page, `${shotDir}/d11_brush_off.png`);
+    await play(page, "sightClear(true)");
+    await frames(page, 4);
+    const on = (await play(page, "sight()")) as any;
+    await shot(page, `${shotDir}/d11_brush_on.png`);
+    await play(page, "sightClear(false)");
+    await frames(page, 3);
+    const back = (await play(page, "sight()")) as any;
+    await play(page, "sightClear(true)");
+    const ok = !!on && on.slots > 0 && on.shrunk > 0 && on.min < 0.2 && off.shrunk === 0 && back.shrunk === 0;
+    S.check("D11", "視線清理（Stage 5.5，B-008）：站進灌木最密的地方時，鏡頭與角色之間的灌木縮小；關閉後恢復原大小", ok,
+      `位置 ${best[0]}, ${best[1]}（灌木密度 ${top.toFixed(2)}）｜關閉：縮小 ${off?.shrunk}｜開啟：範圍內灌木 ${on?.slots}、縮小 ${on?.shrunk}、最小倍率 ${on?.min?.toFixed(2)}｜再關閉：縮小 ${back?.shrunk}`);
+  });
+
   await G("D08", "穩定性：JS Error 0、頁面錯誤 0、NaN 0、Engine／Scene／Loop 各 1", async () => {
     const s: any = await snap(page);
     const i = await play(page, "info()");
