@@ -4,10 +4,10 @@
  "stage": "Stage 5.4.1（main 12d930e，已部署）",
  "branch": "feature/stage5-4（含 5.3 身體反應層與 5.4 翡翠樹靈；基於 feature/stage5-3）",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "main db4549d（Stage 5.5 第二次送審）部署關卡 run 51073822435",
+ "inProgress": "Stage 5.5 第二次部署關卡 51073822435 失敗於 R1-R08（B-013）；診斷 ci/diag-c runs 51134944173、51134959589、51134975672",
  "lastDeployed": "Stage 5.4.1 12d930e（B-012 縮放防護，使用者 iPhone 確認有效）",
  "next": [
-  "查 deploy run 51073822435：成功 → 請使用者 iPhone 看草叢是否還擋視線（B-008）；失敗 → 讀 log 照實回報",
+  "讀 ci/diag-c 三個 run 的 'DIAG R08' 行：pointerdown 次數是否 3、zoom.blocked.touchend 是否 >0、失敗時第三次按鍵落在哪個狀態。若是縮放防護造成 → 改防護（不要在遊戲按鈕上攔 touchend，或改用別的防雙擊方式）並保留 B-012 效果；若是測試競態 → 修測試，門檻不變",
   "D10 截圖的樹靈仍在溪邊：確認是測試自行擺放還是落點規則問題",
   "精英狼王據點、掉落物實體化、灌木遮擋鏡頭（B-008）、B-009、Stage 6 技能",
   "iPhone 實機／目視／效能：全部 PENDING，等使用者回報"
