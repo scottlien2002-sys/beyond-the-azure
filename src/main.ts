@@ -19,6 +19,10 @@ import { tourAt } from "./lab/showcaseLayout.ts";
 import { mb } from "./rendering/gpuMemory.ts";
 import { DynamicResolution, clampScale } from "./rendering/dynamicResolution.ts";
 import { initPlayMode } from "./game/playMode.ts";
+import { installZoomGuard } from "./game/zoomGuard.ts";
+
+const zoomGuard = installZoomGuard();
+(window as unknown as { __BTA_ZOOM__?: unknown }).__BTA_ZOOM__ = zoomGuard;
 
 type BtaWindow = Window & {
   __BTA__?: {
