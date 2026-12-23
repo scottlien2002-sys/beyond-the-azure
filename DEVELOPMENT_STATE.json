@@ -4,10 +4,10 @@
  "stage": "Stage 6.0（四個主動技能＋荊棘狼王）",
  "branch": "feature/stage6-skills",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "使用者 2026-12-23 同意併入 main；等部署關卡（全部套件通過才會上線）。Stage 5.5 的部署因 B-013 失敗，內容隨 6.0 一起上線",
+ "inProgress": "Stage 6.0 第一次部署關卡 51119820114 失敗（s5 D07、r1 R20、boot-lab T16、entry E12），四項都已修。D07、E12 已在 ci/s6-f 通過；R20、T16、R08 在 ci/s6-g、ci/s6-h 驗證中。使用者 2026-12-23 指定由原 Stage 5 對話接手",
  "lastDeployed": "Stage 5.4.1 12d930e（B-012 縮放防護，使用者 iPhone 確認有效）",
  "next": [
-  "看 main 部署關卡結果；失敗就依紀錄修正",
+  "ci/s6-g（boot）與 ci/s6-h（R20,R08）都通過 → 合併 feature/stage6-skills → main 重新送審",
   "使用者 iPhone 試玩：技能鍵位置、特效亮度、狼王難度、施放大招時的 FPS",
   "B-009 閃避專用動作層",
   "Stage 6.1：格擋／精準格擋、狼王寶箱獎勵、背景音樂",
