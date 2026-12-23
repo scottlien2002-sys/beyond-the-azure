@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "mode": "autonomous",
- "stage": "Stage 6.0（四個主動技能＋荊棘狼王）",
+ "stage": "Stage 6.0（main 080151e，已部署）",
  "branch": "feature/stage6-skills",
  "mainAcceptedVisual": "958193a (Stage 4-R3, user 28/28 PASS)",
- "inProgress": "main 080151e（Stage 6.0 第二次送審）部署關卡 run 51359624891",
- "lastDeployed": "Stage 5.4.1 12d930e（B-012 縮放防護，使用者 iPhone 確認有效）",
+ "inProgress": "無（等使用者 iPhone 試玩 Stage 6.0）",
+ "lastDeployed": "Stage 6.0 080151e（deploy run 51359624891，2026-12-23 UTC）；含 Stage 5.5 視線清理",
  "next": [
-  "查 deploy run 51359624891：成功 → 請使用者 iPhone 試玩；失敗 → 讀 log 照實回報",
+  "等使用者回報：草叢視線（B-008）、技能鍵是否誤觸（B-015）、狼王難度、順暢度",
   "使用者 iPhone 試玩：技能鍵位置、特效亮度、狼王難度、施放大招時的 FPS",
   "B-009 閃避專用動作層",
   "Stage 6.1：格擋／精準格擋、狼王寶箱獎勵、背景音樂",
