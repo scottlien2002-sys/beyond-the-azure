@@ -668,7 +668,14 @@ try {
     await touch(cdp, "touchStart", [{ x: sx, y: sy, id: 1 }]);
     await touch(cdp, "touchMove", [{ x: sx, y: sy - 60, id: 1 }]);
     // second finger drags the camera area (upper right, away from the buttons)
-    const lx = VIEW.width * 0.62, ly = VIEW.height * 0.3;
+    // BUG B-015: the fixed start point (62 % across) is under a skill button since Stage 6, so the finger cast a skill
+    // instead of turning the camera. Take the nearest point to it, still in the right half, that is camera area.
+    const ly = VIEW.height * 0.3;
+    const lx = await page.evaluate(([w, y]) => {
+      for (let f = 0.62; f >= 0.5; f -= 0.01) if (document.elementFromPoint(Math.round(w * f), Math.round(y))?.id === "playLook") return w * f;
+      return -1;
+    }, [VIEW.width, ly] as [number, number]);
+    if (lx < 0) throw new Error("no free camera area in the right half of the screen at 30 % height");
     await touch(cdp, "touchStart", [{ x: sx, y: sy - 60, id: 1 }, { x: lx, y: ly, id: 2 }]);
     for (let k = 1; k <= 6; k++) await touch(cdp, "touchMove", [{ x: sx, y: sy - 60, id: 1 }, { x: lx + k * 12, y: ly, id: 2 }]);
     await lift(cdp, [{ x: sx, y: sy - 60, id: 1 }]);
@@ -696,7 +703,7 @@ try {
     result.multiTouch = { walkSpeed: a.speed, camYawChange: cam1 - cam0, camYawChangeOnAttackTap: cam2 - cam1, attackStarted: b.combat.count.A1 - n0, speedAfterAttack: c.speed, speedAfterBlur: d.speed, speedAfterRelease: e.speed };
     S.check("R20", "多點觸控 移動＋鏡頭／移動＋攻擊；切到背景時放開所有輸入（回來不會自己走）",
       a.speed > 0.5 && Math.abs(cam1 - cam0) > 0.05 && b.combat.count.A1 - n0 === 1 && Math.abs(cam2 - cam1) < 0.02 && c.speed > 0.5 && d.speed < 0.2 && e.speed < 0.2,
-      `搖桿＋拖鏡頭：行走 ${a.speed.toFixed(2)} m/s、鏡頭轉 ${(cam1 - cam0).toFixed(2)} rad｜搖桿＋攻擊：A1 +${b.combat.count.A1 - n0}，點攻擊時鏡頭轉 ${(cam2 - cam1).toFixed(3)} rad｜攻擊後繼續走 ${c.speed.toFixed(2)} m/s｜切背景後 ${d.speed.toFixed(2)} m/s`);
+      `拖曳起點 ${lx.toFixed(0)}, ${ly.toFixed(0)}｜搖桿＋拖鏡頭：行走 ${a.speed.toFixed(2)} m/s、鏡頭轉 ${(cam1 - cam0).toFixed(2)} rad｜搖桿＋攻擊：A1 +${b.combat.count.A1 - n0}，點攻擊時鏡頭轉 ${(cam2 - cam1).toFixed(3)} rad｜攻擊後繼續走 ${c.speed.toFixed(2)} m/s｜切背景後 ${d.speed.toFixed(2)} m/s`);
   });
 
   await G("R21", "桌面鍵盤：WASD 移動、Space 跳、J 攻擊、Shift 跑、R 拔劍／收劍（既有除錯操作保留）", async () => {

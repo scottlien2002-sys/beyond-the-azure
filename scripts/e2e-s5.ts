@@ -311,6 +311,8 @@ try {
       `位置 ${best[0]}, ${best[1]}（灌木密度 ${top.toFixed(2)}）｜關閉：縮小 ${off?.shrunk}｜開啟：範圍內灌木 ${on?.slots}、縮小 ${on?.shrunk}、最小倍率 ${on?.min?.toFixed(2)}｜再關閉：縮小 ${back?.shrunk}`);
   });
 
+  // for D07: progress and save as earned so far — D12 and D13 reset the progress to get fresh wolves (BUG B-014)
+  const keep = { player: (await B()).player, save: await ev<string>(page, "localStorage.getItem('bta.save.v1')") };
   /** a picture takes many frames under software rendering: hold the game clock while it is taken */
   const still = async (file: string) => { await play(page, "timeScale(0.0005)"); await shot(page, file); await play(page, "timeScale(1)"); };
   const FULL = { moon: 90, dash: 62, nova: 200, judge: 300 } as const;
@@ -394,7 +396,6 @@ try {
   });
 
   await play(page, "battleSave()");
-  const keep = { player: (await B()).player, save: await ev<string>(page, "localStorage.getItem('bta.save.v1')") };
   await g.context.close();
 
   await G("D07", "存檔：重新載入頁面後等級、經驗、金幣、擊殺數保留", async () => {
